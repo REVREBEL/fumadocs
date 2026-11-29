@@ -1,175 +1,193 @@
-/* admin-app/styles/colors.css */
+/* admin-portal/styles/colors.css — canonical color primitives, semantic roles, status palette.
+   Primitive values are verified Mux research (Development Guide §3.1). Semantic and status
+   roles below are proposed administrative decisions, checked for WCAG 2.2 AA contrast. */
 @layer base {
   .ap,
   [data-portal="ap"] {
-    --ap-color-accent-dark: #bd8209;
-    --ap-color-accent: #ffb200;
-    --ap-color-border: #d0d2c8;
+    /* ---------- Primitive palette ---------- */
     --ap-color-canvas: #e2e4dd;
-    --ap-foreground: #000000;
-    --ap-surface-subtle: #e2e4dd;
-    --ap-accent-soft: color-mix(in srgb, var(--ap-accent) 12%, var(--ap-surface));
+    --ap-color-surface: #ffffff;
+    --ap-color-foreground: #000000;
+    --ap-color-charcoal: #242628;
+    --ap-color-mist: #f4f6f4;
+    --ap-color-linen: #d0d2c8;
+    --ap-color-steel: #828c97;
+    --ap-color-pewter: #adb9c6;
+    --ap-color-graphite: #565e67;
+    --ap-color-ember: #ff6100;
+    --ap-color-amber: #ffb200;
+    --ap-color-marigold: #bd8209;
+    --ap-color-signal-blue: #0091ff;
+    --ap-color-link-blue: #0c64bc;
+    --ap-color-sprout: #00be43;
+    --ap-color-blue-highlight: #cde6ff;
+
+    /* Extended research primitives retained for existing components */
+    --ap-accent: #ffb200;
     --ap-accent-amber: #ffb200;
     --ap-accent-ember: #ff6100;
-    --ap-accent-focus: #0091ff;
-    --ap-accent-link: #0091ff;
     --ap-accent-marigold: #bd8209;
     --ap-accent-secondary: #ff6100;
-    --ap-accent-tint: color-mix(in srgb, var(--ap-accent) 6%, var(--ap-surface));
-    --ap-accent: #ffb200;
-    --ap-bg-canvas: #e2e4dd;
-    --ap-bg-surface-dark: #242628;
-    --ap-bg-surface-subtle: #f4f6f4;
-    --ap-bg-surface: #ffffff;
-    --ap-border-dark: #3a3e42;
-    --ap-border-strong: #828c97;
-    --ap-border-subtle: #d0d2c8;
-    --ap-border: #d0d2c8;
+    --ap-accent-link: #0091ff;
+    --ap-accent-focus: #0091ff;
+    --ap-color-accent: #ffb200;
     --ap-color-accent-secondary: #ff6100;
-    --ap-color-blue-dark: #004e9b;
-    --ap-color-blue-link-dark: #0091ff;
-    --ap-color-blue-link: #0c64bc;
-    --ap-color-blue-neon: #16a6ff;
-    --ap-color-blue: #0482ff;
-    --ap-color-charcoal: #242628;
-    --ap-color-foreground: #000000;
-    --ap-color-gray-10: #1b1b1b;
-    --ap-color-gray-16: #292929;
-    --ap-color-gray-20: #323232;
-    --ap-color-gray-22: #383838;
-    --ap-color-gray-27: #444444;
-    --ap-color-gray-40: #666666;
-    --ap-color-gray-47: #777777;
-    --ap-color-gray-60: #999999;
-    --ap-color-gray-70: #b1b1b1;
-    --ap-color-gray-80: #cccccc;
-    --ap-color-gray-91: #e8e8e8;
-    --ap-color-gray-96: #f4f4f4;
-    --ap-color-gray-dark: #565e67;
-    --ap-color-gray-text-dark: #adb9c6;
-    --ap-color-gray-underline: #707a85;
-    --ap-color-green-dark: #00802d;
-    --ap-color-green-link-dark: #00aa3c;
-    --ap-color-green-neon: #1be349;
-    --ap-color-green: #00be43;
-    --ap-color-linen: #d0d2c8;
-    --ap-color-marigold: #bd8209;
-    --ap-color-mist: #f4f6f4;
+    --ap-color-accent-dark: #bd8209;
+    --ap-color-border: #d0d2c8;
     --ap-color-muted: #828c97;
-    --ap-color-orange-dark: #ba4300;
-    --ap-color-orange-neon: #ff8e0a;
-    --ap-color-pewter: #adb9c6;
-    --ap-color-pink-dark: #b14886;
-    --ap-color-pink-neon: #fb68ec;
-    --ap-color-pink: #fa50b5;
-    --ap-color-purple-dark: #7c32ab;
-    --ap-color-purple-neon: #cb75ff;
-    --ap-color-purple: #ac39f2;
-    --ap-color-putty-light: #f4f6f4;
-    --ap-color-putty-lighter: #fafaf9;
-    --ap-color-red-dark: #ba1704;
-    --ap-color-red-neon: #ff5c38;
-    --ap-color-red: #ea3737;
-    --ap-color-sprout: #00be43;
-    --ap-color-steel: #828c97;
-    --ap-color-surface: #ffffff;
-    --ap-color-yellow-neon: #ffdb08;
-    --ap-focus: #0091ff;
-    --ap-foreground-muted: color-mix(in srgb, var(--ap-foreground) 14%, transparent);
-    --ap-foreground-soft: color-mix(in srgb, var(--ap-foreground) 8%, transparent);
-    --ap-foreground-strong: color-mix(in srgb, var(--ap-foreground) 22%, transparent);
-    --ap-status-danger-bg: #fdf0ef;
-    --ap-status-danger-text: #a6261d;
+    --ap-color-linen-border: #d0d2c8;
+    --ap-color-marigold-deep: #bd8209;
+    --ap-color-sprout-green: #00be43;
+    --ap-border-dark: #3a3e42;
+    --ap-foreground-soft: color-mix(
+      in srgb,
+      var(--ap-foreground) 8%,
+      transparent
+    );
+    --ap-accent-soft: color-mix(
+      in srgb,
+      var(--ap-accent) 12%,
+      var(--ap-bg-surface)
+    );
+    --ap-accent-tint: color-mix(
+      in srgb,
+      var(--ap-accent) 6%,
+      var(--ap-bg-surface)
+    );
+
+    /* ---------- Semantic roles (light) ---------- */
+    --ap-bg-canvas: var(--ap-color-canvas);
+    --ap-bg-surface: var(--ap-color-surface);
+    --ap-bg-surface-subtle: var(--ap-color-mist);
+    --ap-bg-surface-dark: var(--ap-color-charcoal);
+    --ap-bg-selected: var(--ap-color-blue-highlight);
+    --ap-bg-disabled: var(--ap-color-mist);
+    --ap-text-primary: var(--ap-color-foreground);
+    --ap-text-secondary: var(--ap-color-graphite);
+    --ap-text-muted: var(--ap-color-graphite);
+    --ap-text-inverse: #ffffff;
+    --ap-text-link: var(--ap-color-link-blue);
+    --ap-border-subtle: var(--ap-color-linen);
+    --ap-border-strong: var(--ap-color-pewter);
+    --ap-action-primary: var(--ap-color-charcoal);
+    --ap-action-primary-text: #ffffff;
+    --ap-action-emphasis: var(--ap-color-ember);
+    --ap-action-emphasis-text: #111111;
+    --ap-focus: var(--ap-color-signal-blue);
+
+    /* Retained aliases used by existing styles */
+    --ap-canvas: var(--ap-bg-canvas);
+    --ap-surface: var(--ap-bg-surface);
+    --ap-surface-subtle: var(--ap-bg-surface-subtle);
+    --ap-foreground: var(--ap-text-primary);
+    --ap-border: var(--ap-border-subtle);
+
+    /* ---------- Status roles (light) ---------- */
     --ap-status-success-bg: #eef7f0;
     --ap-status-success-text: #1b6b38;
-    --ap-status-warn-bg: #fff8e6;
-    --ap-status-warn-text: #8a5a00;
-    --ap-surface-muted: #d0d2c8;
-    --ap-text-inverse: #ffffff;
-    --ap-text-muted: #828c97;
-    --ap-text-primary: #000000;
-    --ap-text-secondary: #565e67;
-    /* Accents & Links */
-    /* Borders */
-    /* Colors */
-    /* Palette */
-    /* Status */
-    /* Surfaces */
-    /* Text */
+    --ap-status-success-border: #00be43;
+    --ap-status-warning-bg: #fff8e6;
+    --ap-status-warning-text: #8a5a00;
+    --ap-status-warning-border: #ffb200;
+    --ap-status-error-bg: #fdf0ef;
+    --ap-status-error-text: #a6261d;
+    --ap-status-error-border: #ea3737;
+    --ap-status-info-bg: #cde6ff;
+    --ap-status-info-text: #0c64bc;
+    --ap-status-info-border: #0091ff;
+    --ap-status-pending-bg: var(--ap-color-mist);
+    --ap-status-pending-text: var(--ap-color-graphite);
+    --ap-status-pending-border: var(--ap-color-pewter);
+    --ap-status-active-bg: #eef7f0;
+    --ap-status-active-text: #1b6b38;
+    --ap-status-active-border: #00be43;
+    --ap-status-inactive-bg: var(--ap-color-mist);
+    --ap-status-inactive-text: var(--ap-color-graphite);
+    --ap-status-inactive-border: var(--ap-color-linen);
+    --ap-status-draft-bg: var(--ap-color-mist);
+    --ap-status-draft-text: var(--ap-color-graphite);
+    --ap-status-draft-border: var(--ap-color-pewter);
+    --ap-status-published-bg: #eef7f0;
+    --ap-status-published-text: #1b6b38;
+    --ap-status-published-border: #00be43;
+    --ap-status-archived-bg: var(--ap-color-canvas);
+    --ap-status-archived-text: var(--ap-color-graphite);
+    --ap-status-archived-border: var(--ap-color-steel);
+    --ap-status-processing-bg: #fff8e6;
+    --ap-status-processing-text: #8a5a00;
+    --ap-status-processing-border: #ffb200;
+    --ap-status-disabled-bg: var(--ap-color-mist);
+    --ap-status-disabled-text: var(--ap-color-steel);
+    --ap-status-disabled-border: var(--ap-color-linen);
+
+    /* Legacy status aliases */
+    --ap-status-danger-bg: var(--ap-status-error-bg);
+    --ap-status-danger-text: var(--ap-status-error-text);
+    --ap-status-success-text-legacy: #1b6b38;
   }
 }
 
-@theme inline {
-  
-  --color-ap-color-canvas: var(--ap-color-canvas);
-  --color-ap-accent-secondary: var(--ap-accent-secondary);
-  --color-ap-bg-canvas: var(--ap-bg-canvas);
-  --color-ap-color-accent-secondary: var(--ap-color-accent-secondary);
-  --color-ap-color-canvas: var(--ap-color-canvas);
-  --color-ap-text-primary: var(--ap-text-primary);
-  /* Surfaces */
-  --color-ap-border-subtle: var(--ap-border-subtle);
-  --color-ap-color-accent: var(--ap-color-accent);
-  --color-ap-color-accent: var(--ap-color-accent);
-  --color-ap-color-surface: var(--ap-color-surface);
-  --color-ap-muted: var(--ap-muted);
-  /* Backgrounds */
-  /* Text */
-  --color-ap-accent-amber: var(--ap-accent-amber);
-  --color-ap-accent-amber: var(--ap-accent-amber);
-  --color-ap-accent-ember: var(--ap-accent-ember);
-  --color-ap-accent-ember: var(--ap-accent-ember);
-  --color-ap-accent-focus: var(--ap-accent-focus);
-  --color-ap-accent-focus: var(--ap-accent-focus);
-  --color-ap-accent-link: var(--ap-accent-link);
-  --color-ap-accent-link: var(--ap-accent-link);
-  --color-ap-accent-marigold: var(--ap-accent-marigold);
-  --color-ap-accent-marigold: var(--ap-accent-marigold);
-  --color-ap-accent: var(--ap-accent);
-  --color-ap-bg-canvas: var(--ap-bg-canvas);
-  --color-ap-bg-surface-dark: var(--ap-bg-surface-dark);
-  --color-ap-bg-surface-dark: var(--ap-bg-surface-dark);
-  --color-ap-bg-surface-subtle: var(--ap-bg-surface-subtle);
-  --color-ap-bg-surface-subtle: var(--ap-bg-surface-subtle);
-  --color-ap-bg-surface: var(--ap-bg-surface);
-  --color-ap-bg-surface: var(--ap-bg-surface);
-  --color-ap-border-dark: var(--ap-border-dark);
-  --color-ap-border-dark: var(--ap-border-dark);
-  --color-ap-border-strong: var(--ap-border-strong);
-  --color-ap-border-strong: var(--ap-border-strong);
-  --color-ap-border-subtle: var(--ap-border-subtle);
-  --color-ap-border: var(--ap-border);
-  --color-ap-border: var(--ap-color-border);
-  --color-ap-canvas: var(--ap-canvas);
-  --color-ap-color-accent-dark: var(--ap-color-accent-dark);
-  --color-ap-color-accent-dark: var(--ap-color-accent-dark);
-  --color-ap-color-accent-secondary: var(--ap-color-accent-secondary);
-  --color-ap-color-border: var(--ap-color-border);
-  --color-ap-color-foreground: var(--ap-color-foreground);
-  --color-ap-color-foreground: var(--ap-color-foreground);
-  --color-ap-color-linen: var(--ap-color-linen);
-  --color-ap-color-linen: var(--ap-color-linen);
-  --color-ap-color-marigold: var(--ap-color-marigold);
-  --color-ap-color-marigold: var(--ap-color-marigold);
-  --color-ap-color-muted: var(--ap-color-muted);
-  --color-ap-color-muted: var(--ap-color-muted);
-  --color-ap-color-pewter: var(--ap-color-pewter);
-  --color-ap-color-pewter: var(--ap-color-pewter);
-  --color-ap-color-sprout: var(--ap-color-sprout);
-  --color-ap-color-sprout: var(--ap-color-sprout);
-  --color-ap-color-steel: var(--ap-color-steel);
-  --color-ap-color-steel: var(--ap-color-steel);
-  --color-ap-color-surface: var(--ap-color-surface);
-  --color-ap-focus: var(--ap-focus);
-  --color-ap-foreground: var(--ap-foreground);
-  --color-ap-surface: var(--ap-surface);
-  --color-ap-text-inverse: var(--ap-text-inverse);
-  --color-ap-text-inverse: var(--ap-text-inverse);
-  --color-ap-text-muted: var(--ap-text-muted);
-  --color-ap-text-muted: var(--ap-text-muted);
-  --color-ap-text-primary: var(--ap-text-primary);
-  --color-ap-text-secondary: var(--ap-text-secondary);
-  --color-ap-text-secondary: var(--ap-text-secondary);
-  /* Borders */
-  /* Colors */
+/* ---------- Dark semantic mapping (independent, not inverted) ---------- */
+@layer base {
+  .dark .ap,
+  .dark [data-portal="ap"] {
+    --ap-bg-canvas: #1b1b1b;
+    --ap-bg-surface: #242628;
+    --ap-bg-surface-subtle: #2b2e30;
+    --ap-bg-surface-dark: #161819;
+    --ap-bg-selected: #004e9b;
+    --ap-bg-disabled: #323232;
+    --ap-text-primary: #ffffff;
+    --ap-text-secondary: #adb9c6;
+    --ap-text-muted: #adb9c6;
+    --ap-text-inverse: #000000;
+    --ap-text-link: #0091ff;
+    --ap-border-subtle: #3a3e42;
+    --ap-border-strong: #828c97;
+    --ap-action-primary: #ffb200;
+    --ap-action-primary-text: #111111;
+    --ap-action-emphasis: #ff6100;
+    --ap-action-emphasis-text: #111111;
+    --ap-focus: #0091ff;
+
+    --ap-status-success-bg: #0e3a24;
+    --ap-status-success-text: #7ee2a8;
+    --ap-status-success-border: #00be43;
+    --ap-status-warning-bg: #3a2a00;
+    --ap-status-warning-text: #ffd87a;
+    --ap-status-warning-border: #ffb200;
+    --ap-status-error-bg: #3a1410;
+    --ap-status-error-text: #ffafa3;
+    --ap-status-error-border: #ea3737;
+    --ap-status-info-bg: #0b2e4a;
+    --ap-status-info-text: #9fd0ff;
+    --ap-status-info-border: #0091ff;
+    --ap-status-pending-bg: #292929;
+    --ap-status-pending-text: #adb9c6;
+    --ap-status-pending-border: #828c97;
+    --ap-status-active-bg: #0e3a24;
+    --ap-status-active-text: #7ee2a8;
+    --ap-status-active-border: #00be43;
+    --ap-status-inactive-bg: #292929;
+    --ap-status-inactive-text: #adb9c6;
+    --ap-status-inactive-border: #3a3e42;
+    --ap-status-draft-bg: #292929;
+    --ap-status-draft-text: #adb9c6;
+    --ap-status-draft-border: #828c97;
+    --ap-status-published-bg: #0e3a24;
+    --ap-status-published-text: #7ee2a8;
+    --ap-status-published-border: #00be43;
+    --ap-status-archived-bg: #323232;
+    --ap-status-archived-text: #adb9c6;
+    --ap-status-archived-border: #828c97;
+    --ap-status-processing-bg: #3a2a00;
+    --ap-status-processing-text: #ffd87a;
+    --ap-status-processing-border: #ffb200;
+    --ap-status-disabled-bg: #292929;
+    --ap-status-disabled-text: #828c97;
+    --ap-status-disabled-border: #3a3e42;
+
+    --ap-status-danger-bg: var(--ap-status-error-bg);
+    --ap-status-danger-text: var(--ap-status-error-text);
+  }
 }

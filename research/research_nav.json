@@ -5,9 +5,7 @@
     "url": "https://www.mux.com/docs",
     "title": "Docs | Mux",
     "canonical": "https://www.mux.com/docs",
-    "evidenceFiles": [
-      "research/evidence/mux-docs-nav.html"
-    ],
+    "evidenceFiles": ["research/evidence/mux-docs-nav.html"],
     "method": "Server-rendered HTML navigation extraction",
     "limitations": [
       "Live browser DOM inspection was not available.",

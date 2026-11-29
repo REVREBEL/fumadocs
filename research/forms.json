@@ -78,10 +78,34 @@
   "interactiveControls": {
     "totalButtons": 25,
     "categories": [
-      { "category": "cookieConsent", "examples": ["Close", "Show more", "Cancel", "Save My Preferences", "Do not share my personal information", "Your privacy choices"] },
-      { "category": "navigation", "examples": ["Toggle navigation menu", "Product", "Solutions", "Developers"] },
-      { "category": "media", "examples": ["Unmute", "Close code", "Try another video"] },
-      { "category": "codeSample", "examples": ["Language Select language", "Show the code"] }
+      {
+        "category": "cookieConsent",
+        "examples": [
+          "Close",
+          "Show more",
+          "Cancel",
+          "Save My Preferences",
+          "Do not share my personal information",
+          "Your privacy choices"
+        ]
+      },
+      {
+        "category": "navigation",
+        "examples": [
+          "Toggle navigation menu",
+          "Product",
+          "Solutions",
+          "Developers"
+        ]
+      },
+      {
+        "category": "media",
+        "examples": ["Unmute", "Close code", "Try another video"]
+      },
+      {
+        "category": "codeSample",
+        "examples": ["Language Select language", "Show the code"]
+      }
     ]
   },
   "followUp": [

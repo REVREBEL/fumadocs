@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242628">
+  <title>Mux Docs — Extracted Color Palette</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #e2e4dd;
+      --surface: #ffffff;
+      --ink: #000000;
+      --muted: #565e67;
+      --line: #d0d2c8;
+      --accent: #ffb200;
+      --accent-ink: #000000;
+      --chrome: #fafaf9;
+      --charcoal: #242628;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 40px;
+      --space-6: 48px;
+      --space-7: 64px;
+      --radius: 8px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Aeonik", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #0091ff;
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: var(--chrome);
+    }
+
+    .topbar__inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Rotonto", "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand__mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+    }
+
+    .topbar__meta {
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    main { padding-block: var(--space-7); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: var(--space-7);
+      align-items: end;
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 var(--space-2);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin-top: 0; }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: var(--space-3);
+      font-family: "Rotonto", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .hero__lede {
+      max-width: 680px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .source-card {
+      padding: var(--space-3);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .source-card__label {
+      margin-bottom: var(--space-1);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .source-card__title {
+      margin-bottom: var(--space-1);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .source-card__url {
+      margin-bottom: var(--space-3);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      border-radius: 9999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover { background: #bd8209; }
+
+    .section { padding-block: var(--space-6); }
+
+    .section + .section { border-top: 1px solid var(--line); }
+
+    .section__head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .section__title {
+      margin-bottom: var(--space-1);
+      font-family: "Rotonto", "Helvetica Neue", Arial, sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .section__description {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .mode-tag {
+      flex: none;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .swatch {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .swatch__color {
+      height: 152px;
+      display: flex;
+      align-items: end;
+      padding: var(--space-2);
+      border-bottom: 1px solid var(--line);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swatch__body { padding: var(--space-2); }
+
+    .swatch__title {
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swatch__meta {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .dark-section {
+      padding: var(--space-6);
+      border-radius: var(--radius);
+      background: var(--charcoal);
+      color: #ffffff;
+    }
+
+    .dark-section .section__description,
+    .dark-section .eyebrow { color: #cccccc; }
+
+    .dark-section .mode-tag {
+      border-color: #666666;
+      background: #292929;
+      color: #cccccc;
+    }
+
+    .dark-section .swatch {
+      border-color: #666666;
+      background: #292929;
+    }
+
+    .dark-section .swatch__color { border-color: #666666; }
+
+    .dark-section .swatch__meta { color: #cccccc; }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .evidence {
+      padding: var(--space-3);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .evidence__index {
+      display: block;
+      margin-bottom: var(--space-3);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .evidence h3 {
+      margin-bottom: var(--space-1);
+      font-size: 18px;
+    }
+
+    .evidence p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .code-wrap {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .code-wrap__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 12px var(--space-2);
+      border-bottom: 1px solid var(--line);
+      background: var(--chrome);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    pre {
+      max-height: 520px;
+      margin: 0;
+      padding: var(--space-3);
+      overflow: auto;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      tab-size: 2;
+    }
+
+    .note {
+      padding: var(--space-3);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .note p:last-child { margin-bottom: 0; }
+
+    footer {
+      padding-block: var(--space-5);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer .shell {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .evidence-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar__meta { display: none; }
+      main { padding-block: var(--space-5); }
+      .section { padding-block: var(--space-5); }
+      .section__head { align-items: start; flex-direction: column; }
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dark-section { padding: var(--space-3); }
+      .swatch__color { height: 120px; }
+    }
+
+    @media (max-width: 420px) {
+      .swatch-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    @media print {
+      .topbar,
+      .button { display: none; }
+      body { background: #ffffff; }
+      main { padding-block: 24px; }
+      .dark-section { background: #ffffff; color: #000000; border: 1px solid #d0d2c8; }
+      .dark-section .section__description,
+      .dark-section .eyebrow,
+      .dark-section .swatch__meta { color: #565e67; }
+      .dark-section .swatch { background: #ffffff; border-color: #d0d2c8; }
+      .swatch,
+      .evidence,
+      .note,
+      .code-wrap { break-inside: avoid; }
+      pre { max-height: none; overflow: visible; white-space: pre-wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span>Mux Docs Palette</span>
+      </div>
+      <span class="topbar__meta">HTML/CSS + browser snapshot · 28 Nov 2026</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Color evidence report</p>
+        <h1 id="page-title">The palette behind Docs | Mux.</h1>
+        <p class="hero__lede">A weighted extraction of the public documentation page’s design tokens, DOM color classes, and light/dark theme overrides, supplemented by a supplied browser snapshot from the ExoPlayer guide.</p>
+      </div>
+      <aside class="source-card" aria-label="Source details">
+        <p class="source-card__label">Bound target</p>
+        <p class="source-card__title">Docs | Mux</p>
+        <p class="source-card__url">https://www.mux.com/docs<br>Snapshot: /docs/guides/monitor-exoplayer</p>
+        <a class="button" href="palette.json" download>Download palette.json</a>
+      </aside>
+    </section>
+
+    <section class="section" aria-labelledby="light-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">01 · Primary mode</p>
+          <h2 class="section__title" id="light-title">Light palette</h2>
+          <p class="section__description">Black typography and putty surfaces dominate the server-rendered page, with yellow reserved for high-signal actions and selections.</p>
+        </div>
+        <span class="mode-tag">Light</span>
+      </div>
+      <div class="swatch-grid">
+        <article class="swatch">
+          <div class="swatch__color" style="background:#000000;color:#ffffff">45.16%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#000000</h3><p class="swatch__meta">--color-black<br>text-black · stroke-black</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#e2e4dd;color:#000000">34.66%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#e2e4dd</h3><p class="swatch__meta">--color-putty<br>border-putty · bg-putty</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#565e67;color:#ffffff">4.01%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#565e67</h3><p class="swatch__meta">--color-gray-dark<br>text-gray-dark</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#fafaf9;color:#000000">3.55%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#fafaf9</h3><p class="swatch__meta">--color-docs-chrome<br>header · sidebar</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#ffffff;color:#000000">2.07%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#ffffff</h3><p class="swatch__meta">--color-white<br>bg-white · surface</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#828c97;color:#000000">1.94%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#828c97</h3><p class="swatch__meta">--color-gray<br>text-gray</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#ffb200;color:#000000">1.19%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#ffb200</h3><p class="swatch__meta">--color-yellow<br>bg-yellow · CTA</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#242628;color:#ffffff">1.06%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#242628</h3><p class="swatch__meta">--color-charcoal<br>text-charcoal · theme</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#383838;color:#ffffff">0.83%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#383838</h3><p class="swatch__meta">--color-gray-22<br>hover · code surfaces</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#d0d2c8;color:#000000">0.70%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#d0d2c8</h3><p class="swatch__meta">--color-putty-deep<br>border-putty-deep</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#f4f6f4;color:#000000">0.67%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#f4f6f4</h3><p class="swatch__meta">--color-putty-light<br>group-hover surfaces</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#00be43;color:#000000">0.57%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#00be43</h3><p class="swatch__meta">--color-green<br>semantic accent</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark-section" aria-labelledby="dark-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">02 · Alternate mode</p>
+          <h2 class="section__title" id="dark-title">Dark palette</h2>
+          <p class="section__description">The dark theme flips the hierarchy to white typography over charcoal and elevated near-black navigation surfaces.</p>
+        </div>
+        <span class="mode-tag">Dark</span>
+      </div>
+      <div class="swatch-grid">
+        <article class="swatch">
+          <div class="swatch__color" style="background:#ffffff;color:#000000">51.35%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#ffffff</h3><p class="swatch__meta">--color-white<br>dark:text-white</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#292929;color:#ffffff">28.88%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#292929</h3><p class="swatch__meta">--color-gray-16<br>dark:hover navigation</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#666666;color:#ffffff">5.20%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#666666</h3><p class="swatch__meta">--color-gray-40<br>dark borders</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#000000;color:#ffffff">3.69%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#000000</h3><p class="swatch__meta">--color-black<br>dark separators</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#adb9c6;color:#000000">2.81%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#adb9c6</h3><p class="swatch__meta">--color-gray-text-dark<br>secondary text</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#cccccc;color:#000000">1.93%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#cccccc</h3><p class="swatch__meta">--color-gray-80<br>dark body copy</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#383838;color:#ffffff">1.65%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#383838</h3><p class="swatch__meta">--color-gray-22<br>raised surfaces</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#242628;color:#ffffff">1.24%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#242628</h3><p class="swatch__meta">--color-charcoal<br>dark canvas</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#2b2e30;color:#ffffff">Dark chrome</div>
+          <div class="swatch__body"><h3 class="swatch__title">#2b2e30</h3><p class="swatch__meta">--color-docs-chrome<br>dark header · sidebar</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#e2e4dd;color:#000000">0.99%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#e2e4dd</h3><p class="swatch__meta">--color-putty<br>dark hover accent</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#828c97;color:#000000">0.74%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#828c97</h3><p class="swatch__meta">--color-gray<br>muted dark UI</p></div>
+        </article>
+        <article class="swatch">
+          <div class="swatch__color" style="background:#999999;color:#000000">0.58%</div>
+          <div class="swatch__body"><h3 class="swatch__title">#999999</h3><p class="swatch__meta">--color-gray-60<br>hover borders</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidence-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">03 · Audit trail</p>
+          <h2 class="section__title" id="evidence-title">Evidence and method</h2>
+          <p class="section__description">The extraction combines fetched page markup, loaded stylesheets, and a supplied computed-style snapshot. Weights still come from color-class frequency and stylesheet token references.</p>
+        </div>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence">
+          <span class="evidence__index">01</span>
+          <h3>Page markup</h3>
+          <p><code>research/evidence/mux-docs.html</code><br>Confirmed title, canonical URL, theme color, root classes, and server-rendered navigation.</p>
+        </article>
+        <article class="evidence">
+          <span class="evidence__index">02</span>
+          <h3>Theme stylesheet</h3>
+          <p><code>research/evidence/docs-theme.css</code><br>Source of the <code>--color-*</code> tokens and <code>.dark</code> overrides.</p>
+        </article>
+        <article class="evidence">
+          <span class="evidence__index">03</span>
+          <h3>Weighting model</h3>
+          <p>DOM class occurrences + 0.25 × CSS variable references. Duplicate tokens resolving to one color are merged.</p>
+        </article>
+        <article class="evidence">
+          <span class="evidence__index">04</span>
+          <h3>Browser snapshot</h3>
+          <p><a href="evidence/monitor-exoplayer.browser-snapshot.json"><code>monitor-exoplayer.browser-snapshot.json</code></a><br>Computed body typography and DocSearch variables from <code>/docs/guides/monitor-exoplayer</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="computed-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">04 · Computed evidence</p>
+          <h2 class="section__title" id="computed-title">ExoPlayer guide snapshot</h2>
+          <p class="section__description">The supplied browser snapshot confirms the documentation body type and the search interface tokens on one representative guide route.</p>
+        </div>
+        <span class="mode-tag">Browser snapshot</span>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence">
+          <span class="evidence__index">Type</span>
+          <h3>Aeonik body text</h3>
+          <p><code>Aeonik, "Aeonik Fallback", Helvetica, sans-serif</code><br>16px text with 24px line height.</p>
+        </article>
+        <article class="evidence">
+          <span class="evidence__index">Paint</span>
+          <h3>Black on transparent</h3>
+          <p>Computed body color is <code>rgb(0, 0, 0)</code>; the body background is transparent, allowing the document surface to show through.</p>
+        </article>
+        <article class="evidence">
+          <span class="evidence__index">Search</span>
+          <h3>DocSearch tokens</h3>
+          <p><code>#ffb200</code> primary, <code>#f4f6f4</code> ground, <code>#bd8209</code> focus/highlight, 56px search box, and 0px border radius.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="variables-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">05 · Copy-ready tokens</p>
+          <h2 class="section__title" id="variables-title">Root CSS variables</h2>
+          <p class="section__description">The exact light-theme declarations and dark overrides extracted from the page.</p>
+        </div>
+      </div>
+      <div class="code-wrap">
+        <div class="code-wrap__bar">
+          <span>palette.css</span>
+          <a href="palette.json" download>JSON source</a>
+        </div>
+        <pre><code>:root {
+  --color-current: currentColor;
+  --color-putty-lighter: #fafaf9;
+  --color-putty-light: #f4f6f4;
+  --color-putty: #e2e4dd;
+  --color-putty-deep: #d0d2c8;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-charcoal: #242628;
+  --color-gray: #828c97;
+  --color-gray-underline: #707a85;
+  --color-gray-dark: #565e67;
+  --color-gray-text-dark: #adb9c6;
+  --color-gray-10: #1b1b1b;
+  --color-gray-16: #292929;
+  --color-gray-20: #323232;
+  --color-gray-22: #383838;
+  --color-gray-27: #444;
+  --color-gray-40: #666;
+  --color-gray-47: #777;
+  --color-gray-60: #999;
+  --color-gray-70: #b1b1b1;
+  --color-gray-80: #ccc;
+  --color-gray-91: #e8e8e8;
+  --color-gray-96: #f4f4f4;
+  --color-orange-neon: #ff8e0a;
+  --color-orange: #ff6100;
+  --color-orange-dark: #ba4300;
+  --color-pink-neon: #fb68ec;
+  --color-pink: #fa50b5;
+  --color-pink-dark: #b14886;
+  --color-red-neon: #ff5c38;
+  --color-red: #ea3737;
+  --color-red-dark: #ba1704;
+  --color-yellow-neon: #ffdb08;
+  --color-yellow: #ffb200;
+  --color-yellow-dark: #bd8209;
+  --color-green-neon: #1be349;
+  --color-green: #00be43;
+  --color-green-dark: #00802d;
+  --color-green-link-dark: #00aa3c;
+  --color-blue-neon: #16a6ff;
+  --color-blue: #0482ff;
+  --color-blue-dark: #004e9b;
+  --color-blue-link: #0c64bc;
+  --color-blue-link-dark: #0091ff;
+  --color-purple-neon: #cb75ff;
+  --color-purple: #ac39f2;
+  --color-purple-dark: #7c32ab;
+  --color-docs-chrome: var(--color-putty-lighter);
+  --color-background: white;
+}
+
+.dark {
+  --color-docs-chrome: #2b2e30;
+  --color-surface: var(--color-docs-chrome);
+  --color-background: var(--color-charcoal);
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limits-title">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">06 · Scope</p>
+          <h2 class="section__title" id="limits-title">What this extraction does not measure</h2>
+        </div>
+      </div>
+      <div class="note">
+        <p>The weighted palette is based on the public page’s HTML and CSS, not a screenshot histogram. A supplied browser snapshot adds computed body styles and DocSearch variables for <code>/docs/guides/monitor-exoplayer</code>, but does not recalculate the weights.</p>
+        <p>Weights describe token and class prevalence, not exact painted pixel area. Responsive, hover, disabled, consent, search, code-highlighting, and media-player states can change the rendered mix.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <span>Source: Docs | Mux</span>
+      <span>Evidence retained under research/evidence/</span>
+    </div>
+  </footer>
+</body>
+</html>

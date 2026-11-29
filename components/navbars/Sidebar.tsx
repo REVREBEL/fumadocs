@@ -38,7 +38,13 @@ export function Sidebar({
                 <MenuList>
                   {quickLinks.map((link) => (
                     <MenuItem key={link.href}>
-                      <NavButton label={link.label} href={link.href} icon={link.icon} active={activeHref === link.href} onClick={() => onNavigate?.(link.href)} />
+                      <NavButton
+                        label={link.label}
+                        href={link.href}
+                        icon={link.icon}
+                        active={activeHref === link.href}
+                        onClick={() => onNavigate?.(link.href)}
+                      />
                     </MenuItem>
                   ))}
                 </MenuList>
@@ -50,13 +56,27 @@ export function Sidebar({
                 <MenuList>
                   {section.items.map((item) => {
                     if (isGroup(item)) {
-                      const containsActive = Boolean(activeHref && item.items.some((link) => link.href === activeHref));
+                      const containsActive = Boolean(
+                        activeHref &&
+                          item.items.some((link) => link.href === activeHref),
+                      );
                       return (
-                        <MenuExpander key={item.label} label={item.label} icon={item.icon} defaultExpanded={containsActive}>
+                        <MenuExpander
+                          key={item.label}
+                          label={item.label}
+                          icon={item.icon}
+                          defaultExpanded={containsActive}
+                        >
                           <MenuList>
                             {item.items.map((link) => (
                               <MenuItem key={link.href}>
-                                <NavButton label={link.label} href={link.href} icon={link.icon} active={activeHref === link.href} onClick={() => onNavigate?.(link.href)} />
+                                <NavButton
+                                  label={link.label}
+                                  href={link.href}
+                                  icon={link.icon}
+                                  active={activeHref === link.href}
+                                  onClick={() => onNavigate?.(link.href)}
+                                />
                               </MenuItem>
                             ))}
                           </MenuList>
@@ -65,7 +85,13 @@ export function Sidebar({
                     }
                     return (
                       <MenuItem key={item.href}>
-                        <NavButton label={item.label} href={item.href} icon={item.icon} active={activeHref === item.href} onClick={() => onNavigate?.(item.href)} />
+                        <NavButton
+                          label={item.label}
+                          href={item.href}
+                          icon={item.icon}
+                          active={activeHref === item.href}
+                          onClick={() => onNavigate?.(item.href)}
+                        />
                       </MenuItem>
                     );
                   })}
@@ -79,7 +105,13 @@ export function Sidebar({
             <MenuList>
               {footerLinks.map((link) => (
                 <MenuItem key={link.href}>
-                  <NavButton label={link.label} href={link.href} icon={link.icon} active={activeHref === link.href} onClick={() => onNavigate?.(link.href)} />
+                  <NavButton
+                    label={link.label}
+                    href={link.href}
+                    icon={link.icon}
+                    active={activeHref === link.href}
+                    onClick={() => onNavigate?.(link.href)}
+                  />
                 </MenuItem>
               ))}
             </MenuList>

@@ -8,22 +8,45 @@ export type LogoPillProps = {
   className?: string;
 };
 
-export function LogoPill({ label, logo, href, onClick, className = "" }: LogoPillProps) {
+export function LogoPill({
+  label,
+  logo,
+  href,
+  onClick,
+  className = "",
+}: LogoPillProps) {
   const classes = ["ap-logo-pill", className].filter(Boolean).join(" ");
   const content = (
     <>
-      {logo ? <span className="ap-logo-pill__mark" aria-hidden="true">{logo}</span> : null}
+      {logo ? (
+        <span className="ap-logo-pill__mark" aria-hidden="true">
+          {logo}
+        </span>
+      ) : null}
       <span className="ap-logo-pill__label">{label}</span>
     </>
   );
 
   if (href) {
-    return <a className={classes} href={href} aria-label={label}>{content}</a>;
+    return (
+      <a className={classes} href={href} aria-label={label}>
+        {content}
+      </a>
+    );
   }
 
   if (onClick) {
-    return <button className={classes} type="button" onClick={onClick} aria-label={label}>{content}</button>;
+    return (
+      <button
+        className={classes}
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+      >
+        {content}
+      </button>
+    );
   }
 
-  return <span className={classes} aria-label={label}>{content}</span>;
+  return <span className={classes}>{content}</span>;
 }

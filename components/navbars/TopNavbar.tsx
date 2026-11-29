@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GridButtons, type GridButtonItem } from "./GridButtons";
+import { type GridButtonItem, GridButtons } from "./GridButtons";
 import { LogoPill } from "./LogoPill";
 import { NavButton } from "./NavButton";
 import { SearchBar } from "./SearchBar";
@@ -26,11 +26,24 @@ export type TopNavbarProps = {
 };
 
 function Action({ action }: { action: TopNavAction }) {
-  const classes = ["ap-button", action.variant === "primary" ? "ap-button--primary" : "ap-button--secondary"].join(" ");
+  const classes = [
+    "ap-button",
+    action.variant === "primary"
+      ? "ap-button--primary"
+      : "ap-button--secondary",
+  ].join(" ");
   if (action.href) {
-    return <a className={classes} href={action.href} onClick={action.onClick}>{action.label}</a>;
+    return (
+      <a className={classes} href={action.href} onClick={action.onClick}>
+        {action.label}
+      </a>
+    );
   }
-  return <button className={classes} type="button" onClick={action.onClick}>{action.label}</button>;
+  return (
+    <button className={classes} type="button" onClick={action.onClick}>
+      {action.label}
+    </button>
+  );
 }
 
 export function TopNavbar({
@@ -72,7 +85,11 @@ export function TopNavbar({
         </div>
         <div className="ap-topnav__controls">
           {gridItems.length ? (
-            <GridButtons items={gridItems} value={currentGridValue} onChange={(value) => onGridChange?.(value)} />
+            <GridButtons
+              items={gridItems}
+              value={currentGridValue}
+              onChange={(value) => onGridChange?.(value)}
+            />
           ) : null}
           {navItems.length ? (
             <div className="ap-topnav__nav">

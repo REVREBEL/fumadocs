@@ -1,4 +1,5 @@
 # Mux — Style Reference
+
 > Sunlit video workshop on olive paper — warm sage canvas with crisp white cards, orange CTAs, and a chunky display headline that feels hand-lettered
 
 **Theme:** light
@@ -9,26 +10,27 @@ Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spac
 
 ## Tokens — Colors
 
-| Name | Value | Token | Role |
-|------|-------|-------|------|
-| Olive Drafting | `#e2e4dd` | `--color-olive-drafting` | Page canvas, hero backgrounds, the warm sage paper that everything sits on — the dominant surface tone of the entire site |
-| Snow Card | `#ffffff` | `--color-snow-card` | Card surfaces, navigation bar, elevated panels — the only surface that floats above the olive canvas |
-| Inkstone | `#000000` | `--color-inkstone` | Primary text, heading strokes, nav text, icon strokes — maximum contrast on light surfaces, always pure black |
-| Forge Dark | `#242628` | `--color-forge-dark` | Dark inset surfaces — product mockups, transcript panels, video player chrome, footer; provides the only dark layer in the system |
-| Mist Surface | `#f4f6f4` | `--color-mist-surface` | Subtle secondary surface, quiet dividers between sections, gentle wash backgrounds |
-| Linen Border | `#d0d2c8` | `--color-linen-border` | Hairline section dividers, card borders, warm gray rules that separate content bands |
-| Steel | `#828c97` | `--color-steel` | Muted text, secondary button borders, disabled states, low-emphasis borders |
-| Pewter | `#adb9c6` | `--color-pewter` | Outlined button borders, subtle outlines on tags and chips, medium-weight hairlines |
-| Graphite | `#565e67` | `--color-graphite` | Secondary text on light surfaces, helper copy, metadata labels |
-| Ember Orange | `#ff6100` | `--color-ember-orange` | Orange outline accent for tags, dividers, and focused UI edges. Do not promote it to the primary CTA color |
-| Amber Signal | `#ffb200` | `--color-amber-signal` | Hairline section dividers, feature underlines, AI badges, small punctuation strokes — a warm goldenrod that runs through the page like a highlighter mark |
-| Marigold Deep | `#bd8209` | `--color-marigold-deep` | Darker amber tone used for emphasized amber strokes and secondary accent borders |
-| Signal Blue | `#0091ff` | `--color-signal-blue` | Inline text links, interactive link underlines — the only cool chromatic accent, reserved exclusively for hyperlink treatment |
-| Sprout Green | `#00be43` | `--color-sprout-green` | Green wash for highlight backgrounds, decorative bands, and soft emphasis behind content. Use as a supporting accent, not as a status color |
+| Name           | Value     | Token                    | Role                                                                                                                                                      |
+| -------------- | --------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Olive Drafting | `#e2e4dd` | `--color-olive-drafting` | Page canvas, hero backgrounds, the warm sage paper that everything sits on — the dominant surface tone of the entire site                                 |
+| Snow Card      | `#ffffff` | `--color-snow-card`      | Card surfaces, navigation bar, elevated panels — the only surface that floats above the olive canvas                                                      |
+| Inkstone       | `#000000` | `--color-inkstone`       | Primary text, heading strokes, nav text, icon strokes — maximum contrast on light surfaces, always pure black                                             |
+| Forge Dark     | `#242628` | `--color-forge-dark`     | Dark inset surfaces — product mockups, transcript panels, video player chrome, footer; provides the only dark layer in the system                         |
+| Mist Surface   | `#f4f6f4` | `--color-mist-surface`   | Subtle secondary surface, quiet dividers between sections, gentle wash backgrounds                                                                        |
+| Linen Border   | `#d0d2c8` | `--color-linen-border`   | Hairline section dividers, card borders, warm gray rules that separate content bands                                                                      |
+| Steel          | `#828c97` | `--color-steel`          | Muted text, secondary button borders, disabled states, low-emphasis borders                                                                               |
+| Pewter         | `#adb9c6` | `--color-pewter`         | Outlined button borders, subtle outlines on tags and chips, medium-weight hairlines                                                                       |
+| Graphite       | `#565e67` | `--color-graphite`       | Secondary text on light surfaces, helper copy, metadata labels                                                                                            |
+| Ember Orange   | `#ff6100` | `--color-ember-orange`   | Orange outline accent for tags, dividers, and focused UI edges. Do not promote it to the primary CTA color                                                |
+| Amber Signal   | `#ffb200` | `--color-amber-signal`   | Hairline section dividers, feature underlines, AI badges, small punctuation strokes — a warm goldenrod that runs through the page like a highlighter mark |
+| Marigold Deep  | `#bd8209` | `--color-marigold-deep`  | Darker amber tone used for emphasized amber strokes and secondary accent borders                                                                          |
+| Signal Blue    | `#0091ff` | `--color-signal-blue`    | Inline text links, interactive link underlines — the only cool chromatic accent, reserved exclusively for hyperlink treatment                             |
+| Sprout Green   | `#00be43` | `--color-sprout-green`   | Green wash for highlight backgrounds, decorative bands, and soft emphasis behind content. Use as a supporting accent, not as a status color               |
 
 ## Tokens — Typography
 
 ### Aeonik — Primary workhorse — body copy, nav, buttons, cards, headings up to 50px; weight 400 for body, weight 700 for headings and emphasis. The geometric neo-grotesque forms give the page a clean engineering tone. · `--font-aeonik`
+
 - **Substitute:** Inter, Söhne, or Neue Haas Grotesk
 - **Weights:** 400, 700
 - **Sizes:** 14px, 16px, 18px, 21px, 24px, 50px
@@ -38,6 +40,7 @@ Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spac
 - **Role:** Primary workhorse — body copy, nav, buttons, cards, headings up to 50px; weight 400 for body, weight 700 for headings and emphasis. The geometric neo-grotesque forms give the page a clean engineering tone.
 
 ### Rotonto — Display face reserved for the hero headline only — chunky, slightly retro geometric forms that feel hand-lettered. Its presence is a signature: the biggest text on the page is visually distinct from everything else, creating a single moment of typographic drama per page. · `--font-rotonto`
+
 - **Substitute:** Cooper Black, Quicksand Bold, or Mabry Pro Black
 - **Weights:** 400
 - **Sizes:** 50px, 66px
@@ -46,6 +49,7 @@ Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spac
 - **Role:** Display face reserved for the hero headline only — chunky, slightly retro geometric forms that feel hand-lettered. Its presence is a signature: the biggest text on the page is visually distinct from everything else, creating a single moment of typographic drama per page.
 
 ### JetBrains Mono — Code samples, technical metadata, tab labels, AI badge text, inline monospaced data — appears wherever the page needs to read as 'this is a developer surface' · `--font-jetbrains-mono`
+
 - **Substitute:** IBM Plex Mono, Roboto Mono, or Geist Mono
 - **Weights:** 400
 - **Sizes:** 12px, 14px
@@ -54,16 +58,16 @@ Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spac
 
 ### Type Scale
 
-| Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
-|------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 12px | 1.5 | 0.24px | `--text-caption` |
-| body-sm | — | — | 14px | 1.5 | 0.28px | `--text-body-sm` |
-| body | — | — | 16px | 1.5 | 0.32px | `--text-body` |
-| subheading | — | — | 18px | 1.5 | 0.36px | `--text-subheading` |
-| heading-sm | — | — | 21px | 1.4 | 0.42px | `--text-heading-sm` |
-| heading | — | — | 24px | 1.2 | 0.48px | `--text-heading` |
-| heading-lg | — | — | 50px | 1.15 | 1px | `--text-heading-lg` |
-| display | — | — | 66px | 1.15 | 1.32px | `--text-display` |
+| Role       | Family | Weight | Size | Line Height | Letter Spacing | Token               |
+| ---------- | ------ | ------ | ---- | ----------- | -------------- | ------------------- |
+| caption    | —      | —      | 12px | 1.5         | 0.24px         | `--text-caption`    |
+| body-sm    | —      | —      | 14px | 1.5         | 0.28px         | `--text-body-sm`    |
+| body       | —      | —      | 16px | 1.5         | 0.32px         | `--text-body`       |
+| subheading | —      | —      | 18px | 1.5         | 0.36px         | `--text-subheading` |
+| heading-sm | —      | —      | 21px | 1.4         | 0.42px         | `--text-heading-sm` |
+| heading    | —      | —      | 24px | 1.2         | 0.48px         | `--text-heading`    |
+| heading-lg | —      | —      | 50px | 1.15        | 1px            | `--text-heading-lg` |
+| display    | —      | —      | 66px | 1.15        | 1.32px         | `--text-display`    |
 
 ## Tokens — Spacing & Shapes
 
@@ -73,25 +77,25 @@ Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spac
 
 ### Spacing Scale
 
-| Name | Value | Token |
-|------|-------|-------|
-| 4 | 4px | `--spacing-4` |
-| 28 | 28px | `--spacing-28` |
-| 32 | 32px | `--spacing-32` |
-| 56 | 56px | `--spacing-56` |
-| 64 | 64px | `--spacing-64` |
-| 84 | 84px | `--spacing-84` |
-| 112 | 112px | `--spacing-112` |
+| Name | Value | Token           |
+| ---- | ----- | --------------- |
+| 4    | 4px   | `--spacing-4`   |
+| 28   | 28px  | `--spacing-28`  |
+| 32   | 32px  | `--spacing-32`  |
+| 56   | 56px  | `--spacing-56`  |
+| 64   | 64px  | `--spacing-64`  |
+| 84   | 84px  | `--spacing-84`  |
+| 112  | 112px | `--spacing-112` |
 
 ### Border Radius
 
-| Element | Value |
-|---------|-------|
-| tags | 9999px |
-| cards | 28px |
-| icons | 2px |
-| buttons | 112px |
-| smallCards | 14px |
+| Element    | Value  |
+| ---------- | ------ |
+| tags       | 9999px |
+| cards      | 28px   |
+| icons      | 2px    |
+| buttons    | 112px  |
+| smallCards | 14px   |
 
 ### Layout
 
@@ -103,66 +107,79 @@ Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spac
 ## Components
 
 ### Primary CTA Button (Ember)
+
 **Role:** The single filled action button — used for 'Get Started', 'Talk to Us', and all conversion CTAs
 
 Pill shape with 112px border-radius, filled background #ff6100, white text at 16px Aeonik weight 400, 0.0200em tracking, padding 28px horizontal × 14px vertical. The pill is deliberately tall — the 112px radius with 14px padding produces an almost-capsule shape that reads as friendly and confident, not corporate.
 
 ### Ghost/Outlined Button
+
 **Role:** Secondary action — 'Read our docs', less prominent CTAs
 
 Pill shape with 112px radius, transparent fill, 1px border in #000000 or #adb9c6, black text at 16px Aeonik weight 400, 28px × 14px padding. Sits visually subordinate to the Ember CTA by stripping the fill while keeping the capsule geometry.
 
 ### Top Navigation Bar
+
 **Role:** Persistent site navigation — logo, product menu, solutions, developers, pricing, blog, log in, CTA
 
 White (#ffffff) background bar, 1px bottom border in #d0d2c8, logo left, centered link group in 16px Aeonik weight 400 black, right side splits into a text 'LOG IN' link and the Ember CTA pill. No shadow — the hairline border defines the edge.
 
 ### Trust Logo Bar Card
+
 **Role:** Social proof — 'Trusted by top brands' with Cursor, Shopify, Runway, Dropbox, Yelp logos
 
 White card (#ffffff) with 28px border-radius, 1px border in #d0d2c8, 28px vertical padding. A left label cell reads 'TRUSTED BY TOP BRANDS' in 12px Aeonik weight 400 uppercase, then 5 logo cells divided by subtle vertical hairlines. The card sits on the olive canvas like a printed spec sheet.
 
 ### Feature Card (Dark Product Mockup)
+
 **Role:** Showcase live product UI — transcript panel, video features, summarization, content moderation
 
 Dark card (#242628) with 28px border-radius, no border, generous 56px padding. White text headings at 21px Aeonik weight 700, muted gray body text, small yellow 'AI' badge (see below) in the top-right corner. The dark surface is the only place deep blacks appear.
 
 ### AI Badge
+
 **Role:** Tiny tag indicating AI-powered features — appears on every Mux Robots card
 
 Small yellow (#ffb200) rectangle or pill, 2px border-radius or full pill, 12px JetBrains Mono text in black, 7px padding. Functions as a highlighter mark — it stamps AI features the way you'd tag a printout.
 
 ### Section Header Tag (DEPLOY-style)
+
 **Role:** All-caps small label above section titles
 
 12px Aeonik or JetBrains Mono weight 400, uppercase, letter-spacing 0.0200em, in #0091ff (Signal Blue) or #ffb200 (Amber). Sits centered or left above the section title, acting as a category stamp.
 
 ### Tab Navigation Row
+
 **Role:** Switch between content types — Transcript / Thumbnails / GIFs / Clipping / Storyboards
 
 Horizontal row of text tabs on dark surface, 16px Aeonik weight 400, inactive tabs in muted gray (#828c97 or similar), active tab in white with a 2px amber underline (#ffb200). No background pills — the underline alone signals state.
 
 ### Yes/No Toggle Pair
+
 **Role:** Binary choice in Q&A UI — 'Is this video a cartoon? YES / NO'
 
 Two adjacent pill segments with 112px shared radius. Unselected side is dark gray fill with white text; selected side flips to Ember Orange (#ff6100) with white text. A '100% certainty' label in 12px JetBrains Mono sits to the right.
 
 ### Hero Headline Block
+
 **Role:** The dominant text moment on the page
 
 Centered stack: optional technical preview badge at top, then 66px Rotonto weight 400 in #000000 with 0.0200em tracking, line-height 1.15, followed by 18px Aeonik weight 400 body in #000000 at 1.5 line-height. Sits directly on the olive canvas — no card, no background.
 
 ### Robot Character Illustration
+
 **Role:** Brand mascot — appears near hero and in Mux Robots section
 
 A small illustrated robot character rendered in flat colors (white, navy, amber accents) with a 2px stroke outline. Functions as a signature mark, not a decorative graphic — it recurs in the same pose to anchor the Mux Robots narrative.
 
 ### Grid Pattern Section
+
 **Role:** Textured background for feature explanation sections
 
 Olive canvas (#e2e4dd) overlaid with a 1px grid in #d0d2c8 at ~28px intervals, creating a subtle architectural-drafting-paper texture. Cards float above the grid in white #ffffff.
 
 ### Summary Tone Selector
+
 **Role:** Three-way toggle for AI summary tone — Neutral / Professional / Playful
 
 Row of three pill segments on a dark surface. Active tone has white text with a subtle highlight, inactive tones in muted gray. No background fills — state is shown through text weight and color only.
@@ -170,6 +187,7 @@ Row of three pill segments on a dark surface. Active tone has white text with a 
 ## Do's and Don'ts
 
 ### Do
+
 - Use the olive canvas (#e2e4dd) as the default page background — never substitute white for the root surface
 - Reserve Rotonto exclusively for the 50–66px hero headline; use Aeonik for everything from 24px and below
 - Set every Aeonik instance with letter-spacing 0.0200em and font-features 'dlig' on, 'kern' on — the tracking is part of the brand voice
@@ -179,6 +197,7 @@ Row of three pill segments on a dark surface. Active tone has white text with a 
 - Stamp AI features with the small yellow 12px JetBrains Mono 'AI' badge — it is the system's signature punctuation
 
 ### Don't
+
 - Don't add drop shadows to cards or panels — the system is intentionally flat; depth comes from surface color contrast only
 - Don't use Rotonto for subheadings, body, or anything under 50px — its chunky forms are reserved for the hero moment
 - Don't introduce a third or fourth border-radius value for cards beyond 7px, 14px, and 28px — the system has exactly three card radii
@@ -189,13 +208,13 @@ Row of three pill segments on a dark surface. Active tone has white text with a 
 
 ## Surfaces
 
-| Level | Name | Value | Purpose |
-|-------|------|-------|---------|
-| 0 | Olive Canvas | `#e2e4dd` | Page background, hero sections — the warm sage base layer |
-| 1 | Snow Card | `#ffffff` | Elevated cards, nav bar, feature panels floating above canvas |
-| 2 | Mist | `#f4f6f4` | Quiet inset wash, secondary surface tone |
-| 3 | Blue Highlight | `#cde6ff` | Light blue accent surface for special callouts |
-| 4 | Forge Dark | `#242628` | Dark product UI panels — transcript, video player, code chrome |
+| Level | Name           | Value     | Purpose                                                        |
+| ----- | -------------- | --------- | -------------------------------------------------------------- |
+| 0     | Olive Canvas   | `#e2e4dd` | Page background, hero sections — the warm sage base layer      |
+| 1     | Snow Card      | `#ffffff` | Elevated cards, nav bar, feature panels floating above canvas  |
+| 2     | Mist           | `#f4f6f4` | Quiet inset wash, secondary surface tone                       |
+| 3     | Blue Highlight | `#cde6ff` | Light blue accent surface for special callouts                 |
+| 4     | Forge Dark     | `#242628` | Dark product UI panels — transcript, video player, code chrome |
 
 ## Elevation
 
@@ -214,6 +233,7 @@ Centered max-width layout at 1200px, with the olive canvas extending full-bleed 
 ## Agent Prompt Guide
 
 **Quick Color Reference**
+
 - text (on light): #000000
 - text (on dark): #ffffff
 - background (page canvas): #e2e4dd
@@ -224,11 +244,12 @@ Centered max-width layout at 1200px, with the olive canvas extending full-bleed 
 - primary action: #242628 (filled action)
 
 **Example Component Prompts**
+
 1. Create a Primary Action Button: #242628 background, #ffffff text, 9999px radius, compact pill padding. Use this filled treatment for the main CTA.
-2. *Trust logo bar card*: White card (#ffffff), 28px border-radius, 1px #d0d2c8 border, 28px vertical padding. Left cell: 'TRUSTED BY TOP BRANDS' in 12px Aeonik weight 400 uppercase, #565e67. Five logo cells to the right divided by 1px vertical #d0d2c8 hairlines.
-3. *Dark feature card*: Background #242628, 28px border-radius, 56px padding. White 21px Aeonik weight 700 heading, muted #828c97 body text. Small yellow 'AI' badge (#ffb200, 2px radius, 12px JetBrains Mono, 7px padding) in top-right corner.
-4. *Tab navigation row*: On #242628 surface, horizontal row of 16px Aeonik weight 400 labels. Inactive tabs in #828c97, active tab in #ffffff with 2px #ffb200 underline.
-5. *Yes/No toggle*: Two pill segments sharing 112px radius. Inactive: #565e67 fill, white text. Active: #ff6100 fill, white text. Right of toggle: '100% certainty' in 12px JetBrains Mono, #828c97.
+2. _Trust logo bar card_: White card (#ffffff), 28px border-radius, 1px #d0d2c8 border, 28px vertical padding. Left cell: 'TRUSTED BY TOP BRANDS' in 12px Aeonik weight 400 uppercase, #565e67. Five logo cells to the right divided by 1px vertical #d0d2c8 hairlines.
+3. _Dark feature card_: Background #242628, 28px border-radius, 56px padding. White 21px Aeonik weight 700 heading, muted #828c97 body text. Small yellow 'AI' badge (#ffb200, 2px radius, 12px JetBrains Mono, 7px padding) in top-right corner.
+4. _Tab navigation row_: On #242628 surface, horizontal row of 16px Aeonik weight 400 labels. Inactive tabs in #828c97, active tab in #ffffff with 2px #ffb200 underline.
+5. _Yes/No toggle_: Two pill segments sharing 112px radius. Inactive: #565e67 fill, white text. Active: #ff6100 fill, white text. Right of toggle: '100% certainty' in 12px JetBrains Mono, #828c97.
 
 ## Signature Choices
 
@@ -271,9 +292,15 @@ Three choices make this system immediately recognizable:
   --color-sprout-green: #00be43;
 
   /* Typography — Font Families */
-  --font-aeonik: 'Aeonik', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-rotonto: 'Rotonto', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-aeonik:
+    "Aeonik", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-rotonto:
+    "Rotonto", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-jetbrains-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
   /* Typography — Scale */
   --text-caption: 12px;
@@ -317,9 +344,9 @@ Three choices make this system immediately recognizable:
 
   /* Layout */
   --page-max-width: 1200px;
-  --section-gap: 64-80px;
-  --card-padding: 28-56px;
-  --element-gap: 14-28px;
+  --section-gap: 64 -80px;
+  --card-padding: 28 -56px;
+  --element-gap: 14 -28px;
 
   /* Border Radius */
   --radius-sm: 2px;
@@ -366,9 +393,15 @@ Three choices make this system immediately recognizable:
   --color-sprout-green: #00be43;
 
   /* Typography */
-  --font-aeonik: 'Aeonik', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-rotonto: 'Rotonto', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-aeonik:
+    "Aeonik", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-rotonto:
+    "Rotonto", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-jetbrains-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
   /* Typography — Scale */
   --text-caption: 12px;

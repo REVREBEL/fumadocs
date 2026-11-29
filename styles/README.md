@@ -1,4 +1,5 @@
 # Admin Portal Styles (`admin-portal/styles/`)
+
 ## Overview & Purpose
 
 This folder houses the scoped styling foundation for the **Admin Portal** (`src/styles/admin-portal/`), mirroring the structure of `src/styles/` while keeping admin-specific design tokens, motion primitives, and variant utilities isolated from public/marketing views (such as pricing or landing pages).
@@ -23,9 +24,9 @@ src/styles/admin-portal/
 
 ## Naming & Scoping Convention: `.ap` & `--ap-*`
 
-* **`.ap` selector (DOM scope):** `.ap` refers to a wrapper class on the Admin Portal root container (e.g., `<div className="ap" data-portal="ap">`), **not** the `src/styles/admin-portal/` directory name. Rule selectors like `.ap .ap-btn--primary` target `.ap-btn--primary` elements rendered *inside* an `.ap` ancestor.
-* **`--ap-*` custom properties:** All CSS variables in this folder use the `--ap-` prefix so they remain clearly grouped and distinct from root `src/styles/` variables.
-* **`[data-portal="ap"]` hook:** Included alongside `.ap` in scoped rules so portal containers or dynamically mounted elements can target the same styles consistently.
+- **`.ap` selector (DOM scope):** `.ap` refers to a wrapper class on the Admin Portal root container (e.g., `<div className="ap" data-portal="ap">`), **not** the `src/styles/admin-portal/` directory name. Rule selectors like `.ap .ap-btn--primary` target `.ap-btn--primary` elements rendered _inside_ an `.ap` ancestor.
+- **`--ap-*` custom properties:** All CSS variables in this folder use the `--ap-` prefix so they remain clearly grouped and distinct from root `src/styles/` variables.
+- **`[data-portal="ap"]` hook:** Included alongside `.ap` in scoped rules so portal containers or dynamically mounted elements can target the same styles consistently.
 
 ---
 
@@ -61,13 +62,13 @@ Entry point that imports the sub-files (`colors.css`, `typography.css`, `keyfram
 
 ### Cascade Order (`@layer`)
 
-* If the root stylesheet (`src/styles/index.css`) declares cascade layers (for example `@layer base, components, utilities;`), ensure Admin Portal rules participate in the matching layers so `@layer utilities` modifiers can override base/component defaults predictably without specificity wars.
-* Import `src/styles/admin-portal/index.css` in the Admin Portal layout/entry so its tokens and utility classes are available where needed without leaking overrides into non-portal pages.
+- If the root stylesheet (`src/styles/index.css`) declares cascade layers (for example `@layer base, components, utilities;`), ensure Admin Portal rules participate in the matching layers so `@layer utilities` modifiers can override base/component defaults predictably without specificity wars.
+- Import `src/styles/admin-portal/index.css` in the Admin Portal layout/entry so its tokens and utility classes are available where needed without leaking overrides into non-portal pages.
 
 ### Portals (Modals, Dropdowns, Popovers, Menus, Tooltips)
 
-* **Keyframes are global in CSS:** Even when `@keyframes` declarations live inside `src/styles/admin-portal/keyframes.css`, animation names occupy a global namespace. Always prefix animation names with `ap-` (e.g., `ap-fade-in`) to avoid collisions with `src/styles/keyframes.css` or third-party styles.
-* **Portals / modals / tooltips:** If any admin dropdown, modal, popover, context menu, or tooltip renders outside `.ap` in the DOM (for example, appended directly to `document.body` via a portal), make sure that portal root also receives `className="ap"` (or `data-portal="ap"`)—or inherits/receives the `--ap-*` variables—so custom properties and `ap-*` utility variants resolve properly.
+- **Keyframes are global in CSS:** Even when `@keyframes` declarations live inside `src/styles/admin-portal/keyframes.css`, animation names occupy a global namespace. Always prefix animation names with `ap-` (e.g., `ap-fade-in`) to avoid collisions with `src/styles/keyframes.css` or third-party styles.
+- **Portals / modals / tooltips:** If any admin dropdown, modal, popover, context menu, or tooltip renders outside `.ap` in the DOM (for example, appended directly to `document.body` via a portal), make sure that portal root also receives `className="ap"` (or `data-portal="ap"`)—or inherits/receives the `--ap-*` variables—so custom properties and `ap-*` utility variants resolve properly.
 
 ---
 
@@ -81,15 +82,15 @@ When generating or updating Admin Portal components that reference these files:
 4. **Check text contrast on accent surfaces:** When pairing accent backgrounds (such as `--ap-accent-primary`) with text or icons, verify readable contrast (`--ap-text-primary` or dark text on light/amber fills; `--ap-text-inverse` on dark fills) and preserve visible `:focus-visible` outlines.
 5. **Prefix new keyframes:** Any new `@keyframes` added to `keyframes.css` must use the `ap-` prefix.
 
-
 ## Using the `.ap` Wrapper
 
 All scoped tokens (`--ap-*`) and utility classes (`ap-*`) in `src/styles/admin-portal/` are anchored to `.ap` and `[data-portal="ap"]`. Wrap the Admin Portal root in this class and attribute so styles apply cleanly inside the portal without leaking into other views.
 
 ### Root Portal Shell
+
 Wrap your top-level Admin Portal container with `className="ap"` and `data-portal="ap"`:
 
-```tsx
+````tsx
 export function AdminPortalLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="ap ap-shell" data-portal="ap">
@@ -108,7 +109,7 @@ When `src/styles/admin-portal/index.css` defines `@custom-variant ap (&:where(.a
   Save Changes
 </button>
 
-```
+````
 
 ### Portals (Modals, Dropdowns, Popovers, Menus, Tooltips)
 

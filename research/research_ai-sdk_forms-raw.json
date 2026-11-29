@@ -1,1 +1,235 @@
-{"url":"https://www.mux.com/ai-sdk","title":"Open source SDK ready-built for video AI workflows | Mux","counts":{"forms":0,"standaloneFields":1,"buttons":25,"labels":0},"forms":[],"standalone":[{"tag":"input","type":"checkbox","id":"ckyCCPAOptOut","name":null,"placeholder":null,"required":false,"disabled":false,"value":null,"autocomplete":"off","pattern":null,"minlength":null,"maxlength":null,"min":null,"max":null,"inputmode":null,"aria-label":"Enable Do not share my personal information","aria-labelledby":null,"aria-describedby":null,"role":null,"className":"cky-opt-out-checkbox","hints":[],"inForm":false}],"buttons":[{"tag":"button","type":null,"text":"","aria-label":"Close","href":null,"className":"cky-banner-btn-close"},{"tag":"button","type":null,"text":"Do not share my personal information","aria-label":"Do not share my personal information","href":null,"className":"cky-btn cky-btn-do-not-sell"},{"tag":"button","type":null,"text":"","aria-label":"Close","href":null,"className":"cky-btn-close"},{"tag":"button","type":null,"text":"Show more","aria-label":"Show more","href":null,"className":"cky-show-desc-btn"},{"tag":"button","type":null,"text":"Cancel","aria-label":"Cancel","href":null,"className":"cky-btn cky-btn-cancel"},{"tag":"button","type":null,"text":"Save My Preferences","aria-label":"Save My Preferences","href":null,"className":"cky-btn cky-btn-confirm"},{"tag":"button","type":"button","text":"Toggle Mux Brand Popover","aria-label":null,"href":null,"className":"sr-only absolute bottom-0 left-0"},{"tag":"button","type":null,"text":"","aria-label":"Close navigation menu","href":null,"className":"bg-charcoal/30 fixed inset-0 z-10 duration-medium ease-in-out-energetic transition-opacity pointer-events-none opacity-0"},{"tag":"button","type":"button","text":"Toggle navigation menuX","aria-label":null,"href":null,"className":"group relative z-20 h-full px-1 duration-medium ease-in-out-energetic transition-colors"},{"tag":"button","type":null,"text":"ProductCaret","aria-label":null,"href":null,"className":"group/trigger flex items-center p-1 aria-expanded:border-gray border-b border-transparent data-state-open:bg-black data-state-open:text-white"},{"tag":"button","type":null,"text":"SolutionsCaret","aria-label":null,"href":null,"className":"group/trigger flex items-center p-1 aria-expanded:border-gray border-b border-transparent data-state-open:bg-black data-state-open:text-white"},{"tag":"button","type":null,"text":"DevelopersCaret","aria-label":null,"href":null,"className":"group/trigger flex items-center p-1 aria-expanded:border-gray border-b border-transparent data-state-open:bg-black data-state-open:text-white"},{"tag":"button","type":null,"text":"X","aria-label":"Close code","href":null,"className":"border-orange-dark bg-orange absolute right-1 bottom-1 z-20 flex h-1 w-1 items-center justify-center rounded-full border"},{"tag":"button","type":"button","text":"Language Select language","aria-label":null,"href":null,"className":"flex h-full cursor-pointer items-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"},{"tag":"button","type":null,"text":"Dynamite data","aria-label":null,"href":null,"className":"rounded-0.25 bg-charcoal border-ctx hover:border-putty-deep relative -my-px block aspect-video w-full overflow-hidden border hover:z-10"},{"tag":"button","type":null,"text":"Super normal audio","aria-label":null,"href":null,"className":"rounded-0.25 bg-charcoal border-ctx hover:border-putty-deep relative -my-px block aspect-video w-full overflow-hidden border hover:z-10"},{"tag":"button","type":null,"text":"","aria-label":"Unmute","href":null,"className":"duration-medium ease-in-out-energetic absolute top-1 right-1 flex h-2 w-2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black focus-visible:bg-black pointer-events-none opacity-0"},{"tag":"button","type":"button","text":"Try another videoCaret","aria-label":null,"href":null,"className":"font-mono text-sm leading-mono font-normal uppercase group h-2 w-9 items-center justify-center gap-0.5 rounded-full border ease-in-out-energetic transition-opacity pointer-events-none opacity-0 bg-putty-deep border-transparent absolute right-0 bottom-0 hidden lg:flex"},{"tag":"button","type":null,"text":"Show the code","aria-label":null,"href":null,"className":"font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"},{"tag":"button","type":null,"text":"Show the code","aria-label":null,"href":null,"className":"font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"},{"tag":"button","type":null,"text":"Show the code","aria-label":null,"href":null,"className":"font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"},{"tag":"button","type":null,"text":"Show the code","aria-label":null,"href":null,"className":"font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"},{"tag":"button","type":null,"text":"Show the code","aria-label":null,"href":null,"className":"font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"},{"tag":"button","type":"button","text":"Try another videoCaret","aria-label":null,"href":null,"className":"font-mono text-sm leading-mono font-normal uppercase group flex h-2 w-9 items-center justify-center gap-0.5 rounded-full border ease-in-out-energetic transition-opacity pointer-events-none opacity-0 bg-putty-deep border-transparent"},{"tag":"button","type":"button","text":"Your privacy choices","aria-label":null,"href":null,"className":"normal-case underline-offset-normal group-hover:underline group-focus-visible:underline hover:underline focus-visible:underline cky-banner-element cursor-pointer border-none bg-transparent p-0 text-left text-inherit"}],"labels":[]}
+{
+  "url": "https://www.mux.com/ai-sdk",
+  "title": "Open source SDK ready-built for video AI workflows | Mux",
+  "counts": { "forms": 0, "standaloneFields": 1, "buttons": 25, "labels": 0 },
+  "forms": [],
+  "standalone": [
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "id": "ckyCCPAOptOut",
+      "name": null,
+      "placeholder": null,
+      "required": false,
+      "disabled": false,
+      "value": null,
+      "autocomplete": "off",
+      "pattern": null,
+      "minlength": null,
+      "maxlength": null,
+      "min": null,
+      "max": null,
+      "inputmode": null,
+      "aria-label": "Enable Do not share my personal information",
+      "aria-labelledby": null,
+      "aria-describedby": null,
+      "role": null,
+      "className": "cky-opt-out-checkbox",
+      "hints": [],
+      "inForm": false
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "type": null,
+      "text": "",
+      "aria-label": "Close",
+      "href": null,
+      "className": "cky-banner-btn-close"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Do not share my personal information",
+      "aria-label": "Do not share my personal information",
+      "href": null,
+      "className": "cky-btn cky-btn-do-not-sell"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "",
+      "aria-label": "Close",
+      "href": null,
+      "className": "cky-btn-close"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Show more",
+      "aria-label": "Show more",
+      "href": null,
+      "className": "cky-show-desc-btn"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Cancel",
+      "aria-label": "Cancel",
+      "href": null,
+      "className": "cky-btn cky-btn-cancel"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Save My Preferences",
+      "aria-label": "Save My Preferences",
+      "href": null,
+      "className": "cky-btn cky-btn-confirm"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Toggle Mux Brand Popover",
+      "aria-label": null,
+      "href": null,
+      "className": "sr-only absolute bottom-0 left-0"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "",
+      "aria-label": "Close navigation menu",
+      "href": null,
+      "className": "bg-charcoal/30 fixed inset-0 z-10 duration-medium ease-in-out-energetic transition-opacity pointer-events-none opacity-0"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Toggle navigation menuX",
+      "aria-label": null,
+      "href": null,
+      "className": "group relative z-20 h-full px-1 duration-medium ease-in-out-energetic transition-colors"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "ProductCaret",
+      "aria-label": null,
+      "href": null,
+      "className": "group/trigger flex items-center p-1 aria-expanded:border-gray border-b border-transparent data-state-open:bg-black data-state-open:text-white"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "SolutionsCaret",
+      "aria-label": null,
+      "href": null,
+      "className": "group/trigger flex items-center p-1 aria-expanded:border-gray border-b border-transparent data-state-open:bg-black data-state-open:text-white"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "DevelopersCaret",
+      "aria-label": null,
+      "href": null,
+      "className": "group/trigger flex items-center p-1 aria-expanded:border-gray border-b border-transparent data-state-open:bg-black data-state-open:text-white"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "X",
+      "aria-label": "Close code",
+      "href": null,
+      "className": "border-orange-dark bg-orange absolute right-1 bottom-1 z-20 flex h-1 w-1 items-center justify-center rounded-full border"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Language Select language",
+      "aria-label": null,
+      "href": null,
+      "className": "flex h-full cursor-pointer items-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Dynamite data",
+      "aria-label": null,
+      "href": null,
+      "className": "rounded-0.25 bg-charcoal border-ctx hover:border-putty-deep relative -my-px block aspect-video w-full overflow-hidden border hover:z-10"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Super normal audio",
+      "aria-label": null,
+      "href": null,
+      "className": "rounded-0.25 bg-charcoal border-ctx hover:border-putty-deep relative -my-px block aspect-video w-full overflow-hidden border hover:z-10"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "",
+      "aria-label": "Unmute",
+      "href": null,
+      "className": "duration-medium ease-in-out-energetic absolute top-1 right-1 flex h-2 w-2 cursor-pointer items-center justify-center rounded-full bg-black/50 text-white transition-all hover:bg-black focus-visible:bg-black pointer-events-none opacity-0"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Try another videoCaret",
+      "aria-label": null,
+      "href": null,
+      "className": "font-mono text-sm leading-mono font-normal uppercase group h-2 w-9 items-center justify-center gap-0.5 rounded-full border ease-in-out-energetic transition-opacity pointer-events-none opacity-0 bg-putty-deep border-transparent absolute right-0 bottom-0 hidden lg:flex"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Show the code",
+      "aria-label": null,
+      "href": null,
+      "className": "font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Show the code",
+      "aria-label": null,
+      "href": null,
+      "className": "font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Show the code",
+      "aria-label": null,
+      "href": null,
+      "className": "font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Show the code",
+      "aria-label": null,
+      "href": null,
+      "className": "font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"
+    },
+    {
+      "tag": "button",
+      "type": null,
+      "text": "Show the code",
+      "aria-label": null,
+      "href": null,
+      "className": "font-bold normal-case underline-offset-normal cursor-pointer underline group-hover:no-underline group-focus-visible:no-underline hover:no-underline focus-visible:no-underline decoration-ctx-gray-underline dark:decoration-gray-text-dark text-left whitespace-nowrap"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Try another videoCaret",
+      "aria-label": null,
+      "href": null,
+      "className": "font-mono text-sm leading-mono font-normal uppercase group flex h-2 w-9 items-center justify-center gap-0.5 rounded-full border ease-in-out-energetic transition-opacity pointer-events-none opacity-0 bg-putty-deep border-transparent"
+    },
+    {
+      "tag": "button",
+      "type": "button",
+      "text": "Your privacy choices",
+      "aria-label": null,
+      "href": null,
+      "className": "normal-case underline-offset-normal group-hover:underline group-focus-visible:underline hover:underline focus-visible:underline cky-banner-element cursor-pointer border-none bg-transparent p-0 text-left text-inherit"
+    }
+  ],
+  "labels": []
+}

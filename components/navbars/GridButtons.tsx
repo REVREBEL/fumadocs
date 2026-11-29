@@ -24,7 +24,8 @@ export function GridButtons<T extends string>({
   const classes = ["ap-grid-buttons", className].filter(Boolean).join(" ");
 
   return (
-    <div className={classes} role="group" aria-label={ariaLabel}>
+    <fieldset className={classes}>
+      <legend className="ap-sr-only">{ariaLabel}</legend>
       {items.map((item) => (
         <button
           key={item.value}
@@ -37,6 +38,6 @@ export function GridButtons<T extends string>({
           {item.icon}
         </button>
       ))}
-    </div>
+    </fieldset>
   );
 }

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "portal.html",
+  "entry": "portal.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": ["html", "pdf", "zip"],
+  "createdAt": "2026-11-26T12:58:30.622Z",
+  "updatedAt": "2026-11-26T12:58:30.622Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

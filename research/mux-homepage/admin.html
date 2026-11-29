@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Backend Portal — Admin</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: var(--font-aeonik, sans-serif); background: var(--color-olive-drafting, #e2e4dd); color: var(--color-inkstone, #000); letter-spacing: .02em; }
+  .shell { display:grid; grid-template-columns: 240px 1fr; min-height:100vh; }
+  .sidebar { background: var(--color-forge-dark, #242628); color:#fff; padding:24px 16px; }
+  .sidebar h1 { font-family: var(--font-rotonto, sans-serif); font-size: 24px; margin:0 0 24px; color:#fff; }
+  .sidebar a { display:block; padding:10px 14px; color: var(--color-steel, #828c97); text-decoration:none; border-radius: var(--radius-full, 112px); margin:4px 0; font-size:14px; cursor:pointer; }
+  .sidebar a.active { background: var(--color-ember-orange, #ff6100); color:#fff; }
+  .main { padding:32px 40px; }
+  .main h2 { font-family: var(--font-aeonik, sans-serif); font-size:24px; font-weight:700; margin:0 0 20px; }
+  .kpi { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+  .card { background: var(--color-snow-card, #fff); border:1px solid var(--color-linen-border, #d0d2c8); border-radius: var(--radius-3xl, 28px); padding:28px; box-shadow:none; }
+  .card h3 { margin:0; font-size:12px; color: var(--color-graphite, #565e67); font-family: var(--font-jetbrains-mono, monospace); text-transform:uppercase; }
+  .card .num { font-size:24px; font-weight:700; color: var(--color-inkstone, #000); margin-top:6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { padding:12px; border-bottom:1px solid var(--color-linen-border, #d0d2c8); text-align:left; }
+  th { font-weight:700; }
+  .badge { display:inline-block; padding:4px 10px; border-radius: var(--radius-sm, 2px); font-size:12px; font-family: var(--font-jetbrains-mono, monospace); background: var(--color-amber-signal, #ffb200); color:#000; }
+  .section { display:none; }
+  .section.active { display:block; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+  .btn { font-family: var(--font-aeonik, sans-serif); padding:10px 20px; border:none; background: var(--color-ember-orange, #ff6100); color:#fff; border-radius: var(--radius-full, 112px); cursor:pointer; font-size:14px; }
+  .input { padding:8px 12px; border:1px solid var(--color-linen-border, #d0d2c8); border-radius: var(--radius-xl, 14px); font-family: var(--font-aeonik, sans-serif); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <h1>Admin</h1>
+    <a class="active" data-sec="dashboard">Dashboard</a>
+    <a data-sec="reservations">Reservations</a>
+    <a data-sec="rooms">Rooms</a>
+    <a data-sec="rates">Rates</a>
+    <a data-sec="users">Users</a>
+  </aside>
+  <main class="main">
+    <section id="dashboard" class="section active">
+      <h2>Dashboard</h2>
+      <div class="kpi">
+        <div class="card"><h3>Bookings</h3><div class="num">128</div></div>
+        <div class="card"><h3>Revenue</h3><div class="num">$42k</div></div>
+        <div class="card"><h3>Occupancy</h3><div class="num">76%</div></div>
+        <div class="card"><h3>Pending</h3><div class="num">9</div></div>
+      </div>
+      <div class="card">
+        <table><thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Jane Doe</td><td>Deluxe King</td><td>Nov 12–15</td><td><span class="badge">Confirmed</span></td></tr>
+          <tr><td>John Smith</td><td>Studio</td><td>Nov 18–20</td><td><span class="badge">Pending</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section id="reservations" class="section">
+      <h2>Reservations</h2>
+      <div class="row"><input class="input" placeholder="Search guest" /><button class="btn">Filter</button></div>
+      <div class="card">
+        <table><thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>#1024</td><td>Jane Doe</td><td>Deluxe King</td><td>Nov 12</td><td><span class="badge">Confirmed</span></td></tr>
+          <tr><td>#1025</td><td>John Smith</td><td>Studio</td><td>Nov 18</td><td><span class="badge">Pending</span></td></tr>
+          <tr><td>#1026</td><td>A. Rivera</td><td>Suite</td><td>Nov 22</td><td><span class="badge">Confirmed</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section id="rooms" class="section">
+      <h2>Rooms</h2>
+      <div class="card">
+        <table><thead><tr><th>Room</th><th>Type</th><th>Rate</th><th>Available</th></tr></thead>
+        <tbody>
+          <tr><td>101</td><td>Deluxe King</td><td>$289</td><td>Yes</td></tr>
+          <tr><td>102</td><td>Studio</td><td>$199</td><td>No</td></tr>
+          <tr><td>201</td><td>Suite</td><td>$420</td><td>Yes</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section id="rates" class="section">
+      <h2>Rates</h2>
+      <div class="card">
+        <table><thead><tr><th>Rate Plan</th><th>Room Type</th><th>Price</th><th>Conditions</th></tr></thead>
+        <tbody>
+          <tr><td>Best Flexible</td><td>Deluxe King</td><td>$289</td><td>Free cancel</td></tr>
+          <tr><td>Non-refundable</td><td>Studio</td><td>$179</td><td>No cancel</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section id="users" class="section">
+      <h2>Users</h2>
+      <div class="card">
+        <table><thead><tr><th>Name</th><th>Role</th><th>Email</th></tr></thead>
+        <tbody>
+          <tr><td>Admin</td><td>Superuser</td><td>admin@urbancowboy.com</td></tr>
+          <tr><td>Front Desk</td><td>Staff</td><td>desk@urbancowboy.com</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  document.querySelectorAll('.sidebar a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelectorAll('.sidebar a').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+    document.getElementById(a.dataset.sec).classList.add('active');
+  }));
+</script>
+</body>
+</html>

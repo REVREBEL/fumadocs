@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Backend Portal — Design System (Mux)</title>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: var(--font-aeonik, sans-serif); background: var(--color-olive-drafting, #e2e4dd); color: var(--color-inkstone, #000); letter-spacing: .02em; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 48px 32px 80px; }
+  h1 { font-family: var(--font-rotonto, sans-serif); font-size: 50px; margin: 0 0 16px; letter-spacing: .02em; }
+  h2 { font-family: var(--font-aeonik, sans-serif); font-size: 24px; margin: 40px 0 16px; font-weight: 700; }
+  .label { font-family: var(--font-jetbrains-mono, monospace); font-size: 12px; color: var(--color-graphite, #565e67); text-transform: uppercase; letter-spacing: .02em; }
+  .btn { font-family: var(--font-aeonik, sans-serif); font-size: 16px; padding: 14px 28px; border-radius: var(--radius-full, 112px); border: none; cursor: pointer; letter-spacing: .02em; }
+  .btn.primary { background: var(--color-ember-orange, #ff6100); color: #fff; }
+  .btn.ghost { background: transparent; border: 1px solid var(--color-inkstone, #000); color: var(--color-inkstone, #000); }
+  .card { background: var(--color-snow-card, #fff); border: 1px solid var(--color-linen-border, #d0d2c8); border-radius: var(--radius-3xl, 28px); padding: 28px; margin: 16px 0; }
+  .badge { display: inline-block; padding: 7px 10px; border-radius: var(--radius-sm, 2px); font-family: var(--font-jetbrains-mono, monospace); font-size: 12px; background: var(--color-amber-signal, #ffb200); color: #000; }
+  .dark { background: var(--color-forge-dark, #242628); color: #fff; border-radius: var(--radius-3xl, 28px); padding: 56px; margin: 16px 0; }
+  .dark h3 { font-size: 21px; font-weight: 700; margin: 0 0 8px; }
+  .dark p { color: var(--color-steel, #828c97); margin: 0; }
+  .tabrow { display: flex; gap: 24px; margin: 12px 0; }
+  .tab { font-family: var(--font-aeonik, sans-serif); font-size: 16px; color: var(--color-steel, #828c97); padding: 8px 0; border-bottom: 2px solid transparent; cursor: pointer; }
+  .tab.active { color: #fff; border-bottom-color: var(--color-amber-signal, #ffb200); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 12px; border-bottom: 1px solid var(--color-linen-border, #d0d2c8); text-align: left; }
+  th { font-family: var(--font-aeonik, sans-serif); font-weight: 700; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 16px 0; }
+  .trust { display: grid; grid-template-columns: 1fr repeat(5, 1fr); border: 1px solid var(--color-linen-border, #d0d2c8); border-radius: var(--radius-3xl, 28px); overflow: hidden; }
+  .trust .cell { padding: 28px 16px; text-align: center; border-right: 1px solid var(--color-linen-border, #d0d2c8); }
+  .trust .cell:last-child { border-right: none; }
+  .trust .labelcell { font-family: var(--font-aeonik, sans-serif); font-size: 12px; color: var(--color-graphite, #565e67); text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="label">Backend Portal · Design System</p>
+  <h1>Components & Theme</h1>
+  <p style="font-size:18px;max-width:640px;">Mux-inspired look and feel: olive canvas, snow cards, ember CTAs, amber accents.</p>
+  <div class="row">
+    <button class="btn primary">Get Started</button>
+    <button class="btn ghost">Read the docs</button>
+    <span class="badge">AI</span>
+  </div>
+
+  <h2>Trust Logo Bar</h2>
+  <div class="trust">
+    <div class="cell labelcell">Trusted by top brands</div>
+    <div class="cell">Cursor</div>
+    <div class="cell">Shopify</div>
+    <div class="cell">Runway</div>
+    <div class="cell">Dropbox</div>
+    <div class="cell">Yelp</div>
+  </div>
+
+  <h2>Feature Card (Dark)</h2>
+  <div class="dark">
+    <span class="badge" style="position:absolute;top:16px;right:16px;">AI</span>
+    <h3>Transcript &amp; Analysis</h3>
+    <p>Muted supporting copy on the forge-dark surface.</p>
+    <div class="tabrow" style="margin-top:24px;">
+      <div class="tab active">Transcript</div>
+      <div class="tab">Thumbnails</div>
+      <div class="tab">GIFs</div>
+      <div class="tab">Clipping</div>
+    </div>
+  </div>
+
+  <h2>Card</h2>
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:21px;font-weight:700;">Reservation #1024</h3>
+    <p style="margin:0;color:var(--color-graphite,#565e67);">Jane Doe · Deluxe King · Nov 12–15</p>
+  </div>
+
+  <h2>Table</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Jane Doe</td><td>Deluxe King</td><td>Nov 12–15</td><td><span class="badge">Confirmed</span></td></tr>
+        <tr><td>John Smith</td><td>Studio</td><td>Nov 18–20</td><td><span class="badge">Pending</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

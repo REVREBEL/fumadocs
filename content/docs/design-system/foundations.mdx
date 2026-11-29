@@ -1,0 +1,72 @@
+---
+title: Design Foundations
+description: The canonical visual foundation for the Urban Cowboy Admin Portal — colors, typography, spacing, geometry, motion, density and status tokens.
+---
+
+import { FoundationsGallery } from '@/components/FoundationsGallery';
+
+# Design Foundations
+
+This page is the single visual reference for the Admin Portal design system. Every approved token appears below with its name, value and owner. Later stages must import these tokens rather than redeclaring them.
+
+## Source of truth
+
+| Layer | Owner | Location |
+| ----- | ----- | -------- |
+| Primitive colors | Color foundation | `styles/colors.css` |
+| Semantic colors, status palette, light/dark mapping | Color foundation | `styles/colors.css` |
+| Typography families, scale, leading, tracking | Typography foundation | `styles/typography.css` |
+| Spacing, geometry, elevation, motion, density, stacking | Theme foundation | `styles/theme.css` |
+| Tailwind utility registration | Theme foundation | `styles/theme.css` (one `@theme inline`) |
+| Keyframes | Motion foundation | `styles/keyframes.css` |
+
+The dependency direction is **primitive → semantic → component → React implementation**. Component-specific tokens may only be added when a semantic token cannot express the requirement.
+
+## Verified versus proposed
+
+- **Verified reference values:** the primitive palette, the 12/14/16/18/21/24/50/66 type scale, the 28px reference grid, breakpoints 504/784/1176/1456, and the `ap-` scoping convention are taken from the Mux research and the Development Guide.
+- **Proposed administrative decisions:** the semantic role map, the 4px administrative grid, density modes, the 12-state status palette, and the dark semantic mapping are new decisions defined here and subject to this gate. They are not presented as Mux measurements.
+
+## Approved decisions
+
+### Font substitution
+
+The Mux faces (Aeonik, Rotonto, JetBrains Mono) are not web-bundled in this environment. The approved substitute stacks are declared once in `styles/typography.css`:
+
+- Interface and body: Aeonik → Inter → system UI → Helvetica Neue → Arial.
+- Display: Rotonto → Mabry Pro Black → Cooper Black → Georgia → Times New Roman.
+- Technical: JetBrains Mono → IBM Plex Mono → Geist Mono → ui-monospace.
+
+No component may choose an independent fallback.
+
+### Action hierarchy
+
+| Role | Treatment | Contrast |
+| ---- | --------- | -------- |
+| Primary administrative action | Forge Dark `#242628` fill, white text | 15.19:1 |
+| Emphasis action | Ember `#FF6100` fill, near-black `#111111` text | 6.26:1 |
+| Secondary action | Transparent or white surface with outline | — |
+| Tertiary action | Ghost or text treatment | — |
+
+White text on Ember was rejected at 3.02:1. The emphasis action keeps the orange fill but uses dark text to meet WCAG 2.2 AA.
+
+### Status palette
+
+Twelve semantic states are defined with foreground, background and border tokens in both themes. Representative light contrasts: success 5.99:1, warning 5.59:1, error 6.48:1, info 4.59:1. Representative dark contrasts: success 8.08:1, warning 10.16:1, error 9.25:1, info 8.60:1. Status is never communicated by color alone — pair it with text or an icon.
+
+### Theme model
+
+Dark mode is an independent semantic mapping, not a color inversion. Both themes share one component implementation. Guest-facing booking engine components keep their own tokens and are not affected by these scopes.
+
+## Token specimens
+
+<FoundationsGallery />
+
+## Gate evidence
+
+- Implementation: `styles/colors.css`, `styles/typography.css`, `styles/theme.css`, `components/FoundationsGallery.tsx`.
+- Visual: this live page; toggle the Fumadocs theme to inspect the dark mapping panel.
+- Reference: compared against `styles/DESIGN.md` and the Development Guide primitive table.
+- Technical: TypeScript, lint and build results recorded in `Progress-Register.md`.
+- Accessibility: contrast pairs listed above; focus and keyboard behavior covered by the component layer.
+- Approval: pending human sign-off.

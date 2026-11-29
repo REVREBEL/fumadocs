@@ -1,117 +1,212 @@
-@layer base {
-  .ap {
-    --ap-canvas: #e2e4dd;
-    --ap-surface: #fff;
-    --ap-muted: #565e67;
-    --ap-border: #d0d2c8;
-    --ap-border-strong: #adb9c6;
-    --ap-radius-card: 28px;
-    --ap-radius-lg: 28px;
-    --ap-radius-md: 14px;
-    --ap-radius-sm: 7px;
-    --ap-radius-pill: 112px;
-    --ap-container: 1200px;
-    --ap-space-1: 4px;
-    --ap-space-2: 8px;
-    --ap-space-3: 14px;
-    --ap-space-4: 16px;
-    --ap-space-5: 28px;
-    --ap-space-6: 32px;
-    --ap-space-7: 48px;
-    --ap-space-8: 64px;
-    --ap-text-xs: 12px;
-    --ap-text-sm: 14px;
-    --ap-text-base: 16px;
-    --ap-text-md: 18px;
-    --ap-text-lg: 21px;
-    --ap-text-xl: 24px;
-    --ap-text-2xl: 50px;
-    --ap-text-3xl: 66px;
-    --ap-font-sans: Inter, Arial, sans-serif;
-    --ap-font-body: Inter, Arial, sans-serif;
-    --ap-font-display: Georgia, 'Times New Roman', serif;
-    --ap-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-    --ap-leading-base: 1.5;
-    --ap-leading-normal: 1.5;
-    --ap-leading-tight: 1.15;
-    --ap-tracking-base: 0.02em;
-    --ap-bg-canvas: #e2e4dd;
-    --ap-bg-surface: #fff;
-    --ap-bg-surface-subtle: #f4f6f4;
-    --ap-bg-surface-dark: #242628;
-    --ap-color-canvas: #e2e4dd;
-    --ap-color-surface: #fff;
-    --ap-color-foreground: #000;
-    --ap-color-border: #d0d2c8;
-    --ap-color-accent: #ffb200;
-    --ap-color-accent-secondary: #ff6100;
-    --ap-accent: #ffb200;
-    --ap-accent-ember: #ff6100;
-    --ap-accent-amber: #ffb200;
-    --ap-accent-link: #0091ff;
-    --ap-accent-focus: #0091ff;
-    --ap-focus: #0091ff;
-    --ap-foreground: #000;
-    --ap-text-primary: #000;
-    --ap-text-secondary: #565e67;
-    --ap-text-muted: #565e67;
-    --ap-text-inverse: #fff;
-    --ap-border-subtle: #d0d2c8;
-    --ap-border-strong: #adb9c6;
-    --ap-card-background: #fff;
-    --ap-card-border: 1px solid #d0d2c8;
-    --ap-card-padding-block: 28px;
-    --ap-card-padding-inline: 28px;
-    --ap-card-radius: 28px;
-    --ap-card-shadow: none;
-    --ap-cta-height: 56px;
-    --ap-cta-border: #ff6100;
-    --ap-cta-text: #fff;
-    --ap-cta-hover-lift: -2px;
+@layer components {
+  .mux-gallery {
+    min-height: 100vh;
+    background: var(--ap-canvas);
+    color: #000;
+    font-family: var(--ap-font-sans);
+  }
+  .mux-gallery .ap-topnav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid #d0d2c8;
+  }
+  .mux-gallery .ap-topnav__inner {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 1fr) auto auto;
+    gap: 24px;
+    min-height: 76px;
+    align-items: center;
+    max-width: 1440px;
+  }
+  .mux-gallery .ap-logo-pill {
+    border: 0;
+    box-shadow: none;
+    padding-inline: 0;
+    font-family: var(--ap-font-sans);
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .mux-gallery .ap-logo-pill__mark {
+    background: #ff6100;
+    color: #fff;
+  }
+  .mux-gallery .ap-search {
+    width: min(100%, 560px);
+    min-height: 46px;
+    border-radius: 999px;
+    background: #f4f6f4;
+    box-shadow: none;
+  }
+  .mux-gallery .ap-topnav__search {
+    display: flex;
+    justify-content: center;
+  }
+  .mux-gallery .ap-nav-button {
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .mux-gallery .ap-nav-button[aria-current="page"],
+  .mux-gallery .ap-nav-button[aria-pressed="true"] {
+    background: #e2e4dd;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .mux-gallery .ap-button--primary,
+  .mux-gallery .ap-mux-button {
+    background: #ff6100;
+    border: 1px solid #ff6100;
+    color: white;
+    border-radius: 999px;
+    padding: 14px 28px;
+    font: 400 14px / 1.2 var(--ap-font-sans);
+    text-transform: none;
+  }
+  .mux-gallery-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  .mux-gallery .ap-sidebar {
+    position: sticky;
+    top: 76px;
+    height: calc(100vh - 76px);
+    width: 260px;
+    border-right: 1px solid #d0d2c8;
+    background: #e2e4dd;
+  }
+  .mux-gallery .ap-sidebar__scroll {
+    padding: 32px 20px;
+  }
+  .mux-gallery .ap-menu__header {
+    margin: 26px 12px 10px;
+    color: #565e67;
+    font: 700 11px / 1.3 var(--ap-font-mono);
+    letter-spacing: 0.08em;
+  }
+  .mux-gallery .ap-nav-button {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-weight: 400;
+  }
+  .mux-gallery .ap-nav-button[aria-current="page"] {
+    background: #fff;
+    border: 1px solid #d0d2c8;
+    font-weight: 700;
+  }
+  .mux-gallery-main {
+    min-width: 0;
+    padding: 56px clamp(24px, 5vw, 80px) 80px;
+  }
+  .mux-gallery-hero {
+    max-width: 900px;
+    padding: 30px 0 72px;
+  }
+  .mux-section-label {
+    margin-bottom: 18px;
+    color: #0091ff;
+    font: 400 12px / 1.4 var(--ap-font-mono);
+    letter-spacing: 0.08em;
+  }
+  .mux-gallery-hero h1 {
+    max-width: 850px;
+    margin: 0;
+    color: #000;
+    font: 400 clamp(44px, 6vw, 66px) / 1.08 var(--ap-font-display);
+    letter-spacing: -0.035em;
+  }
+  .mux-gallery-hero p {
+    max-width: 680px;
+    margin: 22px 0 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .mux-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  .mux-gallery-section {
+    padding: 48px 0 64px;
+    border-top: 1px solid #d0d2c8;
+    scroll-margin-top: 100px;
+  }
+  .mux-gallery-section > h2 {
+    margin: 0 0 28px;
+    font: 700 32px / 1.2 var(--ap-font-sans);
+    letter-spacing: -0.025em;
+  }
+  .mux-component-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .mux-example {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #d0d2c8;
+    border-radius: 20px;
+    background: #fff;
+  }
+  .mux-example > h3 {
+    margin: 0;
+    padding: 18px 22px;
+    border-bottom: 1px solid #d0d2c8;
+    font: 700 14px / 1.4 var(--ap-font-sans);
+  }
+  .mux-example-stage {
+    display: grid;
+    align-content: center;
+    gap: 18px;
+    min-height: 150px;
+    padding: 24px;
+  }
+  .mux-gallery-footer {
+    padding: 32px 0;
+    color: #565e67;
+    font: 11px var(--ap-font-mono);
+    letter-spacing: 0.08em;
   }
 }
 
-@layer components {
-  .mux-gallery { min-height: 100vh; background: var(--ap-canvas); color: #000; font-family: var(--ap-font-sans); }
-  .mux-gallery .ap-topnav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #d0d2c8; }
-  .mux-gallery .ap-topnav__inner { display: grid; grid-template-columns: auto minmax(220px, 1fr) auto auto; gap: 24px; min-height: 76px; align-items: center; max-width: 1440px; }
-  .mux-gallery .ap-logo-pill { border: 0; box-shadow: none; padding-inline: 0; font-family: var(--ap-font-sans); font-size: 18px; font-weight: 700; }
-  .mux-gallery .ap-logo-pill__mark { background: #ff6100; color: #fff; }
-  .mux-gallery .ap-search { width: min(100%, 560px); min-height: 46px; border-radius: 999px; background: #f4f6f4; box-shadow: none; }
-  .mux-gallery .ap-topnav__search { display: flex; justify-content: center; }
-  .mux-gallery .ap-nav-button { border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; }
-  .mux-gallery .ap-nav-button[aria-current="page"], .mux-gallery .ap-nav-button[aria-pressed="true"] { background: #e2e4dd; border-color: transparent; box-shadow: none; }
-  .mux-gallery .ap-button--primary, .mux-gallery .ap-mux-button { background: #ff6100; border: 1px solid #ff6100; color: white; border-radius: 999px; padding: 14px 28px; font: 400 14px/1.2 var(--ap-font-sans); text-transform: none; }
-  .mux-gallery-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1440px; margin-inline: auto; }
-  .mux-gallery .ap-sidebar { position: sticky; top: 76px; height: calc(100vh - 76px); width: 260px; border-right: 1px solid #d0d2c8; background: #e2e4dd; }
-  .mux-gallery .ap-sidebar__scroll { padding: 32px 20px; }
-  .mux-gallery .ap-menu__header { margin: 26px 12px 10px; color: #565e67; font: 700 11px/1.3 var(--ap-font-mono); letter-spacing: .08em; }
-  .mux-gallery .ap-nav-button { min-height: 36px; padding: 8px 12px; font-weight: 400; }
-  .mux-gallery .ap-nav-button[aria-current="page"] { background: #fff; border: 1px solid #d0d2c8; font-weight: 700; }
-  .mux-gallery-main { min-width: 0; padding: 56px clamp(24px, 5vw, 80px) 80px; }
-  .mux-gallery-hero { max-width: 900px; padding: 30px 0 72px; }
-  .mux-section-label { margin-bottom: 18px; color: #0091ff; font: 400 12px/1.4 var(--ap-font-mono); letter-spacing: .08em; }
-  .mux-gallery-hero h1 { max-width: 850px; margin: 0; color: #000; font: 400 clamp(44px, 6vw, 66px)/1.08 var(--ap-font-display); letter-spacing: -.035em; }
-  .mux-gallery-hero p { max-width: 680px; margin: 22px 0 0; font-size: 18px; line-height: 1.5; }
-  .mux-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-  .mux-gallery-section { padding: 48px 0 64px; border-top: 1px solid #d0d2c8; scroll-margin-top: 100px; }
-  .mux-gallery-section > h2 { margin: 0 0 28px; font: 700 32px/1.2 var(--ap-font-sans); letter-spacing: -.025em; }
-  .mux-component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .mux-example { min-width: 0; overflow: hidden; border: 1px solid #d0d2c8; border-radius: 20px; background: #fff; }
-  .mux-example > h3 { margin: 0; padding: 18px 22px; border-bottom: 1px solid #d0d2c8; font: 700 14px/1.4 var(--ap-font-sans); }
-  .mux-example-stage { display: grid; align-content: center; gap: 18px; min-height: 150px; padding: 24px; }
-  .mux-gallery-footer { padding: 32px 0; color: #565e67; font: 11px var(--ap-font-mono); letter-spacing: .08em; }
-}
-
 @media (max-width: 900px) {
-  .mux-gallery .ap-topnav__inner { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding-block: 12px; }
-  .mux-gallery .ap-topnav__controls, .mux-gallery .ap-topnav__actions { display: none; }
-  .mux-gallery-layout { grid-template-columns: 1fr; }
-  .mux-gallery .ap-sidebar { position: static; width: auto; height: auto; border-right: 0; border-bottom: 1px solid #d0d2c8; }
-  .mux-gallery .ap-sidebar__scroll { max-height: 280px; padding: 12px 20px; }
-  .mux-gallery-main { padding: 32px 24px 60px; }
+  .mux-gallery .ap-topnav__inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 12px;
+  }
+  .mux-gallery .ap-topnav__controls,
+  .mux-gallery .ap-topnav__actions {
+    display: none;
+  }
+  .mux-gallery-layout {
+    grid-template-columns: 1fr;
+  }
+  .mux-gallery .ap-sidebar {
+    position: static;
+    width: auto;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #d0d2c8;
+  }
+  .mux-gallery .ap-sidebar__scroll {
+    max-height: 280px;
+    padding: 12px 20px;
+  }
+  .mux-gallery-main {
+    padding: 32px 24px 60px;
+  }
 }
-@media (max-width: 640px) { .mux-component-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .mux-component-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* Fumadocs layout chrome is replaced by the Mux-inspired React slots. */
 @layer components {
@@ -141,45 +236,213 @@
     border-bottom: 1px solid #d0d2c8;
     background: #fff;
   }
-  .mux-docs-brand { color: #000; font: 700 18px/1 var(--ap-font-sans); text-decoration: none; }
-  .mux-docs-search { width: 100%; min-width: 0; }
-  .mux-docs-search button { width: 100%; max-width: 560px; border-radius: 999px; background: #f4f6f4; }
-  .mux-docs-header-links { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
-  .mux-docs-header-links a { padding: 10px 18px; border-radius: 999px; color: #000; font: 700 11px/1 var(--ap-font-sans); letter-spacing: .06em; text-decoration: none; }
-  .mux-docs-header-links a.is-active { background: #e2e4dd; }
-  .mux-docs-theme { display: flex; align-items: center; justify-content: flex-end; }
-  .mux-docs-sidebar { position: sticky; top: 76px; grid-area: sidebar; width: 260px; height: calc(100vh - 76px); border-right: 1px solid #d0d2c8; background: #e2e4dd; }
-  .mux-docs-sidebar .ap-sidebar__scroll { padding: 32px 20px; }
-  .mux-docs-sidebar .ap-menu__header { margin: 26px 12px 10px; color: #565e67; font: 700 11px/1.3 var(--ap-font-mono); letter-spacing: .08em; }
-  .mux-docs-sidebar .ap-nav-button { min-height: 36px; padding: 8px 12px; font-weight: 400; }
-  .mux-docs-sidebar .ap-nav-button[aria-current="page"] { border: 1px solid #d0d2c8; background: #fff; font-weight: 700; }
-  .mux-docs-gallery-page { grid-area: main; width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; }
-  .mux-gallery-content { width: 100%; min-width: 0; background: #e2e4dd; }
-  .mux-gallery-main { width: 100%; max-width: none; min-width: 0; padding: 56px clamp(24px, 4vw, 72px) 80px; }
-  .mux-gallery-hero { max-width: 1200px; padding: 20px 0 72px; }
-  .mux-gallery-hero h1 { max-width: 1100px; }
-  .mux-gallery-hero p { max-width: 900px; }
-  .mux-component-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mux-docs-brand {
+    color: #000;
+    font: 700 18px / 1 var(--ap-font-sans);
+    text-decoration: none;
+  }
+  .mux-docs-search {
+    width: 100%;
+    min-width: 0;
+  }
+  .mux-docs-search button {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 999px;
+    background: #f4f6f4;
+  }
+  .mux-docs-header-links {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+  }
+  .mux-docs-header-links a {
+    padding: 10px 18px;
+    border-radius: 999px;
+    color: #000;
+    font: 700 11px / 1 var(--ap-font-sans);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+  .mux-docs-header-links a.is-active {
+    background: #e2e4dd;
+  }
+  .mux-docs-theme {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .mux-docs-sidebar {
+    position: sticky;
+    top: 76px;
+    grid-area: sidebar;
+    width: 260px;
+    height: calc(100vh - 76px);
+    border-right: 1px solid #d0d2c8;
+    background: #e2e4dd;
+  }
+  .mux-docs-sidebar .ap-sidebar__scroll {
+    padding: 32px 20px;
+  }
+  .mux-docs-sidebar .ap-menu__header {
+    margin: 26px 12px 10px;
+    color: #565e67;
+    font: 700 11px / 1.3 var(--ap-font-mono);
+    letter-spacing: 0.08em;
+  }
+  .mux-docs-sidebar .ap-nav-button {
+    min-height: 36px;
+    padding: 8px 12px;
+    font-weight: 400;
+  }
+  .mux-docs-sidebar .ap-nav-button[aria-current="page"] {
+    border: 1px solid #d0d2c8;
+    background: #fff;
+    font-weight: 700;
+  }
+  .mux-docs-gallery-page {
+    grid-area: main;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .mux-gallery-content {
+    width: 100%;
+    min-width: 0;
+    background: #e2e4dd;
+  }
+  .mux-gallery-main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 56px clamp(24px, 4vw, 72px) 80px;
+  }
+  .mux-gallery-hero {
+    max-width: 1200px;
+    padding: 20px 0 72px;
+  }
+  .mux-gallery-hero h1 {
+    max-width: 1100px;
+  }
+  .mux-gallery-hero p {
+    max-width: 900px;
+  }
+  .mux-component-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (min-width: 1600px) {
-  .mux-gallery-main { padding-inline: clamp(64px, 5vw, 112px); }
-  .mux-component-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mux-gallery-main {
+    padding-inline: clamp(64px, 5vw, 112px);
+  }
+  .mux-component-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 @media (max-width: 900px) {
-  .mux-docs-layout { grid-template-columns: 1fr; grid-template-rows: 68px auto minmax(0, 1fr); grid-template-areas: "header" "sidebar" "main"; }
-  .mux-docs-header { grid-template-columns: minmax(130px, auto) minmax(0, 1fr) auto; gap: 12px; padding-inline: 20px; }
-  .mux-docs-header-links { display: none; }
-  .mux-docs-sidebar { position: static; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid #d0d2c8; }
-  .mux-docs-sidebar .ap-sidebar__scroll { max-height: 260px; padding: 12px 20px; }
-  .mux-gallery-main { padding: 36px 24px 60px; }
+  .mux-docs-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 68px auto minmax(0, 1fr);
+    grid-template-areas: "header" "sidebar" "main";
+  }
+  .mux-docs-header {
+    grid-template-columns: minmax(130px, auto) minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-inline: 20px;
+  }
+  .mux-docs-header-links {
+    display: none;
+  }
+  .mux-docs-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid #d0d2c8;
+  }
+  .mux-docs-sidebar .ap-sidebar__scroll {
+    max-height: 260px;
+    padding: 12px 20px;
+  }
+  .mux-gallery-main {
+    padding: 36px 24px 60px;
+  }
 }
 @media (max-width: 640px) {
-  .mux-docs-header { grid-template-columns: 1fr auto; }
-  .mux-docs-search { display: none; }
-  .mux-component-grid { grid-template-columns: 1fr; }
+  .mux-docs-header {
+    grid-template-columns: 1fr auto;
+  }
+  .mux-docs-search {
+    display: none;
+  }
+  .mux-component-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @layer components {
-  .mux-docs-gallery-page { padding: 0 !important; gap: 0 !important; }
-  .mux-docs-gallery-page > * { width: 100%; max-width: none !important; }
+  .mux-docs-gallery-page {
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  .mux-docs-gallery-page > * {
+    width: 100%;
+    max-width: none !important;
+  }
+
+  .mux-docs-mobile-trigger {
+    display: none;
+  }
+
+  .ap-nav-checkbox {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mux-docs-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--ap-border-subtle);
+    border-radius: var(--ap-radius-pill);
+    background: var(--ap-bg-surface);
+    color: var(--ap-text-primary);
+  }
+
+  .ap-content-reading {
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+
+  .ap-content-workspace {
+    max-width: var(--ap-container);
+    margin-inline: auto;
+    padding-inline: var(--ap-gutter);
+  }
+
+  .ap-content-full {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .mux-docs-mobile-trigger {
+    display: flex;
+    align-items: center;
+  }
+  .mux-docs-sidebar-slot {
+    display: none;
+  }
+  .ap-nav-checkbox:checked ~ .mux-docs-sidebar-slot {
+    display: block;
+  }
 }

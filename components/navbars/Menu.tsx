@@ -1,34 +1,67 @@
-import { useId, useState, type HTMLAttributes, type ReactNode } from "react";
+import { type HTMLAttributes, type ReactNode, useId, useState } from "react";
 import { ChevronIcon } from "./icons";
 
 export type MenuProps = HTMLAttributes<HTMLElement> & {
   label?: string;
 };
 
-export function Menu({ label = "Navigation", className = "", children, ...props }: MenuProps) {
+export function Menu({
+  label = "Navigation",
+  className = "",
+  children,
+  ...props
+}: MenuProps) {
   const classes = ["ap-menu", className].filter(Boolean).join(" ");
-  return <nav className={classes} aria-label={label} {...props}>{children}</nav>;
+  return (
+    <nav className={classes} aria-label={label} {...props}>
+      {children}
+    </nav>
+  );
 }
 
 export type MenuHeaderProps = HTMLAttributes<HTMLHeadingElement>;
 
-export function MenuHeader({ className = "", children, ...props }: MenuHeaderProps) {
+export function MenuHeader({
+  className = "",
+  children,
+  ...props
+}: MenuHeaderProps) {
   const classes = ["ap-menu__header", className].filter(Boolean).join(" ");
-  return <h2 className={classes} {...props}>{children}</h2>;
+  return (
+    <h2 className={classes} {...props}>
+      {children}
+    </h2>
+  );
 }
 
 export type MenuListProps = HTMLAttributes<HTMLUListElement>;
 
-export function MenuList({ className = "", children, ...props }: MenuListProps) {
+export function MenuList({
+  className = "",
+  children,
+  ...props
+}: MenuListProps) {
   const classes = ["ap-menu__list", className].filter(Boolean).join(" ");
-  return <ul className={classes} {...props}>{children}</ul>;
+  return (
+    <ul className={classes} {...props}>
+      {children}
+    </ul>
+  );
 }
 
 export type MenuItemProps = HTMLAttributes<HTMLLIElement>;
 
-export function MenuItem({ className = "", children, ...props }: MenuItemProps) {
+export function MenuItem({
+  className = "",
+  children,
+  ...props
+}: MenuItemProps) {
   const classes = ["ap-menu__item", className].filter(Boolean).join(" ");
-  return <li className={classes} {...props}>{children}</li>;
+  return (
+    <li className={classes} {...props}>
+      {children}
+    </li>
+  );
 }
 
 export type MenuExpanderProps = {
@@ -65,11 +98,26 @@ export function MenuExpander({
 
   return (
     <li className={classes}>
-      <button className="ap-menu__expander" type="button" aria-expanded={isExpanded} aria-controls={contentId} onClick={toggle}>
-        <span className="ap-menu__expander-label">{icon ? <span className="ap-nav-button__icon" aria-hidden="true">{icon}</span> : null}{label}</span>
+      <button
+        className="ap-menu__expander"
+        type="button"
+        aria-expanded={isExpanded}
+        aria-controls={contentId}
+        onClick={toggle}
+      >
+        <span className="ap-menu__expander-label">
+          {icon ? (
+            <span className="ap-nav-button__icon" aria-hidden="true">
+              {icon}
+            </span>
+          ) : null}
+          {label}
+        </span>
         <ChevronIcon className="ap-menu__expander-icon" />
       </button>
-      <div id={contentId} className="ap-menu__submenu" hidden={!isExpanded}>{children}</div>
+      <div id={contentId} className="ap-menu__submenu" hidden={!isExpanded}>
+        {children}
+      </div>
     </li>
   );
 }

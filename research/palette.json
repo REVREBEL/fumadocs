@@ -99,7 +99,11 @@
         "sourceValues": ["#fff", "white"],
         "weightPercent": 2.07,
         "tokens": ["--color-white", "--color-background"],
-        "exampleClasses": ["bg-white", "group-hover:text-white", "to-background"]
+        "exampleClasses": [
+          "bg-white",
+          "group-hover:text-white",
+          "to-background"
+        ]
       },
       {
         "value": "#828c97",
@@ -197,7 +201,10 @@
         "sourceValues": ["#e8e8e8"],
         "weightPercent": 0.36,
         "tokens": ["--color-gray-91"],
-        "exampleClasses": ["before:disabled:bg-gray-91", "after:disabled:bg-gray-91"]
+        "exampleClasses": [
+          "before:disabled:bg-gray-91",
+          "after:disabled:bg-gray-91"
+        ]
       },
       {
         "value": "#cccccc",
@@ -220,7 +227,11 @@
         "sourceValues": ["#fff"],
         "weightPercent": 51.35,
         "tokens": ["--color-white"],
-        "exampleClasses": ["dark:text-white", "dark:stroke-white", "dark:bg-white"]
+        "exampleClasses": [
+          "dark:text-white",
+          "dark:stroke-white",
+          "dark:bg-white"
+        ]
       },
       {
         "value": "#292929",
@@ -234,7 +245,10 @@
         "sourceValues": ["#666"],
         "weightPercent": 5.2,
         "tokens": ["--color-gray-40"],
-        "exampleClasses": ["dark:border-gray-40", "dark:disabled:before:bg-gray-40"]
+        "exampleClasses": [
+          "dark:border-gray-40",
+          "dark:disabled:before:bg-gray-40"
+        ]
       },
       {
         "value": "#000000",
@@ -248,7 +262,10 @@
         "sourceValues": ["#adb9c6"],
         "weightPercent": 2.81,
         "tokens": ["--color-gray-text-dark"],
-        "exampleClasses": ["dark:text-gray-text-dark", "dark:decoration-gray-text-dark"]
+        "exampleClasses": [
+          "dark:text-gray-text-dark",
+          "dark:decoration-gray-text-dark"
+        ]
       },
       {
         "value": "#cccccc",

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "research/evidence/mux-docs-nav.html",
+  "entry": "research/evidence/mux-docs-nav.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": ["html", "pdf", "zip"],
+  "createdAt": "2026-11-28T10:49:10.364Z",
+  "updatedAt": "2026-11-28T10:49:10.364Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

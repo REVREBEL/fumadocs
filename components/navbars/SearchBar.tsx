@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from "react";
+import { type FormEvent, useId, useState } from "react";
 import { CloseIcon, SearchIcon } from "./icons";
 
 export type SearchBarProps = {
@@ -34,15 +34,17 @@ export function SearchBar({
     onValueChange?.(nextValue);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLElement>) => {
     event.preventDefault();
     onSearch?.(currentValue);
   };
 
   return (
-    <form className={classes} role="search" onSubmit={handleSubmit}>
+    <search className={classes} onSubmit={handleSubmit}>
       <SearchIcon className="ap-search__icon" />
-      <label className="ap-sr-only" htmlFor={inputId}>{ariaLabel}</label>
+      <label className="ap-sr-only" htmlFor={inputId}>
+        {ariaLabel}
+      </label>
       <input
         id={inputId}
         className="ap-search__input"
@@ -53,12 +55,17 @@ export function SearchBar({
         onChange={(event) => updateValue(event.target.value)}
       />
       {currentValue ? (
-        <button className="ap-search__clear" type="button" aria-label="Clear search" onClick={() => updateValue("")}>
+        <button
+          className="ap-search__clear"
+          type="button"
+          aria-label="Clear search"
+          onClick={() => updateValue("")}
+        >
           <CloseIcon width="14" height="14" />
         </button>
       ) : shortcut ? (
-        <kbd className="ap-search__shortcut" aria-hidden="true">{shortcut}</kbd>
+        <kbd className="ap-search__shortcut">{shortcut}</kbd>
       ) : null}
-    </form>
+    </search>
   );
 }

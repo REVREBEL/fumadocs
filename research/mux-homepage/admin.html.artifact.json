@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "admin.html",
+  "entry": "admin.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": ["html", "pdf", "zip"],
+  "createdAt": "2026-11-26T03:44:43.073Z",
+  "updatedAt": "2026-11-26T03:44:43.073Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

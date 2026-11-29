@@ -1,110 +1,192 @@
-/* admin-app/styles/theme.css */
+/* admin-portal/styles/theme.css — shared geometry, spacing, elevation, motion, density
+   and the single Tailwind v4 theme registration. All visual values live in the
+   foundation files above; this file only registers them for utilities. */
 @layer base {
   .ap,
   [data-portal="ap"] {
-    /* Spacing & Layout */
+    /* ---------- Spacing ---------- */
+    --ap-space-1: 4px;
+    --ap-space-2: 8px;
+    --ap-space-3: 14px;
+    --ap-space-4: 16px;
+    --ap-space-5: 28px;
+    --ap-space-6: 32px;
+    --ap-space-7: 48px;
+    --ap-space-8: 64px;
+    --ap-space-14: 56px;
+    --ap-space-16: 64px;
+    --ap-space-21: 84px;
+    --ap-space-28: 112px;
+    --ap-space-half-px: 0.5px;
 
-    --ap-border-width: 1px;
-    --ap-breakpoint-lg: 1176px;
-    --ap-breakpoint-md: 784px;
-    --ap-breakpoint-sm: 504px;
-    --ap-breakpoint-xl: 1456px;
+    /* Administrative 4px-grid steps, distinct from reference-specific steps */
+    --ap-space-grid-1: 4px;
+    --ap-space-grid-2: 8px;
+    --ap-space-grid-3: 12px;
+    --ap-space-grid-4: 16px;
+    --ap-space-grid-5: 20px;
+    --ap-space-grid-6: 24px;
+    --ap-space-grid-7: 28px;
+    --ap-space-grid-8: 32px;
+
+    /* ---------- Layout ---------- */
     --ap-canvas-grid-charcoal: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDI2MjgiIC8+PC9zdmc+);
     --ap-canvas-grid-deep: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMGQyYzgiIC8+Cjwvc3ZnPg==);
     --ap-canvas-grid-white: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIC8+Cjwvc3ZnPg==);
     --ap-canvas-grid: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU0ZGQiIC8+Cjwvc3ZnPg==);
-    --ap-card-background: #ffffff;
-    --ap-card-border: 1px solid #828c97;
-    --ap-card-gap: 0px;
-    --ap-card-padding-block: 56px;
-    --ap-card-padding-inline: 28px;
-    --ap-card-radius: 28px;
-    --ap-card-shadow: none;
-    --ap-container-max: 1200px;
-    --ap-cta-border: #d99500;
-    --ap-cta-height: 56px;
-    --ap-cta-hover-lift: -5.25px;
-    --ap-cta-text: #111111;
-    --ap-divider: 1px solid #e2e4dd;
-    --ap-duration-base: 220ms;
-    --ap-duration-fast: 150ms;
-    --ap-duration-slow: 400ms;
-    --ap-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ap-container: 1200px;
+    --ap-container-max: var(--ap-container);
+    --ap-gutter: 1.5rem;
+    --ap-sidebar-width: 288px;
+    --ap-topbar-height: 72px;
     --ap-grid-size: 56px;
     --ap-grid-subdivision: 28px;
-    --ap-gutter: 1.5rem;
-    --ap-leading-tight: 1.1;
-    --ap-motion-button-throb: 0.5s ease-in-out 2;
-    --ap-motion-duration-accordion: 0.2s;
-    --ap-motion-duration-cta: 0.12s;
-    --ap-motion-duration-fade: 0.2s;
-    --ap-motion-duration-scale: 0.15s;
-    --ap-motion-ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
-    --ap-motion-ease-out: cubic-bezier(0.2, 0.3, 0.65, 1);
-    --ap-radius-1: var(--ap-scale-spacing);
-    --ap-radius-card: 28px;
-    --ap-radius-full: 9999px;
-    --ap-radius-lg: 28px;
-    --ap-radius-md: 14px;
+    --ap-border-width: 1px;
+
+    /* ---------- Geometry ---------- */
     --ap-radius-none: 0px;
-    --ap-radius-pill: 112px;
-    --ap-radius-sm: 7px;
     --ap-radius-xs: 2px;
+    --ap-radius-sm: 7px;
+    --ap-radius-md: 14px;
+    --ap-radius-lg: 28px;
+    --ap-radius-card: 28px;
+    --ap-radius-pill: 112px;
+    --ap-radius-full: 9999px;
     --ap-scale-spacing: 28px;
-    --ap-scale-unit: 1.75rem;
+    --ap-radius-1: var(--ap-scale-spacing);
+    --ap-card-radius: 28px;
+    --ap-card-background: #ffffff;
+    --ap-card-border: 1px solid #d0d2c8;
+    --ap-card-padding-block: 28px;
+    --ap-card-padding-inline: 28px;
+    --ap-card-gap: 0px;
+    --ap-card-shadow: none;
+    --ap-divider: 1px solid #e2e4dd;
+
+    /* ---------- Actions ---------- */
+    --ap-cta-height: 56px;
+    --ap-cta-border: #ff6100;
+    --ap-cta-text: #111111;
+    --ap-cta-hover-lift: -2px;
+    --ap-control-height-xs: 28px;
+    --ap-control-height-sm: 32px;
+    --ap-control-height: 40px;
+    --ap-control-height-lg: 48px;
+    --ap-control-height-xl: 56px;
+
+    /* ---------- Density ---------- */
+    --ap-density-compact-control: var(--ap-control-height-sm);
+    --ap-density-compact-row: 36px;
+    --ap-density-compact-panel: 12px;
+    --ap-density-standard-control: var(--ap-control-height);
+    --ap-density-standard-row: 48px;
+    --ap-density-standard-panel: 20px;
+    --ap-density-spacious-control: var(--ap-control-height-lg);
+    --ap-density-spacious-row: 64px;
+    --ap-density-spacious-panel: 28px;
+
+    /* ---------- Elevation and stacking ---------- */
     --ap-shadow-none: none;
     --ap-shadow-subtle: none;
-    --ap-space-1: 0.25rem;   /* 4px */
-    --ap-space-14: 3.5rem;   /* 56px */
-    --ap-space-16: 4rem;     /* 64px */
-    --ap-space-2: 0.5rem;    /* 8px */
-    --ap-space-21: 5.25rem;  /* 84px */
-    --ap-space-28: 7rem;     /* 112px */
-    --ap-space-3: 0.75rem;   /* 12px */
-    --ap-space-4: 1rem;      /* 16px */
-    --ap-space-6: 1.5rem;    /* 24px */
-    --ap-space-7: 1.75rem;   /* 28px */
-    --ap-space-8: 2rem;      /* 32px */
-    --ap-spacing-half-px: 0.5px;
-    /* Motion */
-    /* Radii & Borders */
-  --ap-container: 1200px;
-  --ap-control-height-lg: 48px;
-  --ap-control-height: 40px;
-  --ap-duration-gentle: 250ms;
-  --ap-duration-normal: 200ms;
-  --ap-duration-slower: 400ms;
-  --ap-ease-fast: cubic-bezier(0.45, 0.15, 0.6, 0.9);
-  --ap-ease-smooth: cubic-bezier(0.25, 0.8, 0.4, 1);
-  --ap-leading-normal: 1.5;
-  --ap-leading-relaxed: 1.65;
-  --ap-shadow-lg: 0 24px 60px color-mix(in srgb, var(--ap-foreground) 16%, transparent), 0 8px 16px color-mix(in srgb, var(--ap-foreground) 8%, transparent);
-  --ap-shadow-md: 0 6px 24px color-mix(in srgb, var(--ap-foreground) 8%, transparent), 0 2px 6px color-mix(in srgb, var(--ap-foreground) 4%, transparent);
-  --ap-shadow-sm: 0 1px 2px color-mix(in srgb, var(--ap-foreground) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--ap-foreground) 4%, transparent);
-  --ap-shadow-xs: 0 1px 0 color-mix(in srgb, var(--ap-foreground) 6%, transparent);
-  --ap-sidebar-width: 288px;
-  --ap-space-5: 24px;
-  --ap-topbar-height: 72px;
-  --ap-z-overlay: 1000;
-  --ap-z-sticky: 20;
+    --ap-shadow-xs: 0 1px 0
+      color-mix(in srgb, var(--ap-text-primary) 6%, transparent);
+    --ap-shadow-sm:
+      0 1px 2px color-mix(in srgb, var(--ap-text-primary) 8%, transparent),
+      0 1px 3px color-mix(in srgb, var(--ap-text-primary) 4%, transparent);
+    --ap-shadow-md:
+      0 6px 24px color-mix(in srgb, var(--ap-text-primary) 8%, transparent),
+      0 2px 6px color-mix(in srgb, var(--ap-text-primary) 4%, transparent);
+    --ap-shadow-lg:
+      0 24px 60px color-mix(in srgb, var(--ap-text-primary) 16%, transparent),
+      0 8px 16px color-mix(in srgb, var(--ap-text-primary) 8%, transparent);
+    --ap-z-content: 0;
+    --ap-z-sticky: 20;
+    --ap-z-header: 30;
+    --ap-z-floating: 40;
+    --ap-z-dropdown: 50;
+    --ap-z-popover: 60;
+    --ap-z-drawer: 70;
+    --ap-z-modal-overlay: 80;
+    --ap-z-modal: 90;
+    --ap-z-toast: 100;
+    --ap-z-tooltip: 110;
+    --ap-z-overlay: var(--ap-z-modal-overlay);
+
+    /* ---------- Motion ---------- */
+    --ap-duration-fast: 150ms;
+    --ap-duration-base: 220ms;
+    --ap-duration-gentle: 250ms;
+    --ap-duration-normal: 200ms;
+    --ap-duration-slow: 400ms;
+    --ap-motion-duration-cta: 120ms;
+    --ap-motion-duration-scale: 150ms;
+    --ap-motion-duration-fade: 200ms;
+    --ap-motion-duration-accordion: 200ms;
+    --ap-motion-button-throb: 0.5s ease-in-out 2;
+    --ap-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ap-ease-fast: cubic-bezier(0.45, 0.15, 0.6, 0.9);
+    --ap-ease-smooth: cubic-bezier(0.25, 0.8, 0.4, 1);
+    --ap-motion-ease-out: cubic-bezier(0.2, 0.3, 0.65, 1);
+    --ap-motion-ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+
+    /* ---------- Breakpoints (compile-time lengths) ---------- */
+    --ap-breakpoint-sm: 504px;
+    --ap-breakpoint-md: 784px;
+    --ap-breakpoint-lg: 1176px;
+    --ap-breakpoint-xl: 1456px;
   }
 }
 
+/* Single Tailwind v4 registration for the whole design system. */
 @theme inline {
+  --color-ap-bg-canvas: var(--ap-bg-canvas);
+  --color-ap-bg-surface: var(--ap-bg-surface);
+  --color-ap-bg-surface-subtle: var(--ap-bg-surface-subtle);
+  --color-ap-bg-surface-dark: var(--ap-bg-surface-dark);
+  --color-ap-bg-selected: var(--ap-bg-selected);
+  --color-ap-bg-disabled: var(--ap-bg-disabled);
+  --color-ap-text-primary: var(--ap-text-primary);
+  --color-ap-text-secondary: var(--ap-text-secondary);
+  --color-ap-text-muted: var(--ap-text-muted);
+  --color-ap-text-inverse: var(--ap-text-inverse);
+  --color-ap-text-link: var(--ap-text-link);
+  --color-ap-border-subtle: var(--ap-border-subtle);
+  --color-ap-border-strong: var(--ap-border-strong);
+  --color-ap-action-primary: var(--ap-action-primary);
+  --color-ap-action-primary-text: var(--ap-action-primary-text);
+  --color-ap-action-emphasis: var(--ap-action-emphasis);
+  --color-ap-focus: var(--ap-focus);
+  --color-ap-accent: var(--ap-accent);
+  --color-ap-accent-amber: var(--ap-accent-amber);
+  --color-ap-accent-ember: var(--ap-accent-ember);
+  --color-ap-accent-marigold: var(--ap-accent-marigold);
+  --color-ap-accent-link: var(--ap-accent-link);
+  --color-ap-accent-focus: var(--ap-accent-focus);
+  --color-ap-status-success-bg: var(--ap-status-success-bg);
+  --color-ap-status-success-text: var(--ap-status-success-text);
+  --color-ap-status-warning-bg: var(--ap-status-warning-bg);
+  --color-ap-status-warning-text: var(--ap-status-warning-text);
+  --color-ap-status-error-bg: var(--ap-status-error-bg);
+  --color-ap-status-error-text: var(--ap-status-error-text);
+  --color-ap-status-info-bg: var(--ap-status-info-bg);
+  --color-ap-status-info-text: var(--ap-status-info-text);
+  --color-ap-status-danger-bg: var(--ap-status-danger-bg);
+  --color-ap-status-danger-text: var(--ap-status-danger-text);
+
+  --font-ap-display: var(--ap-font-display);
+  --font-ap-body: var(--ap-font-body);
+  --font-ap-mono: var(--ap-font-mono);
+
   --leading-ap-heading: var(--ap-leading-heading);
   --leading-ap-heading-2: var(--ap-leading-heading-2);
   --leading-ap-mono: var(--ap-leading-mono);
   --leading-ap-normal: var(--ap-leading-normal);
 
-  --breakpoint-ap-sm: 504px;
-  --breakpoint-ap-md: 784px;
-  --breakpoint-ap-lg: 1176px;
-  --breakpoint-ap-xl: 1456px;
-
   --spacing-ap-1: var(--ap-space-1);
   --spacing-ap-2: var(--ap-space-2);
   --spacing-ap-3: var(--ap-space-3);
   --spacing-ap-4: var(--ap-space-4);
+  --spacing-ap-5: var(--ap-space-5);
   --spacing-ap-6: var(--ap-space-6);
   --spacing-ap-7: var(--ap-space-7);
   --spacing-ap-8: var(--ap-space-8);
@@ -123,9 +205,11 @@
   --radius-ap-pill: var(--ap-radius-pill);
   --radius-ap-full: var(--ap-radius-full);
 
+  --breakpoint-ap-sm: 504px;
+  --breakpoint-ap-md: 784px;
+  --breakpoint-ap-lg: 1176px;
+  --breakpoint-ap-xl: 1456px;
+
   --ease-ap-out: var(--ap-ease-out);
   --ease-ap-in-out: var(--ap-motion-ease-in-out);
 }
-
-
-

@@ -22,21 +22,36 @@ export function NavButton({
   const classes = ["ap-nav-button", className].filter(Boolean).join(" ");
   const content = (
     <>
-      {icon ? <span className="ap-nav-button__icon" aria-hidden="true">{icon}</span> : null}
+      {icon ? (
+        <span className="ap-nav-button__icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       <span className="ap-nav-button__label">{label}</span>
     </>
   );
 
   if (href && !disabled) {
     return (
-      <a className={classes} href={href} onClick={onClick} aria-current={active ? "page" : undefined}>
+      <a
+        className={classes}
+        href={href}
+        onClick={onClick}
+        aria-current={active ? "page" : undefined}
+      >
         {content}
       </a>
     );
   }
 
   return (
-    <button className={classes} type="button" onClick={onClick} disabled={disabled} aria-pressed={active}>
+    <button
+      className={classes}
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-pressed={active}
+    >
       {content}
     </button>
   );

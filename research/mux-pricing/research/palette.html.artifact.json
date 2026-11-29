@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "research/palette.html",
+  "entry": "research/palette.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": ["html", "pdf", "zip"],
+  "createdAt": "2026-11-28T09:44:59.515Z",
+  "updatedAt": "2026-11-28T09:44:59.515Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
