@@ -1,4 +1,4 @@
 {
   "title": "Design System",
-  "pages": ["foundations"]
+  "pages": ["foundations", "distribution", "primitives"]
 }

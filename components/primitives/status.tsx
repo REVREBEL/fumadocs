@@ -1,23 +1,47 @@
 import React from "react";
 
-type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
-  variant?: "default" | "success" | "warn" | "danger";
+export type BadgeVariant =
+  | "default"
+  | "success"
+  | "warn"
+  | "danger"
+  | "info"
+  | "warning"
+  | "error"
+  | "pending"
+  | "active"
+  | "inactive"
+  | "draft"
+  | "published"
+  | "archived"
+  | "processing"
+  | "disabled";
+
+export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
+  variant?: BadgeVariant;
+};
+
+const STATUS_ALIASES: Partial<Record<BadgeVariant, string>> = {
+  warn: "warning",
+  danger: "error",
 };
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ variant = "default", className = "", children, ...props }, ref) => {
-    const variantClass =
-      variant === "success"
-        ? "ap-badge--success"
-        : variant === "warn"
-          ? "ap-badge--warn"
-          : variant === "danger"
-            ? "ap-badge--danger"
-            : "";
+  ({ variant = "default", className = "", children, style, ...props }, ref) => {
+    const status = STATUS_ALIASES[variant] ?? variant;
+    const themed =
+      status !== "default"
+        ? {
+            backgroundColor: `var(--ap-status-${status}-bg)`,
+            color: `var(--ap-status-${status}-text)`,
+            borderColor: `var(--ap-status-${status}-border)`,
+          }
+        : undefined;
     return (
       <span
         ref={ref}
-        className={`ap-badge ${variantClass} ${className}`.trim()}
+        className={`ap-badge ${className}`.trim()}
+        style={{ ...themed, ...style }}
         {...props}
       >
         {children}

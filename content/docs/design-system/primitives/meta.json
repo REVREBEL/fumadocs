@@ -1,0 +1,12 @@
+{
+  "title": "Primitives",
+  "pages": [
+    "button",
+    "inputs",
+    "segmented-control",
+    "card",
+    "data-table",
+    "status",
+    "overlays"
+  ]
+}

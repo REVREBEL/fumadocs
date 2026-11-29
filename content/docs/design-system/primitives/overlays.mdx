@@ -1,0 +1,18 @@
+---
+title: Modal & Drawer
+description: Focused dialog and contextual panel built from the same overlay foundation.
+---
+
+import { ComponentPlayground } from '@/components/ComponentPlayground';
+
+# Modal & Drawer
+
+Use a Modal when an action requires focused attention; use a Drawer for contextual editing without leaving the workspace. Both expose `role="dialog"` and `aria-modal`.
+
+<ComponentPlayground componentKey="modal" />
+
+<ComponentPlayground componentKey="drawer" />
+
+## Scoping
+
+When rendered through a React portal, the portal root must carry the `.ap` class or `data-portal="ap"` so `--ap-*` tokens resolve.

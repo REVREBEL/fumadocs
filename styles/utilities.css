@@ -100,14 +100,36 @@
     outline: 2px solid var(--ap-accent-focus);
     outline-offset: 2px;
   }
+  .ap .ap-btn--primary,
+  [data-portal="ap"] .ap-btn--primary {
+    background-color: var(--ap-action-primary);
+    color: var(--ap-action-primary-text);
+  }
+  .ap .ap-btn--secondary,
+  [data-portal="ap"] .ap-btn--secondary {
+    background-color: var(--ap-bg-surface);
+    border-color: var(--ap-border-strong);
+    color: var(--ap-text-primary);
+  }
+  .ap .ap-btn--emphasis,
+  [data-portal="ap"] .ap-btn--emphasis,
   .ap .ap-btn--ember,
   [data-portal="ap"] .ap-btn--ember {
-    background-color: var(--ap-accent-ember);
-    color: var(--ap-text-inverse);
+    background-color: var(--ap-action-emphasis);
+    color: var(--ap-action-emphasis-text);
   }
+  .ap .ap-btn--emphasis:hover,
+  [data-portal="ap"] .ap-btn--emphasis:hover,
   .ap .ap-btn--ember:hover,
   [data-portal="ap"] .ap-btn--ember:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+  }
+  .ap .ap-btn--link,
+  [data-portal="ap"] .ap-btn--link {
+    background-color: transparent;
+    border-color: transparent;
+    color: var(--ap-text-link);
+    text-decoration: underline;
   }
   .ap .ap-btn--amber,
   [data-portal="ap"] .ap-btn--amber {

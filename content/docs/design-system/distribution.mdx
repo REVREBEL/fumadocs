@@ -1,0 +1,32 @@
+---
+title: Component Distribution
+description: The approved mechanism for sharing canonical Admin Portal components with the production app.
+---
+
+# Component Distribution
+
+Decision for Stage 3: **controlled source distribution from a single canonical source tree**, exposed through one typed barrel and a versioned component registry. Production integration in Stage 6 will consume a generated package artifact; manual copies are prohibited.
+
+## Why this mechanism
+
+The design system lives in the Fumadocs repository while the production Admin Portal lives in a separate repository. A monorepo workspace would require restructuring both repositories before any component could be reviewed. A published registry is premature while the library is still being approved. Controlled source distribution keeps one authoritative implementation, lets this stage finish, and defers packaging to Stage 6 without changing component structure.
+
+## Consequences for component authoring
+
+| Area | Requirement |
+| ---- | ----------- |
+| Directory structure | All canonical primitives live under `components/primitives/` and are exported from one barrel (`components/primitives/index.ts`). |
+| Package dependencies | Reuse the installed React, Tailwind v4 and Fumadocs dependencies; no second UI library. |
+| TypeScript exports | Public surface is the barrel; props are exported types, not inferred internals. |
+| CSS imports and tokens | Components reference `--ap-*` tokens only; styles come from the shared stylesheet entry, never a per-component import. |
+| Client/server boundaries | Stateful primitives declare `"use client"`; presentational primitives stay server-compatible. |
+| Asset references | Components do not embed local asset paths; assets are passed in or resolved by the consumer. |
+| Component registration | Every public component has one registry entry with its source path, route, variants and status. |
+
+## Prohibited
+
+- Copying a component into the production app by hand.
+- Maintaining a documentation-only twin of a component.
+- Regenerating approved source with a script that overwrites it.
+
+Stage 6 will generate the distributable artifact from this canonical tree and record the integration steps.

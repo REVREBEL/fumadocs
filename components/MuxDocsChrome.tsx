@@ -105,7 +105,7 @@ export function MuxDocsContainer(props: ComponentProps<"div">) {
         type="checkbox"
         id="ap-nav-toggle"
         className="ap-nav-checkbox"
-        aria-label="Show navigation"
+        hidden
       />
       {children}
     </div>

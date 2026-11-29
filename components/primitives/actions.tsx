@@ -1,7 +1,16 @@
 import React from "react";
 
-type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "ember" | "amber" | "outline" | "ghost" | "destructive";
+export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?:
+    | "primary"
+    | "secondary"
+    | "outline"
+    | "ghost"
+    | "emphasis"
+    | "destructive"
+    | "link"
+    | "ember"
+    | "amber";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
 };
@@ -9,7 +18,7 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      variant = "ember",
+      variant = "primary",
       size = "md",
       loading = false,
       disabled,
@@ -20,15 +29,21 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref,
   ) => {
     const variantClass =
-      variant === "ember"
-        ? "ap-btn--ember"
-        : variant === "amber"
-          ? "ap-btn--amber"
-          : variant === "outline"
-            ? "ap-btn--outline"
-            : variant === "ghost"
-              ? "ap-btn--ghost"
-              : "ap-btn--destructive";
+      variant === "primary"
+        ? "ap-btn--primary"
+        : variant === "secondary"
+          ? "ap-btn--secondary"
+          : variant === "emphasis" || variant === "ember"
+            ? "ap-btn--emphasis"
+            : variant === "amber"
+              ? "ap-btn--amber"
+              : variant === "outline"
+                ? "ap-btn--outline"
+                : variant === "ghost"
+                  ? "ap-btn--ghost"
+                  : variant === "link"
+                    ? "ap-btn--link"
+                    : "ap-btn--destructive";
     const sizeClass =
       size === "sm"
         ? "ap-btn--sm"
