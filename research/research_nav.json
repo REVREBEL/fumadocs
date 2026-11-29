@@ -1,0 +1,1501 @@
+{
+  "schema": "mux-docs-navigation/v1",
+  "extractedAt": "2026-11-28",
+  "source": {
+    "url": "https://www.mux.com/docs",
+    "title": "Docs | Mux",
+    "canonical": "https://www.mux.com/docs",
+    "evidenceFiles": [
+      "research/evidence/mux-docs-nav.html"
+    ],
+    "method": "Server-rendered HTML navigation extraction",
+    "limitations": [
+      "Live browser DOM inspection was not available.",
+      "Client-only navigation, responsive variants, and dynamically injected links may differ."
+    ]
+  },
+  "primaryNavigation": [
+    {
+      "label": "Docs",
+      "href": "https://www.mux.com/docs",
+      "sourceHref": "/docs",
+      "analyticsSelector": "docs-top-bar-logo"
+    },
+    {
+      "label": "Log in",
+      "href": "https://dashboard.mux.com/",
+      "sourceHref": "https://dashboard.mux.com/?utm_source=docs",
+      "analyticsSelector": "docs-top-bar-login"
+    },
+    {
+      "label": "Sign Up",
+      "href": "https://dashboard.mux.com/signup",
+      "sourceHref": "https://dashboard.mux.com/signup?utm_source=docs",
+      "analyticsSelector": "docs-top-bar-signup"
+    }
+  ],
+  "docsNavigation": {
+    "quickLinks": [
+      {
+        "label": "API reference",
+        "href": "https://www.mux.com/docs/api-reference",
+        "sourceHref": "/docs/api-reference"
+      },
+      {
+        "label": "Webhook reference",
+        "href": "https://www.mux.com/docs/webhook-reference",
+        "sourceHref": "/docs/webhook-reference"
+      },
+      {
+        "label": "Prompt library",
+        "href": "https://www.mux.com/docs/prompts",
+        "sourceHref": "/docs/prompts"
+      },
+      {
+        "label": "Changelog",
+        "href": "https://www.mux.com/docs/changelog",
+        "sourceHref": "/docs/changelog"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Core Concepts",
+        "items": [
+          {
+            "type": "group",
+            "label": "Get started",
+            "items": [
+              {
+                "label": "Stream videos in five minutes",
+                "href": "https://www.mux.com/docs/core/stream-video-files",
+                "sourceHref": "/docs/core/stream-video-files"
+              },
+              {
+                "label": "Mux fundamentals",
+                "href": "https://www.mux.com/docs/core/mux-fundamentals",
+                "sourceHref": "/docs/core/mux-fundamentals"
+              },
+              {
+                "label": "Getting started for AI agents",
+                "href": "https://www.mux.com/docs/core/ai-agents",
+                "sourceHref": "/docs/core/ai-agents"
+              },
+              {
+                "label": "Docs for LLMs",
+                "href": "https://www.mux.com/docs/core/llms-txt",
+                "sourceHref": "/docs/core/llms-txt"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Make API requests",
+            "items": [
+              {
+                "label": "Overview",
+                "href": "https://www.mux.com/docs/core/make-api-requests",
+                "sourceHref": "/docs/core/make-api-requests"
+              },
+              {
+                "label": "Use an SDK",
+                "href": "https://www.mux.com/docs/core/sdks",
+                "sourceHref": "/docs/core/sdks"
+              },
+              {
+                "label": "Use Postman",
+                "href": "https://www.mux.com/docs/core/postman",
+                "sourceHref": "/docs/core/postman"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Listen for webhooks",
+            "items": [
+              {
+                "label": "Overview",
+                "href": "https://www.mux.com/docs/core/listen-for-webhooks",
+                "sourceHref": "/docs/core/listen-for-webhooks"
+              },
+              {
+                "label": "Verify webhook signatures",
+                "href": "https://www.mux.com/docs/core/verify-webhook-signatures",
+                "sourceHref": "/docs/core/verify-webhook-signatures"
+              },
+              {
+                "label": "Manage webhooks with the API",
+                "href": "https://www.mux.com/docs/core/manage-webhooks",
+                "sourceHref": "/docs/core/manage-webhooks"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Security considerations",
+            "items": [
+              {
+                "label": "Content Security Policy",
+                "href": "https://www.mux.com/docs/core/content-security-policy",
+                "sourceHref": "/docs/core/content-security-policy"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Developer Guides",
+        "items": [
+          {
+            "type": "group",
+            "label": "Migrating to Mux",
+            "items": [
+              {
+                "label": "Migrate from self-managed infrastructure",
+                "href": "https://www.mux.com/docs/guides/migrate-from-self-managed",
+                "sourceHref": "/docs/guides/migrate-from-self-managed"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Upload videos",
+            "items": [
+              {
+                "type": "group",
+                "label": "Mux Uploader for Web",
+                "items": [
+                  {
+                    "label": "Introduction to Uploader for web",
+                    "href": "https://www.mux.com/docs/guides/mux-uploader",
+                    "sourceHref": "/docs/guides/mux-uploader"
+                  },
+                  {
+                    "label": "Core functionality",
+                    "href": "https://www.mux.com/docs/guides/uploader-web-core-functionality",
+                    "sourceHref": "/docs/guides/uploader-web-core-functionality"
+                  },
+                  {
+                    "label": "Integrate in your webapp",
+                    "href": "https://www.mux.com/docs/guides/uploader-web-integrate-in-your-webapp",
+                    "sourceHref": "/docs/guides/uploader-web-integrate-in-your-webapp"
+                  },
+                  {
+                    "label": "Customize look and feel",
+                    "href": "https://www.mux.com/docs/guides/uploader-web-customize-look-and-feel",
+                    "sourceHref": "/docs/guides/uploader-web-customize-look-and-feel"
+                  },
+                  {
+                    "label": "Compose custom UIs with subcomponents",
+                    "href": "https://www.mux.com/docs/guides/uploader-web-use-subcomponents-directly",
+                    "sourceHref": "/docs/guides/uploader-web-use-subcomponents-directly"
+                  }
+                ]
+              },
+              {
+                "label": "Choosing a video quality level",
+                "href": "https://www.mux.com/docs/guides/use-video-quality-levels",
+                "sourceHref": "/docs/guides/use-video-quality-levels"
+              },
+              {
+                "label": "Stream videos in 4K",
+                "href": "https://www.mux.com/docs/guides/stream-videos-in-4k",
+                "sourceHref": "/docs/guides/stream-videos-in-4k"
+              },
+              {
+                "label": "Upload files directly",
+                "href": "https://www.mux.com/docs/guides/upload-files-directly",
+                "sourceHref": "/docs/guides/upload-files-directly"
+              },
+              {
+                "label": "Upload from an Android app",
+                "href": "https://www.mux.com/docs/guides/upload-video-directly-from-android",
+                "sourceHref": "/docs/guides/upload-video-directly-from-android"
+              },
+              {
+                "label": "Upload from iOS or iPadOS",
+                "href": "https://www.mux.com/docs/guides/upload-video-directly-from-ios-or-ipados",
+                "sourceHref": "/docs/guides/upload-video-directly-from-ios-or-ipados"
+              },
+              {
+                "label": "Minimize processing time",
+                "href": "https://www.mux.com/docs/guides/minimize-processing-time",
+                "sourceHref": "/docs/guides/minimize-processing-time"
+              },
+              {
+                "label": "Control recording resolution",
+                "href": "https://www.mux.com/docs/guides/control-recording-resolution",
+                "sourceHref": "/docs/guides/control-recording-resolution"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Play videos",
+            "items": [
+              {
+                "label": "Play videos on the web",
+                "href": "https://www.mux.com/docs/guides/playback-videojs-with-mux",
+                "sourceHref": "/docs/guides/playback-videojs-with-mux"
+              },
+              {
+                "type": "group",
+                "label": "Embed videos with an iframe",
+                "items": [
+                  {
+                    "label": "Introduction",
+                    "href": "https://www.mux.com/docs/guides/player-mux-com",
+                    "sourceHref": "/docs/guides/player-mux-com"
+                  },
+                  {
+                    "label": "Embed parameters",
+                    "href": "https://www.mux.com/docs/guides/player-mux-com-reference",
+                    "sourceHref": "/docs/guides/player-mux-com-reference"
+                  },
+                  {
+                    "label": "Update iframe embeds for Video.js",
+                    "href": "https://www.mux.com/docs/guides/player-mux-com-migration",
+                    "sourceHref": "/docs/guides/player-mux-com-migration"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Play videos on iOS",
+                "items": [
+                  {
+                    "label": "Introduction to Player for iOS",
+                    "href": "https://www.mux.com/docs/guides/mux-player-ios",
+                    "sourceHref": "/docs/guides/mux-player-ios"
+                  },
+                  {
+                    "label": "Releases",
+                    "href": "https://www.mux.com/docs/guides/player-releases-ios",
+                    "sourceHref": "/docs/guides/player-releases-ios"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Play videos on Android",
+                "items": [
+                  {
+                    "label": "Introduction to Player for Android",
+                    "href": "https://www.mux.com/docs/guides/mux-player-android",
+                    "sourceHref": "/docs/guides/mux-player-android"
+                  },
+                  {
+                    "label": "Releases",
+                    "href": "https://www.mux.com/docs/guides/player-releases-android",
+                    "sourceHref": "/docs/guides/player-releases-android"
+                  }
+                ]
+              },
+              {
+                "label": "Add a background video",
+                "href": "https://www.mux.com/docs/guides/mux-background-video",
+                "sourceHref": "/docs/guides/mux-background-video"
+              },
+              {
+                "label": "Control playback resolution",
+                "href": "https://www.mux.com/docs/guides/control-playback-resolution",
+                "sourceHref": "/docs/guides/control-playback-resolution"
+              },
+              {
+                "label": "Autoplay your videos",
+                "href": "https://www.mux.com/docs/guides/web-autoplay-your-videos",
+                "sourceHref": "/docs/guides/web-autoplay-your-videos"
+              },
+              {
+                "label": "Use a custom domain for streaming",
+                "href": "https://www.mux.com/docs/guides/use-a-custom-domain-for-streaming",
+                "sourceHref": "/docs/guides/use-a-custom-domain-for-streaming"
+              },
+              {
+                "label": "Embed videos for social media",
+                "href": "https://www.mux.com/docs/guides/embed-videos-for-social-media",
+                "sourceHref": "/docs/guides/embed-videos-for-social-media"
+              },
+              {
+                "label": "Use static MP4 renditions",
+                "href": "https://www.mux.com/docs/guides/enable-static-mp4-renditions",
+                "sourceHref": "/docs/guides/enable-static-mp4-renditions"
+              },
+              {
+                "label": "Download for offline editing",
+                "href": "https://www.mux.com/docs/guides/download-for-offline-editing",
+                "sourceHref": "/docs/guides/download-for-offline-editing"
+              },
+              {
+                "label": "Get images from a video",
+                "href": "https://www.mux.com/docs/guides/get-images-from-a-video",
+                "sourceHref": "/docs/guides/get-images-from-a-video"
+              },
+              {
+                "label": "Create timeline hover previews",
+                "href": "https://www.mux.com/docs/guides/create-timeline-hover-previews",
+                "sourceHref": "/docs/guides/create-timeline-hover-previews"
+              },
+              {
+                "label": "Use the legacy Video.js kit",
+                "href": "https://www.mux.com/docs/guides/playback-legacy-videojs-with-mux",
+                "sourceHref": "/docs/guides/playback-legacy-videojs-with-mux"
+              },
+              {
+                "label": "Modify playback behavior",
+                "href": "https://www.mux.com/docs/guides/modify-playback-behavior",
+                "sourceHref": "/docs/guides/modify-playback-behavior"
+              },
+              {
+                "type": "group",
+                "label": "Mux Player for Web (Maintenance)",
+                "items": [
+                  {
+                    "label": "Introduction to Player for web",
+                    "href": "https://www.mux.com/docs/guides/mux-player-web",
+                    "sourceHref": "/docs/guides/mux-player-web"
+                  },
+                  {
+                    "label": "Core functionality",
+                    "href": "https://www.mux.com/docs/guides/player-core-functionality",
+                    "sourceHref": "/docs/guides/player-core-functionality"
+                  },
+                  {
+                    "label": "Integrate in your webapp",
+                    "href": "https://www.mux.com/docs/guides/player-integrate-in-your-webapp",
+                    "sourceHref": "/docs/guides/player-integrate-in-your-webapp"
+                  },
+                  {
+                    "label": "Customize look and feel",
+                    "href": "https://www.mux.com/docs/guides/player-customize-look-and-feel",
+                    "sourceHref": "/docs/guides/player-customize-look-and-feel"
+                  },
+                  {
+                    "label": "Themes",
+                    "href": "https://www.mux.com/docs/guides/player-themes",
+                    "sourceHref": "/docs/guides/player-themes"
+                  },
+                  {
+                    "label": "Lazy-loading",
+                    "href": "https://www.mux.com/docs/guides/player-lazy-loading",
+                    "sourceHref": "/docs/guides/player-lazy-loading"
+                  },
+                  {
+                    "label": "Run ads",
+                    "href": "https://www.mux.com/docs/guides/player-ads",
+                    "sourceHref": "/docs/guides/player-ads"
+                  },
+                  {
+                    "label": "Advanced usage",
+                    "href": "https://www.mux.com/docs/guides/player-advanced-usage",
+                    "sourceHref": "/docs/guides/player-advanced-usage"
+                  },
+                  {
+                    "label": "Examples",
+                    "href": "https://www.mux.com/docs/guides/player-examples",
+                    "sourceHref": "/docs/guides/player-examples"
+                  },
+                  {
+                    "label": "API reference",
+                    "href": "https://www.mux.com/docs/guides/player-api-reference",
+                    "sourceHref": "/docs/guides/player-api-reference"
+                  },
+                  {
+                    "label": "FAQs",
+                    "href": "https://www.mux.com/docs/guides/player-faqs",
+                    "sourceHref": "/docs/guides/player-faqs"
+                  },
+                  {
+                    "label": "Releases",
+                    "href": "https://www.mux.com/docs/guides/player-releases-web",
+                    "sourceHref": "/docs/guides/player-releases-web"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Modify videos",
+            "items": [
+              {
+                "label": "Add metadata",
+                "href": "https://www.mux.com/docs/guides/add-metadata-to-your-videos",
+                "sourceHref": "/docs/guides/add-metadata-to-your-videos"
+              },
+              {
+                "type": "group",
+                "label": "Add captions/subtitles",
+                "items": [
+                  {
+                    "label": "Auto-generated captions",
+                    "href": "https://www.mux.com/docs/guides/add-autogenerated-captions-and-use-transcripts",
+                    "sourceHref": "/docs/guides/add-autogenerated-captions-and-use-transcripts"
+                  },
+                  {
+                    "label": "Manual captions",
+                    "href": "https://www.mux.com/docs/guides/add-subtitles-to-your-videos",
+                    "sourceHref": "/docs/guides/add-subtitles-to-your-videos"
+                  }
+                ]
+              },
+              {
+                "label": "Add alternate audio tracks",
+                "href": "https://www.mux.com/docs/guides/add-alternate-audio-tracks-to-your-videos",
+                "sourceHref": "/docs/guides/add-alternate-audio-tracks-to-your-videos"
+              },
+              {
+                "label": "Add chapters",
+                "href": "https://www.mux.com/docs/guides/add-chapters",
+                "sourceHref": "/docs/guides/add-chapters"
+              },
+              {
+                "type": "group",
+                "label": "Create clips",
+                "items": [
+                  {
+                    "label": "Introduction to clips",
+                    "href": "https://www.mux.com/docs/guides/intro-to-clips",
+                    "sourceHref": "/docs/guides/intro-to-clips"
+                  },
+                  {
+                    "label": "Create instant clips",
+                    "href": "https://www.mux.com/docs/guides/create-instant-clips",
+                    "sourceHref": "/docs/guides/create-instant-clips"
+                  },
+                  {
+                    "label": "Create asset-based clips",
+                    "href": "https://www.mux.com/docs/guides/create-clips-from-your-videos",
+                    "sourceHref": "/docs/guides/create-clips-from-your-videos"
+                  }
+                ]
+              },
+              {
+                "label": "Set a default thumbnail",
+                "href": "https://www.mux.com/docs/guides/set-a-default-thumbnail",
+                "sourceHref": "/docs/guides/set-a-default-thumbnail"
+              },
+              {
+                "label": "Add watermarks",
+                "href": "https://www.mux.com/docs/guides/add-watermarks-to-your-videos",
+                "sourceHref": "/docs/guides/add-watermarks-to-your-videos"
+              },
+              {
+                "label": "Adjust audio levels",
+                "href": "https://www.mux.com/docs/guides/adjust-audio-levels",
+                "sourceHref": "/docs/guides/adjust-audio-levels"
+              },
+              {
+                "label": "Find different shots in your video",
+                "href": "https://www.mux.com/docs/guides/find-different-shots-in-your-video",
+                "sourceHref": "/docs/guides/find-different-shots-in-your-video"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Build AI features using Mux Robots",
+            "items": [
+              {
+                "label": "Use the Mux Robots API",
+                "href": "https://www.mux.com/docs/guides/robots",
+                "sourceHref": "/docs/guides/robots"
+              },
+              {
+                "label": "Automate workflows with Directives",
+                "href": "https://www.mux.com/docs/guides/robots-directives",
+                "sourceHref": "/docs/guides/robots-directives"
+              },
+              {
+                "label": "Language support",
+                "href": "https://www.mux.com/docs/guides/robots-supported-languages",
+                "sourceHref": "/docs/guides/robots-supported-languages"
+              },
+              {
+                "type": "group",
+                "label": "Accessibility",
+                "items": [
+                  {
+                    "label": "Generate premium captions",
+                    "href": "https://www.mux.com/docs/guides/robots-generate-premium-captions",
+                    "sourceHref": "/docs/guides/robots-generate-premium-captions"
+                  },
+                  {
+                    "label": "Edit a video's captions",
+                    "href": "https://www.mux.com/docs/guides/robots-edit-captions",
+                    "sourceHref": "/docs/guides/robots-edit-captions"
+                  },
+                  {
+                    "label": "Translate captions",
+                    "href": "https://www.mux.com/docs/guides/robots-translate-captions",
+                    "sourceHref": "/docs/guides/robots-translate-captions"
+                  },
+                  {
+                    "label": "Translate audio",
+                    "href": "https://www.mux.com/docs/guides/robots-translate-audio",
+                    "sourceHref": "/docs/guides/robots-translate-audio"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Structure",
+                "items": [
+                  {
+                    "label": "Analyze structure",
+                    "href": "https://www.mux.com/docs/guides/robots-analyze-structure",
+                    "sourceHref": "/docs/guides/robots-analyze-structure"
+                  },
+                  {
+                    "label": "Generate chapters",
+                    "href": "https://www.mux.com/docs/guides/robots-generate-chapters",
+                    "sourceHref": "/docs/guides/robots-generate-chapters"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Trust & Safety",
+                "items": [
+                  {
+                    "label": "Moderate a video",
+                    "href": "https://www.mux.com/docs/guides/robots-moderate",
+                    "sourceHref": "/docs/guides/robots-moderate"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Insights",
+                "items": [
+                  {
+                    "label": "Summarize a video",
+                    "href": "https://www.mux.com/docs/guides/robots-summarize",
+                    "sourceHref": "/docs/guides/robots-summarize"
+                  },
+                  {
+                    "label": "Ask questions about a video",
+                    "href": "https://www.mux.com/docs/guides/robots-ask-questions",
+                    "sourceHref": "/docs/guides/robots-ask-questions"
+                  },
+                  {
+                    "label": "Find key moments",
+                    "href": "https://www.mux.com/docs/guides/robots-find-key-moments",
+                    "sourceHref": "/docs/guides/robots-find-key-moments"
+                  },
+                  {
+                    "label": "Find best thumbnails",
+                    "href": "https://www.mux.com/docs/guides/robots-find-best-thumbnails",
+                    "sourceHref": "/docs/guides/robots-find-best-thumbnails"
+                  },
+                  {
+                    "label": "Generate engagement insights",
+                    "href": "https://www.mux.com/docs/guides/robots-generate-engagement-insights",
+                    "sourceHref": "/docs/guides/robots-generate-engagement-insights"
+                  },
+                  {
+                    "label": "Generate contextual text",
+                    "href": "https://www.mux.com/docs/guides/robots-generate-contextual-text",
+                    "sourceHref": "/docs/guides/robots-generate-contextual-text"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Migrate from Beta to GA",
+                "items": [
+                  {
+                    "label": "API migration",
+                    "href": "https://www.mux.com/docs/guides/robots-migrate-to-v1",
+                    "sourceHref": "/docs/guides/robots-migrate-to-v1"
+                  },
+                  {
+                    "label": "Directives",
+                    "href": "https://www.mux.com/docs/guides/robots-migrate-directives-to-v1",
+                    "sourceHref": "/docs/guides/robots-migrate-directives-to-v1"
+                  },
+                  {
+                    "label": "Webhooks",
+                    "href": "https://www.mux.com/docs/guides/robots-migrate-webhooks-to-v1",
+                    "sourceHref": "/docs/guides/robots-migrate-webhooks-to-v1"
+                  },
+                  {
+                    "label": "TypeScript SDK",
+                    "href": "https://www.mux.com/docs/guides/robots-migrate-typescript-sdk-to-v1",
+                    "sourceHref": "/docs/guides/robots-migrate-typescript-sdk-to-v1"
+                  },
+                  {
+                    "label": "Find scenes (Beta only)",
+                    "href": "https://www.mux.com/docs/guides/robots-find-scenes",
+                    "sourceHref": "/docs/guides/robots-find-scenes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Live streaming",
+            "items": [
+              {
+                "label": "Start live streaming",
+                "href": "https://www.mux.com/docs/guides/start-live-streaming",
+                "sourceHref": "/docs/guides/start-live-streaming"
+              },
+              {
+                "label": "Configure broadcast software",
+                "href": "https://www.mux.com/docs/guides/configure-broadcast-software",
+                "sourceHref": "/docs/guides/configure-broadcast-software"
+              },
+              {
+                "label": "Use SRT to live stream",
+                "href": "https://www.mux.com/docs/guides/use-srt-to-live-stream",
+                "sourceHref": "/docs/guides/use-srt-to-live-stream"
+              },
+              {
+                "label": "Live stream from your app",
+                "href": "https://www.mux.com/docs/guides/live-streaming-from-your-app",
+                "sourceHref": "/docs/guides/live-streaming-from-your-app"
+              },
+              {
+                "label": "Reduce live stream latency",
+                "href": "https://www.mux.com/docs/guides/reduce-live-stream-latency",
+                "sourceHref": "/docs/guides/reduce-live-stream-latency"
+              },
+              {
+                "label": "Show live stream health stats",
+                "href": "https://www.mux.com/docs/guides/show-live-stream-health-stats",
+                "sourceHref": "/docs/guides/show-live-stream-health-stats"
+              },
+              {
+                "label": "Manage stream keys",
+                "href": "https://www.mux.com/docs/guides/manage-stream-keys",
+                "sourceHref": "/docs/guides/manage-stream-keys"
+              },
+              {
+                "label": "Stream recordings of live streams",
+                "href": "https://www.mux.com/docs/guides/stream-recordings-of-live-streams",
+                "sourceHref": "/docs/guides/stream-recordings-of-live-streams"
+              },
+              {
+                "label": "Stream live to 3rd party platforms",
+                "href": "https://www.mux.com/docs/guides/stream-live-to-3rd-party-platforms",
+                "sourceHref": "/docs/guides/stream-live-to-3rd-party-platforms"
+              },
+              {
+                "label": "Handle live stream disconnects",
+                "href": "https://www.mux.com/docs/guides/handle-live-stream-disconnects",
+                "sourceHref": "/docs/guides/handle-live-stream-disconnects"
+              },
+              {
+                "label": "Stream simulated live",
+                "href": "https://www.mux.com/docs/guides/stream-simulated-live",
+                "sourceHref": "/docs/guides/stream-simulated-live"
+              },
+              {
+                "label": "Debug live stream issues",
+                "href": "https://www.mux.com/docs/guides/debug-live-stream-issues",
+                "sourceHref": "/docs/guides/debug-live-stream-issues"
+              },
+              {
+                "label": "Add your own live captions",
+                "href": "https://www.mux.com/docs/guides/add-live-captions",
+                "sourceHref": "/docs/guides/add-live-captions"
+              },
+              {
+                "label": "Add auto-generated live captions",
+                "href": "https://www.mux.com/docs/guides/add-autogenerated-live-captions",
+                "sourceHref": "/docs/guides/add-autogenerated-live-captions"
+              },
+              {
+                "label": "Live streaming FAQs",
+                "href": "https://www.mux.com/docs/guides/live-streaming-faqs",
+                "sourceHref": "/docs/guides/live-streaming-faqs"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Data and analytics",
+            "items": [
+              {
+                "label": "Introduction to Data",
+                "href": "https://www.mux.com/docs/guides/data",
+                "sourceHref": "/docs/guides/data"
+              },
+              {
+                "type": "group",
+                "label": "Track your video engagement and performance",
+                "items": [
+                  {
+                    "label": "Overview",
+                    "href": "https://www.mux.com/docs/guides/track-your-video-performance",
+                    "sourceHref": "/docs/guides/track-your-video-performance"
+                  },
+                  {
+                    "label": "HTML5 video element",
+                    "href": "https://www.mux.com/docs/guides/monitor-html5-video-element",
+                    "sourceHref": "/docs/guides/monitor-html5-video-element"
+                  },
+                  {
+                    "label": "HLS.js",
+                    "href": "https://www.mux.com/docs/guides/monitor-hls-js",
+                    "sourceHref": "/docs/guides/monitor-hls-js"
+                  },
+                  {
+                    "label": "AVPlayer",
+                    "href": "https://www.mux.com/docs/guides/monitor-avplayer",
+                    "sourceHref": "/docs/guides/monitor-avplayer"
+                  },
+                  {
+                    "label": "AndroidX Media3",
+                    "href": "https://www.mux.com/docs/guides/monitor-androidx-media3",
+                    "sourceHref": "/docs/guides/monitor-androidx-media3"
+                  },
+                  {
+                    "label": "ExoPlayer",
+                    "href": "https://www.mux.com/docs/guides/monitor-exoplayer",
+                    "sourceHref": "/docs/guides/monitor-exoplayer"
+                  },
+                  {
+                    "label": "Dash.js",
+                    "href": "https://www.mux.com/docs/guides/monitor-dash-js",
+                    "sourceHref": "/docs/guides/monitor-dash-js"
+                  },
+                  {
+                    "label": "Video.js",
+                    "href": "https://www.mux.com/docs/guides/monitor-video-js",
+                    "sourceHref": "/docs/guides/monitor-video-js"
+                  },
+                  {
+                    "label": "Legacy Video.js",
+                    "href": "https://www.mux.com/docs/guides/monitor-legacy-video-js",
+                    "sourceHref": "/docs/guides/monitor-legacy-video-js"
+                  },
+                  {
+                    "label": "React native video",
+                    "href": "https://www.mux.com/docs/guides/monitor-react-native-video",
+                    "sourceHref": "/docs/guides/monitor-react-native-video"
+                  },
+                  {
+                    "label": "JW Player (Web)",
+                    "href": "https://www.mux.com/docs/guides/monitor-jw-player-web",
+                    "sourceHref": "/docs/guides/monitor-jw-player-web"
+                  },
+                  {
+                    "label": "JW Player (iOS)",
+                    "href": "https://www.mux.com/docs/guides/monitor-jw-player-ios",
+                    "sourceHref": "/docs/guides/monitor-jw-player-ios"
+                  },
+                  {
+                    "label": "Android MediaPlayer",
+                    "href": "https://www.mux.com/docs/guides/monitor-android-media-player",
+                    "sourceHref": "/docs/guides/monitor-android-media-player"
+                  },
+                  {
+                    "label": "Bitmovin player",
+                    "href": "https://www.mux.com/docs/guides/monitor-bitmovin-player",
+                    "sourceHref": "/docs/guides/monitor-bitmovin-player"
+                  },
+                  {
+                    "label": "Bitmovin player (Android)",
+                    "href": "https://www.mux.com/docs/guides/monitor-bitmovin-android",
+                    "sourceHref": "/docs/guides/monitor-bitmovin-android"
+                  },
+                  {
+                    "label": "Castlabs PRESTOplay (Web)",
+                    "href": "https://www.mux.com/docs/guides/monitor-castlabs-prestoplay-web",
+                    "sourceHref": "/docs/guides/monitor-castlabs-prestoplay-web"
+                  },
+                  {
+                    "label": "Castlabs PRESTOplay (Android)",
+                    "href": "https://www.mux.com/docs/guides/monitor-castlabs-prestoplay-android",
+                    "sourceHref": "/docs/guides/monitor-castlabs-prestoplay-android"
+                  },
+                  {
+                    "label": "Akamai media player",
+                    "href": "https://www.mux.com/docs/guides/monitor-akamai-media-player",
+                    "sourceHref": "/docs/guides/monitor-akamai-media-player"
+                  },
+                  {
+                    "label": "NexPlayer",
+                    "href": "https://www.mux.com/docs/guides/monitor-nexplayer",
+                    "sourceHref": "/docs/guides/monitor-nexplayer"
+                  },
+                  {
+                    "label": "Ooyala player",
+                    "href": "https://www.mux.com/docs/guides/monitor-ooyala-player",
+                    "sourceHref": "/docs/guides/monitor-ooyala-player"
+                  },
+                  {
+                    "label": "Shaka player",
+                    "href": "https://www.mux.com/docs/guides/monitor-shaka-player",
+                    "sourceHref": "/docs/guides/monitor-shaka-player"
+                  },
+                  {
+                    "label": "THEOplayer (Web)",
+                    "href": "https://www.mux.com/docs/guides/monitor-theoplayer-web",
+                    "sourceHref": "/docs/guides/monitor-theoplayer-web"
+                  },
+                  {
+                    "label": "THEOplayer (iOS)",
+                    "href": "https://www.mux.com/docs/guides/monitor-theoplayer-ios",
+                    "sourceHref": "/docs/guides/monitor-theoplayer-ios"
+                  },
+                  {
+                    "label": "THEOplayer (Android)",
+                    "href": "https://www.mux.com/docs/guides/monitor-theoplayer-android",
+                    "sourceHref": "/docs/guides/monitor-theoplayer-android"
+                  },
+                  {
+                    "label": "Flowplayer",
+                    "href": "https://www.mux.com/docs/guides/monitor-flowplayer",
+                    "sourceHref": "/docs/guides/monitor-flowplayer"
+                  },
+                  {
+                    "label": "Brightcove (Web)",
+                    "href": "https://www.mux.com/docs/guides/monitor-brightcove-web",
+                    "sourceHref": "/docs/guides/monitor-brightcove-web"
+                  },
+                  {
+                    "label": "Brightcove (iOS)",
+                    "href": "https://www.mux.com/docs/guides/monitor-brightcove-ios",
+                    "sourceHref": "/docs/guides/monitor-brightcove-ios"
+                  },
+                  {
+                    "label": "Brightcove (Android)",
+                    "href": "https://www.mux.com/docs/guides/monitor-brightcove-android",
+                    "sourceHref": "/docs/guides/monitor-brightcove-android"
+                  },
+                  {
+                    "label": "CTS PDK",
+                    "href": "https://www.mux.com/docs/guides/monitor-cts-pdk",
+                    "sourceHref": "/docs/guides/monitor-cts-pdk"
+                  },
+                  {
+                    "label": "Chromecast",
+                    "href": "https://www.mux.com/docs/guides/monitor-chromecast",
+                    "sourceHref": "/docs/guides/monitor-chromecast"
+                  },
+                  {
+                    "label": "Roku",
+                    "href": "https://www.mux.com/docs/guides/monitor-roku",
+                    "sourceHref": "/docs/guides/monitor-roku"
+                  },
+                  {
+                    "label": "Samsung Tizen",
+                    "href": "https://www.mux.com/docs/guides/monitor-samsung-tizen",
+                    "sourceHref": "/docs/guides/monitor-samsung-tizen"
+                  },
+                  {
+                    "label": "LG",
+                    "href": "https://www.mux.com/docs/guides/monitor-lg",
+                    "sourceHref": "/docs/guides/monitor-lg"
+                  },
+                  {
+                    "label": "Agnoplay player",
+                    "href": "https://www.mux.com/docs/guides/monitor-agnoplay-player",
+                    "sourceHref": "/docs/guides/monitor-agnoplay-player"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Understand metric definitions",
+                "items": [
+                  {
+                    "label": "Overview",
+                    "href": "https://www.mux.com/docs/guides/understand-metric-definitions",
+                    "sourceHref": "/docs/guides/understand-metric-definitions"
+                  },
+                  {
+                    "label": "Monitoring metrics",
+                    "href": "https://www.mux.com/docs/guides/monitoring-metrics",
+                    "sourceHref": "/docs/guides/monitoring-metrics"
+                  },
+                  {
+                    "label": "Viewer Engagement",
+                    "href": "https://www.mux.com/docs/guides/data-engagement-metric",
+                    "sourceHref": "/docs/guides/data-engagement-metric"
+                  },
+                  {
+                    "label": "Overall Viewer Experience",
+                    "href": "https://www.mux.com/docs/guides/data-overall-viewer-experience-metric",
+                    "sourceHref": "/docs/guides/data-overall-viewer-experience-metric"
+                  },
+                  {
+                    "label": "Playback Success",
+                    "href": "https://www.mux.com/docs/guides/data-playback-success-metric",
+                    "sourceHref": "/docs/guides/data-playback-success-metric"
+                  },
+                  {
+                    "label": "Startup Time",
+                    "href": "https://www.mux.com/docs/guides/data-startup-time-metric",
+                    "sourceHref": "/docs/guides/data-startup-time-metric"
+                  },
+                  {
+                    "label": "Smoothness",
+                    "href": "https://www.mux.com/docs/guides/data-smoothness-metric",
+                    "sourceHref": "/docs/guides/data-smoothness-metric"
+                  },
+                  {
+                    "label": "Video Quality",
+                    "href": "https://www.mux.com/docs/guides/data-video-quality-metric",
+                    "sourceHref": "/docs/guides/data-video-quality-metric"
+                  }
+                ]
+              },
+              {
+                "label": "Make your dimensions actionable with metadata",
+                "href": "https://www.mux.com/docs/guides/make-your-data-actionable-with-metadata",
+                "sourceHref": "/docs/guides/make-your-data-actionable-with-metadata"
+              },
+              {
+                "label": "Extend Data with custom metadata",
+                "href": "https://www.mux.com/docs/guides/extend-data-with-custom-metadata",
+                "sourceHref": "/docs/guides/extend-data-with-custom-metadata"
+              },
+              {
+                "label": "Filter your data",
+                "href": "https://www.mux.com/docs/guides/filter-your-data",
+                "sourceHref": "/docs/guides/filter-your-data"
+              },
+              {
+                "label": "Build a custom dashboard",
+                "href": "https://www.mux.com/docs/guides/build-a-custom-dashboard",
+                "sourceHref": "/docs/guides/build-a-custom-dashboard"
+              },
+              {
+                "label": "Save and share filter sets",
+                "href": "https://www.mux.com/docs/guides/save-and-share-filter-sets",
+                "sourceHref": "/docs/guides/save-and-share-filter-sets"
+              },
+              {
+                "label": "Focus your operational response with error categorization",
+                "href": "https://www.mux.com/docs/guides/error-categorization",
+                "sourceHref": "/docs/guides/error-categorization"
+              },
+              {
+                "type": "group",
+                "label": "Export raw Mux data",
+                "items": [
+                  {
+                    "label": "Overview",
+                    "href": "https://www.mux.com/docs/guides/export-raw-video-view-data",
+                    "sourceHref": "/docs/guides/export-raw-video-view-data"
+                  },
+                  {
+                    "label": "Amazon Kinesis Data Streams",
+                    "href": "https://www.mux.com/docs/guides/export-amazon-kinesis-data-streams",
+                    "sourceHref": "/docs/guides/export-amazon-kinesis-data-streams"
+                  },
+                  {
+                    "label": "Google Cloud Pub/Sub",
+                    "href": "https://www.mux.com/docs/guides/export-google-cloud-pubsub",
+                    "sourceHref": "/docs/guides/export-google-cloud-pubsub"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Set up alerts",
+                "items": [
+                  {
+                    "label": "Overview",
+                    "href": "https://www.mux.com/docs/guides/setup-alerts",
+                    "sourceHref": "/docs/guides/setup-alerts"
+                  },
+                  {
+                    "label": "PagerDuty alert notifications",
+                    "href": "https://www.mux.com/docs/guides/pagerduty-alert-notifications",
+                    "sourceHref": "/docs/guides/pagerduty-alert-notifications"
+                  }
+                ]
+              },
+              {
+                "label": "Enable Automatic CDN Detection",
+                "href": "https://www.mux.com/docs/guides/enable-automatic-cdn-detection",
+                "sourceHref": "/docs/guides/enable-automatic-cdn-detection"
+              },
+              {
+                "label": "Find the most-watched moments in your videos",
+                "href": "https://www.mux.com/docs/guides/engagement-hotspots-and-heatmaps",
+                "sourceHref": "/docs/guides/engagement-hotspots-and-heatmaps"
+              },
+              {
+                "label": "Show how many people are watching your videos",
+                "href": "https://www.mux.com/docs/guides/see-how-many-people-are-watching",
+                "sourceHref": "/docs/guides/see-how-many-people-are-watching"
+              },
+              {
+                "label": "Track playing time by rendition",
+                "href": "https://www.mux.com/docs/guides/playing-time-by-rendition",
+                "sourceHref": "/docs/guides/playing-time-by-rendition"
+              },
+              {
+                "type": "group",
+                "label": "Build a custom integration",
+                "items": [
+                  {
+                    "label": "Overview",
+                    "href": "https://www.mux.com/docs/guides/build-a-custom-data-integration",
+                    "sourceHref": "/docs/guides/build-a-custom-data-integration"
+                  },
+                  {
+                    "label": "Custom JavaScript integration",
+                    "href": "https://www.mux.com/docs/guides/data-custom-javascript-integration",
+                    "sourceHref": "/docs/guides/data-custom-javascript-integration"
+                  },
+                  {
+                    "label": "Custom Swift integration",
+                    "href": "https://www.mux.com/docs/guides/data-custom-swift-integration",
+                    "sourceHref": "/docs/guides/data-custom-swift-integration"
+                  },
+                  {
+                    "label": "Custom Java integration",
+                    "href": "https://www.mux.com/docs/guides/data-custom-java-integration",
+                    "sourceHref": "/docs/guides/data-custom-java-integration"
+                  },
+                  {
+                    "label": "Mux playback events",
+                    "href": "https://www.mux.com/docs/guides/mux-data-playback-events",
+                    "sourceHref": "/docs/guides/mux-data-playback-events"
+                  }
+                ]
+              },
+              {
+                "label": "Export monitoring data",
+                "href": "https://www.mux.com/docs/guides/export-monitoring-data",
+                "sourceHref": "/docs/guides/export-monitoring-data"
+              },
+              {
+                "label": "Ensure privacy compliance",
+                "href": "https://www.mux.com/docs/guides/ensure-data-privacy-compliance",
+                "sourceHref": "/docs/guides/ensure-data-privacy-compliance"
+              },
+              {
+                "label": "Integrate a Data custom domain",
+                "href": "https://www.mux.com/docs/guides/integrate-a-data-custom-domain",
+                "sourceHref": "/docs/guides/integrate-a-data-custom-domain"
+              },
+              {
+                "label": "Track autoplaying videos",
+                "href": "https://www.mux.com/docs/guides/track-autoplaying-videos",
+                "sourceHref": "/docs/guides/track-autoplaying-videos"
+              },
+              {
+                "label": "Mux Data FAQs",
+                "href": "https://www.mux.com/docs/guides/mux-data-faqs",
+                "sourceHref": "/docs/guides/mux-data-faqs"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Access and permissions",
+            "items": [
+              {
+                "label": "Signing JWTs",
+                "href": "https://www.mux.com/docs/guides/signing-jwts",
+                "sourceHref": "/docs/guides/signing-jwts"
+              },
+              {
+                "label": "Secure video playback",
+                "href": "https://www.mux.com/docs/guides/secure-video-playback",
+                "sourceHref": "/docs/guides/secure-video-playback"
+              },
+              {
+                "label": "Protect videos with DRM",
+                "href": "https://www.mux.com/docs/guides/protect-videos-with-drm",
+                "sourceHref": "/docs/guides/protect-videos-with-drm"
+              },
+              {
+                "label": "Play DRM protected videos on Google Cast Devices",
+                "href": "https://www.mux.com/docs/guides/play-drm-protected-videos-on-google-cast",
+                "sourceHref": "/docs/guides/play-drm-protected-videos-on-google-cast"
+              },
+              {
+                "label": "Restrict dashboard environments",
+                "href": "https://www.mux.com/docs/guides/dashboard-environment-restrictions",
+                "sourceHref": "/docs/guides/dashboard-environment-restrictions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Frameworks",
+        "items": [
+          {
+            "type": "group",
+            "label": "Web frameworks",
+            "items": [
+              {
+                "label": "Next.js",
+                "href": "https://www.mux.com/docs/frameworks/next-js",
+                "sourceHref": "/docs/frameworks/next-js"
+              },
+              {
+                "label": "Remix.js",
+                "href": "https://www.mux.com/docs/frameworks/remix-js",
+                "sourceHref": "/docs/frameworks/remix-js"
+              },
+              {
+                "label": "SvelteKit",
+                "href": "https://www.mux.com/docs/frameworks/sveltekit",
+                "sourceHref": "/docs/frameworks/sveltekit"
+              },
+              {
+                "label": "Astro",
+                "href": "https://www.mux.com/docs/frameworks/astro",
+                "sourceHref": "/docs/frameworks/astro"
+              },
+              {
+                "label": "Laravel",
+                "href": "https://www.mux.com/docs/frameworks/laravel",
+                "sourceHref": "/docs/frameworks/laravel"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "React Native",
+            "items": [
+              {
+                "type": "group",
+                "label": "Getting started",
+                "items": [
+                  {
+                    "label": "Quickstart",
+                    "href": "https://www.mux.com/docs/frameworks/react-native-quickstart",
+                    "sourceHref": "/docs/frameworks/react-native-quickstart"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Core integration",
+                "items": [
+                  {
+                    "label": "Video playback",
+                    "href": "https://www.mux.com/docs/frameworks/react-native-video-playback",
+                    "sourceHref": "/docs/frameworks/react-native-video-playback"
+                  },
+                  {
+                    "label": "Uploading videos",
+                    "href": "https://www.mux.com/docs/frameworks/react-native-uploading-videos",
+                    "sourceHref": "/docs/frameworks/react-native-uploading-videos"
+                  },
+                  {
+                    "label": "Async processing",
+                    "href": "https://www.mux.com/docs/frameworks/react-native-async-processing",
+                    "sourceHref": "/docs/frameworks/react-native-async-processing"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "label": "Building video features",
+                "items": [
+                  {
+                    "label": "Stories/Reels UI",
+                    "href": "https://www.mux.com/docs/frameworks/react-native-stories-reels-ui",
+                    "sourceHref": "/docs/frameworks/react-native-stories-reels-ui"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Integrations",
+        "items": [
+          {
+            "type": "group",
+            "label": "AI tools",
+            "items": [
+              {
+                "type": "group",
+                "label": "MCP Server",
+                "items": [
+                  {
+                    "label": "Using the Mux MCP Server",
+                    "href": "https://www.mux.com/docs/integrations/mcp-server",
+                    "sourceHref": "/docs/integrations/mcp-server"
+                  },
+                  {
+                    "label": "Local installation",
+                    "href": "https://www.mux.com/docs/integrations/installing-mcp-server-locally",
+                    "sourceHref": "/docs/integrations/installing-mcp-server-locally"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "SDKs & CLI",
+            "items": [
+              {
+                "label": "Mux CLI",
+                "href": "https://www.mux.com/docs/integrations/mux-cli",
+                "sourceHref": "/docs/integrations/mux-cli"
+              },
+              {
+                "label": "TypeScript",
+                "href": "https://www.mux.com/docs/integrations/mux-typescript-sdk",
+                "sourceHref": "/docs/integrations/mux-typescript-sdk"
+              },
+              {
+                "label": "Python",
+                "href": "https://www.mux.com/docs/integrations/mux-python-sdk",
+                "sourceHref": "/docs/integrations/mux-python-sdk"
+              },
+              {
+                "label": "PHP",
+                "href": "https://www.mux.com/docs/integrations/mux-php-sdk",
+                "sourceHref": "/docs/integrations/mux-php-sdk"
+              },
+              {
+                "label": "Ruby",
+                "href": "https://www.mux.com/docs/integrations/mux-ruby-sdk",
+                "sourceHref": "/docs/integrations/mux-ruby-sdk"
+              },
+              {
+                "label": "Elixir",
+                "href": "https://www.mux.com/docs/integrations/mux-elixir-sdk",
+                "sourceHref": "/docs/integrations/mux-elixir-sdk"
+              },
+              {
+                "label": "Java",
+                "href": "https://www.mux.com/docs/integrations/mux-java-sdk",
+                "sourceHref": "/docs/integrations/mux-java-sdk"
+              },
+              {
+                "label": "C#",
+                "href": "https://www.mux.com/docs/integrations/mux-csharp-sdk",
+                "sourceHref": "/docs/integrations/mux-csharp-sdk"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "CMS",
+            "items": [
+              {
+                "label": "Intro to CMS integrations",
+                "href": "https://www.mux.com/docs/integrations/cms",
+                "sourceHref": "/docs/integrations/cms"
+              },
+              {
+                "label": "Sanity",
+                "href": "https://www.mux.com/docs/integrations/sanity",
+                "sourceHref": "/docs/integrations/sanity"
+              },
+              {
+                "label": "Contentful",
+                "href": "https://www.mux.com/docs/integrations/contentful",
+                "sourceHref": "/docs/integrations/contentful"
+              },
+              {
+                "label": "WordPress",
+                "href": "https://www.mux.com/docs/integrations/wordpress",
+                "sourceHref": "/docs/integrations/wordpress"
+              },
+              {
+                "label": "Strapi",
+                "href": "https://www.mux.com/docs/integrations/strapi",
+                "sourceHref": "/docs/integrations/strapi"
+              },
+              {
+                "label": "Cosmic",
+                "href": "https://www.mux.com/docs/integrations/cosmic",
+                "sourceHref": "/docs/integrations/cosmic"
+              },
+              {
+                "label": "DatoCMS",
+                "href": "https://www.mux.com/docs/integrations/datocms",
+                "sourceHref": "/docs/integrations/datocms"
+              },
+              {
+                "label": "Prepr",
+                "href": "https://www.mux.com/docs/integrations/prepr",
+                "sourceHref": "/docs/integrations/prepr"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Databases",
+            "items": [
+              {
+                "label": "Schema design",
+                "href": "https://www.mux.com/docs/integrations/database-schema",
+                "sourceHref": "/docs/integrations/database-schema"
+              },
+              {
+                "label": "Supabase",
+                "href": "https://www.mux.com/docs/integrations/supabase",
+                "sourceHref": "/docs/integrations/supabase"
+              },
+              {
+                "label": "Convex",
+                "href": "https://www.mux.com/docs/integrations/convex",
+                "sourceHref": "/docs/integrations/convex"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Examples",
+        "items": [
+          {
+            "type": "group",
+            "label": "Trust and safety",
+            "items": [
+              {
+                "label": "Moderate video content",
+                "href": "https://www.mux.com/docs/examples/moderate-video-content",
+                "sourceHref": "/docs/examples/moderate-video-content"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "Video playback",
+            "items": [
+              {
+                "label": "Synchronize video playback",
+                "href": "https://www.mux.com/docs/examples/synchronize-video-playback",
+                "sourceHref": "/docs/examples/synchronize-video-playback"
+              },
+              {
+                "label": "Use videos in your website design",
+                "href": "https://www.mux.com/docs/examples/use-videos-in-your-website-design",
+                "sourceHref": "/docs/examples/use-videos-in-your-website-design"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Pricing",
+        "items": [
+          {
+            "label": "Estimating Mux Video costs",
+            "href": "https://www.mux.com/docs/pricing/estimating-video-costs",
+            "sourceHref": "/docs/pricing/estimating-video-costs"
+          },
+          {
+            "label": "Understanding Mux pricing",
+            "href": "https://www.mux.com/docs/pricing/overview",
+            "sourceHref": "/docs/pricing/overview"
+          },
+          {
+            "label": "Report on Mux costs",
+            "href": "https://www.mux.com/docs/pricing/report-on-mux-costs",
+            "sourceHref": "/docs/pricing/report-on-mux-costs"
+          },
+          {
+            "label": "Spending alerts",
+            "href": "https://www.mux.com/docs/pricing/spending-alerts",
+            "sourceHref": "/docs/pricing/spending-alerts"
+          },
+          {
+            "label": "Optimizing Mux Video costs",
+            "href": "https://www.mux.com/docs/pricing/optimizing-video-costs",
+            "sourceHref": "/docs/pricing/optimizing-video-costs"
+          },
+          {
+            "label": "Export usage data as a CSV",
+            "href": "https://www.mux.com/docs/pricing/export-usage-data-as-a-csv",
+            "sourceHref": "/docs/pricing/export-usage-data-as-a-csv"
+          }
+        ]
+      }
+    ],
+    "utilityLinks": [
+      {
+        "label": "Visit mux.com",
+        "href": "https://www.mux.com",
+        "sourceHref": "https://www.mux.com?utm_source=docs"
+      },
+      {
+        "label": "Contact Support",
+        "href": "https://www.mux.com/support",
+        "sourceHref": "https://www.mux.com/support?utm_source=docs"
+      },
+      {
+        "label": "Log in",
+        "href": "https://dashboard.mux.com/",
+        "sourceHref": "https://dashboard.mux.com/?utm_source=docs"
+      },
+      {
+        "label": "Sign Up",
+        "href": "https://dashboard.mux.com/signup",
+        "sourceHref": "https://dashboard.mux.com/signup?utm_source=docs"
+      }
+    ]
+  },
+  "footerNavigation": {
+    "legal": [
+      {
+        "label": "Terms",
+        "href": "https://www.mux.com/terms",
+        "sourceHref": "/terms",
+        "analyticsSelector": "docs-landing-page-link-social->terms"
+      },
+      {
+        "label": "Privacy",
+        "href": "https://www.mux.com/privacy",
+        "sourceHref": "/privacy",
+        "analyticsSelector": "docs-landing-page-link-social->privacy"
+      }
+    ],
+    "social": [
+      {
+        "label": "X",
+        "href": "https://twitter.com/muxhq",
+        "sourceHref": "https://twitter.com/muxhq",
+        "analyticsSelector": "docs-landing-page-link-social->twitter"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/company/mux/",
+        "sourceHref": "https://www.linkedin.com/company/mux/",
+        "analyticsSelector": "docs-landing-page-link-social->linkedin"
+      },
+      {
+        "label": "GitHub",
+        "href": "https://www.github.com/muxinc/",
+        "sourceHref": "https://www.github.com/muxinc/",
+        "analyticsSelector": "docs-landing-page-link-social->github"
+      }
+    ],
+    "status": [
+      {
+        "label": "Status",
+        "href": "https://status.mux.com",
+        "sourceHref": "https://status.mux.com",
+        "analyticsSelector": null
+      }
+    ],
+    "other": [],
+    "actions": [
+      {
+        "label": "Your privacy choices",
+        "action": "cookie-preferences",
+        "analyticsSelector": "docs-landing-page-link-social->privacy-choices"
+      }
+    ]
+  },
+  "summary": {
+    "primaryLinks": 3,
+    "docsQuickLinks": 4,
+    "docsSections": 6,
+    "docsUtilityLinks": 4,
+    "footerLinks": 6,
+    "totalLinks": 233
+  }
+}

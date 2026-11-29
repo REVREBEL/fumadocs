@@ -6,7 +6,7 @@ import {
   DocsTitle,
   MarkdownCopyButton,
   ViewOptionsPopover,
-} from 'fumadocs-ui/layouts/docs/page';
+} from 'fumadocs-ui/layouts/notebook/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
@@ -20,6 +20,14 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const MDX = page.data.body;
   const markdownUrl = `${page.url}.md`;
+
+  if (params.slug?.join('/') === 'components') {
+    return (
+      <DocsPage full breadcrumb={{ enabled: false }} footer={{ enabled: false }} tableOfContent={{ enabled: false }} className="mux-docs-page mux-docs-gallery-page">
+        <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+      </DocsPage>
+    );
+  }
 
   return (
     <DocsPage toc={page.data.toc} full={page.data.full}>

@@ -1,0 +1,91 @@
+{
+  "schema": "open-design.extracted-forms/v1",
+  "operation": "extract_forms",
+  "source": {
+    "boundTab": "mux.com",
+    "url": "https://www.mux.com/ai-sdk",
+    "title": "Open source SDK ready-built for video AI workflows | Mux",
+    "confirmed": true,
+    "method": "Live DOM and accessibility snapshot via browser DevTools"
+  },
+  "evidence": {
+    "rawDom": "research/ai-sdk/forms-raw.json",
+    "controlSummary": "research/ai-sdk/form-controls.json",
+    "fieldSummary": "research/ai-sdk/forms-summary.json",
+    "accessibilityTree": "research/ai-sdk/accessibility-snapshot.txt",
+    "screenshot": "research/ai-sdk/page-screenshot.png",
+    "keySelectors": [
+      "#ckyCCPAOptOut",
+      ".cky-opt-out-checkbox",
+      ".cky-btn-confirm",
+      ".cky-btn-do-not-sell",
+      "a[href=\"https://www.mux.com/newsletter/signup\"]"
+    ]
+  },
+  "summary": {
+    "forms": 0,
+    "formFields": 0,
+    "standaloneFields": 1,
+    "labels": 0,
+    "validationHints": 0,
+    "formSubmitButtons": 0,
+    "note": "The bound page has no <form> element, no text/email/password/select/textarea controls, and no form submit action. The only input is a cookie-consent checkbox supplied by the privacy banner."
+  },
+  "forms": [],
+  "standaloneFields": [
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "id": "ckyCCPAOptOut",
+      "name": null,
+      "label": null,
+      "ariaLabel": "Enable Do not share my personal information",
+      "placeholder": null,
+      "required": false,
+      "ariaRequired": null,
+      "disabled": false,
+      "value": null,
+      "autocomplete": "off",
+      "validation": {},
+      "className": "cky-opt-out-checkbox",
+      "source": "cookie consent banner (third-party CKY widget)"
+    }
+  ],
+  "labels": [],
+  "validationHints": [],
+  "submitActions": [
+    {
+      "kind": "consentButton",
+      "text": "Save My Preferences",
+      "ariaLabel": "Save My Preferences",
+      "className": "cky-btn cky-btn-confirm",
+      "note": "Saves cookie preferences; not a product form submit"
+    },
+    {
+      "kind": "consentButton",
+      "text": "Do not share my personal information",
+      "ariaLabel": "Do not share my personal information",
+      "className": "cky-btn cky-btn-do-not-sell",
+      "note": "Privacy opt-out action"
+    },
+    {
+      "kind": "offPageLink",
+      "text": "Sign up for our newsletter",
+      "href": "https://www.mux.com/newsletter/signup",
+      "note": "Entry point to a separate signup page; not present on the bound page"
+    }
+  ],
+  "interactiveControls": {
+    "totalButtons": 25,
+    "categories": [
+      { "category": "cookieConsent", "examples": ["Close", "Show more", "Cancel", "Save My Preferences", "Do not share my personal information", "Your privacy choices"] },
+      { "category": "navigation", "examples": ["Toggle navigation menu", "Product", "Solutions", "Developers"] },
+      { "category": "media", "examples": ["Unmute", "Close code", "Try another video"] },
+      { "category": "codeSample", "examples": ["Language Select language", "Show the code"] }
+    ]
+  },
+  "followUp": [
+    "Navigate to the newsletter signup page and run extract_forms there if product form fields are needed.",
+    "Treat the ai-sdk page as having no product forms; the three cards and grid are its main interactive surface."
+  ]
+}

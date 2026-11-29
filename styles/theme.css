@@ -1,0 +1,131 @@
+/* admin-app/styles/theme.css */
+@layer base {
+  .ap,
+  [data-portal="ap"] {
+    /* Spacing & Layout */
+
+    --ap-border-width: 1px;
+    --ap-breakpoint-lg: 1176px;
+    --ap-breakpoint-md: 784px;
+    --ap-breakpoint-sm: 504px;
+    --ap-breakpoint-xl: 1456px;
+    --ap-canvas-grid-charcoal: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDI2MjgiIC8+PC9zdmc+);
+    --ap-canvas-grid-deep: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMGQyYzgiIC8+Cjwvc3ZnPg==);
+    --ap-canvas-grid-white: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIC8+Cjwvc3ZnPg==);
+    --ap-canvas-grid: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU0ZGQiIC8+Cjwvc3ZnPg==);
+    --ap-card-background: #ffffff;
+    --ap-card-border: 1px solid #828c97;
+    --ap-card-gap: 0px;
+    --ap-card-padding-block: 56px;
+    --ap-card-padding-inline: 28px;
+    --ap-card-radius: 28px;
+    --ap-card-shadow: none;
+    --ap-container-max: 1200px;
+    --ap-cta-border: #d99500;
+    --ap-cta-height: 56px;
+    --ap-cta-hover-lift: -5.25px;
+    --ap-cta-text: #111111;
+    --ap-divider: 1px solid #e2e4dd;
+    --ap-duration-base: 220ms;
+    --ap-duration-fast: 150ms;
+    --ap-duration-slow: 400ms;
+    --ap-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ap-grid-size: 56px;
+    --ap-grid-subdivision: 28px;
+    --ap-gutter: 1.5rem;
+    --ap-leading-tight: 1.1;
+    --ap-motion-button-throb: 0.5s ease-in-out 2;
+    --ap-motion-duration-accordion: 0.2s;
+    --ap-motion-duration-cta: 0.12s;
+    --ap-motion-duration-fade: 0.2s;
+    --ap-motion-duration-scale: 0.15s;
+    --ap-motion-ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+    --ap-motion-ease-out: cubic-bezier(0.2, 0.3, 0.65, 1);
+    --ap-radius-1: var(--ap-scale-spacing);
+    --ap-radius-card: 28px;
+    --ap-radius-full: 9999px;
+    --ap-radius-lg: 28px;
+    --ap-radius-md: 14px;
+    --ap-radius-none: 0px;
+    --ap-radius-pill: 112px;
+    --ap-radius-sm: 7px;
+    --ap-radius-xs: 2px;
+    --ap-scale-spacing: 28px;
+    --ap-scale-unit: 1.75rem;
+    --ap-shadow-none: none;
+    --ap-shadow-subtle: none;
+    --ap-space-1: 0.25rem;   /* 4px */
+    --ap-space-14: 3.5rem;   /* 56px */
+    --ap-space-16: 4rem;     /* 64px */
+    --ap-space-2: 0.5rem;    /* 8px */
+    --ap-space-21: 5.25rem;  /* 84px */
+    --ap-space-28: 7rem;     /* 112px */
+    --ap-space-3: 0.75rem;   /* 12px */
+    --ap-space-4: 1rem;      /* 16px */
+    --ap-space-6: 1.5rem;    /* 24px */
+    --ap-space-7: 1.75rem;   /* 28px */
+    --ap-space-8: 2rem;      /* 32px */
+    --ap-spacing-half-px: 0.5px;
+    /* Motion */
+    /* Radii & Borders */
+  --ap-container: 1200px;
+  --ap-control-height-lg: 48px;
+  --ap-control-height: 40px;
+  --ap-duration-gentle: 250ms;
+  --ap-duration-normal: 200ms;
+  --ap-duration-slower: 400ms;
+  --ap-ease-fast: cubic-bezier(0.45, 0.15, 0.6, 0.9);
+  --ap-ease-smooth: cubic-bezier(0.25, 0.8, 0.4, 1);
+  --ap-leading-normal: 1.5;
+  --ap-leading-relaxed: 1.65;
+  --ap-shadow-lg: 0 24px 60px color-mix(in srgb, var(--ap-foreground) 16%, transparent), 0 8px 16px color-mix(in srgb, var(--ap-foreground) 8%, transparent);
+  --ap-shadow-md: 0 6px 24px color-mix(in srgb, var(--ap-foreground) 8%, transparent), 0 2px 6px color-mix(in srgb, var(--ap-foreground) 4%, transparent);
+  --ap-shadow-sm: 0 1px 2px color-mix(in srgb, var(--ap-foreground) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--ap-foreground) 4%, transparent);
+  --ap-shadow-xs: 0 1px 0 color-mix(in srgb, var(--ap-foreground) 6%, transparent);
+  --ap-sidebar-width: 288px;
+  --ap-space-5: 24px;
+  --ap-topbar-height: 72px;
+  --ap-z-overlay: 1000;
+  --ap-z-sticky: 20;
+  }
+}
+
+@theme inline {
+  --leading-ap-heading: var(--ap-leading-heading);
+  --leading-ap-heading-2: var(--ap-leading-heading-2);
+  --leading-ap-mono: var(--ap-leading-mono);
+  --leading-ap-normal: var(--ap-leading-normal);
+
+  --breakpoint-ap-sm: 504px;
+  --breakpoint-ap-md: 784px;
+  --breakpoint-ap-lg: 1176px;
+  --breakpoint-ap-xl: 1456px;
+
+  --spacing-ap-1: var(--ap-space-1);
+  --spacing-ap-2: var(--ap-space-2);
+  --spacing-ap-3: var(--ap-space-3);
+  --spacing-ap-4: var(--ap-space-4);
+  --spacing-ap-6: var(--ap-space-6);
+  --spacing-ap-7: var(--ap-space-7);
+  --spacing-ap-8: var(--ap-space-8);
+  --spacing-ap-14: var(--ap-space-14);
+  --spacing-ap-16: var(--ap-space-16);
+  --spacing-ap-21: var(--ap-space-21);
+  --spacing-ap-28: var(--ap-space-28);
+
+  --radius-ap-none: var(--ap-radius-none);
+  --radius-ap-xs: var(--ap-radius-xs);
+  --radius-ap-sm: var(--ap-radius-sm);
+  --radius-ap-md: var(--ap-radius-md);
+  --radius-ap-lg: var(--ap-radius-lg);
+  --radius-ap-1: var(--ap-radius-1);
+  --radius-ap-card: var(--ap-radius-card);
+  --radius-ap-pill: var(--ap-radius-pill);
+  --radius-ap-full: var(--ap-radius-full);
+
+  --ease-ap-out: var(--ap-ease-out);
+  --ease-ap-in-out: var(--ap-motion-ease-in-out);
+}
+
+
+

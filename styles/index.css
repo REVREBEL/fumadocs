@@ -1,0 +1,75 @@
+/* admin-app/styles/index.css */
+/* Token values follow the verified mux.com/pricing research export. */
+@import "./colors.css";
+@import "./typography.css";
+@import "./theme.css";
+@import "./keyframes.css";
+@import "./components.css";
+@import "./utilities.css";
+@import "./mux-docs.css";
+
+@custom-variant ap (&:where(.ap *, [data-portal="ap"] *));
+
+@layer base, components, utilities;
+
+@layer base {
+  .ap,
+  [data-portal="ap"] {
+    color-scheme: light;
+    background: var(--ap-canvas);
+    color: var(--ap-foreground);
+    font-family: var(--ap-font-body);
+    font-size: var(--ap-text-base);
+    line-height: var(--ap-leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :is(.ap, [data-portal="ap"]) *,
+  :is(.ap, [data-portal="ap"]) *::before,
+  :is(.ap, [data-portal="ap"]) *::after {
+    box-sizing: border-box;
+  }
+
+  :is(.ap, [data-portal="ap"]) h1,
+  :is(.ap, [data-portal="ap"]) h2,
+  :is(.ap, [data-portal="ap"]) h3 {
+    font-family: var(--ap-font-display);
+    line-height: var(--ap-leading-tight);
+    letter-spacing: -0.02em;
+  }
+
+  :is(.ap, [data-portal="ap"]) button,
+  :is(.ap, [data-portal="ap"]) input,
+  :is(.ap, [data-portal="ap"]) select,
+  :is(.ap, [data-portal="ap"]) textarea {
+    font: inherit;
+  }
+
+  :is(.ap, [data-portal="ap"]) button,
+  :is(.ap, [data-portal="ap"]) a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(.ap, [data-portal="ap"]) :focus-visible {
+    outline: 2px solid var(--ap-focus);
+    outline-offset: 3px;
+  }
+
+  :is(.ap, [data-portal="ap"]) ::selection {
+    background: var(--ap-accent);
+    color: var(--ap-foreground);
+  }
+
+  .ap .ap-shell,
+  [data-portal="ap"] .ap-shell {
+    background-color: var(--ap-bg-canvas);
+    min-height: 100%;
+  }
+
+  .ap .ap-container,
+  [data-portal="ap"] .ap-container {
+    max-width: var(--ap-container-max);
+    margin-inline: auto;
+    padding-inline: var(--ap-gutter);
+  }
+}
