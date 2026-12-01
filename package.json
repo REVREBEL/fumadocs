@@ -30,7 +30,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.6",
     "@fumadocs-editor/studio": "^0.3.0",
-    "@fumadocs-editor/ui": "^0.7.0",
+    "@fumadocs-editor/ui": "^0.8.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
