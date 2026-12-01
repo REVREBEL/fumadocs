@@ -1,23 +1,31 @@
 /* admin-portal/styles/typography.css — font families, scale, leading and tracking.
    Mux faces are not web-bundled here; the substitute stacks below are the approved
    Stage 1 decision and are the only fallbacks components should rely on. */
+
+@theme inline {
+  --font-sans: var(--font-aeonik), sans-serif;
+  --font-display: var(--font-rotonto-cabin), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-segoe: var(--font-segoe), sans-serif;
+}
+
 @layer base {
   .ap,
   [data-portal="ap"] {
     --ap-font-sans:
-      "Aeonik", "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      var(--font-aeonik), "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+      var(--font-segoe-ui), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     --ap-font-body: var(--ap-font-sans);
     --ap-font-display:
-      "Rotonto", "Mabry Pro Black", "Cooper Black", Georgia, "Times New Roman",
-      serif;
+      var(--font-rotonto-cabin), "Mabry Pro Black", "Cooper Black", Georgia,
+      "Times New Roman", serif;
     --ap-font-mono:
-      "JetBrains Mono", "IBM Plex Mono", "Geist Mono", ui-monospace,
+      var(--font-jetbrains-mono), "IBM Plex Mono", "Geist Mono", ui-monospace,
       SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
+    /* ---------- Text Weight ---------- */
     --ap-font-weight-regular: 400;
     --ap-font-weight-bold: 700;
-
+    /* ---------- Text Size ---------- */
     --ap-text-xs: 0.75rem;
     --ap-text-sm: 0.875rem;
     --ap-text-base: 1rem;
@@ -27,6 +35,15 @@
     --ap-text-2xl: 3.125rem;
     --ap-text-3xl: 4.125rem;
     --ap-text-4xl: 3rem;
+    --ap-text-5xl: 3.125rem;
+    --ap-text-6xl: 4.125rem;
+    /* ---------- Text Underline ---------- */
+    --ap-text-underline-offset-mono: 0.125em;
+    --ap-text-underline-offset-heading: 0.22em;
+    --ap-text-underline-offset-heading-2: 0.23em;
+    --ap-text-underline-offset-heading-4: 0.28em;
+    --ap-text-underline-offset-normal: 0.3em;
+    --ap-text-underline-offset-code: 0.125em;
 
     --ap-leading-none: 1;
     --ap-leading-tight: 1.15;
@@ -41,6 +58,7 @@
     --ap-leading-code: 1.6;
     --ap-leading-mono: 1.2;
 
+    /* ---------- Tracking / Gaps ---------- */
     --ap-tracking-normal: 0em;
     --ap-tracking-tight: -0.01em;
     --ap-tracking-base: 0.02em;

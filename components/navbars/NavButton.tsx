@@ -1,25 +1,53 @@
-import type { ReactNode } from "react";
+import { Link } from "fumadocs-core/framework";
+import type { MouseEvent, ReactNode } from "react";
 
 export type NavButtonProps = {
+  id?: string;
+  value?: string;
   label: string;
   href?: string;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => void;
   active?: boolean;
   disabled?: boolean;
   icon?: ReactNode;
+  trailingIcon?: ReactNode;
+  variant?: "default" | "primary" | "quiet";
+  size?: "sm" | "md";
+  external?: boolean;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
   className?: string;
 };
 
 export function NavButton({
+  id,
+  value,
   label,
   href,
   onClick,
   active = false,
   disabled = false,
   icon,
+  trailingIcon,
+  variant = "default",
+  size = "md",
+  external = false,
+  target,
+  rel,
+  ariaLabel,
   className = "",
 }: NavButtonProps) {
-  const classes = ["ap-nav-button", className].filter(Boolean).join(" ");
+  const classes = [
+    "ap-nav-button",
+    `ap-nav-button--${variant}`,
+    `ap-nav-button--${size}`,
+    active ? "is-active" : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   const content = (
     <>
       {icon ? (
@@ -28,29 +56,62 @@ export function NavButton({
         </span>
       ) : null}
       <span className="ap-nav-button__label">{label}</span>
+      {trailingIcon ? (
+        <span className="ap-nav-button__trailing" aria-hidden="true">
+          {trailingIcon}
+        </span>
+      ) : null}
     </>
   );
 
-  if (href && !disabled) {
+  const handleClick = (
+    event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+  ) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event);
+  };
+
+  if (href) {
+    const resolvedTarget = target ?? (external ? "_blank" : undefined);
+    const resolvedRel =
+      rel ?? (resolvedTarget === "_blank" ? "noopener noreferrer" : undefined);
+
+    if (disabled) {
+      return (
+        <span id={id} className={classes} aria-disabled="true">
+          {content}
+        </span>
+      );
+    }
+
     return (
-      <a
+      <Link
+        id={id}
         className={classes}
         href={href}
-        onClick={onClick}
+        target={resolvedTarget}
+        rel={resolvedRel}
         aria-current={active ? "page" : undefined}
+        aria-label={ariaLabel}
+        onClick={handleClick}
       >
         {content}
-      </a>
+      </Link>
     );
   }
 
   return (
     <button
+      id={id}
       className={classes}
       type="button"
-      onClick={onClick}
+      onClick={handleClick}
       disabled={disabled}
-      aria-pressed={active}
+      aria-pressed={value ? active : undefined}
+      aria-label={ariaLabel ?? (label ? undefined : value)}
     >
       {content}
     </button>

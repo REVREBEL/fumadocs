@@ -245,6 +245,28 @@
     color: var(--ap-status-danger-text);
   }
 
+  /* Markdown */
+  .ap .ap-markdown-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+  }
+
+  .ap .ap-markdown-content th,
+  .markdown-content td {
+    border: 1px solid #4a4a4a;
+    padding: 6px 13px;
+  }
+
+  .ap .ap-markdown-content th {
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .ap .ap-markdown-content tr {
+    border-top: 1px solid #4a4a4a;
+  }
+
   /* Divider */
   .ap .ap-divider,
   [data-portal="ap"] .ap-divider {

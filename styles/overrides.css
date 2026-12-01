@@ -1,0 +1,123 @@
+/* fumadocs/styles/overrides.css */
+
+@layer base {
+  .font-body.tracking-wide {
+    font-feature-settings: "kern", "dlig";
+  }
+
+  .dark {
+    --lightningcss-light: ;
+    --lightningcss-dark: initial;
+    color-scheme: dark;
+    --ap-color-docs-chrome: #2b2e30;
+    --ap-color-surface: var(--ap-color-docs-chrome);
+    --ap-color-background: var(--ap-color-charcoal);
+  }
+
+  .list-decimal .list-decimal {
+    list-style-type: lower-alpha;
+  }
+
+  ol {
+    counter-reset: mux-counter list-item;
+  }
+
+  ol li {
+    counter-increment: mux-counter list-item;
+  }
+
+  * {
+    outline-color: highlight;
+    text-decoration-thickness: max(0.05em, 0.05rem);
+  }
+
+  body [id] {
+    scroll-margin-top: calc(var(--ap-spacing) * 4);
+  }
+
+  a a {
+    color: #fff !important;
+    background-color: red !important;
+  }
+
+  a a:after {
+    content: " (do not nest links)";
+  }
+
+  html.no-chat #q-messenger-frame#q-messenger-frame#q-messenger-frame {
+    display: none !important;
+  }
+
+  :root:has([data-docs-root]):not(.dark) {
+    --lightningcss-light: initial;
+    --lightningcss-dark: ;
+    color-scheme: light dark;
+  }
+
+  [data-docs-root] .text-xs,
+  [data-docs-root] .text-sm,
+  [data-docs-root] .text-base {
+    letter-spacing: 0.02em;
+  }
+
+  [data-docs-root] h2 code {
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-lg) !important;
+    color: currentColor !important;
+  }
+
+  .dark [data-docs-root] h2 code {
+    background-color: var(--ap-color-gray-22) !important;
+  }
+
+  [data-docs-root] h3 code {
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-md) !important;
+    color: currentColor !important;
+  }
+
+  .dark [data-docs-root] h3 code {
+    background-color: var(--ap-color-gray-22) !important;
+  }
+
+  [data-docs-root] h4 code,
+  [data-docs-root] .callout-header code {
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-base) !important;
+    color: currentColor !important;
+  }
+
+  .dark [data-docs-root] h4 code,
+  .dark [data-docs-root] .callout-header code {
+    background-color: var(--ap-color-gray-22) !important;
+  }
+
+  [data-docs-root] .toc code {
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-xs) !important;
+    color: currentColor !important;
+  }
+
+  .dark [data-docs-root] .toc code {
+    background-color: var(--ap-color-gray-22) !important;
+  }
+
+  [data-docs-root] .callout h1,
+  [data-docs-root] .callout h2,
+  [data-docs-root] .callout h3,
+  [data-docs-root] .callout h4,
+  [data-docs-root] .callout h1 code,
+  [data-docs-root] .callout h2 code,
+  [data-docs-root] .callout h3 code,
+  [data-docs-root] .callout h4 code {
+    font-size: var(--ap-text-md);
+  }
+
+  [data-docs-root] .table td code {
+    word-break: normal !important;
+  }
+}
+
+.media-container {
+  --ap-spacing: inherit;
+}

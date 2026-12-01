@@ -1,4 +1,10 @@
 import type { ReactNode } from "react";
+import type {
+  ShellNavGroup,
+  ShellNavNode,
+  ShellNavSection,
+} from "@/components/fumadocs-shell";
+
 export type TopNavItem = { value: string; label: string; icon?: ReactNode };
 export type TopNavAction = {
   label: string;
@@ -6,14 +12,16 @@ export type TopNavAction = {
   onClick?: () => void;
   variant?: "primary" | "secondary";
 };
-export type SidebarLink = { label: string; href: string; icon?: ReactNode };
-export type SidebarGroup = {
-  type: "group";
+export type SidebarLink = {
+  id?: string;
+  value?: string;
   label: string;
+  href: string;
   icon?: ReactNode;
-  items: readonly SidebarLink[];
+  external?: boolean;
+  ariaLabel?: string;
+  disabled?: boolean;
 };
-export type SidebarSection = {
-  title: string;
-  items: readonly (SidebarGroup | SidebarLink)[];
-};
+export type SidebarNode = ShellNavNode;
+export type SidebarGroup = ShellNavGroup;
+export type SidebarSection = ShellNavSection;

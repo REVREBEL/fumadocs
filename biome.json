@@ -19,7 +19,8 @@
       "!dist",
       "!build",
       "!.source",
-      "!research"
+      "!research",
+      "!styles/docsearch.css"
     ]
   },
   "formatter": {
@@ -43,5 +44,24 @@
         "organizeImports": "on"
       }
     }
+  },
+  "overrides": [
+    {
+      "includes": ["styles/overrides.css"],
+      "linter": {
+      "rules": {
+        "complexity": {
+          "noImportantStyles": "off"
+        },
+        "correctness": {
+          "noInvalidDirectionInLinearGradient": "off",
+          "noUnknownProperty": "off"
+        },
+        "style": {
+          "noDescendingSpecificity": "off"
+        }
+      }
+    }
   }
+  ]
 }

@@ -1,7 +1,7 @@
 @layer components {
   .mux-gallery {
     min-height: 100vh;
-    background: var(--ap-canvas);
+    background: var(--ap-color-surface);
     color: #000;
     font-family: var(--ap-font-sans);
   }
@@ -172,8 +172,37 @@
     font: 11px var(--ap-font-mono);
     letter-spacing: 0.08em;
   }
+  .mux-gallery-content {
+    width: 100%;
+    min-width: 0;
+    background: var(--ap-color-surface);
+  }
+  .mux-gallery-main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 56px clamp(24px, 4vw, 72px) 80px;
+  }
+  .mux-gallery-hero {
+    max-width: 1200px;
+    padding: 20px 0 72px;
+  }
+  .mux-gallery-hero h1 {
+    max-width: 1100px;
+  }
+  .mux-gallery-hero p {
+    max-width: 900px;
+  }
 }
 
+@media (min-width: 1600px) {
+  .mux-gallery-main {
+    padding-inline: clamp(64px, 5vw, 112px);
+  }
+  .mux-component-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 900px) {
   .mux-gallery .ap-topnav__inner {
     grid-template-columns: auto minmax(0, 1fr);
@@ -199,250 +228,11 @@
     padding: 12px 20px;
   }
   .mux-gallery-main {
-    padding: 32px 24px 60px;
-  }
-}
-@media (max-width: 640px) {
-  .mux-component-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Fumadocs layout chrome is replaced by the Mux-inspired React slots. */
-@layer components {
-  .mux-docs-layout {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    grid-template-rows: 76px minmax(0, 1fr);
-    grid-template-areas: "header header" "sidebar main";
-    width: 100%;
-    max-width: none;
-    min-height: 100vh;
-    margin: 0;
-    overflow: visible;
-    background: #e2e4dd;
-  }
-  .mux-docs-header {
-    position: sticky;
-    z-index: 50;
-    top: 0;
-    grid-area: header;
-    display: grid;
-    grid-template-columns: 260px minmax(220px, 560px) 1fr auto;
-    align-items: center;
-    gap: 28px;
-    min-width: 0;
-    padding: 0 32px;
-    border-bottom: 1px solid #d0d2c8;
-    background: #fff;
-  }
-  .mux-docs-brand {
-    color: #000;
-    font: 700 18px / 1 var(--ap-font-sans);
-    text-decoration: none;
-  }
-  .mux-docs-search {
-    width: 100%;
-    min-width: 0;
-  }
-  .mux-docs-search button {
-    width: 100%;
-    max-width: 560px;
-    border-radius: 999px;
-    background: #f4f6f4;
-  }
-  .mux-docs-header-links {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 14px;
-  }
-  .mux-docs-header-links a {
-    padding: 10px 18px;
-    border-radius: 999px;
-    color: #000;
-    font: 700 11px / 1 var(--ap-font-sans);
-    letter-spacing: 0.06em;
-    text-decoration: none;
-  }
-  .mux-docs-header-links a.is-active {
-    background: #e2e4dd;
-  }
-  .mux-docs-theme {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-  }
-  .mux-docs-sidebar {
-    position: sticky;
-    top: 76px;
-    grid-area: sidebar;
-    width: 260px;
-    height: calc(100vh - 76px);
-    border-right: 1px solid #d0d2c8;
-    background: #e2e4dd;
-  }
-  .mux-docs-sidebar .ap-sidebar__scroll {
-    padding: 32px 20px;
-  }
-  .mux-docs-sidebar .ap-menu__header {
-    margin: 26px 12px 10px;
-    color: #565e67;
-    font: 700 11px / 1.3 var(--ap-font-mono);
-    letter-spacing: 0.08em;
-  }
-  .mux-docs-sidebar .ap-nav-button {
-    min-height: 36px;
-    padding: 8px 12px;
-    font-weight: 400;
-  }
-  .mux-docs-sidebar .ap-nav-button[aria-current="page"] {
-    border: 1px solid #d0d2c8;
-    background: #fff;
-    font-weight: 700;
-  }
-  .mux-docs-gallery-page {
-    grid-area: main;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    margin: 0;
-    padding: 0;
-  }
-  .mux-gallery-content {
-    width: 100%;
-    min-width: 0;
-    background: #e2e4dd;
-  }
-  .mux-gallery-main {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    padding: 56px clamp(24px, 4vw, 72px) 80px;
-  }
-  .mux-gallery-hero {
-    max-width: 1200px;
-    padding: 20px 0 72px;
-  }
-  .mux-gallery-hero h1 {
-    max-width: 1100px;
-  }
-  .mux-gallery-hero p {
-    max-width: 900px;
-  }
-  .mux-component-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1600px) {
-  .mux-gallery-main {
-    padding-inline: clamp(64px, 5vw, 112px);
-  }
-  .mux-component-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 900px) {
-  .mux-docs-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: 68px auto minmax(0, 1fr);
-    grid-template-areas: "header" "sidebar" "main";
-  }
-  .mux-docs-header {
-    grid-template-columns: minmax(130px, auto) minmax(0, 1fr) auto;
-    gap: 12px;
-    padding-inline: 20px;
-  }
-  .mux-docs-header-links {
-    display: none;
-  }
-  .mux-docs-sidebar {
-    position: static;
-    width: 100%;
-    height: auto;
-    border-right: 0;
-    border-bottom: 1px solid #d0d2c8;
-  }
-  .mux-docs-sidebar .ap-sidebar__scroll {
-    max-height: 260px;
-    padding: 12px 20px;
-  }
-  .mux-gallery-main {
     padding: 36px 24px 60px;
   }
 }
 @media (max-width: 640px) {
-  .mux-docs-header {
-    grid-template-columns: 1fr auto;
-  }
-  .mux-docs-search {
-    display: none;
-  }
   .mux-component-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@layer components {
-  .mux-docs-gallery-page {
-    padding: 0 !important;
-    gap: 0 !important;
-  }
-  .mux-docs-gallery-page > * {
-    width: 100%;
-    max-width: none !important;
-  }
-
-  .mux-docs-mobile-trigger {
-    display: none;
-  }
-
-  .ap-nav-checkbox {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .mux-docs-nav-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--ap-border-subtle);
-    border-radius: var(--ap-radius-pill);
-    background: var(--ap-bg-surface);
-    color: var(--ap-text-primary);
-  }
-
-  .ap-content-reading {
-    max-width: 68ch;
-    margin-inline: auto;
-  }
-
-  .ap-content-workspace {
-    max-width: var(--ap-container);
-    margin-inline: auto;
-    padding-inline: var(--ap-gutter);
-  }
-
-  .ap-content-full {
-    width: 100%;
-    max-width: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .mux-docs-mobile-trigger {
-    display: flex;
-    align-items: center;
-  }
-  .mux-docs-sidebar-slot {
-    display: none;
-  }
-  .ap-nav-checkbox:checked ~ .mux-docs-sidebar-slot {
-    display: block;
   }
 }

@@ -1,5 +1,6 @@
+import { Link } from "fumadocs-core/framework";
 import { type HTMLAttributes, type ReactNode, useId, useState } from "react";
-import { ChevronIcon } from "./icons";
+import { ChevronIcon, MinusBoxIcon, PlusBoxIcon } from "./icons";
 
 export type MenuProps = HTMLAttributes<HTMLElement> & {
   label?: string;
@@ -19,17 +20,31 @@ export function Menu({
   );
 }
 
-export type MenuHeaderProps = HTMLAttributes<HTMLHeadingElement>;
+export type MenuHeaderProps = HTMLAttributes<HTMLHeadingElement> & {
+  id?: string;
+  icon?: ReactNode;
+  actions?: ReactNode;
+};
 
 export function MenuHeader({
   className = "",
   children,
+  icon,
+  actions,
   ...props
 }: MenuHeaderProps) {
   const classes = ["ap-menu__header", className].filter(Boolean).join(" ");
   return (
     <h2 className={classes} {...props}>
-      {children}
+      {icon ? (
+        <span className="ap-menu__header-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      <span className="ap-menu__header-text">{children}</span>
+      {actions ? (
+        <span className="ap-menu__header-actions">{actions}</span>
+      ) : null}
     </h2>
   );
 }
@@ -64,57 +79,150 @@ export function MenuItem({
   );
 }
 
+export function MenuSeparator({
+  className = "",
+  children,
+  ...props
+}: HTMLAttributes<HTMLLIElement>) {
+  const classes = ["ap-menu__item", "ap-menu__item--separator"]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    <li className={classes} {...props}>
+      <hr
+        className={
+          className ? `ap-menu__separator ${className}` : "ap-menu__separator"
+        }
+      />
+      {children}
+    </li>
+  );
+}
+
 export type MenuExpanderProps = {
+  id?: string;
+  value?: string;
   label: string;
   children: ReactNode;
+  href?: string;
+  external?: boolean;
   defaultExpanded?: boolean;
   expanded?: boolean;
   onExpandedChange?: (expanded: boolean) => void;
+  onNavigate?: (href: string) => void;
   icon?: ReactNode;
+  expandedIcon?: ReactNode;
+  showChevron?: boolean;
+  disabled?: boolean;
+  active?: boolean;
+  depth?: number;
   className?: string;
 };
 
 export function MenuExpander({
   label,
   children,
+  href,
+  external = false,
   defaultExpanded = false,
   expanded,
   onExpandedChange,
+  onNavigate,
   icon,
+  expandedIcon,
+  showChevron = false,
+  disabled = false,
+  active = false,
+  depth = 0,
   className = "",
 }: MenuExpanderProps) {
-  const contentId = useId();
+  const generatedId = useId();
+  const contentId = `${generatedId}-content`;
   const [internalExpanded, setInternalExpanded] = useState(defaultExpanded);
   const isExpanded = expanded ?? internalExpanded;
-  const classes = ["ap-menu__item", className].filter(Boolean).join(" ");
+  const classes = ["ap-menu__item", "ap-menu__expander-item", className]
+    .filter(Boolean)
+    .join(" ");
 
   const toggle = () => {
+    if (disabled) return;
     const nextExpanded = !isExpanded;
-    if (expanded === undefined) {
-      setInternalExpanded(nextExpanded);
-    }
+    if (expanded === undefined) setInternalExpanded(nextExpanded);
     onExpandedChange?.(nextExpanded);
   };
 
+  const currentIcon =
+    isExpanded && expandedIcon
+      ? expandedIcon
+      : (icon ?? <PlusBoxIcon width={16} height={16} />);
+  const currentExpandedIcon = expandedIcon ?? (
+    <MinusBoxIcon width={16} height={16} />
+  );
+
+  const iconRow = (
+    <span className="ap-menu__expander-label">
+      <span className="ap-nav-button__icon" aria-hidden="true">
+        {isExpanded ? currentExpandedIcon : currentIcon}
+      </span>
+      <span className="ap-menu__expander-text">{label}</span>
+    </span>
+  );
+
   return (
-    <li className={classes}>
-      <button
-        className="ap-menu__expander"
-        type="button"
-        aria-expanded={isExpanded}
-        aria-controls={contentId}
-        onClick={toggle}
-      >
-        <span className="ap-menu__expander-label">
-          {icon ? (
-            <span className="ap-nav-button__icon" aria-hidden="true">
-              {icon}
-            </span>
+    <li
+      className={classes}
+      data-depth={depth}
+      data-expanded={isExpanded ? "true" : "false"}
+    >
+      {href ? (
+        <div className="ap-menu__expander-row">
+          <Link
+            className="ap-menu__expander-link"
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+            aria-current={active ? "page" : undefined}
+            aria-disabled={disabled || undefined}
+            onClick={(event) => {
+              if (disabled) {
+                event.preventDefault();
+                return;
+              }
+              onNavigate?.(href);
+            }}
+          >
+            {iconRow}
+          </Link>
+          <button
+            className="ap-menu__expander"
+            type="button"
+            aria-expanded={isExpanded}
+            aria-controls={contentId}
+            aria-label={`${isExpanded ? "Collapse" : "Expand"} ${label}`}
+            disabled={disabled}
+            onClick={toggle}
+          >
+            {showChevron ? (
+              <ChevronIcon className="ap-menu__expander-icon" />
+            ) : null}
+          </button>
+        </div>
+      ) : (
+        <button
+          className="ap-menu__expander"
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={contentId}
+          aria-disabled={disabled || undefined}
+          disabled={disabled}
+          onClick={toggle}
+        >
+          {iconRow}
+          {showChevron ? (
+            <ChevronIcon className="ap-menu__expander-icon" />
           ) : null}
-          {label}
-        </span>
-        <ChevronIcon className="ap-menu__expander-icon" />
-      </button>
+        </button>
+      )}
       <div id={contentId} className="ap-menu__submenu" hidden={!isExpanded}>
         {children}
       </div>

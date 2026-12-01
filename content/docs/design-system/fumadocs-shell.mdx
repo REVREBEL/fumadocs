@@ -1,0 +1,107 @@
+---
+title: Fumadocs Shell
+description: Public API, configuration defaults, page-tree rules, theme tokens and deployment setup for the shared global shell.
+---
+
+# Fumadocs Shell
+
+The global shell is one shared implementation used by every Fumadocs deployment in this repository. Navigation content comes from the Fumadocs page tree; branding and feature choices come from typed configuration; presentation comes from semantic shell tokens. Do not copy the shell into a deployment folder.
+
+## Public API
+
+| Export | Purpose |
+| --- | --- |
+| `FumadocsShellProvider` | Client provider that validates, resolves and shares configuration. Wrap `DocsLayout` in the server layout. |
+| `ShellContainer`, `ShellHeader`, `ShellSidebar` | Stable slot components. Bind them once in a `"use client"` instance file; do not create components inside a function. |
+| `defineFumadocsShellConfig` | Validates a typed, serializable configuration object at module load. |
+| `buildShellNavigation` | Pure resolver from a Fumadocs `Root` tree to a recursive navigation model. Safe on server and client. |
+| `findActiveNavIds`, `isNavItemActive` | Route-aware active matching with boundary checks and no false prefix matches. |
+| `collectDefaultOpenIds`, `navContexts`, `navigationSummary` | Pure helpers for expansion defaults and diagnostics. |
+| `NavButton`, `Menu`, `MenuHeader`, `MenuList`, `MenuItem`, `MenuSeparator`, `MenuExpander`, `Sidebar` | Shared primitives with accessible link, action and disclosure semantics. |
+
+Deployment integration binds slots once:
+
+```tsx
+"use client";
+
+import type { SidebarProps } from "fumadocs-ui/layouts/notebook/slots/sidebar";
+import { ShellContainer, ShellHeader, ShellSidebar } from "@/components/fumadocs-shell/shell-primitives";
+
+export const DocsShellContainer = ShellContainer;
+export const DocsShellHeader = ShellHeader;
+export const DocsShellSidebar = (props: SidebarProps) => <ShellSidebar {...props} />;
+```
+
+The server layout supplies the Fumadocs source tree and native sidebar provider/trigger/collapse slots. Configuration crosses the boundary as plain data only.
+
+## Configuration
+
+| Field | Required | Default | Notes |
+| --- | --- | --- | --- |
+| `logo` | yes | — | Static import, string URL, or `{ src, width, height, alt? }`. String sources render as a sized CSS background; object and static sources use the framework image renderer. |
+| `logoDark` | no | `logo` | Shown when the resolved theme is dark. |
+| `brandLabel`, `brandHref`, `brandAriaLabel` | brand label optional; other two required | — | Label is the pill beside the mark. |
+| `themeLabel` | no | `Theme` | Static fallback before mount; the live label reflects the resolved mode. |
+| `actions` | no | `[]` | Header actions with `id`, `label`, `href`, optional `variant`, `external`, `target`, `rel`, `ariaLabel`, `disabled`. Omit an action rather than rendering inert text. |
+| `footerLinks` | no | `[]` | Sidebar footer links. |
+| `navigation` | no | `{}` | Optional `sectionOrder`, `exclude`, `labels`, `extraQuickLinks`, `defaultOpenLevel`. The tree remains authoritative. |
+| `labels` | no | built-in English defaults | `navigation`, `quickLinks`, `toggleNavigation`, `theme`. |
+| `scopeClass`, `portalAttribute` | no | `ap` | Apply the deployment theme scope to the shell and its portaled overlays. A custom value still receives shell tokens because they have self-contained defaults. |
+
+`sectionOrder` matches stable identifiers or canonical folder paths, with label matching as a convenience. Unmatched sections are appended in tree order; nothing is silently dropped. `exclude` hides by the same keys. `labels` renames a section or link by id or label without editing content.
+
+## Tree resolution rules
+
+| Tree condition | Shell rendering |
+| --- | --- |
+| Root page or external link | Quick link with its actual href |
+| Top-level folder | Section heading with descendants; always retained, even with one page |
+| Nested folder with multiple navigable entries | Recursive plus/minus expander |
+| Nested folder with one page and no landing page | Flattened to that page link |
+| Folder with an index and children | Expander with the index as landing link; no duplicate index row |
+| Empty folder | Omitted |
+| Separator | Preserved as a labelled separator |
+| External page | Link with external target and safe `rel` |
+
+Keys come from `$id`, folder refs or canonical URLs, with a position suffix when siblings collide. Duplicate display labels therefore never share identity. The initial expansion set opens ancestors of the active route and groups marked `defaultOpen`; later route changes add ancestors without resetting unrelated user toggles.
+
+Disclosures keep `aria-expanded`, `aria-controls`, native button keyboard behaviour and a visible focus ring. The mobile trigger uses the Fumadocs sidebar slot, so it announces state; the shell coordinates drawer visibility, Escape dismissal, scroll locking and focus restoration with that native state. Instance identifiers come from React IDs, not fixed document IDs.
+
+## Theme adapter
+
+Shell CSS reads only `--fd-shell-*` roles: `surface`, `canvas`, `surface-subtle`, `border`, `text`, `muted`, `focus`, `accent`, `accent-border`, `accent-text`, `icon-inverse`, `font-body`, `font-mono`, `radius-sm`, `radius-pill`, `header-height`, `sidebar-width` and `motion`. The default adapter maps them from the Admin Portal `--ap-*` tokens and supplies self-contained fallbacks. A second deployment overrides the `--fd-shell-*` roles in its own theme file; no shell source change is needed.
+
+Portaled search and overlays must carry `scopeClass` / `portalAttribute` so the same tokens apply outside the container. `color-scheme` is `light dark`; do not pin it to `light` in deployment themes if dark mode is supported.
+
+Gallery presentation lives in `styles/gallery.css`, separate from shell layout. Full-width component pages use `fd-shell-gallery-page`; reading pages use `fd-shell-page` with a scrollable body and a bottom-aligned prev/next footer.
+
+## Examples and validation
+
+Minimal configuration:
+
+```ts
+import { defineFumadocsShellConfig } from "@/components/fumadocs-shell";
+
+export const config = defineFumadocsShellConfig({
+  logo: brandMark,
+  brandHref: "/docs",
+  brandAriaLabel: "Documentation",
+  actions: [{ id: "signup", label: "Sign up", href: "/join", variant: "primary" }],
+  navigation: { sectionOrder: ["guides", "reference"] },
+});
+```
+
+Add a quick link and rename a section:
+
+```ts
+navigation: {
+  extraQuickLinks: [{ label: "Status", href: "https://status.example.com", external: true }],
+  labels: { components: "Component Gallery" },
+}
+```
+
+Run `npm test` for resolver edge cases, `npm run types:check`, `npm run lint`, and `npm run build`. Browser checks should cover desktop, tablet and phone widths, light and dark themes, keyboard expansion, and a second deployment configuration.
+
+## Intentional exclusions
+
+The Fumadocs sidebar slot also accepts page-tree renderer overrides through `components`. The shell renders its own recursive tree from the resolved model, so that prop is intentionally not forwarded. `banner` and `footer` slots are forwarded; `collapsible` is read from the layout options. This exclusion is deliberate and avoids two competing page-tree renderers.

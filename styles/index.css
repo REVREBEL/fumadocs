@@ -6,7 +6,11 @@
 @import "./keyframes.css";
 @import "./components.css";
 @import "./utilities.css";
-@import "./mux-docs.css";
+@import "./fumadocs-shell.css";
+@import "./gallery.css";
+@import "./docsearch.css";
+@import "./fumadocs-editor.css";
+@import "./overrides.css";
 
 @custom-variant ap (&:where(.ap *, [data-portal="ap"] *));
 
@@ -15,7 +19,7 @@
 @layer base {
   .ap,
   [data-portal="ap"] {
-    color-scheme: light;
+    color-scheme: light dark;
     background: var(--ap-canvas);
     color: var(--ap-foreground);
     font-family: var(--ap-font-body);

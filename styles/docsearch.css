@@ -1,0 +1,2329 @@
+/* admin-portal/styles/docsearch.css */
+
+:root {
+  --docsearch-primary-color: #003dff;
+  --docsearch-soft-primary-color: #003dff1a;
+  --docsearch-subtle-color: #d6d6e7;
+  --docsearch-text-color: #36395a;
+  --docsearch-error-color: #ef5350;
+  --docsearch-success-color: #e8f5e9;
+  --docsearch-secondary-text-color: #5a5e9a;
+  --docsearch-background-color: #f5f5fa;
+  --docsearch-spacing: 12px;
+  --docsearch-icon-stroke-width: 1.4;
+  --docsearch-focus-color: #005fcc;
+  --docsearch-highlight-color: #003dff;
+  --docsearch-muted-color: #9698c3;
+  --docsearch-muted-color-darker: #787aa540;
+  --docsearch-icon-color: #5a5e9a;
+  --docsearch-container-background: #656c85cc;
+  --docsearch-logo-color: #003dff;
+  --docsearch-border-radius: 4px;
+  --docsearch-search-button-background: #fff;
+  --docsearch-search-button-text-color: var(--docsearch-secondary-text-color);
+  --docsearch-modal-width: 800px;
+  --docsearch-modal-height: 600px;
+  --docsearch-modal-variable-height: 60dvh;
+  --docsearch-modal-background: #f5f6f7;
+  --docsearch-modal-shadow:
+    #0003 0px 12px 28px 0px, #0000001a 0px 2px 4px 0px,
+    #ffffff0d 0px 0px 0px 1px inset;
+  --docsearch-searchbox-height: 56px;
+  --docsearch-searchbox-initial-height: 56px;
+  --docsearch-searchbox-background: #ffffffa6;
+  --docsearch-searchbox-focus-background: #ffffffa6;
+  --docsearch-actions-width: 99px;
+  --docsearch-actions-height: 44px;
+  --docsearch-hit-height: 56px;
+  --docsearch-hit-color: #444950;
+  --docsearch-hit-highlight-color: #003dff1a;
+  --docsearch-hit-background: #fff;
+  --docsearch-key-background: #f5f5fa;
+  --docsearch-key-color: #5a5e9a;
+  --docsearch-key-pressed-shadow: inset 0 2px 4px #787aa540;
+  --docsearch-footer-height: 52px;
+  --docsearch-footer-background: #ffffffa6;
+  --docsearch-footer-shadow: 0 -1px 0 0 #e0e3e8, 0 -3px 6px 0 #45629b1f;
+  --fav-out-dur: 0.16s;
+  --del-dur: 0.15s;
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.4, 1);
+  --ease-fast: cubic-bezier(0.45, 0.15, 0.6, 0.9);
+  --shadow-pop: 0 4px 12px #0000000f;
+  --shimmer-bg: linear-gradient(
+    90deg,
+    #e0e3e8 0%,
+    var(--docsearch-muted-color) 20%,
+    var(--docsearch-muted-color) 60%,
+    #e0e3e8 95%
+  );
+  --docsearch-dropdown-menu-background: var(--docsearch-hit-background);
+  --docsearch-dropdown-menu-item-hover-background: var(
+    --docsearch-modal-background
+  );
+}
+
+html[data-theme="dark"] {
+  --docsearch-text-color: #c4c7dc;
+  --docsearch-secondary-text-color: #b6b7d5;
+  --docsearch-subtle-color: #212139;
+  --docsearch-error-color: #ef5350;
+  --docsearch-success-color: #43a04733;
+  --docsearch-highlight-color: #457aff;
+  --docsearch-focus-color: #9ac8ff;
+  --docsearch-background-color: #36395a;
+  --docsearch-icon-color: #b6b7d5;
+  --docsearch-container-background: #090a11cc;
+  --docsearch-modal-background: #15172a;
+  --docsearch-modal-shadow: inset 1px 1px 0 0 #2c2e40, 0 3px 8px 0 #000309;
+  --docsearch-searchbox-background: #000000a6;
+  --docsearch-searchbox-focus-background: #000000a6;
+  --docsearch-hit-color: #bec3c9;
+  --docsearch-hit-shadow: none;
+  --docsearch-hit-background: #090a11;
+  --docsearch-key-background: #36395a;
+  --docsearch-key-color: #b6b7d5;
+  --docsearch-key-pressed-shadow: inset 0 2px 4px #0c0d1466;
+  --docsearch-footer-background: #000000a6;
+  --docsearch-footer-shadow: inset 0 1px 0 0 #494c6a80, 0 -4px 8px 0 #0003;
+  --docsearch-logo-color: #fff;
+  --docsearch-muted-color: #7f8497;
+  --shimmer-bg: linear-gradient(
+    90deg,
+    #e0e3e8 0%,
+    var(--docsearch-muted-color) 20%,
+    var(--docsearch-muted-color) 60%,
+    #e0e3e8 95%
+  );
+  --docsearch-dropdown-menu-background: var(--docsearch-hit-background);
+  --docsearch-dropdown-menu-item-hover-background: var(
+    --docsearch-modal-background
+  );
+  --docsearch-search-button-background: var(--docsearch-modal-background);
+  --docsearch-search-button-text-color: var(--docsearch-text-color);
+}
+
+.DocSearch-Button {
+  all: unset;
+  background-color: var(--docsearch-search-button-background);
+  border: 1px solid var(--docsearch-subtle-color);
+  color: var(--docsearch-search-button-text-color);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: 0.5rem;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+  padding: 0 8px;
+  display: flex;
+}
+
+.DocSearch-Button-Container {
+  align-items: center;
+  height: 100%;
+  display: flex;
+}
+
+.DocSearch-Button-Container svg {
+  color: currentColor;
+}
+
+.DocSearch-Back-Icon,
+.DocSearch-Search-Icon {
+  color: var(--docsearch-highlight-color);
+  stroke-width: 1.6px;
+}
+
+.DocSearch-Button-Placeholder {
+  color: currentColor;
+  padding-block: 0;
+  padding-inline: 8px 12px;
+  font-size: 1rem;
+  line-height: normal;
+  display: inline-block;
+}
+
+.DocSearch-Button-Keys {
+  min-width: calc(40px + 0.8em);
+  display: flex;
+}
+
+.DocSearch-Button-Key {
+  background: var(--docsearch-key-background);
+  border: 0;
+  border: 1px solid
+    color-mix(in srgb, var(--docsearch-subtle-color) 20%, transparent);
+  color: var(--docsearch-key-color);
+  border-radius: 4px;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  transition-property: all;
+  transition-duration: 0.1s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  position: relative;
+  box-shadow: none !important;
+}
+
+.DocSearch-Button-Key--ctrl {
+  width: 33px;
+}
+
+.DocSearch-Button-Key:first-child {
+  margin-inline-end: 0.4em;
+}
+
+@media (prefers-reduced-motion) {
+  .DocSearch-Button-Key {
+    transition: none;
+  }
+}
+
+.DocSearch-Button-Key--pressed {
+  transform: translateY(1px);
+  box-shadow: var(--docsearch-key-pressed-shadow) !important;
+}
+
+@media (max-width: 768px) {
+  .DocSearch-Button {
+    width: auto;
+  }
+
+  .DocSearch-Button-Keys,
+  .DocSearch-Button-Placeholder {
+    display: none;
+  }
+}
+
+.DocSearch--active {
+  overflow: hidden !important;
+}
+
+.DocSearch-Container,
+.DocSearch-Container * {
+  box-sizing: border-box;
+}
+
+.DocSearch-Container {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  background-color: var(--docsearch-container-background);
+  z-index: 400;
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.DocSearch-Container a {
+  text-decoration: none;
+}
+
+.DocSearch-Link {
+  appearance: none;
+  color: var(--docsearch-highlight-color);
+  cursor: pointer;
+  font: inherit;
+  background: 0 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.DocSearch-Modal {
+  background: var(--docsearch-modal-background);
+  box-shadow: var(--docsearch-modal-shadow);
+  max-width: var(--docsearch-modal-width);
+  border-radius: 4px;
+  flex-direction: column;
+  margin: 60px auto auto;
+  display: flex;
+  position: relative;
+}
+
+.DocSearch-SearchBar {
+  display: flex;
+}
+
+.DocSearch-SearchBar-Magnifier {
+  color: var(--docsearch-highlight-color);
+}
+
+.DocSearch-Form {
+  background: var(--docsearch-searchbox-focus-background);
+  border-block-end: 1px solid var(--docsearch-subtle-color);
+  height: var(
+    --docsearch-searchbox-height,
+    var(--docsearch-searchbox-initial-height)
+  );
+  min-height: var(--docsearch-searchbox-initial-height);
+  padding-block: var(--docsearch-spacing);
+  border-radius: 4px 4px 0 0;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding-inline: 16px;
+  display: flex;
+  position: relative;
+}
+
+.DocSearch-Input,
+.DocSearch-Modal-heading {
+  appearance: none;
+  color: var(--docsearch-text-color);
+  font: inherit;
+  resize: none;
+  background: 0 0;
+  border: 0;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-block-start: 0;
+  padding-inline-start: 8px;
+  font-size: 1.2em;
+  font-weight: 300;
+  line-height: 1.4;
+  overflow-y: hidden;
+}
+
+.DocSearch-Input {
+  text-overflow: ellipsis;
+  overflow-x: hidden;
+}
+
+.DocSearch-Input::placeholder {
+  color: var(--docsearch-muted-color);
+  opacity: 1;
+}
+
+.DocSearch-Input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.DocSearch-Input::-webkit-search-decoration {
+  display: none;
+}
+
+.DocSearch-Input::-webkit-search-results-button {
+  display: none;
+}
+
+.DocSearch-Input::-webkit-search-results-decoration {
+  display: none;
+}
+
+.DocSearch-Actions {
+  height: var(--docsearch-actions-height);
+  flex: none;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 0 2px;
+  display: flex;
+}
+
+.DocSearch-Divider {
+  border-inline-start: 1px solid var(--docsearch-subtle-color);
+  height: 16px;
+}
+
+.DocSearch-Action {
+  color: var(--docsearch-highlight-color);
+  justify-content: center;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+}
+
+.DocSearch-Action,
+.DocSearch-AskAi-Return,
+.DocSearch-LoadingIndicator,
+.DocSearch-MagnifierLabel {
+  margin: 0;
+  padding: 0;
+}
+
+.DocSearch-AskAi-Return {
+  cursor: pointer;
+}
+
+.DocSearch-AskAi-Return,
+.DocSearch-LoadingIndicator,
+.DocSearch-MagnifierLabel {
+  color: var(--docsearch-highlight-color);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .DocSearch-Action {
+    appearance: none;
+    color: var(--docsearch-icon-color);
+    cursor: pointer;
+    stroke-width: var(--docsearch-icon-stroke-width);
+    background: 0 0;
+    border: 0;
+    border-radius: 50%;
+    animation: none;
+    inset-inline-end: 0;
+  }
+}
+
+.DocSearch-Action,
+.DocSearch-AskAi-Return {
+  appearance: none;
+  border-radius: var(--docsearch-border-radius);
+  color: var(--docsearch-icon-color);
+  cursor: pointer;
+  stroke-width: var(--docsearch-icon-stroke-width);
+  background: 0 0;
+  border: none;
+  padding: 2px;
+  animation: 0.1s ease-in forwards fade-in;
+  inset-inline-end: 0;
+}
+
+.DocSearch-AskAi-Return[hidden],
+.DocSearch-Close[hidden],
+.DocSearch-Input[hidden],
+.DocSearch-StreamingIndicator[hidden] {
+  display: none;
+}
+
+.DocSearch-Action:hover,
+.DocSearch-AskAi-Return:hover {
+  background: var(--docsearch-soft-primary-color);
+  color: var(--docsearch-highlight-color);
+}
+
+.DocSearch-LoadingIndicator svg,
+.DocSearch-MagnifierLabel svg {
+  color: var(--docsearch-icon-color);
+  width: 24px;
+  height: 24px;
+}
+
+.DocSearch-Form:focus-within .DocSearch-MagnifierLabel svg {
+  color: var(--docsearch-highlight-color);
+}
+
+.DocSearch-Clear {
+  appearance: none;
+  color: var(--docsearch-highlight-color);
+  cursor: pointer;
+  font: inherit;
+  height: 28px;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+  background: 0 0;
+  border: 0;
+  outline: none;
+  flex: none;
+  margin-inline-start: var(--docsearch-spacing);
+  padding: 0;
+  font-size: 0.9em;
+  font-weight: 300;
+  overflow: hidden;
+}
+
+.DocSearch-Clear:focus-visible,
+.DocSearch-Close:focus-visible {
+  outline: 2px solid var(--docsearch-focus-color);
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.DocSearch-Dropdown {
+  height: var(--docsearch-modal-variable-height);
+  max-height: calc(
+    var(--docsearch-modal-height) -
+    var(--docsearch-spacing) -
+    var(--docsearch-footer-height)
+  );
+  min-height: var(--docsearch-spacing);
+  overflow-y: auto;
+  overflow-y: overlay;
+  padding: 0 var(--docsearch-spacing);
+  scrollbar-color: var(--docsearch-muted-color)
+    var(--docsearch-modal-background);
+  scrollbar-width: thin;
+}
+
+.DocSearch-Dropdown::-webkit-scrollbar {
+  width: 12px;
+}
+
+.DocSearch-Dropdown::-webkit-scrollbar-track {
+  background: 0 0;
+}
+
+.DocSearch-Dropdown::-webkit-scrollbar-thumb {
+  background-color: var(--docsearch-muted-color);
+  border: 3px solid var(--docsearch-modal-background);
+  border-radius: 20px;
+}
+
+.DocSearch-Dropdown-Container ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.DocSearch-Label {
+  color: var(--docsearch-secondary-text-color);
+  font-size: 0.875em;
+  font-weight: 400;
+  line-height: 1.6em;
+}
+
+.DocSearch-Help,
+.DocSearch-NoResults-Help {
+  color: var(--docsearch-secondary-text-color);
+  -webkit-user-select: none;
+  user-select: none;
+  margin: 0;
+  font-size: 0.8em;
+  font-weight: 300;
+  line-height: 1.5em;
+}
+
+.DocSearch-Title {
+  color: var(--docsearch-text-color);
+  vertical-align: middle;
+  font-size: 1.1em;
+  font-weight: 300;
+  line-height: 0.5em;
+}
+
+.DocSearch-Title strong {
+  font-weight: 500;
+}
+
+.DocSearch-Logo a {
+  display: flex;
+}
+
+.DocSearch-Logo svg {
+  color: var(--docsearch-logo-color);
+  margin-inline-start: 8px;
+}
+
+.DocSearch-Hits:last-of-type {
+  margin-block-end: 24px;
+}
+
+.DocSearch-Hits mark {
+  color: var(--docsearch-highlight-color);
+  background: 0 0;
+}
+
+.DocSearch-HitsFooter {
+  color: var(--docsearch-muted-color);
+  padding: var(--docsearch-spacing);
+  justify-content: center;
+  margin-block-end: var(--docsearch-spacing);
+  font-size: 0.85em;
+  display: flex;
+}
+
+.DocSearch-HitsFooter a {
+  color: inherit;
+  border-block-end: 1px solid;
+}
+
+.DocSearch-Hit {
+  border-radius: 4px;
+  padding-block-end: 4px;
+  scroll-margin-block-start: 40px;
+  display: flex;
+  position: relative;
+}
+
+.DocSearch-Hit:first-of-type {
+  margin-block-start: 4px;
+}
+
+.DocSearch-Hit a,
+.DocSearch-Hit--AskAI {
+  background: var(--docsearch-hit-background);
+  cursor: pointer;
+  border-radius: 4px;
+  width: 100%;
+  padding-inline-start: var(--docsearch-spacing);
+  display: block;
+}
+
+.DocSearch-Hit-source {
+  background: var(--docsearch-modal-background);
+  color: var(--docsearch-text-color);
+  z-index: 10;
+  margin: 0 -4px;
+  padding: 8px 4px 4px;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 32px;
+  position: sticky;
+  inset-block-start: 0;
+}
+
+.DocSearch-Hit-Tree {
+  color: var(--docsearch-muted-color);
+  height: var(--docsearch-hit-height);
+  opacity: 0.5;
+  stroke-width: var(--docsearch-icon-stroke-width);
+  width: 24px;
+}
+
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit--AskAI,
+.DocSearch-Hit[aria-selected="true"] a {
+  background-color: var(--docsearch-hit-highlight-color);
+}
+
+.DocSearch-Conversation-History .DocSearch-Hit[aria-selected="true"] a {
+  background-color: var(--docsearch-hit-background);
+}
+
+.DocSearch-Hit mark {
+  color: var(--docsearch-highlight-color);
+  text-underline-offset: 0.3em;
+  text-decoration: underline;
+}
+
+.DocSearch-Hit-Container {
+  color: var(--docsearch-text-color);
+  height: var(--docsearch-hit-height);
+  padding: 0 var(--docsearch-spacing) 0 0;
+  flex-direction: row;
+  align-items: center;
+  display: flex;
+}
+
+.DocSearch-Hit-icon {
+  color: var(--docsearch-secondary-text-color);
+  width: 20px;
+  height: 20px;
+}
+
+.DocSearch-Hit-action,
+.DocSearch-Hit-icon {
+  stroke-width: var(--docsearch-icon-stroke-width);
+}
+
+.DocSearch-Hit-action {
+  color: var(--docsearch-muted-color);
+  align-items: center;
+  width: 22px;
+  height: 22px;
+  display: flex;
+}
+
+.DocSearch-Hit-action svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.DocSearch-Hit-action + .DocSearch-Hit-action {
+  margin-inline-start: 6px;
+}
+
+.DocSearch-Hit-action-button {
+  appearance: none;
+  color: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+svg.DocSearch-Hit-Select-Icon {
+  display: none;
+}
+
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-Select-Icon {
+  display: block;
+}
+
+.DocSearch-Hit-action-button:focus,
+.DocSearch-Hit-action-button:hover {
+  background: #0003;
+  transition: background-color 0.1s ease-in;
+}
+
+.DocSearch-Hit-action-button:focus path,
+.DocSearch-Hit-action-button:hover path {
+  fill: #fff;
+}
+
+.DocSearch-Hit-content-wrapper {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-direction: column;
+  flex: auto;
+  justify-content: center;
+  gap: 4px;
+  width: 80%;
+  margin: 0 8px;
+  font-weight: 400;
+  line-height: 1.2em;
+  display: flex;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.DocSearch-Hit-title {
+  font-size: 0.9em;
+}
+
+.DocSearch-Hit-path {
+  color: var(--docsearch-secondary-text-color);
+  font-size: 0.75em;
+}
+
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-Tree,
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-text,
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-title {
+  color: var(--docsearch-text-color);
+}
+
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-action,
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-icon,
+.DocSearch-Hit[aria-selected="true"] mark {
+  color: var(--docsearch-highlight-color);
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .DocSearch-Hit-action-button:focus,
+  .DocSearch-Hit-action-button:hover {
+    background: #0003;
+    transition: none;
+  }
+}
+
+.DocSearch-AskAiScreen,
+.DocSearch-ErrorScreen,
+.DocSearch-NoResults,
+.DocSearch-StartScreen {
+  color: var(--docsearch-secondary-text-color);
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  margin: 0 auto;
+  font-size: 1.25em;
+  font-weight: 400;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen,
+.DocSearch-ErrorScreen,
+.DocSearch-NoResults {
+  max-height: 80%;
+}
+
+.DocSearch-StartScreen {
+  height: 100%;
+}
+
+.DocSearch-NoResults {
+  gap: 0.8em;
+  margin-block-start: 2em;
+}
+
+.DocSearch-NoResults--withAskAi {
+  justify-content: flex-start;
+  margin-block-start: 0;
+}
+
+.DocSearch-AskAiScreen,
+.DocSearch-ErrorScreen,
+.DocSearch-StartScreen {
+  gap: 24px;
+}
+
+.DocSearch-StartScreen-Icon {
+  height: 64px;
+  stroke: var(--docsearch-icon-color);
+  width: 64px;
+}
+
+.DocSearch-Screen-Icon {
+  color: var(--docsearch-icon-color);
+}
+
+.DocSearch-NoResults-Prefill-List {
+  text-align: center;
+  flex-direction: column;
+  gap: 12px;
+  display: flex;
+}
+
+.DocSearch-NoResults-Prefill-List-Items {
+  flex-direction: column;
+  gap: 2px;
+  display: flex;
+}
+
+.DocSearch-NoResults-Prefill-List-Items p {
+  text-align: start;
+  align-items: center;
+  margin: 0;
+  display: flex;
+}
+
+.DocSearch-Prefill {
+  appearance: none;
+  color: var(--docsearch-highlight-color);
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  border-radius: 1em;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 4px;
+  font-size: 0.8em;
+  font-weight: 300;
+  display: inline-flex;
+}
+
+.DocSearch-Prefill:focus,
+.DocSearch-Prefill:hover {
+  outline: none;
+  text-decoration: underline;
+}
+
+.DocSearch-Footer {
+  background: var(--docsearch-footer-background);
+  border-block-start: 1px solid var(--docsearch-subtle-color);
+  height: var(--docsearch-footer-height);
+  padding: 0 var(--docsearch-spacing);
+  -webkit-user-select: none;
+  user-select: none;
+  z-index: 300;
+  border-radius: 0 0 4px 4px;
+  flex-direction: row-reverse;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+.DocSearch-Commands {
+  color: var(--docsearch-muted-color);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.DocSearch-Commands li,
+.DocSearch-Commands-Key {
+  align-items: center;
+  display: flex;
+}
+
+.DocSearch-Commands-Key {
+  background-color: var(--docsearch-background-color);
+  color: var(--docsearch-icon-color);
+  border: 0;
+  border-radius: 2px;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-end: 4px;
+  box-shadow: none !important;
+}
+
+.DocSearch-Commands-Key:last-of-type {
+  margin-inline-end: 8px;
+}
+
+.DocSearch-Escape-Key {
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 16px;
+}
+
+.DocSearch-VisuallyHiddenForAccessibility {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+}
+
+.DocSearch-AskAi-Section {
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0;
+  display: flex;
+}
+
+.DocSearch-Hit-AskAIButton {
+  color: var(--docsearch-text-color);
+  flex-direction: row;
+  align-items: center;
+  display: flex;
+}
+
+.DocSearch-Hit-AskAIButton-icon {
+  color: var(--docsearch-icon-color);
+  flex-shrink: 0;
+  margin-inline-end: 12px;
+}
+
+.DocSearch-Hit-AskAIButton-title {
+  color: var(--docsearch-hit-color);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: auto;
+  gap: 4px;
+  width: 80%;
+  font-weight: 400;
+  display: flex;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.DocSearch-Hit-AskAIButton-title-query {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: 0 0;
+  margin-inline-start: 4px;
+  overflow: hidden;
+}
+
+.DocSearch-Hit-AskAIButton-title mark {
+  text-decoration: none;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.DocSearch-AskAiScreen-Container {
+  text-align: start;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-Disclaimer {
+  text-align: start;
+  align-self: flex-start;
+  margin: 0;
+  padding-block: 1.5em 0.5em;
+  padding-inline: 0;
+  font-size: 0.6em;
+  font-weight: 300;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-Body {
+  gap: 24px;
+  width: 100%;
+}
+
+.DocSearch-AskAiScreen-Body,
+.DocSearch-AskAiScreen-Response,
+.DocSearch-AskAiScreen-Response-Container {
+  flex-direction: column;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-Response {
+  background: var(--docsearch-hit-background);
+  color: var(--docsearch-text-color);
+  border-radius: 4px;
+  align-self: flex-start;
+  gap: 1em;
+  width: 100%;
+  margin-block-end: 8px;
+  padding: 24px;
+  font-size: 0.8em;
+}
+
+.DocSearch-AskAiScreen-Query {
+  line-break: loose;
+  margin: 0;
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.DocSearch-AskAiScreen-Answer {
+  line-height: 1.5;
+}
+
+.DocSearch-AskAiScreen-Answer,
+.DocSearch-AskAiScreen-ThinkingDots {
+  color: var(--docsearch-secondary-text-color);
+  margin: 0;
+  font-weight: 400;
+}
+
+.DocSearch-AskAiScreen-ThinkingDots {
+  font-size: 0.8em;
+}
+
+.DocSearch-AskAiScreen-Answer-Footer {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-Actions {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-ActionButton {
+  cursor: pointer;
+  background: 0 0;
+  border: none;
+  border-radius: 4px;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  margin: 0;
+  padding: 4px;
+  transition: background-color 0.2s;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-ActionButton:hover {
+  background: var(--docsearch-hit-highlight-color);
+}
+
+.DocSearch-AskAiScreen-ActionButton svg {
+  color: var(--docsearch-icon-color);
+  stroke-width: 1.5px;
+  width: 20px;
+  height: 20px;
+}
+
+.DocSearch-AskAiScreen-CopyButton--copied {
+  background-color: var(--docsearch-success-color);
+  cursor: default;
+}
+
+.DocSearch-AskAiScreen-MessageContent {
+  flex-direction: column;
+  row-gap: 1em;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-Error {
+  color: var(--docsearch-error-color);
+  background-color: #ef53501a;
+  border-radius: 4px;
+  flex-direction: row;
+  gap: 8px;
+  padding: 1em;
+  font-size: 1em;
+  font-weight: 400;
+}
+
+.DocSearch-AskAiScreen-Error svg {
+  margin-top: 0.25rem;
+}
+
+.DocSearch-AskAiScreen-Error svg,
+.DocSearch-AskAiScreen-MessageContent-Tool svg {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.DocSearch-AskAiScreen-Error p {
+  margin: 0;
+}
+
+.DocSearch-AskAiScreen-Error-Content {
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-Error-Title {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.DocSearch-AskAiScreen-Error .DocSearch-Markdown-Content {
+  color: var(--docsearch-error-color);
+}
+
+.DocSearch-AskAiScreen-Error--ThreadDepth {
+  color: var(--docsearch-text-color);
+  border: 1px solid #febdc5;
+  width: 100%;
+  margin: 12px 0 8px;
+  font-size: 12px;
+  animation: 0.3s ease-out slideDown;
+}
+
+.DocSearch-AskAiScreen-Error--ThreadDepth .DocSearch-AskAiScreen-Error-Title {
+  margin-bottom: 6px;
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.DocSearch-ThreadDepthError-Link {
+  color: var(--docsearch-highlight-color);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  background: 0 0;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.DocSearch-ThreadDepthError-Link:hover {
+  opacity: 0.8;
+}
+
+.DocSearch-ThreadDepthError-Link:active {
+  color: #991b1b;
+}
+
+.DocSearch-AskAiScreen-FeedbackText {
+  color: var(--docsearch-muted-color);
+  margin: 0;
+  font-size: 0.7em;
+  font-weight: 400;
+}
+
+.DocSearch-AskAiScreen-FeedbackText--visible {
+  animation: 0.3s ease-in forwards fade-in;
+}
+
+.DocSearch-AskAiScreen-RelatedSources {
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-List {
+  flex-flow: wrap;
+  gap: 12px;
+  width: 100%;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-Title {
+  color: var(--docsearch-secondary-text-color);
+  margin: 0;
+  padding: 6px 0;
+  font-size: 0.7em;
+  font-weight: 400;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-NoResults {
+  color: var(--docsearch-text-color);
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-Error {
+  color: var(--docsearch-error-color);
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-Item-Link {
+  background: var(--docsearch-hit-background);
+  color: var(--docsearch-text-color);
+  border-radius: 4px;
+  align-items: center;
+  gap: 6px;
+  max-width: 70%;
+  padding: 12px 8px;
+  font-size: 0.75em;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-Item-Link svg {
+  color: var(--docsearch-icon-color);
+  stroke-width: 1.2px;
+  flex-shrink: 0;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-Item-Link span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 0;
+  min-width: 0;
+  font-weight: 500;
+  overflow: hidden;
+}
+
+.DocSearch-AskAiScreen-ExchangesList {
+  flex-direction: column;
+  gap: 24px;
+  margin: 8px 0;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-RelatedSources-Item-Link:hover {
+  background: var(--docsearch-hit-highlight-color);
+}
+
+.DocSearch-Markdown-Content {
+  color: var(--docsearch-text-color);
+  word-wrap: break-word;
+  font-size: 0.9355em;
+  line-height: 1.6;
+}
+
+.DocSearch-Markdown-Content--streaming {
+  animation: 0.3s ease-in-out both fade-in;
+}
+
+.DocSearch-Markdown-Content p {
+  margin: 1em 0;
+}
+
+.DocSearch-Markdown-Content p:last-child {
+  margin-block-end: 0;
+}
+
+.DocSearch-Markdown-Content p:first-child {
+  margin-block-start: 0;
+}
+
+.DocSearch-Markdown-Content code {
+  letter-spacing: normal;
+  border-radius: 3px;
+  margin: 0;
+  padding: 0.2em 0;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  font-size: 0.9em;
+}
+
+.DocSearch-Markdown-Content code,
+.DocSearch-Markdown-Content pre {
+  background-color: var(--docsearch-key-background);
+  color: var(--docsearch-text-color);
+}
+
+.DocSearch-Markdown-Content pre {
+  border-radius: 6px;
+  margin: 1.5em 0;
+  padding: 1.2em;
+  overflow-x: auto;
+}
+
+.DocSearch-Markdown-Content pre code {
+  color: inherit;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background-color: #0000;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+
+.DocSearch-Markdown-Content h1,
+.DocSearch-Markdown-Content h2,
+.DocSearch-Markdown-Content h3,
+.DocSearch-Markdown-Content h4,
+.DocSearch-Markdown-Content h5,
+.DocSearch-Markdown-Content h6 {
+  color: var(--docsearch-text-color);
+  letter-spacing: -0.02em;
+  margin: 1em 0;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.DocSearch-Markdown-Content h1 {
+  font-size: 1.5em;
+}
+
+.DocSearch-Markdown-Content h2 {
+  font-size: 1.2em;
+}
+
+.DocSearch-Markdown-Content h3 {
+  font-size: 1em;
+}
+
+.DocSearch-Markdown-Content h4 {
+  font-size: 0.9em;
+}
+
+.DocSearch-Markdown-Content h5,
+.DocSearch-Markdown-Content h6 {
+  font-size: 0.8em;
+}
+
+.DocSearch-Markdown-Content ol,
+.DocSearch-Markdown-Content ul {
+  color: var(--docsearch-text-color);
+  margin: 1.2em 0;
+  padding-inline-start: 1.5em;
+}
+
+.DocSearch-Markdown-Content ul {
+  list-style-type: disc;
+}
+
+.DocSearch-Markdown-Content ol {
+  list-style-type: decimal;
+}
+
+.DocSearch-Markdown-Content li {
+  color: var(--docsearch-text-color);
+  margin: 0.8em 0;
+  padding-inline-start: 0.3em;
+  line-height: 1.6;
+}
+
+.DocSearch-Markdown-Content li > ol,
+.DocSearch-Markdown-Content li > ul {
+  margin: 0.5em;
+}
+
+.DocSearch-Markdown-Content li::marker {
+  color: var(--docsearch-muted-color);
+}
+
+.DocSearch-Markdown-Content a {
+  color: var(--docsearch-highlight-color);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.DocSearch-Markdown-Content a:hover {
+  opacity: 0.9;
+  text-decoration: underline;
+}
+
+.DocSearch-Markdown-Content blockquote {
+  border-inline-start: 4px solid var(--docsearch-hit-highlight-color);
+  color: var(--docsearch-secondary-text-color);
+  margin: 1.5em 0;
+  padding-block: 0.5em;
+  padding-inline: 1em 0;
+  font-style: italic;
+}
+
+.DocSearch-Markdown-Content hr {
+  border: none;
+  border-block-start: 1px solid var(--docsearch-subtle-color);
+  margin: 1em 0;
+}
+
+.DocSearch-Markdown-Content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+}
+
+.DocSearch-Markdown-Content td,
+.DocSearch-Markdown-Content th {
+  border: 1px solid var(--docsearch-subtle-color);
+  text-align: start;
+  padding: 0.75em;
+}
+
+.DocSearch-Markdown-Content th {
+  background-color: var(--docsearch-hit-background);
+  font-weight: 600;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Reasoning {
+  color: var(--docsearch-muted-color);
+  align-items: center;
+  gap: 4px;
+  font-size: 1em;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Reasoning svg {
+  color: var(--docsearch-icon-color);
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool {
+  color: var(--docsearch-muted-color);
+  align-items: center;
+  width: 100%;
+  line-height: 1.2;
+  display: flex;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool.Tool--Result {
+  padding-block-start: 0;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool > svg {
+  color: var(--docsearch-icon-color);
+  margin-inline-end: 8px;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool-Query {
+  color: var(--docsearch-muted-color);
+  transition: box-shadow 0.2s;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool-Query svg {
+  color: var(--docsearch-muted-color);
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool-Query:hover {
+  box-shadow: 0 1px 0 0 var(--docsearch-highlight-color);
+  color: var(--docsearch-highlight-color);
+  cursor: pointer;
+}
+
+.DocSearch-AskAiScreen-MessageContent-Tool-Query:hover svg {
+  color: var(--docsearch-highlight-color);
+}
+
+.DocSearck-AskAiScreen-MessageContent-Stopped {
+  color: var(--docsearch-muted-color);
+  margin-block-start: 1em;
+  font-style: italic;
+}
+
+.DocSearch-AskAiScreen-SmallerLoadingIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.shimmer {
+  background: var(--shimmer-bg);
+  color: #0000;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 2.5s linear infinite shimmerText;
+  display: flex;
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  to {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --docsearch-spacing: 10px;
+    --docsearch-footer-height: 48px;
+  }
+
+  .DocSearch-Input {
+    font-size: 1rem;
+  }
+
+  .DocSearch-Hit-AskAIButton-icon {
+    margin-inline-end: 8px;
+  }
+
+  body:has(.DocSearch-Container) {
+    position: fixed;
+    overflow: hidden;
+  }
+
+  .DocSearch-Dropdown {
+    height: 100%;
+  }
+
+  .DocSearch-Container {
+    height: calc(var(--docsearch-vh, 1vh) * 100);
+    height: 100dvh;
+  }
+
+  .DocSearch-Footer {
+    border-radius: 0;
+    position: static;
+    inset-block-end: 0;
+  }
+
+  .DocSearch-Hit-content-wrapper {
+    width: 80%;
+    display: flex;
+    position: relative;
+  }
+
+  .DocSearch-Modal {
+    box-shadow: none;
+    height: calc(var(--docsearch-vh, 1vh) * 100);
+    border-radius: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    margin: 0;
+  }
+
+  .DocSearch-Dropdown {
+    max-height: none;
+  }
+
+  .DocSearch-Commands,
+  .DocSearch-Hit-Tree {
+    display: none;
+  }
+
+  .DocSearch-AskAiScreen-Response-Container {
+    flex-direction: column;
+  }
+
+  .DocSearch-AskAiScreen-RelatedSources,
+  .DocSearch-AskAiScreen-Response {
+    width: 100%;
+  }
+}
+
+.DocSearch-CodeSnippet {
+  position: relative;
+}
+
+.DocSearch-CodeSnippet-CopyButton {
+  background: var(--docsearch-key-background);
+  color: var(--docsearch-text-color);
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  align-items: center;
+  padding: 0.2em 0.6em;
+  font-size: 0.75em;
+  transition: opacity 0.2s;
+  display: flex;
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}
+
+.DocSearch-CodeSnippet-CopyButton:hover {
+  opacity: 0.8;
+}
+
+.DocSearch-CodeSnippet-CopyButton:active {
+  opacity: 0.6;
+}
+
+.DocSearch-CodeSnippet-CopyButton svg {
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 4px;
+}
+
+.DocSearch-CodeSnippet-CheckIcon,
+.DocSearch-CodeSnippet-CopyButton--copied .DocSearch-CodeSnippet-CopyIcon {
+  display: none;
+}
+
+.DocSearch-CodeSnippet-CopyButton--copied .DocSearch-CodeSnippet-CheckIcon {
+  display: inline-block;
+}
+
+.DocSearch-Markdown-Content--streaming .DocSearch-CodeSnippet-CopyButton {
+  display: none;
+}
+
+.DocSearch-NewConversationScreen {
+  padding: 3em var(--docsearch-spacing);
+}
+
+.DocSearch-NewConversationScreen-Title {
+  color: var(--docsearch-text-color);
+  margin-block-end: 0.15em;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.DocSearch-NewConversationScreen-Description {
+  color: var(--docsearch-muted-color);
+  font-size: 14px;
+}
+
+.DocSearch-NewConversationScreen-SuggestedQuestions {
+  align-items: start;
+  gap: var(--docsearch-spacing);
+  flex-direction: column;
+  margin-block-start: 1.5em;
+  display: flex;
+}
+
+.DocSearch-NewConversationScreen-SuggestedQuestion {
+  background-color: var(--docsearch-searchbox-background);
+  border: 1px solid var(--docsearch-subtle-color);
+  border-radius: var(--docsearch-border-radius);
+  color: var(--docsearch-text-color);
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  padding: 12px;
+  display: inline-flex;
+}
+
+.DocSearch-Menu {
+  position: relative;
+}
+
+.DocSearch-Menu-content {
+  background-color: var(--docsearch-dropdown-menu-background);
+  border-radius: var(--docsearch-border-radius);
+  z-index: 422;
+  flex-direction: column;
+  min-width: 195px;
+  padding: 8px 0;
+  display: none;
+  position: absolute;
+  inset-block-start: calc(100% + 12px);
+  inset-inline-end: 0;
+  box-shadow:
+    0 0 0 1px #21243d0d,
+    0 8px 16px -4px #21243d40;
+}
+
+.DocSearch-Menu-content.open {
+  display: flex;
+}
+
+.DocSearch-Menu-item {
+  color: var(--docsearch-text-color);
+  cursor: pointer;
+  white-space: nowrap;
+  background-color: #0000;
+  border: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  display: flex;
+}
+
+.DocSearch-Menu-item:hover {
+  background-color: var(--docsearch-dropdown-menu-item-hover-background);
+}
+
+@layer properties {
+  @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or
+    ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
+    *,
+    :before,
+    :after,
+    ::backdrop {
+      --tw-font-weight: initial;
+    }
+  }
+}
+
+:root {
+  --docsearch-primary-color: var(--color-yellow);
+  --docsearch-soft-primary-color: #ffb2001a;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  :root {
+    --docsearch-soft-primary-color: color-mix(
+      in oklab,
+      var(--color-yellow) 10%,
+      transparent
+    );
+  }
+}
+
+:root {
+  --docsearch-subtle-color: var(--color-putty);
+  --docsearch-text-color: black;
+  --docsearch-secondary-text-color: var(--color-gray-dark);
+  --docsearch-highlight-color: var(--color-yellow-dark);
+  --docsearch-muted-color: var(--color-gray-47);
+  --docsearch-icon-color: var(--color-gray-47);
+  --docsearch-focus-color: var(--color-yellow-dark);
+  --docsearch-container-background: #565e67cc;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  :root {
+    --docsearch-container-background: color-mix(
+      in oklab,
+      var(--color-gray-dark) 80%,
+      transparent
+    );
+  }
+}
+
+:root {
+  --docsearch-logo-color: var(--color-gray-60);
+  --docsearch-border-radius: 0;
+  --docsearch-error-color: var(--color-red);
+  --docsearch-success-color: #00be4333;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  :root {
+    --docsearch-success-color: color-mix(
+      in oklab,
+      var(--color-green) 20%,
+      transparent
+    );
+  }
+}
+
+:root {
+  --docsearch-background-color: var(--color-putty-light);
+  --docsearch-spacing: 0.875rem;
+  --docsearch-icon-stroke-width: 1px;
+  --docsearch-search-button-background: white;
+  --docsearch-search-button-text-color: var(--color-gray-dark);
+  --docsearch-modal-width: 640px;
+  --docsearch-modal-height: 80vh;
+  --docsearch-modal-background: var(--color-putty-light);
+  --docsearch-modal-shadow: transparent;
+  --docsearch-searchbox-height: 56px;
+  --docsearch-searchbox-background: white;
+  --docsearch-searchbox-focus-background: white;
+  --docsearch-hit-height: 66px;
+  --docsearch-hit-color: black;
+  --docsearch-hit-highlight-color: var(--color-yellow-neon);
+  --docsearch-hit-shadow: 0 0 0 1px var(--color-putty);
+  --docsearch-hit-background: white;
+  --docsearch-key-background: var(--color-putty-light);
+  --docsearch-key-color: var(--color-gray-dark);
+  --docsearch-key-pressed-shadow: inset 0 0 0 1px var(--color-putty);
+  --docsearch-footer-height: 56px;
+  --docsearch-footer-background: var(--color-putty-light);
+  --docsearch-dropdown-menu-background: white;
+  --docsearch-dropdown-menu-item-hover-background: var(--color-putty-light);
+}
+
+@media (max-width: 783px) {
+  .DocSearch-Wrapper.blog-post {
+    height: 100%;
+    position: relative;
+    width: calc(var(--spacing, 1.75rem) * 2) !important;
+    padding: calc(var(--spacing, 1.75rem) * 0) !important;
+  }
+
+  .DocSearch-Wrapper.docs {
+    align-items: center;
+    height: 100%;
+    display: flex;
+    position: relative;
+  }
+
+  .DocSearch-Wrapper.docs .DocSearch-Button.DocSearch-Button,
+  .DocSearch-Wrapper.docs
+    .DocSearch-Button.DocSearch-Button.DocSearch-Button:hover {
+    margin: calc(var(--spacing, 1.75rem) * 0.25) !important;
+    height: calc(var(--spacing, 1.75rem) * 1) !important;
+    width: calc(var(--spacing, 1.75rem) * 1) !important;
+    padding: calc(var(--spacing, 1.75rem) * 0) !important;
+    background: 0 0 !important;
+    border: none !important;
+    position: relative !important;
+  }
+
+  .DocSearch-Wrapper.blog-post .DocSearch-Button.DocSearch-Button,
+  .DocSearch-Wrapper.blog-post
+    .DocSearch-Button.DocSearch-Button.DocSearch-Button:hover {
+    width: 100% !important;
+    padding: calc(var(--spacing, 1.75rem) * 0) !important;
+    background: 0 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    position: relative !important;
+  }
+
+  .DocSearch-Wrapper.blog-post
+    .DocSearch-Button.DocSearch-Button.DocSearch-Button:hover {
+    color: var(--color-white, #fff);
+    background-color: var(--color-black, #000) !important;
+  }
+
+  .DocSearch-Wrapper.blog-post
+    .DocSearch-Button.DocSearch-Button.DocSearch-Button:hover
+    .DocSearch-Search-Icon {
+    background-image: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMTggMTgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGNpcmNsZSBjeD0iNyIgY3k9IjciIHI9IjUuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiAvPgogIDxwYXRoIGQ9Ik0xMSAxMWw2IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgLz4KPC9zdmc+);
+  }
+
+  .DocSearch-Wrapper.docs .DocSearch-Button-Container {
+    top: calc(var(--spacing, 1.75rem) * -0.5) !important;
+    right: calc(var(--spacing, 1.75rem) * -0.25) !important;
+    bottom: calc(var(--spacing, 1.75rem) * -0.5) !important;
+    left: calc(var(--spacing, 1.75rem) * -0.25) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: auto !important;
+    display: flex !important;
+    position: absolute !important;
+  }
+
+  .DocSearch-Wrapper.blog-post .DocSearch-Button-Container {
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+  }
+
+  .DocSearch-Wrapper.docs
+    .DocSearch-Button-Placeholder.DocSearch-Button-Placeholder,
+  .DocSearch-Wrapper.docs .DocSearch-Button-Keys.DocSearch-Button-Keys,
+  .DocSearch-Wrapper.blog-post
+    .DocSearch-Button-Placeholder.DocSearch-Button-Placeholder,
+  .DocSearch-Wrapper.blog-post .DocSearch-Button-Keys.DocSearch-Button-Keys {
+    display: none;
+  }
+
+  .DocSearch-Modal.DocSearch-Modal {
+    max-height: unset !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .DocSearch-Wrapper.docs .DocSearch-Button-Keys.DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+.DocSearch-Wrapper {
+  width: 100% !important;
+}
+
+.DocSearch {
+  font-size: var(--text-base, 1rem);
+  text-underline-offset: var(--text-underline-offset-normal, 0.3em);
+}
+
+.DocSearch-Wrapper.docs {
+  height: calc(var(--spacing, 1.75rem) * 1.5);
+}
+
+.DocSearch-Wrapper.blog,
+.DocSearch-Wrapper.blog-post {
+  height: calc(var(--spacing, 1.75rem) * 2);
+  padding-inline: calc(var(--spacing, 1.75rem) * 1);
+  --docsearch-subtle-color: var(--color-gray);
+}
+
+.DocSearch-Button {
+  padding-inline: calc(var(--spacing, 1.75rem) * 0.75);
+  box-sizing: border-box !important;
+  border-radius: 40px !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--color-putty-deep) !important;
+}
+
+.DocSearch-Button-Container {
+  gap: calc(var(--spacing, 1.75rem) * 0.75);
+}
+
+.DocSearch-Button-Placeholder {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.DocSearch-Search-Icon {
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjYiIHI9IjUuNSIgc3Ryb2tlPSIjMDAwIiB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSAxMyAxKSIvPjxwYXRoIHN0cm9rZT0iIzAwMCIgZD0ibTExIDExIDYgNiIvPjwvc3ZnPg==);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.DocSearch-Search-Icon * {
+  display: none;
+}
+
+.DocSearch-Button-Keys {
+  background-color: var(--docsearch-key-background);
+  border: 1px solid var(--docsearch-subtle-color);
+  color: var(--docsearch-key-color);
+  border-radius: 2px;
+  justify-content: center;
+  align-items: center;
+  height: 18px;
+  padding: 0;
+  min-width: unset !important;
+}
+
+.DocSearch-Button-Key {
+  font-size: var(--text-sm, 0.875rem);
+  box-shadow: unset !important;
+  width: auto !important;
+  height: auto !important;
+  top: unset !important;
+  font-family: var(
+    --body,
+    "Aeonik",
+    "Aeonik Fallback",
+    Helvetica,
+    sans-serif
+  ) !important;
+  --tw-font-weight: var(--font-weight-normal, 400) !important;
+  font-weight: var(--font-weight-normal, 400) !important;
+  background: 0 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline !important;
+}
+
+.DocSearch-Button-Key:first-child {
+  padding-left: 5px !important;
+}
+
+.DocSearch-Button-Key:last-child {
+  padding-right: 5px !important;
+}
+
+.DocSearch-Button-Key--pressed {
+  transform: unset !important;
+  box-shadow: unset !important;
+}
+
+.DocSearch-Modal {
+  max-height: var(--docsearch-modal-height);
+  border-radius: 0;
+}
+
+.DocSearch-Logo * {
+  color: var(--docsearch-logo-color) !important;
+  fill: var(--docsearch-logo-color) !important;
+}
+
+.DocSearch-Cancel {
+  color: #000 !important;
+}
+
+.DocSearch-SearchBar {
+  padding: var(--docsearch-spacing) var(--docsearch-spacing) 0;
+}
+
+.DocSearch-Modal:not(:has(.DocSearch-Dropdown)) .DocSearch-SearchBar {
+  padding-bottom: var(--docsearch-spacing);
+}
+
+.DocSearch-Form {
+  border-radius: calc(var(--spacing) * 2) !important;
+  padding-inline: calc(var(--spacing, 1.75rem) * 0.75) !important;
+}
+
+.DocSearch-Reset:hover {
+  color: currentColor !important;
+}
+
+.DocSearch-Filters {
+  padding: 0 var(--docsearch-spacing);
+}
+
+.DocSearch-Filters-Inner {
+  border-bottom: 1px solid var(--docsearch-subtle-color);
+  scrollbar-width: none;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  display: flex;
+  overflow-x: auto;
+}
+
+.DocSearch-Filters-Inner::-webkit-scrollbar {
+  display: none;
+}
+
+.DocSearch-Filters-Group {
+  flex-shrink: 0;
+  gap: 4px;
+  display: flex;
+}
+
+.DocSearch-Filters-Divider {
+  background: var(--docsearch-subtle-color);
+  flex-shrink: 0;
+  width: 1px;
+  height: 14px;
+  margin-left: auto;
+}
+
+.DocSearch-Filter-Chip {
+  appearance: none;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--docsearch-muted-color);
+  cursor: pointer;
+  white-space: nowrap;
+  background: 0 0;
+  border: 1px solid #0000;
+  padding: 5px 8px;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1;
+  transition:
+    color 0.1s,
+    border-color 0.1s,
+    background-color 0.1s;
+}
+
+.DocSearch-Filter-Chip:hover {
+  color: var(--docsearch-text-color);
+  border-color: var(--docsearch-subtle-color);
+}
+
+.DocSearch-Filter-Chip--active {
+  background: var(--docsearch-primary-color);
+  color: #000;
+  border-color: var(--docsearch-primary-color);
+}
+
+.DocSearch-Filter-Chip--active:hover {
+  color: #000;
+  border-color: var(--docsearch-primary-color);
+}
+
+.DocSearch-EmptyState {
+  padding: 0 var(--docsearch-spacing);
+}
+
+.DocSearch-EmptyState-Inner {
+  padding: var(--docsearch-spacing) 0;
+}
+
+.DocSearch-EmptyState-Header {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--docsearch-muted-color);
+  margin-bottom: 4px;
+  padding: 0 12px;
+  font-size: 0.625rem;
+  font-weight: 400;
+}
+
+.DocSearch-EmptyState-Grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  display: grid;
+}
+
+.DocSearch-EmptyState-Link {
+  color: var(--docsearch-muted-color);
+  border: 1px solid #0000;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  text-decoration: none;
+  transition:
+    color 0.1s,
+    background-color 0.1s,
+    border-color 0.1s;
+  display: flex;
+}
+
+.DocSearch-EmptyState-LinkIcon {
+  opacity: 0.6;
+  flex-shrink: 0;
+  transition: opacity 0.1s;
+}
+
+.DocSearch-EmptyState-Link:hover .DocSearch-EmptyState-LinkIcon {
+  opacity: 1;
+}
+
+.DocSearch-EmptyState-Link:hover {
+  color: var(--docsearch-text-color);
+  background: var(--docsearch-hit-background);
+  border-color: var(--docsearch-subtle-color);
+}
+
+.DocSearch-EmptyState-LinkLabel {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.DocSearch-EmptyState-LinkArrow {
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.1s;
+}
+
+.DocSearch-EmptyState-Link:hover .DocSearch-EmptyState-LinkArrow {
+  opacity: 1;
+}
+
+.DocSearch-Hit-source {
+  font-family: var(
+    --mono,
+    "JetBrains Mono",
+    "JetBrains Mono Fallback",
+    monaco,
+    monospace
+  ) !important;
+  --tw-font-weight: var(--font-weight-normal, 400) !important;
+  font-weight: var(--font-weight-normal, 400) !important;
+  color: var(--color-gray-40, #666) !important;
+  text-transform: uppercase !important;
+}
+
+.DocSearch-Hit {
+  border-radius: 0 !important;
+  padding-bottom: 1px !important;
+}
+
+.DocSearch-Hit a,
+.DocSearch-Hit--AskAI {
+  box-shadow: var(--docsearch-hit-shadow);
+  border-radius: 0 !important;
+}
+
+.DocSearch-Hits mark {
+  color: inherit !important;
+  background-color: var(--docsearch-hit-highlight-color) !important;
+  text-decoration: none !important;
+}
+
+.DocSearch-Hit[aria-selected="true"] mark {
+  color: #000 !important;
+  text-decoration: underline !important;
+}
+
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-action,
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-icon {
+  color: #000 !important;
+}
+
+.DocSearch-Hit-title {
+  font-size: var(--text-base, 1rem) !important;
+}
+
+.DocSearch-Hit-path {
+  font-size: var(--text-base, 1rem) !important;
+  font-size: 0.8125rem !important;
+}
+
+.DocSearch-Hit-action-button:focus,
+.DocSearch-Hit-action-button:hover {
+  background: 0 0 !important;
+}
+
+.DocSearch-Hit-action-button:focus path,
+.DocSearch-Hit-action-button:hover path {
+  fill: currentColor !important;
+}
+
+.DocSearch-Footer {
+  border-radius: 0;
+}
+
+.DocSearch-Commands-Key {
+  box-shadow: var(--docsearch-hit-shadow) !important;
+}
+
+.DocSearch-AskAiScreen-Response,
+.DocSearch-AskAiScreen-RelatedSources-Item-Link {
+  border-radius: 0 !important;
+}
+
+.DocSearch-Markdown-Content a {
+  color: var(--color-yellow-dark) !important;
+}
+
+.DocSearch-NewConversationScreen-SuggestedQuestion,
+.DocSearch-CodeSnippet-CopyButton,
+.DocSearch-Menu-content {
+  border-radius: 0 !important;
+}
+
+:root.dark {
+  --docsearch-primary-color: var(--color-yellow);
+  --docsearch-soft-primary-color: #ffb20026;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  :root.dark {
+    --docsearch-soft-primary-color: color-mix(
+      in oklab,
+      var(--color-yellow) 15%,
+      transparent
+    );
+  }
+}
+
+:root.dark {
+  --docsearch-subtle-color: var(--color-gray-40);
+  --docsearch-text-color: white;
+  --docsearch-secondary-text-color: var(--color-gray-80);
+  --docsearch-highlight-color: var(--color-yellow);
+  --docsearch-muted-color: var(--color-gray-80);
+  --docsearch-icon-color: var(--color-gray-80);
+  --docsearch-focus-color: var(--color-yellow);
+  --docsearch-container-background: #000c;
+  --docsearch-logo-color: var(--color-gray-80);
+  --docsearch-error-color: var(--color-red-dark);
+  --docsearch-success-color: #00be4333;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  :root.dark {
+    --docsearch-success-color: color-mix(
+      in oklab,
+      var(--color-green) 20%,
+      transparent
+    );
+  }
+}
+
+:root.dark {
+  --docsearch-background-color: var(--color-gray-22);
+  --docsearch-search-button-background: transparent;
+  --docsearch-search-button-text-color: var(--color-gray-80);
+  --docsearch-modal-background: var(--color-gray-20);
+  --docsearch-searchbox-background: var(--color-gray-22);
+  --docsearch-searchbox-focus-background: var(--color-gray-22);
+  --docsearch-searchbox-shadow: inset 0 0 0 1px #666;
+  --docsearch-hit-color: white;
+  --docsearch-hit-highlight-color: var(--color-yellow);
+  --docsearch-hit-shadow: 0 0 0 1px var(--color-gray-40);
+  --docsearch-hit-background: var(--color-gray-22);
+  --docsearch-key-background: var(--color-gray-22);
+  --docsearch-key-color: var(--color-gray-80);
+  --docsearch-key-pressed-shadow: inset 0 0 0 1px var(--color-gray-40);
+  --docsearch-footer-background: var(--color-gray-20);
+  --docsearch-dropdown-menu-background: var(--color-gray-22);
+  --docsearch-dropdown-menu-item-hover-background: var(--color-gray-20);
+}
+
+html.dark .DocSearch-Search-Icon {
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxOCIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjYiIHI9IjUuNSIgc3Ryb2tlPSIjY2NjIiB0cmFuc2Zvcm09Im1hdHJpeCgtMSAwIDAgMSAxMyAxKSIvPjxwYXRoIHN0cm9rZT0iI2NjYyIgZD0ibTExIDExIDYgNiIvPjwvc3ZnPgo=);
+}
+
+html.dark .DocSearch-Cancel {
+  color: #fff !important;
+}
+
+html.dark .DocSearch-Hit-source {
+  color: var(--color-gray-80, #ccc) !important;
+}
+
+html.dark .DocSearch-Modal mark {
+  color: #000 !important;
+  background-color: var(--docsearch-hit-highlight-color) !important;
+}
+
+html.dark
+  .DocSearch-Hit[aria-selected="true"]
+  .DocSearch-Hit-AskAIButton-title-highlight,
+html.dark .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-icon-sparkles,
+html.dark .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-title,
+html.dark .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-path,
+html.dark .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-icon,
+html.dark .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-Tree,
+html.dark .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-action {
+  color: #000 !important;
+}
+
+html.dark .DocSearch-Button:hover {
+  border-color: var(--color-gray-60) !important;
+}
+
+html.dark .DocSearch-Markdown-Content a {
+  color: var(--color-yellow) !important;
+}
+
+html.dark .DocSearch-Filter-Chip--active {
+  color: #000;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

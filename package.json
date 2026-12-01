@@ -6,9 +6,16 @@
     "build": "next build",
     "dev": "next dev",
     "start": "next start",
+    "bench": "vitest bench --run --project @fumadocs-editor/core",
+    "studio": "fumadocs-studio",
     "types:check": "next typegen && tsc --noEmit",
     "lint": "biome check",
-    "format": "biome format --write"
+    "test": "node --test tests/*.test.mjs",
+    "lint:summary": "npx biome check --reporter=summary",
+    "lint:fix": "npx biome check --write --max-diagnostics 500",
+    "format": "biome format --write",
+    "clear-cache": "rm -rf .next",   
+    "fresh": "npm run clear-cache && npm run dev"
   },
   "dependencies": {
     "cn": "^0.5.2",
@@ -21,6 +28,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.6",
+    "@fumadocs-editor/studio": "^0.3.0",
+    "@fumadocs-editor/ui": "^0.7.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.6",
@@ -28,7 +38,10 @@
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.32",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "@biomejs/biome": "^2.6.6"
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
   }
 }

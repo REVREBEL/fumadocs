@@ -28,9 +28,9 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
         breadcrumb={{ enabled: false }}
         footer={{ enabled: false }}
         tableOfContent={{ enabled: false }}
-        className="mux-docs-page mux-docs-gallery-page"
+        className="fd-shell-page fd-shell-gallery-page"
       >
-        <div className="ap-content-full">
+        <div className="fd-shell-content-full">
           <MDX
             components={getMDXComponents({
               a: createRelativeLink(source, page),
@@ -42,27 +42,34 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
   }
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
-      <div className="ap-content-reading">
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription className="mb-0">
-          {page.data.description}
-        </DocsDescription>
-        <div className="flex flex-row gap-2 items-center border-b pb-6">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
-          <ViewOptionsPopover
-            markdownUrl={markdownUrl}
-            githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
-          />
+    <DocsPage
+      toc={page.data.toc}
+      full={page.data.full}
+      className="fd-shell-page"
+      footer={{ className: "fd-shell-page-footer" }}
+    >
+      <div className="fd-shell-page-body">
+        <div className="fd-shell-content-reading">
+          <DocsTitle>{page.data.title}</DocsTitle>
+          <DocsDescription className="mb-0">
+            {page.data.description}
+          </DocsDescription>
+          <div className="flex flex-row gap-2 items-center border-b pb-6">
+            <MarkdownCopyButton markdownUrl={markdownUrl} />
+            <ViewOptionsPopover
+              markdownUrl={markdownUrl}
+              githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
+            />
+          </div>
+          <DocsBody>
+            <MDX
+              components={getMDXComponents({
+                // this allows you to link to other pages with relative file paths
+                a: createRelativeLink(source, page),
+              })}
+            />
+          </DocsBody>
         </div>
-        <DocsBody>
-          <MDX
-            components={getMDXComponents({
-              // this allows you to link to other pages with relative file paths
-              a: createRelativeLink(source, page),
-            })}
-          />
-        </DocsBody>
       </div>
     </DocsPage>
   );
