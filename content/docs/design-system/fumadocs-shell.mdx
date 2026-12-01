@@ -41,7 +41,7 @@ The server layout supplies the Fumadocs source tree and native sidebar provider/
 | `logo` | yes | — | Static import, string URL, or `{ src, width, height, alt? }`. String sources render as a sized CSS background; object and static sources use the framework image renderer. |
 | `logoDark` | no | `logo` | Shown when the resolved theme is dark. |
 | `brandLabel`, `brandHref`, `brandAriaLabel` | brand label optional; other two required | — | Label is the pill beside the mark. |
-| `themeLabel` | no | `Theme` | Static fallback before mount; the live label reflects the resolved mode. |
+| `themeLabel` | no | `Theme` | Label for the auto state and pre-mount fallback. The control cycles AUTO → LIGHT → DARK → AUTO with a matching icon and calls `setTheme` for the selected preference. |
 | `actions` | no | `[]` | Header actions with `id`, `label`, `href`, optional `variant`, `external`, `target`, `rel`, `ariaLabel`, `disabled`. Omit an action rather than rendering inert text. |
 | `footerLinks` | no | `[]` | Sidebar footer links. |
 | `navigation` | no | `{}` | Optional `sectionOrder`, `exclude`, `labels`, `extraQuickLinks`, `defaultOpenLevel`. The tree remains authoritative. |

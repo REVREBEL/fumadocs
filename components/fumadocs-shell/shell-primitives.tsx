@@ -19,7 +19,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { MenuIcon, Sidebar as NavSidebar } from "@/components/navbars";
+import {
+  AutoIcon,
+  MenuIcon,
+  MoonIcon,
+  Sidebar as NavSidebar,
+  SunIcon,
+} from "@/components/navbars";
 import { resolveShellConfig } from "./config";
 import { buildShellNavigation, findActiveNavIds } from "./navigation";
 import type {
@@ -133,15 +139,23 @@ export function ShellHeader(props: ComponentProps<"header">) {
   const searchTrigger = slots.searchTrigger;
   const Search = searchTrigger === false ? null : searchTrigger.full;
   const MobileTrigger = slots.sidebar.trigger;
-  const { resolvedTheme } = useTheme();
+  const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  const themeOrder = ["system", "light", "dark"] as const;
+  const activeTheme = theme === "light" || theme === "dark" ? theme : "system";
+  const nextTheme =
+    themeOrder[(themeOrder.indexOf(activeTheme) + 1) % themeOrder.length];
   const themeLabel =
-    !mounted || !resolvedTheme || resolvedTheme === "system"
-      ? config.themeLabel
-      : resolvedTheme === "dark"
-        ? "Dark"
-        : "Light";
+    activeTheme === "system" ? config.themeLabel : activeTheme.toUpperCase();
+  const nextThemeLabel =
+    nextTheme === "system" ? config.themeLabel : nextTheme.toUpperCase();
+  const ThemeIcon =
+    activeTheme === "system"
+      ? AutoIcon
+      : activeTheme === "light"
+        ? SunIcon
+        : MoonIcon;
   const logo =
     mounted && resolvedTheme === "dark" && config.logoDark
       ? config.logoDark
@@ -178,10 +192,21 @@ export function ShellHeader(props: ComponentProps<"header">) {
       </div>
       <div className="fd-shell-header-actions">
         <div className="fd-shell-header-cell">
-          <span className="fd-shell-theme">
+          <button
+            type="button"
+            className="fd-shell-theme"
+            data-theme={activeTheme}
+            aria-label={`Theme: ${themeLabel}. Switch to ${nextThemeLabel}`}
+            title={`Switch to ${nextThemeLabel}`}
+            onClick={() => setTheme(nextTheme)}
+          >
+            <ThemeIcon
+              className="fd-shell-theme__icon"
+              width="18"
+              height="18"
+            />
             <span className="fd-shell-theme-label">{themeLabel}</span>
-            {slots.themeSwitch ? <slots.themeSwitch /> : null}
-          </span>
+          </button>
         </div>
         {config.actions.map((action) => (
           <div className="fd-shell-header-cell" key={action.id}>

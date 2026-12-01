@@ -6,7 +6,7 @@ export const docsShellConfig = defineFumadocsShellConfig({
   brandLabel: "Docs",
   brandHref: "/docs",
   brandAriaLabel: "Urban Cowboy documentation",
-  themeLabel: "Theme",
+  themeLabel: "AUTO",
   actions: [
     { id: "login", label: "LOG IN", href: "/docs/admin-portal" },
     {
