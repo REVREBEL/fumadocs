@@ -36,7 +36,7 @@ function labelOf(node: NamedNode): string {
   if (label) return label;
   if (isPage(node)) return node.url;
   if (isFolder(node)) return node.$ref?.folder ?? "Untitled";
-  return "Separator";
+  return "";
 }
 
 function baseKey(node: NamedNode, position: number): string {
@@ -46,17 +46,50 @@ function baseKey(node: NamedNode, position: number): string {
   return node.$id ?? `separator-${position}`;
 }
 
-function childKey(
+function nodeId(
   node: NamedNode,
-  parentPath: string,
-  position: number,
+  path: string,
+  usedIds: Map<string, number>,
 ): string {
-  const base = baseKey(node, position);
-  return parentPath ? `${parentPath}/${base}` : base;
+  if (!node.$id) return path;
+  const seen = usedIds.get(node.$id) ?? 0;
+  usedIds.set(node.$id, seen + 1);
+  return seen ? `${node.$id}-${seen + 1}` : node.$id;
+}
+
+function isNavigable(node: ShellNavNode): boolean {
+  if (node.type === "separator") return false;
+  if (node.type === "link") return true;
+  return Boolean(node.href) || node.children.some(isNavigable);
 }
 
 function normalize(value: string): string {
   return value.replace(/\/+$/, "").replace(/^\/+/, "").toLowerCase();
+}
+
+function metadata(
+  node: NamedNode,
+  overrides: FumadocsShellNavOverrides,
+  path: string,
+) {
+  const description = "description" in node ? node.description : undefined;
+  const candidates = [
+    path,
+    node.$id,
+    isPage(node) ? node.url : isFolder(node) ? node.$ref?.folder : undefined,
+    labelOf(node),
+  ];
+  const configuredIcon = candidates
+    .flatMap((key) => (key ? [overrides.icons?.[key]] : []))
+    .find(Boolean);
+  return {
+    icon:
+      configuredIcon ?? (typeof node.icon === "string" ? node.icon : undefined),
+    ariaLabel:
+      typeof description === "string" && description.trim()
+        ? description
+        : undefined,
+  };
 }
 
 function matchesOverride(
@@ -65,8 +98,7 @@ function matchesOverride(
   path: string,
 ): boolean {
   if (!overrides?.length) return false;
-  const label = normalize(labelOf(node));
-  const candidates = new Set([normalize(path), label]);
+  const candidates = new Set([normalize(path), normalize(labelOf(node))]);
   if (node.$id) candidates.add(normalize(node.$id));
   if (isFolder(node) && node.$ref?.folder)
     candidates.add(normalize(node.$ref.folder));
@@ -88,28 +120,20 @@ function overrideLabel(
   return labelOf(node);
 }
 
-function firstPageUrl(node: Node): string | undefined {
-  if (isPage(node)) return node.url;
-  if (isSeparator(node)) return undefined;
-  if (node.index) return node.index.url;
-  for (const child of node.children) {
-    const url = firstPageUrl(child);
-    if (url) return url;
-  }
-  return undefined;
-}
-
 function linkNode(
   node: Item,
   path: string,
   overrides: FumadocsShellNavOverrides,
+  id: string,
 ): ShellNavNode {
   return {
     type: "link",
-    id: path,
+    id,
+    value: path,
     label: overrideLabel(overrides, node, path),
     href: node.url,
     external: Boolean(node.external),
+    ...metadata(node, overrides, path),
   };
 }
 
@@ -120,6 +144,7 @@ function resolveNode(
   depth: number,
   overrides: FumadocsShellNavOverrides,
   used: Map<string, number>,
+  usedIds: Map<string, number>,
 ): ShellNavNode | null {
   const rawKey = baseKey(node, position);
   const ownPath = parentPath ? `${parentPath}/${rawKey}` : rawKey;
@@ -127,70 +152,74 @@ function resolveNode(
 
   const seen = used.get(rawKey) ?? 0;
   used.set(rawKey, seen + 1);
-  const path = childKey(
-    { ...node, $id: seen ? `${rawKey}-${seen + 1}` : undefined } as NamedNode,
-    parentPath,
-    position,
-  );
+  const stableBase = seen ? `${rawKey}-${seen + 1}` : rawKey;
+  const path = parentPath ? `${parentPath}/${stableBase}` : stableBase;
+  const id = nodeId(node, path, usedIds);
 
   if (isSeparator(node)) {
-    if (!node.name) return null;
     return {
       type: "separator",
-      id: path,
-      label: textOf(node.name) || undefined,
+      id,
+      value: path,
+      label: textOf(node.name).trim() || undefined,
     };
   }
 
-  if (isPage(node)) return linkNode(node, path, overrides);
+  if (isPage(node)) return linkNode(node, path, overrides, id);
 
   const childUsed = new Map<string, number>();
   const children = node.children
     .map((child, index) =>
-      resolveNode(child, path, index, depth + 1, overrides, childUsed),
+      resolveNode(child, path, index, depth + 1, overrides, childUsed, usedIds),
     )
     .filter((child): child is ShellNavNode => child !== null);
 
-  const hasIndex = Boolean(node.index);
-  const indexLink: ShellNavNode | null = node.index
-    ? {
-        type: "link",
-        id: `${path}/index`,
-        label: overrideLabel(overrides, node.index, `${path}/index`),
-        href: node.index.url,
-        external: Boolean(node.index.external),
-      }
-    : null;
-  const total = children.length + (indexLink ? 1 : 0);
+  const folderIndex = node.index;
+  const indexExcluded = folderIndex
+    ? matchesOverride(overrides.exclude, folderIndex, `${path}/index`)
+    : false;
+  const index = folderIndex && !indexExcluded ? folderIndex : undefined;
+  const hasIndex = Boolean(index);
+  const navigableChildren = children.filter(isNavigable);
+  const total = navigableChildren.length + (hasIndex ? 1 : 0);
   if (total === 0) return null;
 
   const label = overrideLabel(overrides, node, path);
 
   if (
     depth > 0 &&
-    total === 1 &&
+    navigableChildren.length === 1 &&
     !hasIndex &&
     !node.defaultOpen &&
     !node.collapsible &&
-    children[0].type === "link"
+    navigableChildren[0].type === "link"
   )
-    return children[0];
+    return navigableChildren[0];
+
+  if (
+    depth > 0 &&
+    navigableChildren.length === 0 &&
+    index &&
+    !node.defaultOpen &&
+    !node.collapsible
+  ) {
+    const landing = linkNode(index, `${path}/index`, overrides, id);
+    return { ...landing, label };
+  }
 
   return {
     type: "group",
-    id: path,
+    id,
+    value: path,
     label,
-    href: indexLink && indexLink.type === "link" ? indexLink.href : undefined,
-    external:
-      indexLink && indexLink.type === "link" ? indexLink.external : false,
-    children:
-      indexLink && indexLink.type === "link"
-        ? [indexLink, ...children]
-        : children,
+    href: index?.url,
+    external: Boolean(index?.external),
+    children,
     defaultOpen:
       node.defaultOpen ??
       (overrides.defaultOpenLevel !== undefined &&
         depth < overrides.defaultOpenLevel),
+    ...metadata(node, overrides, path),
   };
 }
 
@@ -217,10 +246,13 @@ function quickLinkFromItem(
   return {
     type: "link",
     id: link.id ?? `override-quick-${index}`,
+    value: `override/${index}`,
     label: link.label,
     href: link.href,
     external: Boolean(link.external),
     icon: link.icon,
+    ariaLabel: link.ariaLabel,
+    disabled: link.disabled,
   };
 }
 
@@ -229,8 +261,11 @@ export function buildShellNavigation(
   overrides: FumadocsShellNavOverrides = {},
 ): ShellNavModel {
   const used = new Map<string, number>();
+  const usedIds = new Map<string, number>();
   const rootChildren = root.children
-    .map((node, index) => resolveNode(node, "", index, 0, overrides, used))
+    .map((node, index) =>
+      resolveNode(node, "", index, 0, overrides, used, usedIds),
+    )
     .filter((node): node is ShellNavNode => node !== null);
 
   const quickLinks: ShellNavNode[] = rootChildren.filter(
@@ -245,11 +280,29 @@ export function buildShellNavigation(
       (node): node is Extract<ShellNavNode, { type: "group" }> =>
         node.type === "group",
     )
-    .map((node) => ({
-      id: node.id,
-      label: node.label,
-      items: node.children,
-    }));
+    .map((node) => {
+      const items = node.children.length
+        ? node.children
+        : node.href
+          ? [
+              {
+                type: "link" as const,
+                id: `${node.id}-index`,
+                value: `${node.value}/index`,
+                label: node.label,
+                href: node.href,
+                external: Boolean(node.external),
+              },
+            ]
+          : [];
+      return {
+        id: node.id,
+        label: node.label,
+        href: node.href,
+        external: node.external,
+        items,
+      };
+    });
 
   return {
     quickLinks,
@@ -257,22 +310,25 @@ export function buildShellNavigation(
   };
 }
 
+function normalizePath(value: string): string {
+  const withoutHash = value.split("#")[0].split("?")[0];
+  const trimmed = withoutHash.replace(/\/+$/, "");
+  return trimmed || "/";
+}
+
 export function isNavItemActive(
   href: string,
   pathname: string,
   external = false,
+  exact = true,
 ): boolean {
   if (external) return false;
-  const normalizePath = (value: string) => {
-    const withoutHash = value.split("#")[0].split("?")[0];
-    const trimmed = withoutHash.replace(/\/+$/, "");
-    return trimmed || "/";
-  };
   const target = normalizePath(href);
   const current = normalizePath(pathname);
-  return (
-    target === current || (target !== "/" && current.startsWith(`${target}/`))
-  );
+  return exact
+    ? target === current
+    : target === current ||
+        (target !== "/" && current.startsWith(`${target}/`));
 }
 
 export function findActiveNavIds(
@@ -291,7 +347,7 @@ export function findActiveNavIds(
         const next = [...ancestors, node.id];
         if (
           node.href &&
-          isNavItemActive(node.href, pathname, Boolean(node.external))
+          isNavItemActive(node.href, pathname, Boolean(node.external), false)
         )
           ids.push(...ancestors);
         visit(node.children, next);
@@ -371,4 +427,3 @@ export function navigationSummary(model: ShellNavModel) {
 
 export type { ShellNavModel };
 export type ShellNavContext = { label: string; href: string };
-export { firstPageUrl as findFirstPageUrl };

@@ -81,7 +81,14 @@ export function NavButton({
 
     if (disabled) {
       return (
-        <span id={id} className={classes} aria-disabled="true">
+        <span
+          id={id}
+          className={classes}
+          data-value={value}
+          data-variant={variant}
+          data-size={size}
+          aria-disabled="true"
+        >
           {content}
         </span>
       );
@@ -91,11 +98,15 @@ export function NavButton({
       <Link
         id={id}
         className={classes}
+        data-value={value}
+        data-variant={variant}
+        data-size={size}
         href={href}
         target={resolvedTarget}
         rel={resolvedRel}
         aria-current={active ? "page" : undefined}
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ?? label}
+        title={label}
         onClick={handleClick}
       >
         {content}
@@ -107,6 +118,9 @@ export function NavButton({
     <button
       id={id}
       className={classes}
+      data-value={value}
+      data-variant={variant}
+      data-size={size}
       type="button"
       onClick={handleClick}
       disabled={disabled}

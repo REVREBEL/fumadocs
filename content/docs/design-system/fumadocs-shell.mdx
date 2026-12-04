@@ -38,17 +38,20 @@ The server layout supplies the Fumadocs source tree and native sidebar provider/
 
 | Field | Required | Default | Notes |
 | --- | --- | --- | --- |
-| `logo` | yes | — | Static import, string URL, or `{ src, width, height, alt? }`. String sources render as a sized CSS background; object and static sources use the framework image renderer. |
+| `logo` | yes | — | Static import, string URL, or `{ src, width, height, alt? }`. All sources render through the framework image renderer with explicit dimensions. |
 | `logoDark` | no | `logo` | Shown when the resolved theme is dark. |
+| `logoAlt`, `logoWidth`, `logoHeight` | no | `""`, `160`, `18` | Accessible logo text and fallback dimensions for string sources. |
 | `brandLabel`, `brandHref`, `brandAriaLabel` | brand label optional; other two required | — | Label is the pill beside the mark. |
 | `themeLabel` | no | `Theme` | Label for the auto state and pre-mount fallback. The control cycles AUTO → LIGHT → DARK → AUTO with a matching icon and calls `setTheme` for the selected preference. |
-| `actions` | no | `[]` | Header actions with `id`, `label`, `href`, optional `variant`, `external`, `target`, `rel`, `ariaLabel`, `disabled`. Omit an action rather than rendering inert text. |
-| `footerLinks` | no | `[]` | Sidebar footer links. |
-| `navigation` | no | `{}` | Optional `sectionOrder`, `exclude`, `labels`, `extraQuickLinks`, `defaultOpenLevel`. The tree remains authoritative. |
+| `actions` | no | `[]` | Any number of header actions with `id`, `label`, `href`, optional `icon`, `variant`, `external`, `target`, `rel`, `ariaLabel`, `disabled`. Disabled actions are noninteractive. Omit actions that have no destination. |
+| `footerLinks` | no | `[]` | Sidebar footer links with optional `icon`, `ariaLabel` and `disabled`. |
+| `navigation` | no | `{}` | Optional `sectionOrder`, `exclude`, `labels`, `icons`, `extraQuickLinks`, `defaultOpenLevel`. The tree remains authoritative. |
 | `labels` | no | built-in English defaults | `navigation`, `quickLinks`, `toggleNavigation`, `theme`. |
-| `scopeClass`, `portalAttribute` | no | `ap` | Apply the deployment theme scope to the shell and its portaled overlays. A custom value still receives shell tokens because they have self-contained defaults. |
+| `features` | no | all enabled | `search`, `theme`, `actions`, `footer`, `toc` visibility switches. |
+| `dimensions` | no | `84px` header, `308px` sidebar | Supplied as `--fd-shell-config-*` variables; CSS resolves effective dimensions, so responsive overrides still win on small screens. |
+| `scopeClass`, `portalAttribute` | no | `ap` | Apply the deployment theme scope to the shell and its portaled overlays. A custom value still receives self-contained shell token defaults. |
 
-`sectionOrder` matches stable identifiers or canonical folder paths, with label matching as a convenience. Unmatched sections are appended in tree order; nothing is silently dropped. `exclude` hides by the same keys. `labels` renames a section or link by id or label without editing content.
+`sectionOrder` matches stable `$id` values, canonical paths or documented labels. Unmatched sections are appended in tree order; nothing is silently dropped. `exclude` hides by the same keys and also applies to folder index pages. `labels` renames a section or link by stable id or canonical path only, so display-label collisions cannot rename unrelated pages.
 
 ## Tree resolution rules
 
@@ -60,16 +63,17 @@ The server layout supplies the Fumadocs source tree and native sidebar provider/
 | Nested folder with one page and no landing page | Flattened to that page link |
 | Folder with an index and children | Expander with the index as landing link; no duplicate index row |
 | Empty folder | Omitted |
-| Separator | Preserved as a labelled separator |
+| Folder containing only separators | Omitted |
+| Labelled or unlabelled separator | Preserved as an appropriate rule |
 | External page | Link with external target and safe `rel` |
 
-Keys come from `$id`, folder refs or canonical URLs, with a position suffix when siblings collide. Duplicate display labels therefore never share identity. The initial expansion set opens ancestors of the active route and groups marked `defaultOpen`; later route changes add ancestors without resetting unrelated user toggles.
+Node ids preserve original Fumadocs `$id` values; duplicate explicit ids receive deterministic suffixed identities, canonical paths become each node's `value`, and duplicate base keys gain a position suffix. Top-level sections carry their landing-page `href` and synthesize a link when the folder contains only an index. `navigation.icons` assigns icons by node id, canonical URL, folder path or label, in that precedence order; the centralized registry supports `home`, `doc`, `grid`, `list`, `palette`, `layers`, `settings`, `support` and `folder`, and new identifiers can be registered without editing sidebar entries. Unknown names leave no blank control: links fall back to a document icon and groups to a folder icon in the collapsed rail. Icon, description-based accessible label, disabled state and external metadata are transferred into the model. Exact page matching selects `aria-current`; prefix matching is used only for ancestor expansion. The initial expansion set opens ancestors of the active route, groups marked `defaultOpen`, and groups above `navigation.defaultOpenLevel`; later route changes add ancestors without resetting unrelated user toggles.
 
-Disclosures keep `aria-expanded`, `aria-controls`, native button keyboard behaviour and a visible focus ring. The mobile trigger uses the Fumadocs sidebar slot, so it announces state; the shell coordinates drawer visibility, Escape dismissal, scroll locking and focus restoration with that native state. Instance identifiers come from React IDs, not fixed document IDs.
+Disclosures keep `aria-expanded`, `aria-controls`, native button keyboard behaviour and a visible focus ring. A folder with its own landing page renders a separate link and an icon-bearing expander button. The desktop collapse control and mobile close/backdrop controls coordinate with the native Fumadocs sidebar state; the drawer moves focus inside, contains Tab, blocks background interaction and restores focus on close. Instance identifiers come from React IDs, not fixed document IDs.
 
 ## Theme adapter
 
-Shell CSS reads only `--fd-shell-*` roles: `surface`, `canvas`, `surface-subtle`, `border`, `text`, `muted`, `focus`, `accent`, `accent-border`, `accent-text`, `icon-inverse`, `font-body`, `font-mono`, `radius-sm`, `radius-pill`, `header-height`, `sidebar-width` and `motion`. The default adapter maps them from the Admin Portal `--ap-*` tokens and supplies self-contained fallbacks. A second deployment overrides the `--fd-shell-*` roles in its own theme file; no shell source change is needed.
+Shell CSS reads only `--fd-shell-*` roles: `surface`, `canvas`, `surface-subtle`, `border`, `text`, `muted`, `focus`, `accent`, `accent-border`, `accent-text`, `accent-strong`, `icon-inverse`, `font-body`, `font-mono`, `radius-sm`, `radius-pill`, `header-height`, `sidebar-width`, `sidebar-collapsed-width`, `theme-cell`, `action-cell`, `action-cell-primary`, `footer-height` and `motion`. `styles/fumadocs-shell.css` defines self-contained defaults with no deployment token references. `styles/shell-theme-ap.css` maps the Admin Portal `--ap-*` tokens into those roles; `styles/shell-theme-guides.css` is an independent adapter for the second deployment. Import the shared shell stylesheet before the adapter in `styles/index.css`, and import `app/global.css` before any deployment overrides.
 
 Portaled search and overlays must carry `scopeClass` / `portalAttribute` so the same tokens apply outside the container. `color-scheme` is `light dark`; do not pin it to `light` in deployment themes if dark mode is supported.
 
@@ -86,7 +90,7 @@ export const config = defineFumadocsShellConfig({
   logo: brandMark,
   brandHref: "/docs",
   brandAriaLabel: "Documentation",
-  actions: [{ id: "signup", label: "Sign up", href: "/join", variant: "primary" }],
+  actions: [{ id: "reference", label: "Reference", href: "/docs/reference", variant: "primary" }],
   navigation: { sectionOrder: ["guides", "reference"] },
 });
 ```
@@ -101,6 +105,14 @@ navigation: {
 ```
 
 Run `npm test` for resolver edge cases, `npm run types:check`, `npm run lint`, and `npm run build`. Browser checks should cover desktop, tablet and phone widths, light and dark themes, keyboard expansion, and a second deployment configuration.
+
+## Second deployment
+
+`app/guides/` is a production second deployment of the same shell source. It uses a different logo, scope (`guides-scope`), palette adapter, sidebar width, action set, footer link, labels and feature visibility. Both deployments are rendered by `npm run build`; no shared component file is changed between them. Use this route to check portability before adding another deployment.
+
+## Presentation components
+
+`components/presentation/` is the MDX-author-facing companion to the shell. `Callout`, `Tabs`, `Steps`, `Accordion` and `CardGrid` share the shell's icon registry and `--fd-shell-*` tokens, so the same page renders correctly under either deployment theme. They are exported from one barrel, registered in `lib/component-registry.ts` with `category: "Presentation"`, and documented under `/docs/design-system/presentation/`. `components/mdx.tsx` supplies them to MDX, so authors can write `<Callout>` or `<CardGrid>` directly. Styles live in `styles/presentation.css` and are imported after the shell theme adapters.
 
 ## Intentional exclusions
 

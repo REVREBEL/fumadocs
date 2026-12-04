@@ -7,6 +7,9 @@
 @import "./components.css";
 @import "./utilities.css";
 @import "./fumadocs-shell.css";
+@import "./shell-theme-ap.css";
+@import "./shell-theme-guides.css";
+@import "./presentation.css";
 @import "./gallery.css";
 @import "./docsearch.css";
 @import "./fumadocs-editor.css";

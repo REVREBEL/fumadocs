@@ -106,7 +106,7 @@ test("a single-page folder without index is flattened", () => {
   assert.equal(item.href, "/docs/button");
 });
 
-test("a folder index becomes the group landing link exactly once", () => {
+test("a folder index becomes the group landing link without a duplicate child", () => {
   const model = buildShellNavigation(
     root([
       folder("Design System", "design-system", [
@@ -121,8 +121,9 @@ test("a folder index becomes the group landing link exactly once", () => {
   assert.equal(group.href, "/docs/primitives");
   assert.equal(
     group.children.filter((child) => child.href === "/docs/primitives").length,
-    1,
+    0,
   );
+  assert.equal(group.children[0].href, "/docs/button");
 });
 
 test("empty folders are omitted and separators keep their label", () => {
@@ -173,9 +174,11 @@ test("active ids include ancestors without false prefix matches", () => {
   );
   assert.deepEqual(findActiveNavIds(model, "/docs/button"), [
     "design-system",
-    "design-system/primitives",
+    "primitives",
   ]);
   assert.equal(isNavItemActive("/docs/button", "/docs/button-extra"), false);
+  assert.equal(isNavItemActive("/docs", "/docs/button"), false);
+  assert.equal(isNavItemActive("/docs", "/docs/button", false, false), true);
 });
 
 test("section order matches stable ids and summary counts pages", () => {
@@ -226,4 +229,249 @@ test("config rejects missing required branding", async () => {
       brandAriaLabel: "Docs",
     }),
   );
+});
+
+test("original $id values are preserved as stable node identities", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Design System", "ds-folder-id", [
+        page("Button", "/docs/button", { $id: "button-id" }),
+      ]),
+    ]),
+  );
+  assert.equal(model.sections[0].id, "ds-folder-id");
+  assert.equal(model.sections[0].items[0].id, "button-id");
+  assert.equal(model.sections[0].items[0].value, "ds-folder-id/button-id");
+});
+
+test("exclusion filters remove folder index pages", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Design System", "design-system", [
+        folder("Primitives", "primitives", [page("Button", "/docs/button")], {
+          index: page("Primitives Home", "/docs/primitives"),
+        }),
+      ]),
+    ]),
+    { exclude: ["/docs/primitives"] },
+  );
+  const item = model.sections[0].items[0];
+  assert.equal(item.type, "link");
+  assert.equal(item.href, "/docs/button");
+});
+
+test("unlabelled separators are preserved", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Design System", "design-system", [
+        separator("", "plain-rule"),
+        page("Button", "/docs/button"),
+      ]),
+    ]),
+  );
+  assert.deepEqual(
+    model.sections[0].items.map((node) => node.type),
+    ["separator", "link"],
+  );
+  assert.equal(model.sections[0].items[0].label, undefined);
+  assert.equal(model.sections[0].items[0].id, "plain-rule");
+});
+
+test("navigation metadata, values and external URLs reach the model", () => {
+  const model = buildShellNavigation(
+    root([
+      page("Reference", "https://example.com/docs", {
+        $id: "reference-id",
+        external: true,
+        icon: "doc",
+        description: "External reference",
+      }),
+    ]),
+  );
+  const node = model.quickLinks[0];
+  assert.equal(node.id, "reference-id");
+  assert.equal(node.value, "reference-id");
+  assert.equal(node.icon, "doc");
+  assert.equal(node.ariaLabel, "External reference");
+  assert.equal(node.external, true);
+  assert.equal(
+    isNavItemActive(node.href, "https://example.com/docs", node.external),
+    false,
+  );
+});
+
+test("defaultOpenLevel marks nested groups for expansion", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Design System", "design-system", [
+        folder("Primitives", "primitives", [
+          page("Button", "/docs/button"),
+          page("Card", "/docs/card"),
+        ]),
+      ]),
+    ]),
+    { defaultOpenLevel: 2 },
+  );
+  const group = model.sections[0].items[0];
+  assert.equal(group.defaultOpen, true);
+});
+
+test("resolve config exposes features and dimensions defaults", async () => {
+  const { resolveShellConfig } = await import(
+    "../components/fumadocs-shell/config.ts"
+  );
+  const resolved = resolveShellConfig({
+    logo: "/brand.svg",
+    brandHref: "/docs",
+    brandAriaLabel: "Docs",
+    scopeClass: "other",
+  });
+  assert.deepEqual(resolved.features, {
+    search: true,
+    theme: true,
+    actions: true,
+    footer: true,
+    toc: true,
+  });
+  assert.deepEqual(resolved.dimensions, {
+    headerHeight: 84,
+    sidebarWidth: 308,
+  });
+  assert.equal(resolved.logoAlt, "");
+  assert.equal(resolved.portalAttribute, "other");
+});
+
+test("deployment icon overrides match page paths and retain metadata fallback", () => {
+  const model = buildShellNavigation(
+    root([
+      page("Home", "/docs", { icon: "doc" }),
+      page("Reference", "/docs/reference", { icon: "list" }),
+      page("Unconfigured", "/docs/new"),
+    ]),
+    { icons: { "/docs": "home" } },
+  );
+  assert.deepEqual(
+    model.quickLinks.map((node) => node.icon),
+    ["home", "list", undefined],
+  );
+});
+
+test("duplicate explicit $id values receive deterministic distinct identities", () => {
+  const model = buildShellNavigation(
+    root([
+      page("First", "/docs/a", { $id: "shared-id" }),
+      page("Second", "/docs/b", { $id: "shared-id" }),
+    ]),
+  );
+  assert.deepEqual(
+    model.quickLinks.map((node) => node.id),
+    ["shared-id", "shared-id-2"],
+  );
+  assert.notEqual(model.quickLinks[0].value, model.quickLinks[1].value);
+});
+
+test("folders containing only separators are omitted", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Design System", "design-system", [
+        folder("Empty rules", "rules", [
+          separator("", "rule-a"),
+          separator("More", "rule-b"),
+        ]),
+        page("Button", "/docs/button"),
+      ]),
+    ]),
+  );
+  assert.deepEqual(
+    model.sections[0].items.map((node) => node.type),
+    ["link"],
+  );
+});
+
+test("separators do not count as navigable children", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Design System", "design-system", [
+        folder("Primitives", "primitives", [
+          separator("Group", "group-rule"),
+          page("Button", "/docs/button"),
+        ]),
+      ]),
+    ]),
+  );
+  const item = model.sections[0].items[0];
+  assert.equal(item.type, "link");
+  assert.equal(item.href, "/docs/button");
+});
+
+test("top-level folder landing pages remain accessible without duplication", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Guides", "guides", [], {
+        index: page("Guides home", "/guides-home"),
+      }),
+    ]),
+  );
+  const section = model.sections[0];
+  assert.equal(section.href, "/guides-home");
+  assert.deepEqual(
+    section.items.map((node) => node.href),
+    ["/guides-home"],
+  );
+});
+
+test("icon overrides resolve by $id, URL, folder path and label in order", () => {
+  const model = buildShellNavigation(
+    root([
+      page("Foundations", "/docs/foundations", {
+        $id: "foundations-id",
+        icon: "grid",
+      }),
+    ]),
+    {
+      icons: {
+        "/docs/foundations": "palette",
+        "foundations-id": "layers",
+        Foundations: "home",
+      },
+    },
+  );
+  assert.equal(model.quickLinks[0].icon, "layers");
+  const byUrl = buildShellNavigation(
+    root([page("Foundations", "/docs/foundations")]),
+    { icons: { "/docs/foundations": "palette" } },
+  );
+  assert.equal(byUrl.quickLinks[0].icon, "palette");
+  const unknown = buildShellNavigation(
+    root([page("Foundations", "/docs/foundations")]),
+    { icons: { Foundations: "unknown-icon" } },
+  );
+  assert.equal(unknown.quickLinks[0].icon, "unknown-icon");
+});
+
+test("disabled quick links retain their state and destination", () => {
+  const model = buildShellNavigation(root([]), {
+    extraQuickLinks: [
+      {
+        id: "support",
+        label: "Support",
+        href: "/support",
+        disabled: true,
+      },
+    ],
+  });
+  assert.equal(model.quickLinks[0].disabled, true);
+  assert.equal(model.quickLinks[0].href, "/support");
+});
+
+test("sections preserve landing-page metadata", () => {
+  const model = buildShellNavigation(
+    root([
+      folder("Components", "components", [page("Button", "/docs/button")], {
+        index: page("Components home", "/docs/components"),
+      }),
+    ]),
+  );
+  assert.equal(model.sections[0].href, "/docs/components");
+  assert.equal(model.sections[0].external, false);
 });

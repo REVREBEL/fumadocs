@@ -1,0 +1,48 @@
+@layer base {
+  .fd-shell.ap,
+  [data-fd-shell][data-portal="ap"] {
+    --fd-shell-surface: var(--ap-bg-chrome, #fafaf9);
+    --fd-shell-canvas: var(--ap-bg-surface, #ffffff);
+    --fd-shell-surface-subtle: var(--ap-bg-surface-subtle, #f4f6f4);
+    --fd-shell-border: var(--ap-border-subtle, #d0d2c8);
+    --fd-shell-text: var(--ap-text-primary, #111111);
+    --fd-shell-muted: var(--ap-text-muted, #6b7280);
+    --fd-shell-focus: var(--ap-focus, #0091ff);
+    --fd-shell-accent: var(--ap-color-amber, #ffb200);
+    --fd-shell-accent-border: var(--ap-color-marigold, #d99500);
+    --fd-shell-accent-text: var(--ap-color-foreground, #111111);
+    --fd-shell-accent-strong: var(--ap-color-gray-10, #111111);
+    --fd-shell-icon-inverse: #ffffff;
+    --fd-shell-font-body: var(
+      --ap-font-body,
+      system-ui,
+      -apple-system,
+      sans-serif
+    );
+    --fd-shell-font-mono: var(
+      --ap-font-mono,
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace
+    );
+    --fd-shell-radius-sm: var(--ap-radius-sm, 8px);
+    --fd-shell-radius-pill: var(--ap-radius-pill, 9999px);
+    --fd-shell-status-info: var(
+      --ap-status-info-border,
+      var(--ap-focus, #0091ff)
+    );
+    --fd-shell-status-success: var(
+      --ap-status-success-border,
+      var(--ap-color-sprout, #00be43)
+    );
+    --fd-shell-status-warning: var(
+      --ap-status-warning-border,
+      var(--ap-color-amber, #ffb200)
+    );
+    --fd-shell-status-error: var(
+      --ap-status-error-border,
+      var(--ap-color-ember, #ff6100)
+    );
+  }
+}

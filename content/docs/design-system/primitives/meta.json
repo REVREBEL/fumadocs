@@ -2,6 +2,7 @@
   "title": "Primitives",
   "pages": [
     "button",
+    "booking-button",
     "inputs",
     "segmented-control",
     "card",

@@ -1,178 +1,450 @@
-export type ComponentStatus =
-  | "planned"
-  | "in development"
-  | "ready for visual review"
-  | "approved"
-  | "production integrated"
-  | "deprecated";
+import { createElement, type ReactNode } from "react";
+import {
+  Accordion,
+  type AccordionItem,
+  type AccordionProps,
+} from "@/components/presentation/Accordion";
+import { Callout, type CalloutProps } from "@/components/presentation/Callout";
+import {
+  CardGrid,
+  type CardGridProps,
+  GridCard,
+} from "@/components/presentation/CardGrid";
+import { Step, Steps, type StepsProps } from "@/components/presentation/Steps";
+import {
+  type TabItem,
+  Tabs,
+  type TabsProps,
+} from "@/components/presentation/Tabs";
+import {
+  Button,
+  type ButtonProps,
+  IconButton,
+  type IconButtonProps,
+} from "@/components/primitives/actions";
+import {
+  DataTable,
+  type DataTableColumn,
+  type DataTableProps,
+} from "@/components/primitives/data-table";
+import {
+  NormalFormField,
+  type NormalFormFieldProps,
+} from "@/components/primitives/FormFields";
+import { Input, type InputProps } from "@/components/primitives/forms";
+import { Card, type SurfaceProps } from "@/components/primitives/layout";
+import {
+  Drawer,
+  Modal,
+  type OverlayProps,
+} from "@/components/primitives/overlays";
+import {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentOption,
+} from "@/components/primitives/segments";
+import { Badge, type BadgeProps } from "@/components/primitives/status";
+import {
+  BookingButton,
+  type BookingButtonProps,
+} from "@/components/urban-cowboy/button";
+import {
+  accordionMetadata,
+  BADGE_VARIANTS,
+  BOOKING_SIZES,
+  BOOKING_TONES,
+  BOOKING_VARIANTS,
+  BUTTON_SIZES,
+  BUTTON_VARIANTS,
+  badgeMetadata,
+  bookingButtonMetadata,
+  buttonMetadata,
+  calloutMetadata,
+  cardGridMetadata,
+  cardMetadata,
+  DENSITY_OPTIONS,
+  dataTableMetadata,
+  drawerMetadata,
+  formFieldMetadata,
+  iconButtonMetadata,
+  inputMetadata,
+  modalMetadata,
+  RADIUS_OPTIONS,
+  type RoomRow,
+  STATUS_VARIANTS,
+  SURFACE_VARIANTS,
+  segmentedControlMetadata,
+  stepsMetadata,
+  tabsMetadata,
+} from "@/lib/component-registry.data";
+import {
+  asArray,
+  asBoolean,
+  asRecord,
+  asString,
+  defineComponent,
+  oneOf,
+} from "@/lib/component-registry.define";
+import type {
+  ComponentInventory,
+  RegisteredComponent,
+  SerializableValue,
+} from "@/lib/component-registry.types";
 
-export type ComponentEntry = {
-  key: string;
-  name: string;
-  category: string;
-  description: string;
-  sourcePath: string;
-  route: string;
-  variants: readonly string[];
-  sizes: readonly string[];
-  status: ComponentStatus;
-  related: readonly string[];
-};
+export {
+  COMPONENT_INVENTORIES,
+  listCategories,
+  listInventoryMetadata,
+} from "@/lib/component-registry.data";
 
-/** Central registry: one entry per canonical public component. */
-export const componentRegistry: readonly ComponentEntry[] = [
-  {
-    key: "button",
-    name: "Button",
-    category: "Actions",
-    description:
-      "Primary, secondary, emphasis and text actions with loading and disabled states.",
-    sourcePath: "components/primitives/actions.tsx",
-    route: "/docs/design-system/primitives/button",
-    variants: [
-      "primary",
-      "secondary",
-      "outline",
-      "ghost",
-      "emphasis",
-      "destructive",
-      "link",
-    ],
-    sizes: ["sm", "md", "lg"],
-    status: "ready for visual review",
-    related: ["icon-button"],
-  },
-  {
-    key: "icon-button",
-    name: "Icon Button",
-    category: "Actions",
-    description: "Square or circular icon-only action with an accessible name.",
-    sourcePath: "components/primitives/actions.tsx",
-    route: "/docs/design-system/primitives/button",
-    variants: ["ghost"],
-    sizes: ["sm", "md", "lg"],
-    status: "ready for visual review",
-    related: ["button"],
-  },
-  {
-    key: "input",
-    name: "Input Controls",
-    category: "Forms",
-    description:
-      "Text input, textarea, select, checkbox, radio and switch built on one visual foundation.",
-    sourcePath: "components/primitives/forms.tsx",
-    route: "/docs/design-system/primitives/inputs",
-    variants: ["default", "focus", "validation", "disabled", "readOnly"],
-    sizes: ["md"],
-    status: "ready for visual review",
-    related: ["form-field"],
-  },
-  {
-    key: "form-field",
-    name: "Form Field",
-    category: "Forms",
-    description:
-      "Label, control, helper text and validation message composed with explicit association.",
-    sourcePath: "components/primitives/FormFields.tsx",
-    route: "/docs/design-system/primitives/inputs",
-    variants: ["normal", "dropdown", "terms"],
-    sizes: ["md"],
-    status: "ready for visual review",
-    related: ["input"],
-  },
-  {
-    key: "segmented-control",
-    name: "Segmented Control",
-    category: "Forms",
-    description:
-      "Mutually exclusive option selector with a radiogroup semantic.",
-    sourcePath: "components/primitives/segments.tsx",
-    route: "/docs/design-system/primitives/segmented-control",
-    variants: ["default"],
-    sizes: ["sm", "md", "lg"],
-    status: "ready for visual review",
-    related: [],
-  },
-  {
-    key: "card",
-    name: "Card",
-    category: "Layout",
-    description:
-      "Structured surface with composable regions and an interactive variant.",
-    sourcePath: "components/primitives/layout.tsx",
-    route: "/docs/design-system/primitives/card",
-    variants: ["surface", "standard", "bordered", "interactive"],
-    sizes: ["md"],
-    status: "ready for visual review",
-    related: ["data-table"],
-  },
-  {
-    key: "data-table",
-    name: "Data Table",
-    category: "Data Display",
-    description:
-      "Readable tabular data with aligned columns, captions and density modes.",
-    sourcePath: "components/primitives/data-table.tsx",
-    route: "/docs/design-system/primitives/data-table",
-    variants: ["default", "empty"],
-    sizes: ["compact", "standard", "spacious"],
-    status: "ready for visual review",
-    related: ["badge", "card"],
-  },
-  {
-    key: "badge",
-    name: "Badge",
-    category: "Feedback",
-    description:
-      "Status and classification label using the semantic status palette.",
-    sourcePath: "components/primitives/status.tsx",
-    route: "/docs/design-system/primitives/status",
-    variants: [
-      "default",
-      "success",
-      "warning",
-      "error",
-      "info",
-      "pending",
-      "active",
-      "inactive",
-      "draft",
-      "published",
-      "archived",
-      "processing",
-      "disabled",
-    ],
-    sizes: ["md"],
-    status: "ready for visual review",
-    related: ["data-table"],
-  },
-  {
-    key: "modal",
-    name: "Modal",
-    category: "Feedback",
-    description:
-      "Focused dialog with title, description, body and optional footer actions.",
-    sourcePath: "components/primitives/overlays.tsx",
-    route: "/docs/design-system/primitives/overlays",
-    variants: ["default"],
-    sizes: ["md"],
-    status: "ready for visual review",
-    related: ["drawer"],
-  },
-  {
-    key: "drawer",
-    name: "Drawer",
-    category: "Feedback",
-    description: "Contextual panel that preserves the underlying workspace.",
-    sourcePath: "components/primitives/overlays.tsx",
-    route: "/docs/design-system/primitives/overlays",
-    variants: ["default"],
-    sizes: ["md"],
-    status: "ready for visual review",
-    related: ["modal"],
-  },
-];
+function stepChildren(value: SerializableValue | undefined): ReactNode {
+  return asArray(value).map((raw, index) => {
+    const item = asRecord(raw);
+    return createElement(
+      Step,
+      {
+        key: asString(item.title, `step-${index}`),
+        title: asString(item.title),
+      },
+      asString(item.content),
+    );
+  });
+}
 
-export function getComponentEntry(key: string): ComponentEntry | undefined {
-  return componentRegistry.find((entry) => entry.key === key);
+function cardChildren(value: SerializableValue | undefined): ReactNode {
+  return asArray(value).map((raw, index) => {
+    const item = asRecord(raw);
+    return createElement(GridCard, {
+      key: asString(item.title, `card-${index}`),
+      title: asString(item.title),
+      description: asString(item.description),
+      icon: asString(item.icon),
+      href: asString(item.href),
+    });
+  });
+}
+
+function tabItems(value: SerializableValue | undefined): readonly TabItem[] {
+  return asArray(value).map((raw) => {
+    const item = asRecord(raw);
+    return {
+      value: asString(item.value),
+      label: asString(item.label),
+      content: asString(item.content),
+      icon: asString(item.icon) || undefined,
+    };
+  });
+}
+
+function accordionItems(
+  value: SerializableValue | undefined,
+): readonly AccordionItem[] {
+  return asArray(value).map((raw) => {
+    const item = asRecord(raw);
+    return {
+      value: asString(item.value),
+      title: asString(item.title),
+      content: asString(item.content),
+      disabled: item.disabled === true,
+    };
+  });
+}
+
+function segmentOptions(
+  value: SerializableValue | undefined,
+): readonly SegmentOption<"grid" | "list">[] {
+  return asArray(value).map((raw) => {
+    const item = asRecord(raw);
+    return {
+      value: oneOf(item.value, ["grid", "list"] as const, "grid"),
+      label: asString(item.label),
+    };
+  });
+}
+
+function tableColumns(
+  value: SerializableValue | undefined,
+): readonly DataTableColumn<RoomRow>[] {
+  return asArray(value).map((raw) => {
+    const column = asRecord(raw);
+    return {
+      key: asString(column.key),
+      label: asString(column.label),
+      align: column.align === "end" ? ("end" as const) : undefined,
+    };
+  });
+}
+
+function tableRows(value: SerializableValue | undefined): readonly RoomRow[] {
+  return asArray(value).map((raw) => {
+    const row = asRecord(raw);
+    return {
+      room: asString(row.room),
+      type: asString(row.type),
+      ready: asString(row.ready),
+    };
+  });
+}
+
+const prepareButton = (
+  values: Record<string, SerializableValue>,
+): ButtonProps => ({
+  variant: oneOf(values.variant, BUTTON_VARIANTS, "primary"),
+  size: oneOf(values.size, BUTTON_SIZES, "md"),
+  loading: asBoolean(values.loading),
+  disabled: asBoolean(values.disabled),
+  children: asString(values.children, "Save changes"),
+});
+
+const prepareIconButton = (
+  values: Record<string, SerializableValue>,
+): IconButtonProps => ({
+  "aria-label": asString(values["aria-label"], "Add"),
+  shape: oneOf(values.shape, ["square", "circle"] as const, "square"),
+  size: oneOf(values.size, BUTTON_SIZES, "md"),
+  children: asString(values.children, "+"),
+});
+
+const prepareInput = (
+  values: Record<string, SerializableValue>,
+): InputProps => ({
+  placeholder: asString(values.placeholder),
+  disabled: asBoolean(values.disabled),
+  "aria-label": asString(values["aria-label"], "Playground input"),
+  prefix: asString(values.prefix) || undefined,
+  suffix: asString(values.suffix) || undefined,
+});
+
+const prepareFormField = (
+  values: Record<string, SerializableValue>,
+): NormalFormFieldProps => ({
+  id: asString(values.id, "registry-form-field"),
+  label: asString(values.label, "Email address"),
+  placeholder: asString(values.placeholder),
+  helperText: asString(values.helperText) || undefined,
+  error: asString(values.error) || undefined,
+  required: asBoolean(values.required),
+});
+
+const prepareSegmentedControl = (
+  values: Record<string, SerializableValue>,
+): SegmentedControlProps<"grid" | "list"> => ({
+  size: oneOf(values.size, BUTTON_SIZES, "md"),
+  value: oneOf(values.value, ["grid", "list"] as const, "list"),
+  ariaLabel: asString(values.ariaLabel, "View mode"),
+  options: segmentOptions(values.options),
+  onChange: () => undefined,
+});
+
+const prepareCard = (
+  values: Record<string, SerializableValue>,
+): SurfaceProps => ({
+  variant: oneOf(values.variant, SURFACE_VARIANTS, "light"),
+  radius: oneOf(values.radius, RADIUS_OPTIONS, "lg"),
+  bordered: asBoolean(values.bordered, true),
+  children: asString(values.children, "Card content"),
+});
+
+const prepareDataTable = (
+  values: Record<string, SerializableValue>,
+): DataTableProps<RoomRow> => ({
+  density: oneOf(values.density, DENSITY_OPTIONS, "standard"),
+  caption: asString(values.caption, "Room readiness"),
+  emptyMessage: asString(values.emptyMessage, "No records to display."),
+  columns: tableColumns(values.columns),
+  rows: tableRows(values.rows),
+  getKey: (row: RoomRow) => row.room,
+});
+
+const prepareBadge = (
+  values: Record<string, SerializableValue>,
+): BadgeProps => ({
+  variant: oneOf(values.variant, BADGE_VARIANTS, "default"),
+  children: asString(values.children, "Status"),
+});
+
+const prepareOverlay = (
+  values: Record<string, SerializableValue>,
+): OverlayProps => ({
+  open: asBoolean(values.open),
+  title: asString(values.title, "Dialog"),
+  description: asString(values.description) || undefined,
+  children: asString(values.children, "Dialog body."),
+  footer: asString(values.footer) || undefined,
+  onClose: () => undefined,
+});
+
+const prepareCallout = (
+  values: Record<string, SerializableValue>,
+): CalloutProps => ({
+  variant: oneOf(values.variant, STATUS_VARIANTS, "info"),
+  title: asString(values.title, "Notice"),
+  icon: asString(values.icon) || undefined,
+  children: asString(values.children) || undefined,
+});
+
+const prepareTabs = (values: Record<string, SerializableValue>): TabsProps => ({
+  label: asString(values.label, "Content tabs"),
+  items: tabItems(values.items),
+  defaultValue: asString(values.defaultValue) || undefined,
+});
+
+const prepareSteps = (
+  values: Record<string, SerializableValue>,
+): StepsProps => ({
+  children: stepChildren(values.steps),
+});
+
+const prepareAccordion = (
+  values: Record<string, SerializableValue>,
+): AccordionProps => ({
+  multiple: asBoolean(values.multiple),
+  label: asString(values.label, "Accordion"),
+  items: accordionItems(values.items),
+  defaultOpen: asArray(values.defaultOpen).map((entry) => asString(entry)),
+});
+
+const prepareCardGrid = (
+  values: Record<string, SerializableValue>,
+): CardGridProps => ({
+  columns: oneOf(values.columns, [2, 3] as const, 2),
+  children: cardChildren(values.cards),
+});
+
+const prepareBookingButton = (
+  values: Record<string, SerializableValue>,
+): BookingButtonProps => ({
+  variant: oneOf(values.variant, BOOKING_VARIANTS, "filled"),
+  tone: oneOf(values.tone, BOOKING_TONES, "lake-forest"),
+  size: oneOf(values.size, BOOKING_SIZES, "default"),
+  children: asString(values.children, "Book your stay"),
+});
+
+const entries = [
+  defineComponent<ButtonProps>({
+    metadata: buttonMetadata,
+    component: Button,
+    prepare: prepareButton,
+  }),
+  defineComponent<IconButtonProps>({
+    metadata: iconButtonMetadata,
+    component: IconButton,
+    prepare: prepareIconButton,
+  }),
+  defineComponent<InputProps>({
+    metadata: inputMetadata,
+    component: Input,
+    prepare: prepareInput,
+  }),
+  defineComponent<NormalFormFieldProps>({
+    metadata: formFieldMetadata,
+    component: NormalFormField,
+    prepare: prepareFormField,
+  }),
+  defineComponent<SegmentedControlProps<"grid" | "list">>({
+    metadata: segmentedControlMetadata,
+    component: SegmentedControl,
+    prepare: prepareSegmentedControl,
+  }),
+  defineComponent<SurfaceProps>({
+    metadata: cardMetadata,
+    component: Card,
+    prepare: prepareCard,
+  }),
+  defineComponent<DataTableProps<RoomRow>>({
+    metadata: dataTableMetadata,
+    component: DataTable,
+    prepare: prepareDataTable,
+  }),
+  defineComponent<BadgeProps>({
+    metadata: badgeMetadata,
+    component: Badge,
+    prepare: prepareBadge,
+  }),
+  defineComponent<OverlayProps>({
+    metadata: modalMetadata,
+    component: Modal,
+    prepare: prepareOverlay,
+  }),
+  defineComponent<CalloutProps>({
+    metadata: calloutMetadata,
+    component: Callout,
+    prepare: prepareCallout,
+  }),
+  defineComponent<TabsProps>({
+    metadata: tabsMetadata,
+    component: Tabs,
+    prepare: prepareTabs,
+  }),
+  defineComponent<StepsProps>({
+    metadata: stepsMetadata,
+    component: Steps,
+    prepare: prepareSteps,
+  }),
+  defineComponent<AccordionProps>({
+    metadata: accordionMetadata,
+    component: Accordion,
+    prepare: prepareAccordion,
+  }),
+  defineComponent<CardGridProps>({
+    metadata: cardGridMetadata,
+    component: CardGrid,
+    prepare: prepareCardGrid,
+  }),
+  defineComponent<OverlayProps>({
+    metadata: drawerMetadata,
+    component: Drawer,
+    prepare: prepareOverlay,
+  }),
+  defineComponent<BookingButtonProps>({
+    metadata: bookingButtonMetadata,
+    component: BookingButton,
+    prepare: prepareBookingButton,
+  }),
+] as const;
+
+type AnyTypedComponent = (typeof entries)[number];
+
+const entriesById = new Map<string, AnyTypedComponent>(
+  entries.map((entry) => [entry.id, entry]),
+);
+
+export const componentDefinitions: readonly AnyTypedComponent[] = entries;
+
+export const componentRegistry: readonly RegisteredComponent[] = entries;
+
+export function getComponentEntry(
+  key: string,
+): RegisteredComponent | undefined {
+  return componentRegistry.find((entry) => entry.id === key);
+}
+
+export function getTypedComponentEntry(
+  key: string,
+): AnyTypedComponent | undefined {
+  return entriesById.get(key);
+}
+
+export function listComponents(): readonly RegisteredComponent[] {
+  return componentRegistry;
+}
+
+export function listInventoryComponents(
+  inventory: ComponentInventory,
+): readonly RegisteredComponent[] {
+  return componentRegistry.filter((entry) => entry.inventory === inventory);
+}
+
+export function renderComponentExample(
+  key: string,
+  exampleId: string,
+): ReactNode | undefined {
+  return getTypedComponentEntry(key)?.runtime.renderExample(exampleId);
+}
+
+export function renderComponentWithValues(
+  key: string,
+  values: Record<string, SerializableValue>,
+): ReactNode {
+  return getTypedComponentEntry(key)?.runtime.renderValues(values) ?? null;
 }

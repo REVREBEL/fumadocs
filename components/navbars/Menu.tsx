@@ -120,6 +120,8 @@ export type MenuExpanderProps = {
 };
 
 export function MenuExpander({
+  id,
+  value,
   label,
   children,
   href,
@@ -170,7 +172,9 @@ export function MenuExpander({
 
   return (
     <li
+      id={id}
       className={classes}
+      data-value={value}
       data-depth={depth}
       data-expanded={isExpanded ? "true" : "false"}
     >
@@ -191,7 +195,7 @@ export function MenuExpander({
               onNavigate?.(href);
             }}
           >
-            {iconRow}
+            <span className="ap-menu__expander-text">{label}</span>
           </Link>
           <button
             className="ap-menu__expander"
@@ -202,6 +206,11 @@ export function MenuExpander({
             disabled={disabled}
             onClick={toggle}
           >
+            <span className="ap-menu__expander-label">
+              <span className="ap-nav-button__icon" aria-hidden="true">
+                {isExpanded ? currentExpandedIcon : currentIcon}
+              </span>
+            </span>
             {showChevron ? (
               <ChevronIcon className="ap-menu__expander-icon" />
             ) : null}
@@ -213,6 +222,8 @@ export function MenuExpander({
           type="button"
           aria-expanded={isExpanded}
           aria-controls={contentId}
+          aria-label={`${isExpanded ? "Collapse" : "Expand"} ${label}`}
+          title={label}
           aria-disabled={disabled || undefined}
           disabled={disabled}
           onClick={toggle}

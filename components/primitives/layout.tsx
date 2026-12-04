@@ -1,6 +1,6 @@
 import React from "react";
 
-type SurfaceProps = React.HTMLAttributes<HTMLDivElement> & {
+export type SurfaceProps = React.HTMLAttributes<HTMLDivElement> & {
   variant?: "light" | "subtle" | "dark" | "grid";
   radius?: "none" | "xs" | "sm" | "md" | "lg" | "pill" | "full";
   bordered?: boolean;

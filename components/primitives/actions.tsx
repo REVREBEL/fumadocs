@@ -66,7 +66,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 );
 Button.displayName = "Button";
 
-type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   "aria-label": string;
   shape?: "square" | "circle";
   size?: "sm" | "md" | "lg";

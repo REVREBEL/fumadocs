@@ -17,7 +17,7 @@ export type SidebarLink = {
   value?: string;
   label: string;
   href: string;
-  icon?: ReactNode;
+  icon?: string | ReactNode;
   external?: boolean;
   ariaLabel?: string;
   disabled?: boolean;

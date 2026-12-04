@@ -1,0 +1,17 @@
+{
+  "title": "Admin Portal Components",
+  "pages": [
+    "index",
+    "gallery",
+    "button",
+    "icon-button",
+    "input",
+    "form-field",
+    "segmented-control",
+    "card",
+    "data-table",
+    "badge",
+    "modal",
+    "drawer"
+  ]
+}

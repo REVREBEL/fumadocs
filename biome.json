@@ -49,19 +49,19 @@
     {
       "includes": ["styles/overrides.css"],
       "linter": {
-      "rules": {
-        "complexity": {
-          "noImportantStyles": "off"
-        },
-        "correctness": {
-          "noInvalidDirectionInLinearGradient": "off",
-          "noUnknownProperty": "off"
-        },
-        "style": {
-          "noDescendingSpecificity": "off"
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          },
+          "correctness": {
+            "noInvalidDirectionInLinearGradient": "off",
+            "noUnknownProperty": "off"
+          },
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
         }
       }
     }
-  }
   ]
 }

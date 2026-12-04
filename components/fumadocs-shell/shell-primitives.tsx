@@ -8,6 +8,7 @@ import { useTheme } from "fumadocs-ui/provider/base";
 import Image from "next/image";
 import {
   type ComponentProps,
+  type CSSProperties,
   createContext,
   createElement,
   type FC,
@@ -24,11 +25,13 @@ import {
   MenuIcon,
   MoonIcon,
   Sidebar as NavSidebar,
+  resolveShellIcon,
   SunIcon,
 } from "@/components/navbars";
 import { resolveShellConfig } from "./config";
 import { buildShellNavigation, findActiveNavIds } from "./navigation";
 import type {
+  FumadocsShellAction,
   FumadocsShellConfig,
   FumadocsShellLogo,
   ResolvedFumadocsShellConfig,
@@ -37,7 +40,17 @@ import type {
 const ShellConfigContext = createContext<ResolvedFumadocsShellConfig | null>(
   null,
 );
-const ShellInstanceContext = createContext<{ sidebarId: string } | null>(null);
+const ShellInstanceContext = createContext<{
+  sidebarId: string;
+  instanceId: string;
+} | null>(null);
+
+type SidebarState = {
+  open: boolean;
+  collapsed: boolean;
+  setOpen: (open: boolean) => void;
+  setCollapsed?: (collapsed: boolean) => void;
+};
 
 export function FumadocsShellProvider({
   config,
@@ -47,11 +60,12 @@ export function FumadocsShellProvider({
   children: ReactNode;
 }) {
   const resolved = useMemo(() => resolveShellConfig(config), [config]);
-  const sidebarId = useId();
+  const instanceId = useId();
+  const sidebarId = `${instanceId}-sidebar`;
 
   return (
     <ShellConfigContext value={resolved}>
-      <ShellInstanceContext value={{ sidebarId }}>
+      <ShellInstanceContext value={{ sidebarId, instanceId }}>
         {children}
       </ShellInstanceContext>
     </ShellConfigContext>
@@ -72,21 +86,36 @@ function useShellInstance() {
   return instance;
 }
 
-function ShellLogo({ logo, alt }: { logo: FumadocsShellLogo; alt: string }) {
+function ShellLogo({
+  logo,
+  alt,
+  width,
+  height,
+}: {
+  logo: FumadocsShellLogo;
+  alt: string;
+  width: number;
+  height: number;
+}) {
   const className = "fd-shell-brand__mark";
   if (typeof logo === "string")
     return (
-      <span
-        className={`${className} fd-shell-brand__mark--url`}
-        style={{ backgroundImage: `url("${logo}")` }}
+      <Image
+        src={logo}
+        width={width}
+        height={height}
+        alt={alt}
+        className={className}
+        unoptimized
+        priority
       />
     );
   return (
     <Image
       src={logo.src}
-      width={logo.width}
-      height={logo.height}
-      alt={alt}
+      width={"width" in logo ? logo.width : width}
+      height={"height" in logo ? logo.height : height}
+      alt={alt || ("alt" in logo ? (logo.alt ?? "") : "")}
       className={className}
       unoptimized
       priority
@@ -105,7 +134,11 @@ function useIsMobile(breakpoint: number) {
     const update = () => setIsMobile(query.matches);
     update();
     query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    window.addEventListener("resize", update);
+    return () => {
+      query.removeEventListener("change", update);
+      window.removeEventListener("resize", update);
+    };
   }, [breakpoint]);
   return isMobile;
 }
@@ -113,17 +146,24 @@ function useIsMobile(breakpoint: number) {
 export function ShellContainer({
   children,
   className,
+  style,
   ...rest
 }: ComponentProps<"div">) {
   const config = useShellConfig();
   const classes = ["fd-shell", config.scopeClass, "fd-shell-layout", className]
     .filter(Boolean)
     .join(" ");
+  const dimensions = {
+    "--fd-shell-config-header-height": `${config.dimensions.headerHeight}px`,
+    "--fd-shell-config-sidebar-width": `${config.dimensions.sidebarWidth}px`,
+    ...style,
+  } as CSSProperties;
 
   return (
     <div
       {...rest}
       className={classes}
+      style={dimensions}
       data-portal={config.portalAttribute}
       data-fd-shell=""
     >
@@ -132,12 +172,58 @@ export function ShellContainer({
   );
 }
 
+function HeaderAction({ action }: { action: FumadocsShellAction }) {
+  const classes = [
+    "fd-shell-header-action",
+    action.variant === "primary" ? "fd-shell-header-action--primary" : "",
+    action.disabled ? "is-disabled" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const icon = resolveShellIcon(action.icon, 18) ?? resolveShellIcon("doc", 18);
+
+  if (action.disabled || !action.href) {
+    return (
+      <span className={classes} aria-disabled="true" data-value={action.id}>
+        {icon ? (
+          <span className="fd-shell-header-action__icon">{icon}</span>
+        ) : null}
+        <span className="fd-shell-header-action__label">{action.label}</span>
+      </span>
+    );
+  }
+
+  const target = action.target ?? (action.external ? "_blank" : undefined);
+  return (
+    <Link
+      className={classes}
+      data-value={action.id}
+      href={action.href}
+      target={target}
+      rel={
+        action.rel ?? (target === "_blank" ? "noopener noreferrer" : undefined)
+      }
+      aria-label={action.ariaLabel ?? action.label}
+    >
+      {icon ? (
+        <span className="fd-shell-header-action__icon">{icon}</span>
+      ) : null}
+      <span className="fd-shell-header-action__label">{action.label}</span>
+    </Link>
+  );
+}
+
 export function ShellHeader(props: ComponentProps<"header">) {
   const config = useShellConfig();
   const { sidebarId } = useShellInstance();
   const { slots } = useNotebookLayout();
   const searchTrigger = slots.searchTrigger;
-  const Search = searchTrigger === false ? null : searchTrigger.full;
+  const Search =
+    config.features.search && searchTrigger !== false
+      ? searchTrigger.full
+      : null;
+  const SmallSearch =
+    config.features.search && searchTrigger !== false ? searchTrigger.sm : null;
   const MobileTrigger = slots.sidebar.trigger;
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -160,6 +246,16 @@ export function ShellHeader(props: ComponentProps<"header">) {
     mounted && resolvedTheme === "dark" && config.logoDark
       ? config.logoDark
       : config.logo;
+  const actions = config.features.actions ? config.actions : [];
+  const actionColumns = actions
+    .map((action) => (action.variant === "primary" ? "176px" : "109px"))
+    .join(" ");
+  const gridColumns =
+    config.features.theme && actions.length
+      ? `116px ${actionColumns}`
+      : config.features.theme
+        ? "116px"
+        : actionColumns;
 
   return (
     <header
@@ -170,6 +266,7 @@ export function ShellHeader(props: ComponentProps<"header">) {
         <MobileTrigger
           className="fd-shell-nav-toggle"
           aria-controls={sidebarId}
+          aria-label={config.labels.toggleNavigation}
         >
           <MenuIcon width="20" height="20" />
         </MobileTrigger>
@@ -179,7 +276,12 @@ export function ShellHeader(props: ComponentProps<"header">) {
         href={config.brandHref}
         aria-label={config.brandAriaLabel}
       >
-        <ShellLogo logo={logo} alt="" />
+        <ShellLogo
+          logo={logo}
+          alt={config.logoAlt ?? ""}
+          width={config.logoWidth ?? 160}
+          height={config.logoHeight ?? 18}
+        />
         {config.brandLabel ? (
           <span className="fd-shell-brand-label">{config.brandLabel}</span>
         ) : null}
@@ -188,57 +290,37 @@ export function ShellHeader(props: ComponentProps<"header">) {
         {Search ? <Search hideIfDisabled className="w-full" /> : null}
       </div>
       <div className="fd-shell-search-small">
-        {searchTrigger === false ? null : <searchTrigger.sm />}
+        {SmallSearch ? <SmallSearch /> : null}
       </div>
-      <div className="fd-shell-header-actions">
-        <div className="fd-shell-header-cell">
-          <button
-            type="button"
-            className="fd-shell-theme"
-            data-theme={activeTheme}
-            aria-label={`Theme: ${themeLabel}. Switch to ${nextThemeLabel}`}
-            title={`Switch to ${nextThemeLabel}`}
-            onClick={() => setTheme(nextTheme)}
-          >
-            <ThemeIcon
-              className="fd-shell-theme__icon"
-              width="18"
-              height="18"
-            />
-            <span className="fd-shell-theme-label">{themeLabel}</span>
-          </button>
-        </div>
-        {config.actions.map((action) => (
+      <div
+        className="fd-shell-header-actions"
+        style={
+          { "--fd-shell-action-columns": gridColumns || "0px" } as CSSProperties
+        }
+        data-action-count={actions.length + (config.features.theme ? 1 : 0)}
+      >
+        {config.features.theme ? (
+          <div className="fd-shell-header-cell">
+            <button
+              type="button"
+              className="fd-shell-theme"
+              data-theme={activeTheme}
+              aria-label={`${config.labels.theme}: ${themeLabel}. Switch to ${nextThemeLabel}`}
+              title={`Switch to ${nextThemeLabel}`}
+              onClick={() => setTheme(nextTheme)}
+            >
+              <ThemeIcon
+                className="fd-shell-theme__icon"
+                width="18"
+                height="18"
+              />
+              <span className="fd-shell-theme-label">{themeLabel}</span>
+            </button>
+          </div>
+        ) : null}
+        {actions.map((action) => (
           <div className="fd-shell-header-cell" key={action.id}>
-            {action.href ? (
-              <Link
-                className={[
-                  "fd-shell-header-action",
-                  action.variant === "primary"
-                    ? "fd-shell-header-action--primary"
-                    : "",
-                  action.disabled ? "is-disabled" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                href={action.href}
-                target={
-                  action.target ?? (action.external ? "_blank" : undefined)
-                }
-                rel={
-                  action.rel ??
-                  ((action.target ??
-                    (action.external ? "_blank" : undefined)) === "_blank"
-                    ? "noopener noreferrer"
-                    : undefined)
-                }
-                aria-label={action.ariaLabel ?? action.label}
-                aria-disabled={action.disabled || undefined}
-                tabIndex={action.disabled ? -1 : undefined}
-              >
-                {action.label}
-              </Link>
-            ) : null}
+            <HeaderAction action={action} />
           </div>
         ))}
       </div>
@@ -252,8 +334,9 @@ export function ShellSidebar(props: FumadocsSidebarProps) {
   const pathname = usePathname();
   const { full } = useTreeContext();
   const { props: layoutProps, slots } = useNotebookLayout();
-  const sidebarState = slots.sidebar.useSidebar();
+  const sidebarState = slots.sidebar.useSidebar() as SidebarState;
   const isMobile = useIsMobile(900);
+  const drawerRef = useRef<HTMLDivElement>(null);
   const model = useMemo(
     () => buildShellNavigation(full, config.navigation),
     [full, config.navigation],
@@ -262,44 +345,81 @@ export function ShellSidebar(props: FumadocsSidebarProps) {
     () => findActiveNavIds(model, pathname),
     [model, pathname],
   );
-  const restoreFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!isMobile || !sidebarState.open) return;
-    restoreFocus.current = document.activeElement as HTMLElement | null;
+    if (!sidebarState.open || !window.matchMedia("(max-width: 900px)").matches)
+      return;
+    const previousFocus = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      restoreFocus.current?.focus();
+    const focusables = () =>
+      Array.from(
+        drawerRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((element) => element.offsetParent !== null);
+    focusables()[0]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-  }, [isMobile, sidebarState.open]);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [sidebarState.open]);
 
+  const onClose = () => sidebarState.setOpen(false);
   const onNavigate = () => {
-    if (isMobile && sidebarState.open) sidebarState.setOpen(false);
+    if (isMobile && sidebarState.open) onClose();
   };
 
   return (
     <div
+      ref={drawerRef}
       id={sidebarId}
       className="fd-shell-sidebar-slot"
       data-open={sidebarState.open ? "true" : "false"}
       data-collapsed={sidebarState.collapsed ? "true" : "false"}
     >
+      <button
+        type="button"
+        className="fd-shell-drawer-backdrop"
+        aria-label="Close navigation"
+        onClick={onClose}
+      />
       <NavSidebar
         sections={model.sections}
         quickLinks={model.quickLinks}
         activeHref={pathname}
         activeIds={activeIds}
         onNavigate={onNavigate}
-        footerLinks={config.footerLinks}
+        footerLinks={config.features.footer ? config.footerLinks : []}
         label={config.labels.navigation}
+        quickLinksLabel={config.labels.quickLinks}
         className={`fd-shell-sidebar${props.className ? ` ${props.className}` : ""}`}
         collapsible={
           props.collapsible ?? layoutProps.sidebar?.collapsible ?? true
         }
         collapsed={sidebarState.collapsed}
+        onCollapsedChange={(collapsed) =>
+          sidebarState.setCollapsed?.(collapsed)
+        }
+        defaultOpenLevel={config.navigation.defaultOpenLevel}
         navigationMode={isMobile ? "drawer" : "full"}
+        onClose={isMobile ? onClose : undefined}
         banner={renderSlot(props.banner)}
         footer={renderSlot(props.footer)}
       />

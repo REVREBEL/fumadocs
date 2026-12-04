@@ -1,11 +1,11 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { isNavItemActive } from "@/components/fumadocs-shell";
 import {
-  DocIcon,
-  GridIcon,
-  ListIcon,
+  CloseIcon,
+  MenuIcon,
   MinusBoxIcon,
   PlusBoxIcon,
+  resolveShellIcon,
 } from "./icons";
 import {
   Menu,
@@ -26,22 +26,17 @@ export type SidebarProps = {
   onNavigate?: (href: string) => void;
   footerLinks?: readonly SidebarLink[];
   label?: string;
+  quickLinksLabel?: string;
   className?: string;
   defaultOpenLevel?: number;
   collapsible?: boolean;
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
   navigationMode?: "full" | "drawer";
+  onClose?: () => void;
   banner?: ReactNode;
   footer?: ReactNode;
 };
-
-function iconFor(key?: string): ReactNode {
-  if (key === "doc") return <DocIcon width={16} height={16} />;
-  if (key === "grid") return <GridIcon width={16} height={16} />;
-  if (key === "list") return <ListIcon width={16} height={16} />;
-  return undefined;
-}
 
 export function Sidebar({
   sections = [],
@@ -51,25 +46,36 @@ export function Sidebar({
   onNavigate,
   footerLinks = [],
   label = "Sidebar navigation",
+  quickLinksLabel = "Quick links",
   className = "",
+  defaultOpenLevel,
   collapsible = true,
-  collapsed = false,
+  collapsed,
+  onCollapsedChange,
   navigationMode = "full",
+  onClose,
   banner,
   footer,
 }: SidebarProps) {
   const classes = ["ap-sidebar", className].filter(Boolean).join(" ");
+  const [internalCollapsed, setInternalCollapsed] = useState(false);
+  const isCollapsed =
+    navigationMode === "full" && (collapsed ?? internalCollapsed);
 
   const initialOpen = () => {
     const ids = new Set(activeIds);
-    const visit = (nodes: readonly SidebarNode[]) => {
+    const visit = (nodes: readonly SidebarNode[], depth: number) => {
       for (const node of nodes) {
         if (node.type !== "group") continue;
-        if (node.defaultOpen) ids.add(node.id);
-        visit(node.children);
+        if (
+          node.defaultOpen ||
+          (defaultOpenLevel !== undefined && depth < defaultOpenLevel)
+        )
+          ids.add(node.id);
+        visit(node.children, depth + 1);
       }
     };
-    for (const section of sections) visit(section.items);
+    for (const section of sections) visit(section.items, 0);
     return ids;
   };
   const [openIds, setOpenIds] = useState<Set<string>>(initialOpen);
@@ -90,6 +96,12 @@ export function Sidebar({
 
   const navigate = (href: string) => onNavigate?.(href);
 
+  const toggleCollapsed = () => {
+    const next = !isCollapsed;
+    if (collapsed === undefined) setInternalCollapsed(next);
+    onCollapsedChange?.(next);
+  };
+
   const renderNode = (node: SidebarNode, depth: number): ReactNode => {
     if (node.type === "separator")
       return (
@@ -103,34 +115,83 @@ export function Sidebar({
         <MenuItem key={node.id}>
           <NavButton
             id={node.id}
-            value={node.value}
+            value={node.value ?? node.id}
             label={node.label}
             href={node.href}
             external={node.external}
-            icon={iconFor(node.icon)}
+            icon={
+              resolveShellIcon(node.icon, 16) ??
+              (isCollapsed ? resolveShellIcon("doc", 16) : undefined)
+            }
+            ariaLabel={node.ariaLabel ?? node.label}
+            disabled={node.disabled}
             active={
               activeHref
                 ? isNavItemActive(node.href, activeHref, node.external)
                 : false
             }
-            onClick={() => navigate(node.href)}
+            onClick={() => {
+              if (node.href) navigate(node.href);
+            }}
           />
         </MenuItem>
       );
 
     if (node.children.length === 0 && !node.href) return null;
 
+    if (isCollapsed && node.href) {
+      return (
+        <MenuItem key={node.id}>
+          <NavButton
+            label={node.label}
+            href={node.href}
+            external={node.external}
+            icon={
+              resolveShellIcon(node.icon, 16) ?? resolveShellIcon("folder", 16)
+            }
+            ariaLabel={node.label}
+            active={Boolean(
+              activeHref &&
+                isNavItemActive(node.href, activeHref, node.external),
+            )}
+            onClick={() => {
+              if (node.href) navigate(node.href);
+            }}
+          />
+          {node.children.length ? (
+            <button
+              type="button"
+              className="ap-menu__expander"
+              aria-label={`Expand sidebar to view ${node.label}`}
+              title={`View ${node.label} children`}
+              onClick={() => {
+                setOpenIds((previous) => new Set([...previous, node.id]));
+                toggleCollapsed();
+              }}
+            >
+              <PlusBoxIcon width={16} height={16} />
+            </button>
+          ) : null}
+        </MenuItem>
+      );
+    }
+
     return (
       <MenuExpander
         key={node.id}
         id={node.id}
-        value={node.value}
+        value={node.value ?? node.id}
         label={node.label}
         href={node.href}
         external={node.external}
         depth={depth}
         expanded={openIds.has(node.id)}
         onExpandedChange={(expanded) => {
+          if (isCollapsed) {
+            setOpenIds((previous) => new Set([...previous, node.id]));
+            toggleCollapsed();
+            return;
+          }
           setOpenIds((previous) => {
             const next = new Set(previous);
             if (expanded) next.add(node.id);
@@ -141,7 +202,12 @@ export function Sidebar({
         onNavigate={navigate}
         active={
           node.href && activeHref
-            ? isNavItemActive(node.href, activeHref, Boolean(node.external))
+            ? isNavItemActive(
+                node.href,
+                activeHref,
+                Boolean(node.external),
+                true,
+              )
             : false
         }
         icon={<PlusBoxIcon width={16} height={16} />}
@@ -159,17 +225,41 @@ export function Sidebar({
     <aside
       className={classes}
       aria-label={label}
-      data-collapsed={collapsed ? "true" : "false"}
+      data-collapsed={isCollapsed ? "true" : "false"}
       data-collapsible={collapsible ? "true" : "false"}
       data-mode={navigationMode}
     >
       <div className="ap-sidebar__inner">
+        <div className="ap-sidebar__toolbar">
+          {onClose ? (
+            <button
+              type="button"
+              className="ap-sidebar__close"
+              aria-label="Close navigation"
+              onClick={onClose}
+            >
+              <CloseIcon width={20} height={20} />
+            </button>
+          ) : null}
+          {navigationMode === "full" && collapsible ? (
+            <button
+              type="button"
+              className="ap-sidebar__collapse"
+              aria-expanded={!isCollapsed}
+              aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+              onClick={toggleCollapsed}
+            >
+              <MenuIcon width={18} height={18} />
+              <span className="ap-sidebar__collapse-label">Collapse</span>
+            </button>
+          ) : null}
+        </div>
         <div className="ap-sidebar__scroll ap-scroll-y">
           {banner ? <div className="ap-sidebar__banner">{banner}</div> : null}
           <Menu label={label}>
             {quickLinks.length ? (
               <section className="ap-sidebar__quick-links">
-                <MenuHeader>Quick links</MenuHeader>
+                <MenuHeader>{quickLinksLabel}</MenuHeader>
                 <MenuList>
                   {quickLinks.map((node) => renderNode(node, 0))}
                 </MenuList>
@@ -192,12 +282,20 @@ export function Sidebar({
                 <MenuItem key={link.id ?? link.href}>
                   <NavButton
                     id={link.id}
-                    value={link.value}
+                    value={link.value ?? link.id}
                     label={link.label}
                     href={link.href}
                     external={link.external}
-                    icon={link.icon}
-                    ariaLabel={link.ariaLabel}
+                    icon={
+                      (typeof link.icon === "string"
+                        ? resolveShellIcon(link.icon, 16)
+                        : link.icon) ??
+                      (isCollapsed
+                        ? resolveShellIcon("support", 16)
+                        : undefined)
+                    }
+                    ariaLabel={link.ariaLabel ?? link.label}
+                    disabled={link.disabled}
                     active={
                       activeHref
                         ? isNavItemActive(link.href, activeHref, link.external)

@@ -3,23 +3,24 @@ import { defineFumadocsShellConfig } from "@/components/fumadocs-shell";
 
 export const docsShellConfig = defineFumadocsShellConfig({
   logo: brandMark,
+  logoAlt: "Urban Cowboy documentation",
   brandLabel: "Docs",
   brandHref: "/docs",
   brandAriaLabel: "Urban Cowboy documentation",
   themeLabel: "AUTO",
-  actions: [
-    { id: "login", label: "LOG IN", href: "/docs/admin-portal" },
-    {
-      id: "signup",
-      label: "SIGN UP",
-      href: "/docs/components",
-      variant: "primary",
-    },
-  ],
-  footerLinks: [{ id: "support", label: "Contact Support", href: "/docs" }],
   navigation: {
     sectionOrder: ["design-system", "primitives", "components"],
     labels: { components: "Component Gallery" },
+    defaultOpenLevel: 2,
+    icons: {
+      "/docs": "home",
+      "/docs/test": "grid",
+      "/docs/design-system/foundations": "palette",
+      "/docs/design-system/distribution": "layers",
+      "/docs/components": "grid",
+      "/docs/components/urban-cowboy": "grid",
+      "/docs/admin-portal": "settings",
+    },
   },
   scopeClass: "ap",
   portalAttribute: "ap",

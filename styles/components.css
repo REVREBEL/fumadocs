@@ -792,6 +792,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--ap-space-3);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
   .ap-playground-control {
     display: flex;
@@ -815,6 +819,52 @@
     color: var(--ap-text-primary);
     cursor: pointer;
   }
+  .ap-playground-example-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--ap-space-4);
+  }
+  .ap-playground-example {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ap-space-2);
+    min-width: 0;
+  }
+  .ap-playground-example__label {
+    font-size: var(--ap-text-xs);
+    color: var(--ap-text-secondary);
+  }
+  .ap-playground-collection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ap-space-3);
+    width: 100%;
+  }
+  .ap-playground-collection__title {
+    font-size: var(--ap-text-sm);
+    color: var(--ap-text-secondary);
+  }
+  .ap-playground-collection__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ap-space-2);
+    padding: var(--ap-space-3);
+    border: var(--ap-border-width) solid var(--ap-border-subtle);
+    border-radius: var(--ap-radius-sm);
+    background: var(--ap-bg-surface);
+  }
+  .ap-playground-collection__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ap-space-3);
+    font-size: var(--ap-text-sm);
+  }
+  .ap-playground-collection__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ap-space-2);
+  }
   .ap-playground-meta {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -828,5 +878,33 @@
   .ap-playground-meta dd {
     margin: 0;
     font-family: var(--ap-font-mono);
+  }
+  .ap-playground-example__label {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ap-text-secondary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ap-playground-example__label[aria-pressed="true"] {
+    color: var(--ap-text-primary);
+    font-weight: var(--ap-font-weight-bold);
+  }
+  .ap-playground-source {
+    overflow-x: auto;
+    padding: var(--ap-space-4);
+    border: var(--ap-border-width) solid var(--ap-border-subtle);
+    border-radius: var(--ap-radius-md);
+    background: var(--ap-bg-surface-subtle);
+  }
+  .ap-playground-source pre {
+    margin: 0;
+    font-family: var(--ap-font-mono);
+    font-size: var(--ap-text-xs);
+    line-height: 1.6;
+    white-space: pre;
   }
 }

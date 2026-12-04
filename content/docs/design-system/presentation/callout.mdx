@@ -1,0 +1,21 @@
+---
+title: Callout
+description: Labelled information with a semantic variant and icon.
+---
+
+import { ComponentPlayground } from '@/components/ComponentPlayground';
+import { Callout } from '@/components/presentation';
+
+# Callout
+
+Use a Callout when a note must be distinguished from the surrounding prose. The label and icon carry the meaning; color is reinforcement, never the only signal.
+
+<ComponentPlayground componentKey="callout" />
+
+## Direct MDX usage
+
+<Callout variant="warning" title="Review before publishing">
+  Confirm availability and price before the change goes live.
+</Callout>
+
+Colors come from `--fd-shell-status-*` and `--fd-shell-surface-subtle`, so the component follows each deployment theme.

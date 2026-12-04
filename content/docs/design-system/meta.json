@@ -1,4 +1,10 @@
 {
   "title": "Design System",
-  "pages": ["foundations", "distribution", "fumadocs-shell", "primitives"]
+  "pages": [
+    "foundations",
+    "distribution",
+    "fumadocs-shell",
+    "primitives",
+    "presentation"
+  ]
 }

@@ -25,17 +25,20 @@ export type FumadocsShellAction = {
 
 export type FumadocsShellLink = {
   id?: string;
+  value?: string;
   label: string;
   href: string;
   icon?: string;
   ariaLabel?: string;
   external?: boolean;
+  disabled?: boolean;
 };
 
 export type FumadocsShellNavOverrides = {
   sectionOrder?: readonly string[];
   exclude?: readonly string[];
   labels?: Readonly<Record<string, string>>;
+  icons?: Readonly<Record<string, string>>;
   extraQuickLinks?: readonly FumadocsShellLink[];
   defaultOpenLevel?: number;
 };
@@ -47,9 +50,25 @@ export type FumadocsShellLabels = {
   theme?: string;
 };
 
+export type FumadocsShellFeatures = {
+  search?: boolean;
+  theme?: boolean;
+  actions?: boolean;
+  footer?: boolean;
+  toc?: boolean;
+};
+
+export type FumadocsShellDimensions = {
+  headerHeight?: number;
+  sidebarWidth?: number;
+};
+
 export type FumadocsShellConfig = {
   logo: FumadocsShellLogo;
   logoDark?: FumadocsShellLogo;
+  logoAlt?: string;
+  logoWidth?: number;
+  logoHeight?: number;
   brandLabel?: string;
   brandHref: string;
   brandAriaLabel: string;
@@ -58,6 +77,8 @@ export type FumadocsShellConfig = {
   footerLinks?: readonly FumadocsShellLink[];
   navigation?: FumadocsShellNavOverrides;
   labels?: FumadocsShellLabels;
+  features?: FumadocsShellFeatures;
+  dimensions?: FumadocsShellDimensions;
   scopeClass?: string;
   portalAttribute?: string;
 };
@@ -68,6 +89,8 @@ export type ResolvedFumadocsShellConfig = FumadocsShellConfig & {
   footerLinks: readonly FumadocsShellLink[];
   navigation: FumadocsShellNavOverrides;
   labels: Required<FumadocsShellLabels>;
+  features: Required<FumadocsShellFeatures>;
+  dimensions: Required<FumadocsShellDimensions>;
   scopeClass: string;
   portalAttribute: string;
 };
@@ -75,21 +98,24 @@ export type ResolvedFumadocsShellConfig = FumadocsShellConfig & {
 export type ShellNavLink = {
   type: "link";
   id: string;
-  value?: string;
+  value: string;
   label: string;
   href: string;
   external: boolean;
   icon?: string;
+  ariaLabel?: string;
+  disabled?: boolean;
 };
 
 export type ShellNavGroup = {
   type: "group";
   id: string;
-  value?: string;
+  value: string;
   label: string;
   href?: string;
   external?: boolean;
   icon?: string;
+  ariaLabel?: string;
   children: readonly ShellNavNode[];
   defaultOpen: boolean;
 };
@@ -97,6 +123,7 @@ export type ShellNavGroup = {
 export type ShellNavSeparator = {
   type: "separator";
   id: string;
+  value: string;
   label?: string;
 };
 
@@ -105,6 +132,8 @@ export type ShellNavNode = ShellNavLink | ShellNavGroup | ShellNavSeparator;
 export type ShellNavSection = {
   id: string;
   label: string;
+  href?: string;
+  external?: boolean;
   items: readonly ShellNavNode[];
 };
 

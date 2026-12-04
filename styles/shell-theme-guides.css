@@ -1,0 +1,25 @@
+@layer base {
+  .fd-shell.guides-scope,
+  [data-fd-shell][data-portal="guides-scope"] {
+    --fd-shell-surface: #f7f8fa;
+    --fd-shell-canvas: #ffffff;
+    --fd-shell-surface-subtle: #eef1f6;
+    --fd-shell-border: #d9dee7;
+    --fd-shell-text: #111111;
+    --fd-shell-muted: #6b7280;
+    --fd-shell-focus: #0958d9;
+    --fd-shell-accent: #1677ff;
+    --fd-shell-accent-border: #0958d9;
+    --fd-shell-accent-text: #ffffff;
+    --fd-shell-accent-strong: #111111;
+    --fd-shell-icon-inverse: #ffffff;
+    --fd-shell-font-body: system-ui, -apple-system, sans-serif;
+    --fd-shell-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fd-shell-radius-sm: 8px;
+    --fd-shell-radius-pill: 9999px;
+    --fd-shell-status-info: #1677ff;
+    --fd-shell-status-success: #00a870;
+    --fd-shell-status-warning: #d48806;
+    --fd-shell-status-error: #cf1322;
+  }
+}

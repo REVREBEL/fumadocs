@@ -14,7 +14,7 @@
     "lint:summary": "npx biome check --reporter=summary",
     "lint:fix": "npx biome check --write --max-diagnostics 500",
     "format": "biome format --write",
-    "clear-cache": "rm -rf .next",   
+    "clear-cache": "rm -rf .next",
     "fresh": "npm run clear-cache && npm run dev"
   },
   "dependencies": {
