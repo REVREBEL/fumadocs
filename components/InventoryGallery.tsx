@@ -5,6 +5,7 @@ import {
 import type {
   ComponentCategory,
   ComponentInventory,
+  ComponentMetadata,
 } from "@/lib/component-registry.types";
 
 export function InventoryGallery({
@@ -12,11 +13,13 @@ export function InventoryGallery({
 }: {
   inventory: ComponentInventory;
 }) {
-  const definition = COMPONENT_INVENTORIES.find((item) => item.id === inventory);
+  const definition = COMPONENT_INVENTORIES.find(
+    (item) => item.id === inventory,
+  );
   if (!definition) return null;
 
   const entries = listInventoryMetadata(inventory);
-  const groups = new Map<ComponentCategory, typeof entries>();
+  const groups = new Map<ComponentCategory, ComponentMetadata<unknown>[]>();
   for (const entry of entries) {
     const group = groups.get(entry.category) ?? [];
     group.push(entry);
