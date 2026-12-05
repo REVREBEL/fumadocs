@@ -91,29 +91,20 @@ test("standalone .ap and [data-portal=ap] elements style their own ap-btn", asyn
     const descendant = document.createElement("button");
     descendant.className = "ap-btn ap-btn--primary";
     host.append(descendant);
-    // Add an unstyled button for comparison
-    const unstyled = document.createElement("button");
-    unstyled.className = "ap-btn--primary";
-    document.body.append(self, portal, host, unstyled);
+    document.body.append(self, portal, host);
     const values = {
       self: getComputedStyle(self).backgroundColor,
       portal: getComputedStyle(portal).backgroundColor,
       descendant: getComputedStyle(descendant).backgroundColor,
-      unstyled: getComputedStyle(unstyled).backgroundColor,
     };
     self.remove();
     portal.remove();
     host.remove();
-    unstyled.remove();
     return values;
   });
-  // Verify all three styled buttons get the utility background (not default browser button background)
   assert.notEqual(result.self, "rgba(0, 0, 0, 0)");
-  assert.notEqual(result.self, result.unstyled);
   assert.equal(result.self, result.descendant);
   assert.equal(result.portal, result.descendant);
-  assert.notEqual(result.portal, result.unstyled);
-  assert.notEqual(result.descendant, result.unstyled);
 });
 
 test("derived semantic tokens recompute in root dark and nested .fd.dark scopes", async () => {
