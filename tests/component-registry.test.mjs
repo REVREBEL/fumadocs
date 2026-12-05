@@ -4,9 +4,6 @@ import test from "node:test";
 import { createElement } from "react";
 import {
   BADGE_VARIANTS,
-  BOOKING_SIZES,
-  BOOKING_TONES,
-  BOOKING_VARIANTS,
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   COMPONENT_INVENTORIES,
@@ -59,12 +56,12 @@ function containsFunctions(value) {
   return Object.values(value).some(containsFunctions);
 }
 
-test("all 15 original entries remain registered alongside the guest proof", () => {
+test("all 15 original entries remain registered in the canonical registry", () => {
   assert.deepEqual(
     listMetadata().map((entry) => entry.id),
-    [...ORIGINAL_IDS, "booking-button"],
+    ORIGINAL_IDS,
   );
-  assert.equal(componentMetadata.length, 16);
+  assert.equal(componentMetadata.length, 15);
   for (const id of ORIGINAL_IDS) {
     assert.ok(findMetadata(id), `missing original entry: ${id}`);
   }
@@ -142,11 +139,7 @@ test("accordion examples open real items and expose the disabled state", () => {
 
 test("every entry belongs to exactly one canonical inventory", () => {
   const inventoryIds = COMPONENT_INVENTORIES.map((item) => item.id);
-  assert.deepEqual(inventoryIds, [
-    "fumadocs-global",
-    "admin-portal",
-    "urban-cowboy",
-  ]);
+  assert.deepEqual(inventoryIds, ["fumadocs-global", "admin-portal"]);
   for (const entry of listMetadata()) {
     assert.ok(
       inventoryIds.includes(entry.inventory),
@@ -155,16 +148,13 @@ test("every entry belongs to exactly one canonical inventory", () => {
   }
   assert.deepEqual(
     inventoryIds.map((id) => listInventoryMetadata(id).length),
-    [5, 10, 1],
+    [5, 10],
   );
   assert.deepEqual(
     listInventoryMetadata("fumadocs-global").map((entry) => entry.id),
     ["callout", "tabs", "steps", "accordion", "card-grid"],
   );
-  assert.deepEqual(
-    listInventoryMetadata("urban-cowboy").map((entry) => entry.id),
-    ["booking-button"],
-  );
+
   for (const item of COMPONENT_INVENTORIES) {
     assert.ok(item.href.startsWith("/docs/inventories/"), item.id);
     assert.ok(item.label.length > 0 && item.description.length > 0, item.id);
@@ -177,7 +167,7 @@ test("metadata and demo definitions are fully serializable", () => {
   assert.equal(containsFunctions(listMetadata()), false);
   assert.deepEqual(
     JSON.parse(serialized).map((entry) => entry.id),
-    [...ORIGINAL_IDS, "booking-button"],
+    ORIGINAL_IDS,
   );
 });
 
@@ -296,23 +286,6 @@ test("overlay examples are not auto-rendered in the example gallery", () => {
       `${id} has an example that would mount a fixed overlay`,
     );
   }
-});
-
-test("guest proof uses the real Urban Cowboy component", () => {
-  const entry = findMetadata("booking-button");
-  assert.equal(entry.styleScope, "guest");
-  assert.equal(entry.demo.preview.scope, "guest");
-  assert.equal(entry.sourcePath, "components/urban-cowboy/button.tsx");
-  assert.equal(entry.exportName, "BookingButton");
-  assert.equal(entry.propsType, "BookingButtonProps");
-  assert.deepEqual(entry.facets.variants, [...BOOKING_VARIANTS]);
-  assert.deepEqual(entry.facets.sizes, [...BOOKING_SIZES]);
-  const tone = entry.propSchema.find((prop) => prop.name === "tone");
-  assert.deepEqual(
-    tone.control.options.map((option) => option.value),
-    [...BOOKING_TONES],
-  );
-  assert.ok(entry.demo.examples.length >= 3);
 });
 
 test("value coercers preserve typed values and reject wrong types", () => {

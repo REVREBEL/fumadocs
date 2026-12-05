@@ -420,7 +420,10 @@
   /* Markdown */
   .ap .ap-markdown-content table,
   .fd .ap-markdown-content table,
-  .ap.ap-markdown-content table {
+  .ap.ap-markdown-content table,
+  [data-portal="ap"] .ap-markdown-content table,
+  [data-portal="fd"] .ap-markdown-content table,
+  [data-portal="ap"].ap-markdown-content table {
     border-collapse: collapse;
     width: 100%;
     margin: 1em 0;
@@ -429,21 +432,35 @@
   .ap .ap-markdown-content th,
   .fd .ap-markdown-content th,
   .ap.ap-markdown-content th,
-  .markdown-content td {
+  [data-portal="ap"] .ap-markdown-content th,
+  [data-portal="fd"] .ap-markdown-content th,
+  [data-portal="ap"].ap-markdown-content th,
+  .ap .ap-markdown-content td,
+  .fd .ap-markdown-content td,
+  .ap.ap-markdown-content td,
+  [data-portal="ap"] .ap-markdown-content td,
+  [data-portal="fd"] .ap-markdown-content td,
+  [data-portal="ap"].ap-markdown-content td {
     border: 1px solid #4a4a4a;
     padding: 6px 13px;
   }
 
   .ap .ap-markdown-content th,
   .fd .ap-markdown-content th,
-  .ap.ap-markdown-content th {
+  .ap.ap-markdown-content th,
+  [data-portal="ap"] .ap-markdown-content th,
+  [data-portal="fd"] .ap-markdown-content th,
+  [data-portal="ap"].ap-markdown-content th {
     text-align: left;
     font-weight: 700;
   }
 
   .ap .ap-markdown-content tr,
   .fd .ap-markdown-content tr,
-  .ap.ap-markdown-content tr {
+  .ap.ap-markdown-content tr,
+  [data-portal="ap"] .ap-markdown-content tr,
+  [data-portal="fd"] .ap-markdown-content tr,
+  [data-portal="ap"].ap-markdown-content tr {
     border-top: 1px solid #4a4a4a;
   }
 
@@ -527,10 +544,10 @@
   }
   .ap .ap-feature-card + .ap-feature-card,
   .fd .ap-feature-card + .ap-feature-card,
-  .ap.ap-feature-card + .ap-feature-card,
+  .ap-feature-card + .ap.ap-feature-card,
   [data-portal="ap"] .ap-feature-card + .ap-feature-card,
   [data-portal="fd"] .ap-feature-card + .ap-feature-card,
-  [data-portal="ap"].ap-feature-card + .ap-feature-card {
+  .ap-feature-card + [data-portal="ap"].ap-feature-card {
     margin-left: calc(var(--fd-spacing-half-px) * -1);
   }
   .ap .ap-feature-card__icon,

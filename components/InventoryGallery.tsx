@@ -21,7 +21,8 @@ export function InventoryGallery({
   const entries = listInventoryMetadata(inventory);
   const groups = new Map<ComponentCategory, ComponentMetadata<unknown>[]>();
   for (const entry of entries) {
-    const group = groups.get(entry.category) ?? [];
+    const group: ComponentMetadata<unknown>[] =
+      groups.get(entry.category) ?? [];
     group.push(entry);
     groups.set(entry.category, group);
   }

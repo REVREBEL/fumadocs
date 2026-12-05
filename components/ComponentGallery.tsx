@@ -1,4 +1,5 @@
 "use client";
+import { listMetadata } from "@/lib/component-registry.data";
 import {
   LogoPill,
   Menu,
@@ -9,12 +10,10 @@ import {
   NavButton,
   SearchBar,
 } from "./navbars";
-import { PricingCard } from "./PricingCard";
 import { Button, IconButton } from "./primitives/actions";
 import { FeatureCard, FeatureCardGrid } from "./primitives/FeatureCards";
 import {
   DropdownFormField,
-  FormLabel,
   NormalFormField,
   TermsAcceptance,
 } from "./primitives/FormFields";
@@ -30,9 +29,6 @@ import {
 import { Card, Container, Divider, Stack, Surface } from "./primitives/layout";
 import { Avatar, Badge, Skeleton, Spinner } from "./primitives/status";
 import { Code, Heading, Kbd, Link, Text } from "./primitives/typography";
-import { BookingButton } from "./urban-cowboy/button";
-import { BookingCard } from "./urban-cowboy/card";
-import { BookingPill } from "./urban-cowboy/pill";
 
 function Section({
   id,
@@ -68,20 +64,37 @@ function Example({
 
 export function ComponentGallery() {
   return (
-    <div className="ap mux-gallery-content">
+    <div className="fd mux-gallery-content">
       <main className="mux-gallery-main">
         <div id="overview" className="mux-gallery-hero">
           <div className="mux-section-label">DESIGN SYSTEM / COMPONENTS</div>
           <h1>Components, ready to build.</h1>
           <p>
+            <a href="/docs/inventories/families">
+              Browse all 30 documentation families
+            </a>{" "}
+            ·{" "}
+            <a href="/docs/inventories">
+              Open registered component inventories
+            </a>
+          </p>
+          <p>
             A visual inventory of the React components in this project. Each
             example renders the actual component source.
           </p>
-          <div className="mux-hero-actions">
-            <BookingButton tone="copper">Book your stay</BookingButton>
-            <BookingButton variant="outline">Explore components</BookingButton>
-          </div>
         </div>
+        <Section id="registered" title="Registered components">
+          {listMetadata().map((entry) => (
+            <Example key={entry.id} title={entry.name}>
+              <div className="flex flex-col gap-2">
+                <p>{entry.description}</p>
+                <a href={`/docs/inventories/${entry.inventory}/${entry.id}`}>
+                  Open playground
+                </a>
+              </div>
+            </Example>
+          ))}
+        </Section>
         <Section id="actions" title="Actions">
           <Example title="Button variants">
             <div className="flex flex-wrap gap-3">
@@ -93,24 +106,6 @@ export function ComponentGallery() {
               <IconButton aria-label="Add">+</IconButton>
             </div>
           </Example>
-          <Example title="Booking buttons">
-            <div className="flex flex-wrap gap-3">
-              <BookingButton>Filled</BookingButton>
-              <BookingButton variant="outline">Outline</BookingButton>
-              <BookingButton variant="transparent">Transparent</BookingButton>
-              <BookingButton tone="copper">Copper</BookingButton>
-              <BookingButton tone="oxblood">Oxblood</BookingButton>
-            </div>
-          </Example>
-          <Example title="Pills">
-            <div className="flex flex-wrap gap-2">
-              <BookingPill>Available</BookingPill>
-              <BookingPill tone="copper">Best rate</BookingPill>
-              <BookingPill tone="oxblood" variant="outline">
-                Limited
-              </BookingPill>
-            </div>
-          </Example>
         </Section>
         <Section id="forms" title="Forms">
           <Example title="Text inputs">
@@ -119,7 +114,7 @@ export function ComponentGallery() {
                 id="gallery-email"
                 label="Email address"
                 placeholder="you@example.com"
-                helperText="We'll only use this for your booking."
+                helperText="Used for account notifications."
               />
               <NormalFormField
                 id="gallery-error"
@@ -132,32 +127,32 @@ export function ComponentGallery() {
           <Example title="Select and terms">
             <div className="grid gap-4">
               <DropdownFormField
-                id="gallery-room"
-                label="Room type"
+                id="gallery-category"
+                label="Category"
                 options={[
-                  { value: "cabin", label: "Cabin" },
-                  { value: "chalet", label: "Chalet" },
+                  { value: "one", label: "Category one" },
+                  { value: "two", label: "Category two" },
                 ]}
-                placeholder="Choose a room"
+                placeholder="Choose a category"
               />
               <TermsAcceptance id="gallery-terms" />
             </div>
           </Example>
           <Example title="Input primitives">
             <div className="grid gap-3">
-              <FormField label="Guest name">
+              <FormField label="Name">
                 <Input placeholder="Full name" />
               </FormField>
               <FormField label="Notes">
                 <Textarea placeholder="Anything we should know?" rows={3} />
               </FormField>
               <Select defaultValue="two">
-                <option value="two">2 guests</option>
-                <option value="four">4 guests</option>
+                <option value="two">2 items</option>
+                <option value="four">4 items</option>
               </Select>
-              <Checkbox label="Include breakfast" defaultChecked />
-              <Radio name="arrival" label="Morning arrival" defaultChecked />
-              <Switch label="Pet-friendly room" />
+              <Checkbox label="Enable notifications" defaultChecked />
+              <Radio name="arrival" label="First option" defaultChecked />
+              <Switch label="Enable feature" />
             </div>
           </Example>
         </Section>
@@ -171,10 +166,10 @@ export function ComponentGallery() {
                 Dark surface
               </Surface>
               <Card className="p-5">Card component</Card>
-              <BookingCard>
-                <h3 className="text-xl">Booking card</h3>
+              <Card className="p-5">
+                <h3 className="text-xl">Composed card</h3>
                 <p>Composed content in a reusable card.</p>
-              </BookingCard>
+              </Card>
             </div>
           </Example>
           <Example title="Containers and stacks">
@@ -189,11 +184,11 @@ export function ComponentGallery() {
           </Example>
           <Example title="Feature cards">
             <FeatureCardGrid columns={2}>
-              <FeatureCard title="Mountain views" icon={<span>✦</span>}>
-                Rooms framed by the Catskills.
+              <FeatureCard title="Feature overview" icon={<span>✦</span>}>
+                A concise feature description.
               </FeatureCard>
-              <FeatureCard title="Simple comforts" icon={<span>◈</span>}>
-                Thoughtful details for a restful stay.
+              <FeatureCard title="Supporting details" icon={<span>◈</span>}>
+                Additional context for the feature.
               </FeatureCard>
             </FeatureCardGrid>
           </Example>
@@ -202,10 +197,10 @@ export function ComponentGallery() {
           <Example title="Type scale">
             <div className="grid gap-3">
               <Heading as="h2" size="3xl">
-                A stay worth slowing down for.
+                Documentation that is easy to read.
               </Heading>
               <Heading as="h3" size="xl">
-                The Catskills, your way.
+                A clear section heading.
               </Heading>
               <Text>Body copy in the standard reading size.</Text>
               <Text size="sm" mono>
@@ -225,8 +220,8 @@ export function ComponentGallery() {
               <Badge variant="success">Available</Badge>
               <Badge variant="warn">Pending</Badge>
               <Badge variant="danger">Unavailable</Badge>
-              <Avatar initials="UC" />
-              <Avatar src="/favicon.ico" alt="Urban Cowboy" />
+              <Avatar initials="FD" />
+              <Avatar src="/favicon.ico" alt="Example avatar" />
             </div>
           </Example>
           <Example title="Loading states">
@@ -240,7 +235,7 @@ export function ComponentGallery() {
         <Section id="navigation" title="Navigation components">
           <Example title="Navigation primitives">
             <div className="grid gap-4">
-              <LogoPill label="Urban Cowboy" href="#overview" />
+              <LogoPill label="Documentation" href="#overview" />
               <SearchBar placeholder="Search the component library" />
               <Menu>
                 <MenuHeader>GUIDES</MenuHeader>
@@ -263,22 +258,8 @@ export function ComponentGallery() {
             </div>
           </Example>
         </Section>
-        <Section id="pricing" title="Pricing components">
-          <Example title="Pricing card">
-            <PricingCard
-              name="Stay Awhile"
-              features={[
-                "Flexible arrival",
-                "Breakfast included",
-                "Best available room",
-              ]}
-              ctaLabel="Choose this rate"
-              ctaHref="#overview"
-            />
-          </Example>
-        </Section>
         <footer className="mux-gallery-footer">
-          URBAN COWBOY · COMPONENT LIBRARY · BUILT WITH FUMADOCS
+          FUMADOCS · COMPONENT LIBRARY
         </footer>
       </main>
     </div>
