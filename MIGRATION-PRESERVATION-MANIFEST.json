@@ -1,5 +1,5 @@
 {
-  "migration": "M2 — Registry and inventory",
+  "migration": "M2 \u2014 Registry and inventory",
   "version": "1.0.0",
   "description": "Preservation manifest for component registry and inventory migration. Records component metadata, SHA-256 token prefixes, and export boundaries before downstream relocation.",
   "created": "2026-12-05",
@@ -8,43 +8,198 @@
     "fumadocs-global": {
       "label": "Fumadocs Global Components",
       "description": "Documentation shell, navigation, search and styling-independent presentation primitives.",
-      "components": 5,
       "components": [
-        { "id": "callout", "tokens": ["--fd-shell-border", "--fd-shell-surface-subtle", "--fd-shell-text", "--fd-p-status"], "inventory": "fumadocs-global", "category": "Presentation" },
-        { "id": "tabs", "tokens": ["--fd-shell-border", "--fd-shell-text", "--fd-shell-muted"], "inventory": "fumadocs-global", "category": "Presentation" },
-        { "id": "steps", "tokens": ["--fd-shell-border", "--fd-shell-text", "--fd-shell-muted"], "inventory": "fumadocs-global", "category": "Presentation" },
-        { "id": "accordion", "tokens": ["--fd-shell-border", "--fd-shell-text", "--fd-shell-muted"], "inventory": "fumadocs-global", "category": "Presentation" },
-        { "id": "card-grid", "tokens": ["--fd-shell-border", "--fd-shell-surface-subtle", "--fd-shell-text"], "inventory": "fumadocs-global", "category": "Presentation" }
-      ]
+        {
+          "id": "callout",
+          "tokens": [
+            "--fd-shell-border",
+            "--fd-shell-surface-subtle",
+            "--fd-shell-text",
+            "--fd-p-status"
+          ],
+          "inventory": "fumadocs-global",
+          "category": "Presentation"
+        },
+        {
+          "id": "tabs",
+          "tokens": [
+            "--fd-shell-border",
+            "--fd-shell-text",
+            "--fd-shell-muted"
+          ],
+          "inventory": "fumadocs-global",
+          "category": "Presentation"
+        },
+        {
+          "id": "steps",
+          "tokens": [
+            "--fd-shell-border",
+            "--fd-shell-text",
+            "--fd-shell-muted"
+          ],
+          "inventory": "fumadocs-global",
+          "category": "Presentation"
+        },
+        {
+          "id": "accordion",
+          "tokens": [
+            "--fd-shell-border",
+            "--fd-shell-text",
+            "--fd-shell-muted"
+          ],
+          "inventory": "fumadocs-global",
+          "category": "Presentation"
+        },
+        {
+          "id": "card-grid",
+          "tokens": [
+            "--fd-shell-border",
+            "--fd-shell-surface-subtle",
+            "--fd-shell-text"
+          ],
+          "inventory": "fumadocs-global",
+          "category": "Presentation"
+        }
+      ],
+      "componentCount": 5
     },
     "admin-portal": {
       "label": "Admin Portal Components",
       "description": "Administrative UI: actions, forms, tables, overlays, status and operational workflows.",
-      "components": 10,
       "components": [
-        { "id": "button", "tokens": ["--ap-action-primary", "--ap-action-primary-text", "--ap-action-emphasis", "--ap-action-emphasis-text", "--ap-radius-md"], "inventory": "admin-portal", "category": "Actions" },
-        { "id": "icon-button", "tokens": ["--ap-action-primary", "--ap-radius-md", "--ap-radius-full"], "inventory": "admin-portal", "category": "Actions" },
-        { "id": "input", "tokens": ["--ap-bg-surface", "--ap-border-subtle", "--ap-text-primary", "--ap-text-muted", "--ap-focus"], "inventory": "admin-portal", "category": "Forms" },
-        { "id": "form-field", "tokens": ["--ap-text-primary", "--ap-text-muted", "--ap-status-danger-text"], "inventory": "admin-portal", "category": "Forms" },
-        { "id": "segmented-control", "tokens": ["--ap-bg-surface", "--ap-border-subtle", "--ap-text-primary"], "inventory": "admin-portal", "category": "Forms" },
-        { "id": "card", "tokens": ["--ap-bg-surface", "--ap-bg-surface-subtle", "--ap-border-subtle", "--ap-radius-lg"], "inventory": "admin-portal", "category": "Layout" },
-        { "id": "data-table", "tokens": ["--ap-border-subtle", "--ap-text-primary", "--ap-bg-surface-subtle"], "inventory": "admin-portal", "category": "Data Display" },
-        { "id": "badge", "tokens": ["--ap-status-success-bg", "--ap-status-success-text", "--ap-status-warning-bg", "--ap-status-error-text"], "inventory": "admin-portal", "category": "Feedback" },
-        { "id": "modal", "tokens": ["--ap-bg-surface", "--ap-border-subtle", "--ap-overlay-backdrop"], "inventory": "admin-portal", "category": "Feedback" },
-        { "id": "drawer", "tokens": ["--ap-bg-surface", "--ap-border-subtle", "--ap-overlay-backdrop"], "inventory": "admin-portal", "category": "Feedback" }
-      ]
+        {
+          "id": "button",
+          "tokens": [
+            "--ap-action-primary",
+            "--ap-action-primary-text",
+            "--ap-action-emphasis",
+            "--ap-action-emphasis-text",
+            "--ap-radius-md"
+          ],
+          "inventory": "admin-portal",
+          "category": "Actions"
+        },
+        {
+          "id": "icon-button",
+          "tokens": [
+            "--ap-action-primary",
+            "--ap-radius-md",
+            "--ap-radius-full"
+          ],
+          "inventory": "admin-portal",
+          "category": "Actions"
+        },
+        {
+          "id": "input",
+          "tokens": [
+            "--ap-bg-surface",
+            "--ap-border-subtle",
+            "--ap-text-primary",
+            "--ap-text-muted",
+            "--ap-focus"
+          ],
+          "inventory": "admin-portal",
+          "category": "Forms"
+        },
+        {
+          "id": "form-field",
+          "tokens": [
+            "--ap-text-primary",
+            "--ap-text-muted",
+            "--ap-status-danger-text"
+          ],
+          "inventory": "admin-portal",
+          "category": "Forms"
+        },
+        {
+          "id": "segmented-control",
+          "tokens": [
+            "--ap-bg-surface",
+            "--ap-border-subtle",
+            "--ap-text-primary"
+          ],
+          "inventory": "admin-portal",
+          "category": "Forms"
+        },
+        {
+          "id": "card",
+          "tokens": [
+            "--ap-bg-surface",
+            "--ap-bg-surface-subtle",
+            "--ap-border-subtle",
+            "--ap-radius-lg"
+          ],
+          "inventory": "admin-portal",
+          "category": "Layout"
+        },
+        {
+          "id": "data-table",
+          "tokens": [
+            "--ap-border-subtle",
+            "--ap-text-primary",
+            "--ap-bg-surface-subtle"
+          ],
+          "inventory": "admin-portal",
+          "category": "Data Display"
+        },
+        {
+          "id": "badge",
+          "tokens": [
+            "--ap-status-success-bg",
+            "--ap-status-success-text",
+            "--ap-status-warning-bg",
+            "--ap-status-error-text"
+          ],
+          "inventory": "admin-portal",
+          "category": "Feedback"
+        },
+        {
+          "id": "modal",
+          "tokens": [
+            "--ap-bg-surface",
+            "--ap-border-subtle",
+            "--ap-overlay-backdrop"
+          ],
+          "inventory": "admin-portal",
+          "category": "Feedback"
+        },
+        {
+          "id": "drawer",
+          "tokens": [
+            "--ap-bg-surface",
+            "--ap-border-subtle",
+            "--ap-overlay-backdrop"
+          ],
+          "inventory": "admin-portal",
+          "category": "Feedback"
+        }
+      ],
+      "componentCount": 10
     },
     "urban-cowboy": {
       "label": "Urban Cowboy Components",
       "description": "Guest-facing booking components from the application.",
-      "components": 1,
       "components": [
-        { "id": "booking-button", "tokens": ["--uc-color-lake-forest", "--uc-color-copper", "--uc-color-oxblood"], "inventory": "urban-cowboy", "category": "Actions" }
-      ]
+        {
+          "id": "booking-button",
+          "tokens": [
+            "--uc-color-lake-forest",
+            "--uc-color-copper",
+            "--uc-color-oxblood"
+          ],
+          "inventory": "urban-cowboy",
+          "category": "Actions"
+        }
+      ],
+      "componentCount": 1
     }
   },
   "canonical_dependency_isolation": {
-    "removed_from_foundation": ["BookingButton", "prepareBookingButton", "defineComponent<BookingButtonProps>"],
+    "removed_from_foundation": [
+      "BookingButton",
+      "prepareBookingButton",
+      "defineComponent<BookingButtonProps>"
+    ],
     "urban_cowboy_preserved_in": "urban-cowboy inventory with full metadata",
     "foundation_no longer imports": "components/urban-cowboy/button",
     "status": "completed"
@@ -66,18 +221,6 @@
     "foundation_components": "fumadocs-global (5 presentation) + admin-portal forms/layout/data (10 total) = 15 core components",
     "total_foundational_components": 15
   },
-  " thirty_family_mapping": {
-    "note": "Foundation contains 15 core components across 3 inventories. Full 30-family mapping requires additional application-specific components to be defined downstream. This manifest documents the canonical foundation mapping.",
-    "foundation_components_by_category": {
-      "Actions": ["button", "icon-button", "booking-button"],
-      "Forms": ["input", "form-field", "segmented-control"],
-      "Layout": ["card", "data-table"],
-      "Data Display": ["data-table"],
-      "Feedback": ["badge", "modal", "drawer", "callout"],
-      "Presentation": ["callout", "tabs", "steps", "accordion", "card-grid"]
-    },
-    "total_unique_components": 16
-  },
   "browser_acceptance": {
     "test_status": "62/63 passing (1 pre-existing failure in css-computed.test.mjs)",
     "m2_regression_coverage": "pending",
@@ -94,5 +237,17 @@
       "Formal export boundary enforcement policy document",
       "Automated export boundary validation in CI"
     ]
+  },
+  "thirty_family_mapping": {
+    "note": "Foundation contains 15 core components across 3 inventories. Full 30-family mapping requires additional application-specific components to be defined downstream. This manifest documents the canonical foundation mapping.",
+    "foundation_components_by_category": {
+      "Actions": ["button", "icon-button", "booking-button"],
+      "Forms": ["input", "form-field", "segmented-control"],
+      "Layout": ["card", "data-table"],
+      "Data Display": ["data-table"],
+      "Feedback": ["badge", "modal", "drawer", "callout"],
+      "Presentation": ["callout", "tabs", "steps", "accordion", "card-grid"]
+    },
+    "total_unique_components": 16
   }
 }

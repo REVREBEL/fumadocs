@@ -14,13 +14,19 @@ import type { SurfaceProps } from "../components/primitives/layout";
 import type { OverlayProps } from "../components/primitives/overlays";
 import type { SegmentedControlProps } from "../components/primitives/segments";
 import type { BadgeProps } from "../components/primitives/status";
-import type { BookingButtonProps } from "../components/urban-cowboy/button";
 import type {
   ComponentCategory,
   ComponentInventory,
   ComponentMetadata,
   SelectOption,
 } from "./component-registry.types";
+
+type BookingButtonProps = {
+  variant?: "filled" | "outline" | "transparent";
+  tone?: "lake-forest" | "copper" | "oxblood" | "oxidized-teal" | "paper";
+  size?: "small" | "default" | "large";
+  children?: string;
+};
 
 export const BUTTON_VARIANTS = [
   "primary",
