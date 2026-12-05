@@ -170,8 +170,49 @@
         "byteForByteCopy": true,
         "importsRepointed": true,
         "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "content/docs/admin-portal/index.mdx",
+        "destinationPath": "downstream/content/docs/admin-portal/index.mdx",
+        "sha256": "125ffa2f6cf2e2ebe96ff873e226031aa41f7d71991c997b67af2b2a8240bc38",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved app-specific admin-portal overview out of canonical docs tree."
+      },
+      {
+        "sourcePath": "research/research_admin-portal_components_Sidebar.tsx",
+        "destinationPath": "downstream/research/research_admin-portal_components_Sidebar.tsx",
+        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Research/sidebar fixture moved out of canonical tree."
+      },
+      {
+        "sourcePath": "research/mux-navbar/components/Sidebar.tsx",
+        "destinationPath": "downstream/research/mux-navbar/components/Sidebar.tsx",
+        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Research/sidebar fixture moved out of canonical tree."
+      },
+      {
+        "sourcePath": "research/mux-pricing/research/admin-portal/components/Sidebar.tsx",
+        "destinationPath": "downstream/research/mux-pricing/research/admin-portal/components/Sidebar.tsx",
+        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Research/sidebar fixture moved out of canonical tree."
+      },
+      {
+        "sourcePath": "content/docs/design-system/primitives/booking-button.mdx",
+        "destinationPath": "downstream/content/docs/design-system/primitives/booking-button.mdx",
+        "sha256": "a435e91210ddd8e71c7d1d3b914c5fa6b87e57ca390a2a8fc105c3cb2a029aec",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved app-specific booking-button primitive doc out of canonical docs; removed from primitives meta.json."
       }
-    ]
+    ],
+    "notes": "Listed app-specific source files moved to downstream/ with SHA-256 hashes. Research fixtures moved to downstream/research (see notes). Canonical TopNavbar, ComponentGallery, and registry data remain as canonical implementations (not relocated downstream) but were reviewed for app-specific dependency isolation. Downstream/ is a staging area in-repo; actual downstream app package delivery/import resolution still requires external repo verification."
   },
   "thirty_family_mapping": {
     "status": "outstanding",
