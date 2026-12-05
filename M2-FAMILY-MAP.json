@@ -1,0 +1,275 @@
+{
+  "status": "partial",
+  "note": "Maps the 17 families extracted from the current blueprint to canonical registry entries/native-MDX/upstream-adapter status. The reviewer requested a 30-family map; this document is explicit about current coverage and does not invent missing family definitions.",
+  "families": [
+    {
+      "familyId": "shell",
+      "group": "Shell & navigation",
+      "title": "Global shell",
+      "componentNames": [
+        "FumadocsShellProvider",
+        "ShellContainer",
+        "ShellHeader",
+        "ShellSidebar",
+        "TopNavbar",
+        "Sidebar",
+        "LogoPill"
+      ],
+      "status": "canonical/foundation",
+      "canonicalRegistryEntries": [],
+      "notes": "MDX/native shell composition; no single playground entry yet."
+    },
+    {
+      "familyId": "navigation",
+      "group": "Shell & navigation",
+      "title": "Navigation",
+      "componentNames": [
+        "NavButton",
+        "Menu",
+        "MenuHeader",
+        "MenuList",
+        "MenuItem",
+        "MenuSeparator",
+        "MenuExpander",
+        "GridButtons",
+        "Breadcrumbs",
+        "PageNavigation",
+        "TableOfContents",
+        "ThemeSwitcher",
+        "LibrarySwitcher"
+      ],
+      "status": "canonical/foundation",
+      "canonicalRegistryEntries": [],
+      "notes": "Navigation primitives exist in codebase; not yet consolidated as family registry entries."
+    },
+    {
+      "familyId": "search",
+      "group": "Shell & navigation",
+      "title": "Search & utility controls",
+      "componentNames": [
+        "SearchBar",
+        "SearchDialog",
+        "CopyButton",
+        "KeyboardShortcut"
+      ],
+      "status": "canonical/foundation",
+      "canonicalRegistryEntries": [],
+      "notes": "SearchBar exists; dialog/copy/shortcut are composed utilities."
+    },
+    {
+      "familyId": "typography",
+      "group": "Foundations",
+      "title": "Typography & inline content",
+      "componentNames": [
+        "Heading",
+        "Text",
+        "Link",
+        "Code",
+        "Kbd",
+        "Blockquote",
+        "Divider"
+      ],
+      "status": "native-mdx-or-primitive",
+      "canonicalRegistryEntries": [],
+      "notes": "Use native MDX/HTML for ordinary prose; primitive typography components exist separately."
+    },
+    {
+      "familyId": "layout",
+      "group": "Foundations",
+      "title": "Content layout & foundations",
+      "componentNames": [
+        "Container",
+        "Stack",
+        "Grid",
+        "Divider",
+        "FoundationsGallery"
+      ],
+      "status": "native-mdx-or-primitive",
+      "canonicalRegistryEntries": [],
+      "notes": "Layout primitives exist (Container/Stack/Card/Divider/Surface); not mapped as 1:1 family entry."
+    },
+    {
+      "familyId": "cards",
+      "group": "Content components",
+      "title": "Cards & card grids",
+      "componentNames": [
+        "Card",
+        "LinkedCard",
+        "IconCard",
+        "FeatureCard",
+        "GridCard",
+        "CardGrid"
+      ],
+      "status": "mixed",
+      "canonicalRegistryEntries": [
+        "card",
+        "card-grid"
+      ],
+      "notes": "Card and CardGrid are implemented registry entries."
+    },
+    {
+      "familyId": "lists",
+      "group": "Content components",
+      "title": "Lists",
+      "componentNames": [
+        "OrderedList",
+        "UnorderedList",
+        "NestedList",
+        "LinkedList",
+        "IconList",
+        "DescriptionList"
+      ],
+      "status": "native-mdx",
+      "canonicalRegistryEntries": [],
+      "notes": "Use native MDX lists for ordinary lists; no custom runtime entry required."
+    },
+    {
+      "familyId": "tables",
+      "group": "Content components",
+      "title": "Tables & expandable properties",
+      "componentNames": [
+        "Table",
+        "TypeTable",
+        "PropertyTable"
+      ],
+      "status": "mixed",
+      "canonicalRegistryEntries": [
+        "data-table"
+      ],
+      "notes": "DataTable implemented; TypeTable/PropertyTable remain docs/upstream reference patterns."
+    },
+    {
+      "familyId": "code",
+      "group": "Content components",
+      "title": "Code blocks",
+      "componentNames": [
+        "CodeBlock",
+        "CodeTabs",
+        "InlineCode"
+      ],
+      "status": "upstream-adapter",
+      "canonicalRegistryEntries": [],
+      "notes": "Code blocks handled by Fumadocs/MDX upstream adapters; no custom runtime entry required."
+    },
+    {
+      "familyId": "banners",
+      "group": "Content components",
+      "title": "Banners",
+      "componentNames": [
+        "Banner",
+        "AnnouncementBanner"
+      ],
+      "status": "upstream-adapter",
+      "canonicalRegistryEntries": [],
+      "notes": "Upstream banner component; adapter planned/MDX."
+    },
+    {
+      "familyId": "callouts",
+      "group": "Content components",
+      "title": "Callouts",
+      "componentNames": [
+        "Callout"
+      ],
+      "status": "implemented",
+      "canonicalRegistryEntries": [
+        "callout"
+      ],
+      "notes": "Implemented."
+    },
+    {
+      "familyId": "tabs",
+      "group": "Content components",
+      "title": "Tabs",
+      "componentNames": [
+        "Tabs"
+      ],
+      "status": "implemented",
+      "canonicalRegistryEntries": [
+        "tabs"
+      ],
+      "notes": "Implemented."
+    },
+    {
+      "familyId": "accordion",
+      "group": "Content components",
+      "title": "Accordions & disclosure",
+      "componentNames": [
+        "Accordion"
+      ],
+      "status": "implemented",
+      "canonicalRegistryEntries": [
+        "accordion"
+      ],
+      "notes": "Implemented."
+    },
+    {
+      "familyId": "steps",
+      "group": "Content components",
+      "title": "Steps",
+      "componentNames": [
+        "Steps"
+      ],
+      "status": "implemented",
+      "canonicalRegistryEntries": [
+        "steps"
+      ],
+      "notes": "Implemented."
+    },
+    {
+      "familyId": "media",
+      "group": "Content components",
+      "title": "Media & figures",
+      "componentNames": [
+        "Image",
+        "Figure",
+        "VideoEmbed"
+      ],
+      "status": "native-mdx-or-planned",
+      "canonicalRegistryEntries": [],
+      "notes": "Native MDX/HTML media; no runtime registry entry yet."
+    },
+    {
+      "familyId": "files",
+      "group": "Reference components",
+      "title": "File & directory trees",
+      "componentNames": [
+        "Files",
+        "Folder",
+        "File"
+      ],
+      "status": "upstream-adapter",
+      "canonicalRegistryEntries": [],
+      "notes": "Upstream files component; adapter planned."
+    },
+    {
+      "familyId": "reference",
+      "group": "Reference components",
+      "title": "Reference utilities",
+      "componentNames": [
+        "GitHubInfo",
+        "InlineTOC",
+        "TypeTable"
+      ],
+      "status": "upstream-adapter",
+      "canonicalRegistryEntries": [],
+      "notes": "Upstream reference utilities (GitHubInfo/InlineTOC/TypeTable); adapter planned."
+    }
+  ],
+  "canonicalRuntimeRegistryEntries": [
+    "button",
+    "icon-button",
+    "input",
+    "form-field",
+    "segmented-control",
+    "card",
+    "data-table",
+    "badge",
+    "modal",
+    "callout",
+    "tabs",
+    "steps",
+    "accordion",
+    "card-grid",
+    "drawer"
+  ]
+}

@@ -180,30 +180,6 @@
         "notes": "Moved app-specific admin-portal overview out of canonical docs tree."
       },
       {
-        "sourcePath": "research/research_admin-portal_components_Sidebar.tsx",
-        "destinationPath": "downstream/research/research_admin-portal_components_Sidebar.tsx",
-        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
-        "byteForByteCopy": true,
-        "importsRepointed": true,
-        "notes": "Research/sidebar fixture moved out of canonical tree."
-      },
-      {
-        "sourcePath": "research/mux-navbar/components/Sidebar.tsx",
-        "destinationPath": "downstream/research/mux-navbar/components/Sidebar.tsx",
-        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
-        "byteForByteCopy": true,
-        "importsRepointed": true,
-        "notes": "Research/sidebar fixture moved out of canonical tree."
-      },
-      {
-        "sourcePath": "research/mux-pricing/research/admin-portal/components/Sidebar.tsx",
-        "destinationPath": "downstream/research/mux-pricing/research/admin-portal/components/Sidebar.tsx",
-        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
-        "byteForByteCopy": true,
-        "importsRepointed": true,
-        "notes": "Research/sidebar fixture moved out of canonical tree."
-      },
-      {
         "sourcePath": "content/docs/design-system/primitives/booking-button.mdx",
         "destinationPath": "downstream/content/docs/design-system/primitives/booking-button.mdx",
         "sha256": "a435e91210ddd8e71c7d1d3b914c5fa6b87e57ca390a2a8fc105c3cb2a029aec",
@@ -212,7 +188,7 @@
         "notes": "Moved app-specific booking-button primitive doc out of canonical docs; removed from primitives meta.json."
       }
     ],
-    "notes": "Listed app-specific source files moved to downstream/ with SHA-256 hashes. Research fixtures moved to downstream/research (see notes). Canonical TopNavbar, ComponentGallery, and registry data remain as canonical implementations (not relocated downstream) but were reviewed for app-specific dependency isolation. Downstream/ is a staging area in-repo; actual downstream app package delivery/import resolution still requires external repo verification."
+    "notes": "Listed app-specific source files moved to downstream/ with SHA-256 hashes. General research/ design evidence was restored to its original location (scope correction). Canonical TopNavbar, ComponentGallery, and registry data remain as canonical implementations (not relocated downstream) but were reviewed for app-specific dependency isolation. Downstream/ is an in-repo staging area; actual downstream app package delivery/import resolution still requires external repo verification."
   },
   "thirty_family_mapping": {
     "status": "outstanding",
@@ -225,5 +201,38 @@
   "browser_acceptance": {
     "status": "partial",
     "note": "Full node test suite passes in this environment after installing dependencies (66/66). M2-specific browser gallery grouping/navigation checks not added."
+  },
+  "preservation": {
+    "status": "partial_recorded",
+    "files": [
+      {
+        "sourcePath": "components/navbars/TopNavbar.tsx (ac275bf)",
+        "destinationPath": "downstream/preservation/ac275bf/components/navbars/TopNavbar.tsx",
+        "sha256": "098444c4c5c1e0e9db720f6e6f93a74572c3660dcc5ac5f9d5760dcb70ebec27",
+        "byteForByteCopy": true,
+        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+      },
+      {
+        "sourcePath": "components/ComponentGallery.tsx (ac275bf)",
+        "destinationPath": "downstream/preservation/ac275bf/components/ComponentGallery.tsx",
+        "sha256": "21a73092d4159ed75dc4d611eed51bb2ebcaa871e918e962c5a624a6044b1989",
+        "byteForByteCopy": true,
+        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+      },
+      {
+        "sourcePath": "lib/component-registry.data.ts (ac275bf)",
+        "destinationPath": "downstream/preservation/ac275bf/lib/component-registry.data.ts",
+        "sha256": "ba79ae7a498c60a4f434a3651ce9ee522017804199b5c35cebdb7b6b15347942",
+        "byteForByteCopy": true,
+        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+      },
+      {
+        "sourcePath": "research/research_admin-portal_components_Sidebar.tsx",
+        "destinationPath": "downstream/preservation/ac275bf/research/research_admin-portal_components_Sidebar.tsx",
+        "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "byteForByteCopy": true,
+        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+      }
+    ]
   }
 }

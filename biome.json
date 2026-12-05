@@ -20,6 +20,7 @@
       "!build",
       "!.source",
       "!downstream",
+      "!research",
       "!styles/docsearch.css",
       "!plans/fumadocs-master-blueprint-expanded.html",
       "!plans/fumadocs-master-blueprint-implementation-plan.md"
