@@ -420,7 +420,10 @@
   /* Markdown */
   .ap .ap-markdown-content table,
   .fd .ap-markdown-content table,
-  .ap.ap-markdown-content table {
+  .ap.ap-markdown-content table,
+  [data-portal="ap"] .ap-markdown-content table,
+  [data-portal="fd"] .ap-markdown-content table,
+  [data-portal="ap"].ap-markdown-content table {
     border-collapse: collapse;
     width: 100%;
     margin: 1em 0;
@@ -429,21 +432,35 @@
   .ap .ap-markdown-content th,
   .fd .ap-markdown-content th,
   .ap.ap-markdown-content th,
-  .markdown-content td {
+  [data-portal="ap"] .ap-markdown-content th,
+  [data-portal="fd"] .ap-markdown-content th,
+  [data-portal="ap"].ap-markdown-content th,
+  .ap .ap-markdown-content td,
+  .fd .ap-markdown-content td,
+  .ap.ap-markdown-content td,
+  [data-portal="ap"] .ap-markdown-content td,
+  [data-portal="fd"] .ap-markdown-content td,
+  [data-portal="ap"].ap-markdown-content td {
     border: 1px solid #4a4a4a;
     padding: 6px 13px;
   }
 
   .ap .ap-markdown-content th,
   .fd .ap-markdown-content th,
-  .ap.ap-markdown-content th {
+  .ap.ap-markdown-content th,
+  [data-portal="ap"] .ap-markdown-content th,
+  [data-portal="fd"] .ap-markdown-content th,
+  [data-portal="ap"].ap-markdown-content th {
     text-align: left;
     font-weight: 700;
   }
 
   .ap .ap-markdown-content tr,
   .fd .ap-markdown-content tr,
-  .ap.ap-markdown-content tr {
+  .ap.ap-markdown-content tr,
+  [data-portal="ap"] .ap-markdown-content tr,
+  [data-portal="fd"] .ap-markdown-content tr,
+  [data-portal="ap"].ap-markdown-content tr {
     border-top: 1px solid #4a4a4a;
   }
 
@@ -527,10 +544,10 @@
   }
   .ap .ap-feature-card + .ap-feature-card,
   .fd .ap-feature-card + .ap-feature-card,
-  .ap.ap-feature-card + .ap-feature-card,
+  .ap-feature-card + .ap.ap-feature-card,
   [data-portal="ap"] .ap-feature-card + .ap-feature-card,
   [data-portal="fd"] .ap-feature-card + .ap-feature-card,
-  [data-portal="ap"].ap-feature-card + .ap-feature-card {
+  .ap-feature-card + [data-portal="ap"].ap-feature-card {
     margin-left: calc(var(--fd-spacing-half-px) * -1);
   }
   .ap .ap-feature-card__icon,
@@ -809,89 +826,129 @@
 }
 
 @layer utilities {
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-container {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-container,
+  .ap.ap-container,
+  [data-portal="ap"].ap-container {
     width: min(calc(100% - var(--fd-space-5)), var(--fd-container));
     margin-inline: auto;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-row {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-row,
+  .ap.ap-row,
+  [data-portal="ap"].ap-row {
     display: flex;
     align-items: center;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-stack {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-stack,
+  .ap.ap-stack,
+  [data-portal="ap"].ap-stack {
     display: flex;
     flex-direction: column;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-center {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-center,
+  .ap.ap-center,
+  [data-portal="ap"].ap-center {
     align-items: center;
     justify-content: center;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-between {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-between,
+  .ap.ap-between,
+  [data-portal="ap"].ap-between {
     justify-content: space-between;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-wrap {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-wrap,
+  .ap.ap-wrap,
+  [data-portal="ap"].ap-wrap {
     flex-wrap: wrap;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-grow {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-grow,
+  .ap.ap-grow,
+  [data-portal="ap"].ap-grow {
     flex: 1 1 auto;
     min-width: 0;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-shrink-0 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-shrink-0,
+  .ap.ap-shrink-0,
+  [data-portal="ap"].ap-shrink-0 {
     flex-shrink: 0;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-1 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-1,
+  .ap.ap-gap-1,
+  [data-portal="ap"].ap-gap-1 {
     gap: var(--fd-space-1);
   }
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-2 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-2,
+  .ap.ap-gap-2,
+  [data-portal="ap"].ap-gap-2 {
     gap: var(--fd-space-2);
   }
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-3 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-3,
+  .ap.ap-gap-3,
+  [data-portal="ap"].ap-gap-3 {
     gap: var(--fd-space-3);
   }
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-4 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-4,
+  .ap.ap-gap-4,
+  [data-portal="ap"].ap-gap-4 {
     gap: var(--fd-space-4);
   }
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-5 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-5,
+  .ap.ap-gap-5,
+  [data-portal="ap"].ap-gap-5 {
     gap: var(--fd-space-5);
   }
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-6 {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-gap-6,
+  .ap.ap-gap-6,
+  [data-portal="ap"].ap-gap-6 {
     gap: var(--fd-space-6);
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-surface {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-surface,
+  .ap.ap-surface,
+  [data-portal="ap"].ap-surface {
     background: var(--fd-surface);
     border: var(--fd-border-width) solid var(--fd-border);
     border-radius: var(--fd-radius-md);
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-muted {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-muted,
+  .ap.ap-muted,
+  [data-portal="ap"].ap-muted {
     color: var(--fd-muted);
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-mono {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-mono,
+  .ap.ap-mono,
+  [data-portal="ap"].ap-mono {
     font-family: var(--fd-font-mono);
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-uppercase {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-uppercase,
+  .ap.ap-uppercase,
+  [data-portal="ap"].ap-uppercase {
     font-family: var(--fd-font-mono);
     font-size: var(--fd-text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-scroll-y {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-scroll-y,
+  .ap.ap-scroll-y,
+  [data-portal="ap"].ap-scroll-y {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-sr-only {
+  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) .ap-sr-only,
+  .ap.ap-sr-only,
+  [data-portal="ap"].ap-sr-only {
     position: absolute;
     width: 1px;
     height: 1px;
