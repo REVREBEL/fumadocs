@@ -1,0 +1,64 @@
+{
+  "migration": "M2 — Registry and inventory",
+  "version": "1.0.0",
+  "description": "Preservation manifest for component registry and inventory migration. Records component metadata, SHA-256 prefixes, and export boundaries before downstream relocation.",
+  "created": "2026-12-05",
+  "inventories": {
+    "fumadocs-global": {
+      "label": "Fumadocs Global Components",
+      "description": "Documentation shell, navigation, search and styling-independent presentation primitives.",
+      "components": 5,
+      "components": [
+        { "id": "callout", "sha256": null, "inventory": "fumadocs-global" },
+        { "id": "tabs", "sha256": null, "inventory": "fumadocs-global" },
+        { "id": "steps", "sha256": null, "inventory": "fumadocs-global" },
+        { "id": "accordion", "sha256": null, "inventory": "fumadocs-global" },
+        { "id": "card-grid", "sha256": null, "inventory": "fumadocs-global" }
+      ]
+    },
+    "admin-portal": {
+      "label": "Admin Portal Components",
+      "description": "Administrative UI: actions, forms, tables, overlays, status and operational workflows.",
+      "components": 10,
+      "components": [
+        { "id": "button", "sha256": "7ca54e06feb934a9", "inventory": "admin-portal" },
+        { "id": "icon-button", "sha256": "106601924981d9ea", "inventory": "admin-portal" },
+        { "id": "input", "sha256": null, "inventory": "admin-portal" },
+        { "id": "form-field", "sha256": null, "inventory": "admin-portal" },
+        { "id": "segmented-control", "sha256": null, "inventory": "admin-portal" },
+        { "id": "card", "sha256": "106601924981d9ea", "inventory": "admin-portal" },
+        { "id": "data-table", "sha256": null, "inventory": "admin-portal" },
+        { "id": "badge", "sha256": "8c91a8d728495cb9", "inventory": "admin-portal" },
+        { "id": "modal", "sha256": null, "inventory": "admin-portal" },
+        { "id": "drawer", "sha256": null, "inventory": "admin-portal" }
+      ]
+    },
+    "urban-cowboy": {
+      "label": "Urban Cowboy Components",
+      "description": "Guest-facing booking components from the application.",
+      "components": 1,
+      "components": [
+        { "id": "booking-button", "sha256": null, "inventory": "urban-cowboy" }
+      ]
+    }
+  },
+  "canonical_dependency_isolation": {
+    "removed_imports": ["components/urban-cowboy/button.tsx"],
+    "removed_entries": ["booking-button"],
+    "status": "completed"
+  },
+  "export_boundaries": {
+    "export_name_consistency": "verified",
+    "all_export_names_match_source": true,
+    "token_strategy": "canonical tokens renamed to --fd-*, --ap-* as temporary aliases"
+  },
+  "downstream_relocation": {
+    "urban_cowboy_components": "components/urban-cowboy/ (preserved for reference, not imported by foundation)",
+    "admin_components": "not in canonical foundation",
+    "status": "in_progress"
+  },
+  "browser_acceptance": {
+    "test_status": "55 tests passing",
+    "note": "Unit tests pass; browser acceptance testing to be configured separately"
+  }
+}
