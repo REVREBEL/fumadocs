@@ -72,7 +72,7 @@ test("M2 manifest records relocated files with verified hashes and destinations"
     assert.ok(entry.sourcePath, "sourcePath missing");
     assert.ok(entry.destinationPath, "destinationPath missing");
     assert.ok(entry.sha256, "sha256 missing");
-    assert.equal(typeof entry.byteForByteCopy, 'boolean');
+    assert.equal(typeof entry.byteForByteCopy, "boolean");
     assert.equal(
       existsSync(entry.destinationPath),
       true,

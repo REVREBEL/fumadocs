@@ -1,6 +1,6 @@
 {
-  "status": "partial",
-  "note": "Maps the 17 families extracted from the current blueprint to canonical registry entries/native-MDX/upstream-adapter status. The reviewer requested a 30-family map; this document is explicit about current coverage and does not invent missing family definitions.",
+  "status": "complete-map",
+  "note": "30 families from approved §4.2. Existing registry entries and source exports are distinguished from native patterns and planned implementation; M4/M5 and full M6 family pages remain future work.",
   "families": [
     {
       "familyId": "shell",
@@ -17,7 +17,30 @@
       ],
       "status": "canonical/foundation",
       "canonicalRegistryEntries": [],
-      "notes": "MDX/native shell composition; no single playground entry yet."
+      "notes": "MDX/native shell composition; no single playground entry yet.",
+      "components": [
+        {
+          "sourcePath": "components/fumadocs-shell/shell-primitives.tsx",
+          "exportName": "FumadocsShellProvider",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/fumadocs-shell/shell-primitives.tsx",
+          "exportName": "ShellContainer",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/fumadocs-shell/shell-primitives.tsx",
+          "exportName": "ShellHeader",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/fumadocs-shell/shell-primitives.tsx",
+          "exportName": "ShellSidebar",
+          "status": "existing"
+        }
+      ],
+      "milestone": "M4"
     },
     {
       "familyId": "navigation",
@@ -32,15 +55,79 @@
         "MenuSeparator",
         "MenuExpander",
         "GridButtons",
-        "Breadcrumbs",
-        "PageNavigation",
-        "TableOfContents",
-        "ThemeSwitcher",
-        "LibrarySwitcher"
+        "Sidebar",
+        "TopNavbar",
+        "LogoPill"
       ],
       "status": "canonical/foundation",
       "canonicalRegistryEntries": [],
-      "notes": "Navigation primitives exist in codebase; not yet consolidated as family registry entries."
+      "notes": "Navigation primitives exist in codebase; not yet consolidated as family registry entries.",
+      "components": [
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "NavButton",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "Menu",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "MenuHeader",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "MenuList",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "MenuItem",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "MenuSeparator",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "MenuExpander",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "GridButtons",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "Sidebar",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "TopNavbar",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/navbars/index.ts",
+          "exportName": "LogoPill",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "fumadocs-ui/layouts/notebook/page",
+          "exportName": "PageBreadcrumb",
+          "status": "upstream; local adapter as specified in M4"
+        }
+      ],
+      "native": ["PageBreadcrumb", "DocsPage TOC slot"],
+      "planned": ["PageNavigation"],
+      "downstreamOnly": ["LibrarySwitcher"],
+      "milestone": "M4"
     },
     {
       "familyId": "search",
@@ -54,7 +141,16 @@
       ],
       "status": "canonical/foundation",
       "canonicalRegistryEntries": [],
-      "notes": "SearchBar exists; dialog/copy/shortcut are composed utilities."
+      "notes": "SearchBar exists; dialog/copy/shortcut are composed utilities.",
+      "components": [
+        {
+          "sourcePath": "components/navbars/SearchBar.tsx",
+          "exportName": "SearchBar",
+          "status": "existing"
+        }
+      ],
+      "planned": ["CopyButton", "KeyboardShortcut"],
+      "milestone": "M4"
     },
     {
       "familyId": "typography",
@@ -71,7 +167,36 @@
       ],
       "status": "native-mdx-or-primitive",
       "canonicalRegistryEntries": [],
-      "notes": "Use native MDX/HTML for ordinary prose; primitive typography components exist separately."
+      "notes": "Use native MDX/HTML for ordinary prose; primitive typography components exist separately.",
+      "components": [
+        {
+          "sourcePath": "components/primitives/typography.tsx",
+          "exportName": "Heading",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/typography.tsx",
+          "exportName": "Text",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/typography.tsx",
+          "exportName": "Link",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/typography.tsx",
+          "exportName": "Code",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/typography.tsx",
+          "exportName": "Kbd",
+          "status": "existing"
+        }
+      ],
+      "milestone": "M4",
+      "native": ["MDX headings, paragraphs, links, code, blockquotes"]
     },
     {
       "familyId": "layout",
@@ -86,7 +211,36 @@
       ],
       "status": "native-mdx-or-primitive",
       "canonicalRegistryEntries": [],
-      "notes": "Layout primitives exist (Container/Stack/Card/Divider/Surface); not mapped as 1:1 family entry."
+      "notes": "Layout primitives exist (Container/Stack/Card/Divider/Surface); not mapped as 1:1 family entry.",
+      "components": [
+        {
+          "sourcePath": "components/primitives/layout.tsx",
+          "exportName": "Container",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/layout.tsx",
+          "exportName": "Stack",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/layout.tsx",
+          "exportName": "Divider",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/layout.tsx",
+          "exportName": "Card",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/layout.tsx",
+          "exportName": "Surface",
+          "status": "existing"
+        }
+      ],
+      "planned": ["Grid"],
+      "milestone": "M4"
     },
     {
       "familyId": "cards",
@@ -101,11 +255,50 @@
         "CardGrid"
       ],
       "status": "mixed",
-      "canonicalRegistryEntries": [
-        "card",
-        "card-grid"
+      "canonicalRegistryEntries": ["card", "card-grid"],
+      "notes": "Card and CardGrid are implemented registry entries.",
+      "components": [
+        {
+          "sourcePath": "components/presentation/CardGrid.tsx",
+          "exportName": "CardGrid",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/presentation/CardGrid.tsx",
+          "exportName": "GridCard",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/layout.tsx",
+          "exportName": "Card",
+          "registryKey": "card",
+          "facets": {
+            "variants": ["light", "subtle", "dark", "grid"],
+            "sizes": ["md"],
+            "modes": ["static", "interactive"],
+            "states": ["bordered", "focus"]
+          },
+          "status": "registered"
+        },
+        {
+          "sourcePath": "components/presentation/CardGrid.tsx",
+          "exportName": "CardGrid",
+          "registryKey": "card-grid",
+          "facets": {
+            "variants": ["static", "linked"],
+            "sizes": ["2", "3"],
+            "modes": [],
+            "states": []
+          },
+          "status": "registered"
+        },
+        {
+          "sourcePath": "components/primitives/FeatureCards.tsx",
+          "exportName": "FeatureCard",
+          "status": "existing; M4 extension"
+        }
       ],
-      "notes": "Card and CardGrid are implemented registry entries."
+      "milestone": "M4"
     },
     {
       "familyId": "lists",
@@ -121,138 +314,629 @@
       ],
       "status": "native-mdx",
       "canonicalRegistryEntries": [],
-      "notes": "Use native MDX lists for ordinary lists; no custom runtime entry required."
+      "notes": "Use native MDX lists for ordinary lists; no custom runtime entry required.",
+      "components": [],
+      "native": ["ol", "ul", "dl"],
+      "planned": ["LinkedList", "IconList", "DescriptionList"],
+      "milestone": "M4"
     },
     {
       "familyId": "tables",
       "group": "Content components",
       "title": "Tables & expandable properties",
-      "componentNames": [
-        "Table",
-        "TypeTable",
-        "PropertyTable"
-      ],
+      "componentNames": ["Table", "TypeTable", "PropertyTable"],
       "status": "mixed",
-      "canonicalRegistryEntries": [
-        "data-table"
+      "canonicalRegistryEntries": [],
+      "notes": "DataTable implemented; TypeTable/PropertyTable remain docs/upstream reference patterns.",
+      "components": [
+        {
+          "sourcePath": "fumadocs-ui/components/type-table",
+          "exportName": "TypeTable",
+          "status": "upstream; local adapter as specified in M4"
+        }
       ],
-      "notes": "DataTable implemented; TypeTable/PropertyTable remain docs/upstream reference patterns."
+      "native": ["MDX table"],
+      "planned": [
+        "PropertyTable",
+        "PropertyRow",
+        "PropertyExpander",
+        "ComparisonTable",
+        "TypeTable adapter"
+      ],
+      "milestone": "M4"
     },
     {
       "familyId": "code",
       "group": "Content components",
       "title": "Code blocks",
-      "componentNames": [
-        "CodeBlock",
-        "CodeTabs",
-        "InlineCode"
-      ],
+      "componentNames": ["CodeBlock", "CodeTabs", "InlineCode"],
       "status": "upstream-adapter",
       "canonicalRegistryEntries": [],
-      "notes": "Code blocks handled by Fumadocs/MDX upstream adapters; no custom runtime entry required."
+      "notes": "Code blocks handled by Fumadocs/MDX upstream adapters; no custom runtime entry required.",
+      "components": [
+        {
+          "sourcePath": "fumadocs-ui/components/codeblock",
+          "exportName": "CodeBlock",
+          "status": "upstream; local adapter as specified in M4"
+        },
+        {
+          "sourcePath": "fumadocs-ui/components/codeblock",
+          "exportName": "Pre",
+          "status": "upstream; local adapter as specified in M4"
+        },
+        {
+          "sourcePath": "fumadocs-ui/components/dynamic-codeblock",
+          "exportName": "DynamicCodeBlock",
+          "status": "upstream; local adapter as specified in M4"
+        }
+      ],
+      "milestone": "M4"
     },
     {
       "familyId": "banners",
       "group": "Content components",
       "title": "Banners",
-      "componentNames": [
-        "Banner",
-        "AnnouncementBanner"
-      ],
+      "componentNames": ["Banner", "AnnouncementBanner"],
       "status": "upstream-adapter",
       "canonicalRegistryEntries": [],
-      "notes": "Upstream banner component; adapter planned/MDX."
+      "notes": "Upstream banner component; adapter planned/MDX.",
+      "components": [
+        {
+          "sourcePath": "fumadocs-ui/components/banner",
+          "exportName": "Banner",
+          "status": "upstream; local adapter as specified in M4"
+        }
+      ],
+      "milestone": "M4"
     },
     {
       "familyId": "callouts",
       "group": "Content components",
       "title": "Callouts",
-      "componentNames": [
-        "Callout"
-      ],
+      "componentNames": ["Callout"],
       "status": "implemented",
-      "canonicalRegistryEntries": [
-        "callout"
+      "canonicalRegistryEntries": ["callout"],
+      "notes": "Implemented.",
+      "components": [
+        {
+          "sourcePath": "components/presentation/Callout.tsx",
+          "exportName": "Callout",
+          "registryKey": "callout",
+          "facets": {
+            "variants": ["info", "success", "warning", "error"],
+            "sizes": ["md"],
+            "modes": [],
+            "states": []
+          },
+          "status": "registered"
+        }
       ],
-      "notes": "Implemented."
+      "milestone": "M4"
     },
     {
       "familyId": "tabs",
       "group": "Content components",
       "title": "Tabs",
-      "componentNames": [
-        "Tabs"
-      ],
+      "componentNames": ["Tabs"],
       "status": "implemented",
-      "canonicalRegistryEntries": [
-        "tabs"
+      "canonicalRegistryEntries": ["tabs"],
+      "notes": "Implemented.",
+      "components": [
+        {
+          "sourcePath": "components/presentation/Tabs.tsx",
+          "exportName": "Tabs",
+          "registryKey": "tabs",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": ["controlled", "uncontrolled"],
+            "states": ["selected", "focus"]
+          },
+          "status": "registered"
+        }
       ],
-      "notes": "Implemented."
+      "milestone": "M4"
     },
     {
       "familyId": "accordion",
       "group": "Content components",
       "title": "Accordions & disclosure",
-      "componentNames": [
-        "Accordion"
-      ],
+      "componentNames": ["Accordion"],
       "status": "implemented",
-      "canonicalRegistryEntries": [
-        "accordion"
+      "canonicalRegistryEntries": ["accordion"],
+      "notes": "Implemented.",
+      "components": [
+        {
+          "sourcePath": "components/presentation/Accordion.tsx",
+          "exportName": "Accordion",
+          "registryKey": "accordion",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": ["single", "multiple"],
+            "states": ["expanded", "collapsed", "disabled"]
+          },
+          "status": "registered"
+        }
       ],
-      "notes": "Implemented."
+      "milestone": "M4"
     },
     {
       "familyId": "steps",
       "group": "Content components",
       "title": "Steps",
-      "componentNames": [
-        "Steps"
-      ],
+      "componentNames": ["Steps"],
       "status": "implemented",
-      "canonicalRegistryEntries": [
-        "steps"
+      "canonicalRegistryEntries": ["steps"],
+      "notes": "Implemented.",
+      "components": [
+        {
+          "sourcePath": "components/presentation/Steps.tsx",
+          "exportName": "Steps",
+          "registryKey": "steps",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": [],
+            "states": []
+          },
+          "status": "registered"
+        }
       ],
-      "notes": "Implemented."
+      "milestone": "M4"
     },
     {
       "familyId": "media",
       "group": "Content components",
       "title": "Media & figures",
-      "componentNames": [
-        "Image",
-        "Figure",
-        "VideoEmbed"
-      ],
+      "componentNames": ["ImageZoom", "Lightbox", "Figure", "MediaEmbed"],
       "status": "native-mdx-or-planned",
       "canonicalRegistryEntries": [],
-      "notes": "Native MDX/HTML media; no runtime registry entry yet."
+      "notes": "Native MDX/HTML media; no runtime registry entry yet.",
+      "components": [
+        {
+          "sourcePath": "fumadocs-ui/components/image-zoom",
+          "exportName": "ImageZoom",
+          "status": "upstream; local adapter as specified in M4"
+        },
+        {
+          "sourcePath": "fumadocs-ui/components/image-zoom",
+          "exportName": "Lightbox",
+          "status": "upstream; local adapter as specified in M4"
+        }
+      ],
+      "planned": ["ImageZoom adapter", "Figure", "MediaEmbed"],
+      "milestone": "M4",
+      "native": ["MDX image"]
     },
     {
       "familyId": "files",
       "group": "Reference components",
       "title": "File & directory trees",
-      "componentNames": [
-        "Files",
-        "Folder",
-        "File"
-      ],
+      "componentNames": ["Files", "Folder", "File"],
       "status": "upstream-adapter",
       "canonicalRegistryEntries": [],
-      "notes": "Upstream files component; adapter planned."
+      "notes": "Upstream files component; adapter planned.",
+      "components": [
+        {
+          "sourcePath": "fumadocs-ui/components/files",
+          "exportName": "Files",
+          "status": "upstream; local adapter as specified in M4"
+        },
+        {
+          "sourcePath": "fumadocs-ui/components/files",
+          "exportName": "Folder",
+          "status": "upstream; local adapter as specified in M4"
+        },
+        {
+          "sourcePath": "fumadocs-ui/components/files",
+          "exportName": "File",
+          "status": "upstream; local adapter as specified in M4"
+        }
+      ],
+      "milestone": "M4"
     },
     {
       "familyId": "reference",
       "group": "Reference components",
       "title": "Reference utilities",
       "componentNames": [
-        "GitHubInfo",
+        "GithubInfo",
         "InlineTOC",
-        "TypeTable"
+        "EndpointLabel",
+        "AnchorLink"
       ],
       "status": "upstream-adapter",
       "canonicalRegistryEntries": [],
-      "notes": "Upstream reference utilities (GitHubInfo/InlineTOC/TypeTable); adapter planned."
+      "notes": "Upstream reference utilities (GitHubInfo/InlineTOC/TypeTable); adapter planned.",
+      "components": [
+        {
+          "sourcePath": "fumadocs-ui/components/github-info",
+          "exportName": "GithubInfo",
+          "status": "upstream; local adapter as specified in M4"
+        },
+        {
+          "sourcePath": "fumadocs-ui/components/inline-toc",
+          "exportName": "InlineTOC",
+          "status": "upstream; local adapter as specified in M4"
+        }
+      ],
+      "planned": [
+        "GithubInfo adapter",
+        "InlineTOC adapter",
+        "EndpointLabel",
+        "AnchorLink"
+      ],
+      "milestone": "M4"
+    },
+    {
+      "familyId": "button",
+      "group": "Shared UI primitives",
+      "title": "Button",
+      "componentNames": ["Button", "IconButton"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["button", "icon-button"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/actions.tsx",
+          "exportName": "Button",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/actions.tsx",
+          "exportName": "IconButton",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/actions.tsx",
+          "exportName": "Button",
+          "registryKey": "button",
+          "facets": {
+            "variants": [
+              "primary",
+              "secondary",
+              "outline",
+              "ghost",
+              "emphasis",
+              "destructive",
+              "link",
+              "ember",
+              "amber"
+            ],
+            "sizes": ["sm", "md", "lg"],
+            "modes": ["loading"],
+            "states": ["disabled", "focus", "hover"]
+          },
+          "status": "registered"
+        },
+        {
+          "sourcePath": "components/primitives/actions.tsx",
+          "exportName": "IconButton",
+          "registryKey": "icon-button",
+          "facets": {
+            "variants": ["square", "circle"],
+            "sizes": ["sm", "md", "lg"],
+            "modes": [],
+            "states": ["focus", "hover", "disabled"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "data-table",
+      "group": "Shared UI primitives",
+      "title": "Data Table",
+      "componentNames": ["DataTable"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["data-table"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/data-table.tsx",
+          "exportName": "DataTable",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/data-table.tsx",
+          "exportName": "DataTable",
+          "registryKey": "data-table",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["compact", "standard", "spacious"],
+            "modes": [],
+            "states": ["empty"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "badge",
+      "group": "Shared UI primitives",
+      "title": "Badge",
+      "componentNames": ["Badge"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["badge"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/status.tsx",
+          "exportName": "Badge",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/status.tsx",
+          "exportName": "Badge",
+          "registryKey": "badge",
+          "facets": {
+            "variants": [
+              "default",
+              "success",
+              "warn",
+              "danger",
+              "info",
+              "warning",
+              "error",
+              "pending",
+              "active",
+              "inactive",
+              "draft",
+              "published",
+              "archived",
+              "processing",
+              "disabled"
+            ],
+            "sizes": ["md"],
+            "modes": ["status", "classification"],
+            "states": ["aliased"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "input",
+      "group": "Shared UI primitives",
+      "title": "Input",
+      "componentNames": ["Input"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["input"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Input",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Input",
+          "registryKey": "input",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": ["text", "prefix", "suffix"],
+            "states": ["focus", "disabled", "readonly", "validation"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "forms",
+      "group": "Shared UI primitives",
+      "title": "Forms",
+      "componentNames": ["FormField"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["form-field"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "FormField",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/FormFields.tsx",
+          "exportName": "NormalFormField",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/FormFields.tsx",
+          "exportName": "FormLabel",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/FormFields.tsx",
+          "exportName": "DropdownFormField",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/FormFields.tsx",
+          "exportName": "TermsAcceptance",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/FormFields.tsx",
+          "exportName": "NormalFormField",
+          "registryKey": "form-field",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": ["normal", "dropdown", "terms"],
+            "states": ["helper", "error", "required"]
+          },
+          "status": "registered"
+        }
+      ],
+      "planned": ["Form", "FieldGroup", "FieldDescription", "FieldError"],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "textarea",
+      "group": "Shared UI primitives",
+      "title": "Textarea",
+      "componentNames": ["Textarea"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": [],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Textarea",
+          "status": "existing"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "select",
+      "group": "Shared UI primitives",
+      "title": "Select",
+      "componentNames": ["Select"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": [],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Select",
+          "status": "existing"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "checkbox",
+      "group": "Shared UI primitives",
+      "title": "Checkbox",
+      "componentNames": ["Checkbox"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": [],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Checkbox",
+          "status": "existing"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "radio",
+      "group": "Shared UI primitives",
+      "title": "Radio",
+      "componentNames": ["Radio"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": [],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Radio",
+          "status": "existing"
+        }
+      ],
+      "planned": ["RadioGroup"],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "switch",
+      "group": "Shared UI primitives",
+      "title": "Switch",
+      "componentNames": ["Switch"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": [],
+      "components": [
+        {
+          "sourcePath": "components/primitives/forms.tsx",
+          "exportName": "Switch",
+          "status": "existing"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "segmented-control",
+      "group": "Shared UI primitives",
+      "title": "Segmented Control",
+      "componentNames": ["SegmentedControl"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["segmented-control"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/segments.tsx",
+          "exportName": "SegmentedControl",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/segments.tsx",
+          "exportName": "SegmentedControl",
+          "registryKey": "segmented-control",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["sm", "md", "lg"],
+            "modes": [],
+            "states": ["selected", "focus", "disabled"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "modal",
+      "group": "Shared UI primitives",
+      "title": "Modal",
+      "componentNames": ["Modal"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["modal"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/overlays.tsx",
+          "exportName": "Modal",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/overlays.tsx",
+          "exportName": "Modal",
+          "registryKey": "modal",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": [],
+            "states": ["open", "closed"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
+    },
+    {
+      "familyId": "drawer",
+      "group": "Shared UI primitives",
+      "title": "Drawer",
+      "componentNames": ["Drawer"],
+      "status": "existing; M5 coverage/extension pending",
+      "canonicalRegistryEntries": ["drawer"],
+      "components": [
+        {
+          "sourcePath": "components/primitives/overlays.tsx",
+          "exportName": "Drawer",
+          "status": "existing"
+        },
+        {
+          "sourcePath": "components/primitives/overlays.tsx",
+          "exportName": "Drawer",
+          "registryKey": "drawer",
+          "facets": {
+            "variants": ["default"],
+            "sizes": ["md"],
+            "modes": [],
+            "states": ["open", "closed"]
+          },
+          "status": "registered"
+        }
+      ],
+      "milestone": "M5"
     }
   ],
   "canonicalRuntimeRegistryEntries": [

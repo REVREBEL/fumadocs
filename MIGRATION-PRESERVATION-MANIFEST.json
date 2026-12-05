@@ -1,14 +1,11 @@
 {
-  "migration": "M2 \u2014 Registry and inventory",
+  "migration": "M2 — Registry and inventory",
   "version": "1.1.0",
   "description": "M2 correction manifest. Records relocated downstream files with verified SHA-256 hashes and destination paths, and the canonical registry/inventory boundary state at PR head.",
   "created": "2026-12-05",
   "base_commit": "67fad33",
   "canonical_registry": {
-    "inventories": [
-      "fumadocs-global",
-      "admin-portal"
-    ],
+    "inventories": ["fumadocs-global", "admin-portal"],
     "componentCount": 15,
     "components": [
       {
@@ -188,19 +185,21 @@
         "notes": "Moved app-specific booking-button primitive doc out of canonical docs; removed from primitives meta.json."
       }
     ],
-    "notes": "Listed app-specific source files moved to downstream/ with SHA-256 hashes. General research/ design evidence was restored to its original location (scope correction). Canonical TopNavbar, ComponentGallery, and registry data remain as canonical implementations (not relocated downstream) but were reviewed for app-specific dependency isolation. Downstream/ is an in-repo staging area; actual downstream app package delivery/import resolution still requires external repo verification."
+    "notes": "Staged originals are preserved. External application-owned archives and existing live implementation mappings are submitted in PR #516; admin typecheck and docs build passed. General research remains canonical."
   },
   "thirty_family_mapping": {
-    "status": "outstanding",
-    "note": "Canonical registry currently maps 15 implemented components across 6 categories/2 inventories. A full 30-family documentation-family to component/variant/MDX-only mapping is not yet produced in this correction."
+    "status": "complete-map",
+    "path": "M2-FAMILY-MAP.json"
   },
   "public_export_boundary": {
-    "enforcement_status": "outstanding",
-    "note": "No formal barrel/internal-boundary policy or automated enforcement added in this correction."
+    "enforcement_status": "implemented",
+    "policy": "content/docs/design-system/fumadocs-shell.mdx",
+    "tests": "tests/m2-acceptance.test.mjs"
   },
   "browser_acceptance": {
-    "status": "partial",
-    "note": "Full node test suite passes in this environment after installing dependencies (66/66). M2-specific browser gallery grouping/navigation checks not added."
+    "status": "implemented",
+    "test": "tests/css-computed.test.mjs",
+    "coverage": "Both inventory galleries: exact category grouping, all 15 card links, selected playground preview and source, no invalid keys or page errors."
   },
   "preservation": {
     "status": "partial_recorded",
@@ -210,29 +209,294 @@
         "destinationPath": "downstream/preservation/ac275bf/components/navbars/TopNavbar.tsx",
         "sha256": "098444c4c5c1e0e9db720f6e6f93a74572c3660dcc5ac5f9d5760dcb70ebec27",
         "byteForByteCopy": true,
-        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+        "notes": "Preserved original version for §3.5 accounting; canonical replacement remains in place only where applicable."
       },
       {
         "sourcePath": "components/ComponentGallery.tsx (ac275bf)",
         "destinationPath": "downstream/preservation/ac275bf/components/ComponentGallery.tsx",
         "sha256": "21a73092d4159ed75dc4d611eed51bb2ebcaa871e918e962c5a624a6044b1989",
         "byteForByteCopy": true,
-        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+        "notes": "Preserved original version for §3.5 accounting; canonical replacement remains in place only where applicable."
       },
       {
         "sourcePath": "lib/component-registry.data.ts (ac275bf)",
         "destinationPath": "downstream/preservation/ac275bf/lib/component-registry.data.ts",
         "sha256": "ba79ae7a498c60a4f434a3651ce9ee522017804199b5c35cebdb7b6b15347942",
         "byteForByteCopy": true,
-        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+        "notes": "Preserved original version for §3.5 accounting; canonical replacement remains in place only where applicable."
       },
       {
         "sourcePath": "research/research_admin-portal_components_Sidebar.tsx",
         "destinationPath": "downstream/preservation/ac275bf/research/research_admin-portal_components_Sidebar.tsx",
         "sha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
         "byteForByteCopy": true,
-        "notes": "Preserved original version for \u00a73.5 accounting; canonical replacement remains in place only where applicable."
+        "notes": "Preserved original version for §3.5 accounting; canonical replacement remains in place only where applicable."
       }
     ]
+  },
+  "original_preservation": {
+    "status": "verified-staging-and-downstream-pr",
+    "records": [
+      {
+        "sourcePath": "components/urban-cowboy/button.tsx",
+        "baselineHashPrefix": "7ca54e06feb934a9",
+        "sourceSha256": "7ca54e06feb934a978bb77db761535fd5a6853a8b04268f09bf1fc014bc520bc",
+        "destinationPath": "downstream/preservation/m0/components/urban-cowboy/button.tsx",
+        "destinationSha256": "7ca54e06feb934a978bb77db761535fd5a6853a8b04268f09bf1fc014bc520bc"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/card.tsx",
+        "baselineHashPrefix": "106601924981d9ea",
+        "sourceSha256": "106601924981d9ea247c9feed1c90ab4655edab2e1e015da2f13fb7e52587b9f",
+        "destinationPath": "downstream/preservation/m0/components/urban-cowboy/card.tsx",
+        "destinationSha256": "106601924981d9ea247c9feed1c90ab4655edab2e1e015da2f13fb7e52587b9f"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/pill.tsx",
+        "baselineHashPrefix": "8c91a8d728495cb9",
+        "sourceSha256": "8c91a8d728495cb91990e2d2783272aa76a46561d0cc65bd76379e1a44886ebe",
+        "destinationPath": "downstream/preservation/m0/components/urban-cowboy/pill.tsx",
+        "destinationSha256": "8c91a8d728495cb91990e2d2783272aa76a46561d0cc65bd76379e1a44886ebe"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/component-playground.tsx",
+        "baselineHashPrefix": "bde353a10920255e",
+        "sourceSha256": "bde353a10920255e9a1ee31f86e8b73c3dda6f79181a280ca7904c000770e679",
+        "destinationPath": "downstream/preservation/m0/components/urban-cowboy/component-playground.tsx",
+        "destinationSha256": "bde353a10920255e9a1ee31f86e8b73c3dda6f79181a280ca7904c000770e679"
+      },
+      {
+        "sourcePath": "components/PricingCard.tsx",
+        "baselineHashPrefix": "1fa75cf313c4ca7d",
+        "sourceSha256": "1fa75cf313c4ca7d905ba74b3f43def9aab8ac4466baa68881bea675189ff101",
+        "destinationPath": "downstream/preservation/m0/components/PricingCard.tsx",
+        "destinationSha256": "1fa75cf313c4ca7d905ba74b3f43def9aab8ac4466baa68881bea675189ff101"
+      },
+      {
+        "sourcePath": "components/AdminNav.tsx",
+        "baselineHashPrefix": "d5be11b8ae7c0948",
+        "sourceSha256": "d5be11b8ae7c0948c08e3ac5577d540e6d2ada1f387949aeb8bc91d086234196",
+        "destinationPath": "downstream/preservation/m0/components/AdminNav.tsx",
+        "destinationSha256": "d5be11b8ae7c0948c08e3ac5577d540e6d2ada1f387949aeb8bc91d086234196"
+      },
+      {
+        "sourcePath": "components/AdminResourcePanel.tsx",
+        "baselineHashPrefix": "d228648b9f43de9f",
+        "sourceSha256": "d228648b9f43de9f7b407b189be8b8191f6c059b3203ef3b3e2e6a7e3f1caae2",
+        "destinationPath": "downstream/preservation/m0/components/AdminResourcePanel.tsx",
+        "destinationSha256": "d228648b9f43de9f7b407b189be8b8191f6c059b3203ef3b3e2e6a7e3f1caae2"
+      },
+      {
+        "sourcePath": "components/DashboardPanelHost.tsx",
+        "baselineHashPrefix": "6a3bb1aa3b1bff5d",
+        "sourceSha256": "6a3bb1aa3b1bff5d1e4249d1d34e564da051f15803e19192c6aa344cc065924d",
+        "destinationPath": "downstream/preservation/m0/components/DashboardPanelHost.tsx",
+        "destinationSha256": "6a3bb1aa3b1bff5d1e4249d1d34e564da051f15803e19192c6aa344cc065924d"
+      },
+      {
+        "sourcePath": "components/SignOutButton.tsx",
+        "baselineHashPrefix": "f9bd574c4df37193",
+        "sourceSha256": "f9bd574c4df371930f46067399b1fcc71a18576bc893e40bc024dad590a84ec0",
+        "destinationPath": "downstream/preservation/m0/components/SignOutButton.tsx",
+        "destinationSha256": "f9bd574c4df371930f46067399b1fcc71a18576bc893e40bc024dad590a84ec0"
+      },
+      {
+        "sourcePath": "components/navbars/TopNavbar.tsx",
+        "baselineHashPrefix": "f48db6d5efb9171a",
+        "sourceSha256": "f48db6d5efb9171a4bc5a349814f30885fd28ea25c5d8413b35433fad05228b3",
+        "destinationPath": "downstream/preservation/m0/components/navbars/TopNavbar.tsx",
+        "destinationSha256": "f48db6d5efb9171a4bc5a349814f30885fd28ea25c5d8413b35433fad05228b3"
+      },
+      {
+        "sourcePath": "components/ComponentGallery.tsx",
+        "baselineHashPrefix": "21a73092d4159ed7",
+        "sourceSha256": "21a73092d4159ed75dc4d611eed51bb2ebcaa871e918e962c5a624a6044b1989",
+        "destinationPath": "downstream/preservation/m0/components/ComponentGallery.tsx",
+        "destinationSha256": "21a73092d4159ed75dc4d611eed51bb2ebcaa871e918e962c5a624a6044b1989"
+      },
+      {
+        "sourcePath": "lib/component-registry.data.ts",
+        "baselineHashPrefix": "ba79ae7a498c60a4",
+        "sourceSha256": "ba79ae7a498c60a4f434a3651ce9ee522017804199b5c35cebdb7b6b15347942",
+        "destinationPath": "downstream/preservation/m0/lib/component-registry.data.ts",
+        "destinationSha256": "ba79ae7a498c60a4f434a3651ce9ee522017804199b5c35cebdb7b6b15347942"
+      },
+      {
+        "sourcePath": "research/research_admin-portal_components_Sidebar.tsx",
+        "baselineHashPrefix": "5804ab00ba4d1f0e",
+        "sourceSha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "destinationPath": "downstream/preservation/m0/research/research_admin-portal_components_Sidebar.tsx",
+        "destinationSha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e"
+      },
+      {
+        "sourcePath": "content/docs/components/urban-cowboy.mdx",
+        "baselineHashPrefix": "80139493159c5868",
+        "sourceSha256": "80139493159c586879519bf90859418a0c54f89656879c554413e77d335eae65",
+        "destinationPath": "downstream/preservation/m0/content/docs/components/urban-cowboy.mdx",
+        "destinationSha256": "80139493159c586879519bf90859418a0c54f89656879c554413e77d335eae65"
+      },
+      {
+        "sourcePath": "content/docs/admin-portal/index.mdx",
+        "baselineHashPrefix": "125ffa2f6cf2e2eb",
+        "sourceSha256": "125ffa2f6cf2e2ebe96ff873e226031aa41f7d71991c997b67af2b2a8240bc38",
+        "destinationPath": "downstream/preservation/m0/content/docs/admin-portal/index.mdx",
+        "destinationSha256": "125ffa2f6cf2e2ebe96ff873e226031aa41f7d71991c997b67af2b2a8240bc38"
+      }
+    ]
+  },
+  "external_delivery": {
+    "repository": "REVREBEL/urban-cowboy-booking-engine",
+    "branch": "agent/fumadocs-m2-preservation",
+    "commit": "55e783c315f6d2a333b518856e20ad8ceff93db2",
+    "pullRequest": "https://github.com/REVREBEL/urban-cowboy-booking-engine/pull/516",
+    "status": "submitted-validated",
+    "records": [
+      {
+        "sourcePath": "components/PricingCard.tsx",
+        "sourceSha256": "1fa75cf313c4ca7d905ba74b3f43def9aab8ac4466baa68881bea675189ff101",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/PricingCard.tsx.txt",
+        "archiveSha256": "1fa75cf313c4ca7d905ba74b3f43def9aab8ac4466baa68881bea675189ff101",
+        "livePath": "admin-app/components/PricingCard.tsx",
+        "liveSha256": "1fa75cf313c4ca7d905ba74b3f43def9aab8ac4466baa68881bea675189ff101",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/AdminNav.tsx",
+        "sourceSha256": "d5be11b8ae7c0948c08e3ac5577d540e6d2ada1f387949aeb8bc91d086234196",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/AdminNav.tsx.txt",
+        "archiveSha256": "d5be11b8ae7c0948c08e3ac5577d540e6d2ada1f387949aeb8bc91d086234196",
+        "livePath": "admin-app/components/AdminNav.tsx",
+        "liveSha256": "1c8f5d831b137418f13887efff6ca38a1eba2ae574c1290e12748771c8ba8bd2",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/AdminResourcePanel.tsx",
+        "sourceSha256": "d228648b9f43de9f7b407b189be8b8191f6c059b3203ef3b3e2e6a7e3f1caae2",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/AdminResourcePanel.tsx.txt",
+        "archiveSha256": "d228648b9f43de9f7b407b189be8b8191f6c059b3203ef3b3e2e6a7e3f1caae2",
+        "livePath": "admin-app/components/AdminResourcePanel.tsx",
+        "liveSha256": "900552453557e35eec97e7b25c28baabdaac363deee7d4302769d6d949fe7788",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/DashboardPanelHost.tsx",
+        "sourceSha256": "6a3bb1aa3b1bff5d1e4249d1d34e564da051f15803e19192c6aa344cc065924d",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/DashboardPanelHost.tsx.txt",
+        "archiveSha256": "6a3bb1aa3b1bff5d1e4249d1d34e564da051f15803e19192c6aa344cc065924d",
+        "livePath": "admin-app/components/DashboardPanelHost.tsx",
+        "liveSha256": "152cb7faa16946e63d0fd8120220a531b2fd1bcf4e3b60e1527dbd1ffb54169b",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/SignOutButton.tsx",
+        "sourceSha256": "f9bd574c4df371930f46067399b1fcc71a18576bc893e40bc024dad590a84ec0",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/SignOutButton.tsx.txt",
+        "archiveSha256": "f9bd574c4df371930f46067399b1fcc71a18576bc893e40bc024dad590a84ec0",
+        "livePath": "admin-app/components/SignOutButton.tsx",
+        "liveSha256": "85788f53454ab7533a3e6eab51b3fb364f9dd9173a35563a3456489d50735fef",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/navbars/TopNavbar.tsx",
+        "sourceSha256": "f48db6d5efb9171a4bc5a349814f30885fd28ea25c5d8413b35433fad05228b3",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/navbars/TopNavbar.tsx.txt",
+        "archiveSha256": "f48db6d5efb9171a4bc5a349814f30885fd28ea25c5d8413b35433fad05228b3",
+        "disposition": "preserved provenance; canonical replacement remains in fumadocs"
+      },
+      {
+        "sourcePath": "components/ComponentGallery.tsx",
+        "sourceSha256": "21a73092d4159ed75dc4d611eed51bb2ebcaa871e918e962c5a624a6044b1989",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/components/ComponentGallery.tsx.txt",
+        "archiveSha256": "21a73092d4159ed75dc4d611eed51bb2ebcaa871e918e962c5a624a6044b1989",
+        "disposition": "preserved provenance; canonical replacement remains in fumadocs"
+      },
+      {
+        "sourcePath": "lib/component-registry.data.ts",
+        "sourceSha256": "ba79ae7a498c60a4f434a3651ce9ee522017804199b5c35cebdb7b6b15347942",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/lib/component-registry.data.ts.txt",
+        "archiveSha256": "ba79ae7a498c60a4f434a3651ce9ee522017804199b5c35cebdb7b6b15347942",
+        "disposition": "preserved provenance; canonical replacement remains in fumadocs"
+      },
+      {
+        "sourcePath": "research/research_admin-portal_components_Sidebar.tsx",
+        "sourceSha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/research/research_admin-portal_components_Sidebar.tsx.txt",
+        "archiveSha256": "5804ab00ba4d1f0eaa6ba45fe57a4d329d26c53ab53668a45c109ff869edf70e",
+        "disposition": "preserved provenance; canonical replacement remains in fumadocs"
+      },
+      {
+        "sourcePath": "content/docs/admin-portal/index.mdx",
+        "sourceSha256": "125ffa2f6cf2e2ebe96ff873e226031aa41f7d71991c997b67af2b2a8240bc38",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/content/docs/admin-portal/index.mdx.txt",
+        "archiveSha256": "125ffa2f6cf2e2ebe96ff873e226031aa41f7d71991c997b67af2b2a8240bc38",
+        "livePath": "admin-app/README.md",
+        "liveSha256": "396256ddfe5f85b8a132dda3fd4b1c727600a17d702a0c3820f5d5fa6d23f755",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "content/docs/admin-portal/meta.json",
+        "sourceSha256": "e0b486867a46cf166b8d1bff80c53957d6080615011136322c306852aafdd0f8",
+        "archivePath": "admin-app/migration/fumadocs-m2/originals/content/docs/admin-portal/meta.json.txt",
+        "archiveSha256": "e0b486867a46cf166b8d1bff80c53957d6080615011136322c306852aafdd0f8",
+        "disposition": "superseded documentation retained as provenance"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/button.tsx",
+        "sourceSha256": "7ca54e06feb934a978bb77db761535fd5a6853a8b04268f09bf1fc014bc520bc",
+        "archivePath": "docs-app/migration/fumadocs-m2/originals/components/urban-cowboy/button.tsx.txt",
+        "archiveSha256": "7ca54e06feb934a978bb77db761535fd5a6853a8b04268f09bf1fc014bc520bc",
+        "livePath": "src/components/ui/Button.tsx",
+        "liveSha256": "7bfa4fe7e5c1308e114aa16120c3162f1e1a00a008cd6caf09d1eef68426aefb",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/card.tsx",
+        "sourceSha256": "106601924981d9ea247c9feed1c90ab4655edab2e1e015da2f13fb7e52587b9f",
+        "archivePath": "docs-app/migration/fumadocs-m2/originals/components/urban-cowboy/card.tsx.txt",
+        "archiveSha256": "106601924981d9ea247c9feed1c90ab4655edab2e1e015da2f13fb7e52587b9f",
+        "livePath": "src/components/ui/card.tsx",
+        "liveSha256": "f13878a0078a5ef9f3e92af29259fc1e93ea56ea80cb992e0c4dea4e35396459",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/pill.tsx",
+        "sourceSha256": "8c91a8d728495cb91990e2d2783272aa76a46561d0cc65bd76379e1a44886ebe",
+        "archivePath": "docs-app/migration/fumadocs-m2/originals/components/urban-cowboy/pill.tsx.txt",
+        "archiveSha256": "8c91a8d728495cb91990e2d2783272aa76a46561d0cc65bd76379e1a44886ebe",
+        "livePath": "src/components/ui/Pill.tsx",
+        "liveSha256": "3984288be22008c520dae4bff99960dc38582ff93092ad39f3befea4ee20f29f",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "components/urban-cowboy/component-playground.tsx",
+        "sourceSha256": "bde353a10920255e9a1ee31f86e8b73c3dda6f79181a280ca7904c000770e679",
+        "archivePath": "docs-app/migration/fumadocs-m2/originals/components/urban-cowboy/component-playground.tsx.txt",
+        "archiveSha256": "bde353a10920255e9a1ee31f86e8b73c3dda6f79181a280ca7904c000770e679",
+        "livePath": "docs-app/components/button.story.tsx",
+        "liveSha256": "afd8b6e25d4563e7256dfc5e99393e0b77dcc4efa3d52b44dc3e5fbe280d731a",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "content/docs/components/urban-cowboy.mdx",
+        "sourceSha256": "80139493159c586879519bf90859418a0c54f89656879c554413e77d335eae65",
+        "archivePath": "docs-app/migration/fumadocs-m2/originals/content/docs/components/urban-cowboy.mdx.txt",
+        "archiveSha256": "80139493159c586879519bf90859418a0c54f89656879c554413e77d335eae65",
+        "livePath": "docs-app/content/docs/components/primitives/button.mdx",
+        "liveSha256": "4c4e9d5d57abc1938ca5f52706a23a648517c56258497eb253ec41db637e919b",
+        "disposition": "existing live implementation retained; archived original is not a runtime import"
+      },
+      {
+        "sourcePath": "content/docs/design-system/primitives/booking-button.mdx",
+        "sourceSha256": "a435e91210ddd8e71c7d1d3b914c5fa6b87e57ca390a2a8fc105c3cb2a029aec",
+        "archivePath": "docs-app/migration/fumadocs-m2/originals/content/docs/design-system/primitives/booking-button.mdx.txt",
+        "archiveSha256": "a435e91210ddd8e71c7d1d3b914c5fa6b87e57ca390a2a8fc105c3cb2a029aec",
+        "disposition": "superseded documentation retained as provenance"
+      }
+    ],
+    "validation": {
+      "adminTypecheck": "pass; restored missing FormFields module already referenced by admin barrel",
+      "docsBuild": "pass; 77 static pages",
+      "install": "frozen offline pnpm install passed"
+    }
   }
 }

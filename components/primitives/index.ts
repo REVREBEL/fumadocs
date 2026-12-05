@@ -1,3 +1,4 @@
+// Public foundation API. Import from this barrel, not its implementation files.
 export * from "./actions";
 export * from "./data-table";
 export * from "./FeatureCards";
