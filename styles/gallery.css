@@ -1,9 +1,9 @@
 @layer components {
   .mux-gallery {
     min-height: 100vh;
-    background: var(--ap-color-surface);
+    background: var(--fd-color-surface);
     color: #000;
-    font-family: var(--ap-font-sans);
+    font-family: var(--fd-font-sans);
   }
   .mux-gallery .ap-topnav {
     position: sticky;
@@ -24,7 +24,7 @@
     border: 0;
     box-shadow: none;
     padding-inline: 0;
-    font-family: var(--ap-font-sans);
+    font-family: var(--fd-font-sans);
     font-size: 18px;
     font-weight: 700;
   }
@@ -62,7 +62,7 @@
     color: white;
     border-radius: 999px;
     padding: 14px 28px;
-    font: 400 14px / 1.2 var(--ap-font-sans);
+    font: 400 14px / 1.2 var(--fd-font-sans);
     text-transform: none;
   }
   .mux-gallery-layout {
@@ -85,7 +85,7 @@
   .mux-gallery .ap-menu__header {
     margin: 26px 12px 10px;
     color: #565e67;
-    font: 700 11px / 1.3 var(--ap-font-mono);
+    font: 700 11px / 1.3 var(--fd-font-mono);
     letter-spacing: 0.08em;
   }
   .mux-gallery .ap-nav-button {
@@ -109,14 +109,14 @@
   .mux-section-label {
     margin-bottom: 18px;
     color: #0091ff;
-    font: 400 12px / 1.4 var(--ap-font-mono);
+    font: 400 12px / 1.4 var(--fd-font-mono);
     letter-spacing: 0.08em;
   }
   .mux-gallery-hero h1 {
     max-width: 850px;
     margin: 0;
     color: #000;
-    font: 400 clamp(44px, 6vw, 66px) / 1.08 var(--ap-font-display);
+    font: 400 clamp(44px, 6vw, 66px) / 1.08 var(--fd-font-display);
     letter-spacing: -0.035em;
   }
   .mux-gallery-hero p {
@@ -138,7 +138,7 @@
   }
   .mux-gallery-section > h2 {
     margin: 0 0 28px;
-    font: 700 32px / 1.2 var(--ap-font-sans);
+    font: 700 32px / 1.2 var(--fd-font-sans);
     letter-spacing: -0.025em;
   }
   .mux-component-grid {
@@ -157,7 +157,7 @@
     margin: 0;
     padding: 18px 22px;
     border-bottom: 1px solid #d0d2c8;
-    font: 700 14px / 1.4 var(--ap-font-sans);
+    font: 700 14px / 1.4 var(--fd-font-sans);
   }
   .mux-example-stage {
     display: grid;
@@ -169,13 +169,13 @@
   .mux-gallery-footer {
     padding: 32px 0;
     color: #565e67;
-    font: 11px var(--ap-font-mono);
+    font: 11px var(--fd-font-mono);
     letter-spacing: 0.08em;
   }
   .mux-gallery-content {
     width: 100%;
     min-width: 0;
-    background: var(--ap-color-surface);
+    background: var(--fd-color-surface);
   }
   .mux-gallery-main {
     width: 100%;
