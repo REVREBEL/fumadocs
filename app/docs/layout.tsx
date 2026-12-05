@@ -5,7 +5,7 @@ import {
   SidebarTrigger,
   useSidebar,
 } from "fumadocs-ui/layouts/notebook/slots/sidebar";
-import { FumadocsShellProvider } from "@/components/fumadocs-shell/shell-primitives";
+import { FumadocsShellProvider } from "@/components/fumadocs-shell";
 import { baseOptions } from "@/lib/layout.shared";
 import { source } from "@/lib/source";
 import { docsShellConfig } from "./shell.config";

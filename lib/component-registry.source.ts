@@ -39,7 +39,11 @@ function attribute(
   value: SerializableValue | undefined,
 ): string | undefined {
   if (value === undefined || value === null || value === "") return undefined;
-  if (typeof value === "string") return `${name}=${stringLiteral(value)}`;
+  if (typeof value === "string") {
+    return /["\\\n\r&<>]/.test(value)
+      ? `${name}={${JSON.stringify(value)}}`
+      : `${name}=${stringLiteral(value)}`;
+  }
   return `${name}={${JSON.stringify(value)}}`;
 }
 
@@ -77,8 +81,20 @@ export function sourceFromValues(
   const childElements: string[] = [];
 
   for (const prop of entry.propSchema) {
-    if (prop.control.kind === "slot") continue;
     const value = values[prop.name];
+    if (prop.control.kind === "slot") {
+      if (value !== undefined && value !== null) {
+        if (prop.name === "children" && typeof value === "string") {
+          lines.push(text(value));
+        } else {
+          const rendered = attribute(prop.name, value);
+          if (rendered !== undefined) attributes.push(rendered);
+        }
+      } else if (prop.required) {
+        attributes.push(`${prop.name}={${prop.name}}`);
+      }
+      continue;
+    }
     if (prop.control.kind === "collection") {
       const children = collectionChildren(prop.control, value);
       childElements.push(...children.elements);
@@ -98,7 +114,26 @@ export function sourceFromValues(
   const names = childElements.length
     ? `${entry.exportName}, ${[...new Set(childElements)].join(", ")}`
     : entry.exportName;
-  const header = `// ${names} · ${entry.sourcePath}`;
+  const publicPath = entry.sourcePath.match(
+    /^components\/(primitives|presentation|navbars|fumadocs-shell|playground)\//,
+  )?.[1];
+  const provenance = `// ${names} · ${entry.sourcePath}`;
+  const slots = entry.propSchema.filter(
+    (prop) =>
+      prop.control.kind === "slot" &&
+      prop.required &&
+      values[prop.name] == null,
+  );
+  const header = [
+    provenance,
+    ...(publicPath
+      ? [`import { ${names} } from "@/components/${publicPath}";`]
+      : []),
+    ...slots.map(
+      (prop) =>
+        `// Supply required ${prop.name}: ${prop.type} in your application.`,
+    ),
+  ].join("\n");
   const open = `<${entry.exportName}${
     attributes.length ? `\n  ${attributes.join("\n  ")}\n` : ""
   }`;
