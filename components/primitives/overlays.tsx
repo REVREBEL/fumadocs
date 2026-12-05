@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 export type OverlayProps = {
   open: boolean;
@@ -12,23 +13,52 @@ export type OverlayProps = {
   portalTarget?: HTMLElement | null;
 };
 
-export function Modal(props: OverlayProps) {
-  const { open, onClose, title, description, children, footer } = props;
+// Global stack of active overlay close handlers to ensure only the topmost overlay handles Escape
+const activeOverlayStack: (() => void)[] = [];
+
+function useOverlayEscape(open: boolean, onClose: () => void) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
+
+    const handler = () => {
+      onCloseRef.current();
+    };
+
+    activeOverlayStack.push(handler);
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        onClose();
+        const topHandler = activeOverlayStack[activeOverlayStack.length - 1];
+        if (topHandler === handler) {
+          event.stopPropagation();
+          handler();
+        }
       }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      const index = activeOverlayStack.lastIndexOf(handler);
+      if (index !== -1) {
+        activeOverlayStack.splice(index, 1);
+      }
+    };
+  }, [open]);
+}
+
+export function Modal(props: OverlayProps) {
+  const { open, onClose, title, description, children, footer, portalTarget } =
+    props;
+
+  useOverlayEscape(open, onClose);
 
   if (!open) return null;
 
-  return (
+  const content = (
     <div className="ap-overlay ap-modal-overlay">
       <section
         role="dialog"
@@ -58,25 +88,23 @@ export function Modal(props: OverlayProps) {
       </section>
     </div>
   );
+
+  if (portalTarget) {
+    return createPortal(content, portalTarget);
+  }
+
+  return content;
 }
 
 export function Drawer(props: OverlayProps) {
-  const { open, onClose, title, description, children, footer } = props;
+  const { open, onClose, title, description, children, footer, portalTarget } =
+    props;
 
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  useOverlayEscape(open, onClose);
 
   if (!open) return null;
 
-  return (
+  const content = (
     <div className="ap-overlay ap-drawer-overlay">
       <section
         role="dialog"
@@ -108,4 +136,10 @@ export function Drawer(props: OverlayProps) {
       </section>
     </div>
   );
+
+  if (portalTarget) {
+    return createPortal(content, portalTarget);
+  }
+
+  return content;
 }

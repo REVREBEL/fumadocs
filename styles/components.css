@@ -960,15 +960,19 @@
     position: relative;
     box-sizing: border-box;
     min-inline-size: 0;
+    font-family: var(--fd-font-sans);
     transition: max-width var(--fd-duration-normal) var(--fd-ease-default);
 
     /* Map --fd-demo-* tokens to canonical tokens */
-    --fd-demo-canvas: var(--fd-bg-canvas);
-    --fd-demo-surface: var(--fd-bg-surface);
-    --fd-demo-surface-subtle: var(--fd-bg-surface-subtle);
-    --fd-demo-text: var(--fd-text-primary);
+    --fd-demo-canvas: var(--fd-canvas, var(--fd-bg-canvas));
+    --fd-demo-surface: var(--fd-surface, var(--fd-bg-surface));
+    --fd-demo-surface-subtle: var(
+      --fd-surface-subtle,
+      var(--fd-bg-surface-subtle)
+    );
+    --fd-demo-text: var(--fd-foreground, var(--fd-text-primary));
     --fd-demo-text-secondary: var(--fd-text-secondary);
-    --fd-demo-border: var(--fd-border-subtle);
+    --fd-demo-border: var(--fd-border, var(--fd-border-subtle));
     --fd-demo-border-strong: var(--fd-border-strong);
     --fd-demo-action: var(--fd-action-primary);
     --fd-demo-focus: var(--fd-focus);
@@ -997,8 +1001,21 @@
     --fd-action-emphasis-text: #ffffff;
     --fd-focus: #0066cc;
     --fd-color-docs-chrome: #f4f6f4;
-    --fd-color-surface: var(--fd-color-docs-chrome);
-    --fd-color-background: var(--fd-color-gray-96);
+    --fd-color-surface: #ffffff;
+    --fd-color-canvas: #fafaf9;
+    --fd-color-foreground: #111111;
+    --fd-color-background: #ffffff;
+    --fd-canvas: var(--fd-bg-canvas);
+    --fd-surface: var(--fd-bg-surface);
+    --fd-surface-subtle: var(--fd-bg-surface-subtle);
+    --fd-foreground: var(--fd-text-primary);
+    --fd-border: var(--fd-border-subtle);
+    --fd-muted: var(--fd-text-muted);
+    --fd-foreground-soft: color-mix(
+      in srgb,
+      var(--fd-foreground) 8%,
+      transparent
+    );
 
     --fd-demo-canvas: var(--fd-bg-canvas);
     --fd-demo-surface: var(--fd-bg-surface);
@@ -1009,6 +1026,37 @@
     --fd-demo-border-strong: var(--fd-border-strong);
     --fd-demo-action: var(--fd-action-primary);
     --fd-demo-focus: var(--fd-focus);
+
+    /* Map downstream --ap-* tokens so legacy child components render with frame theme */
+    --ap-bg-canvas: var(--fd-bg-canvas);
+    --ap-bg-surface: var(--fd-bg-surface);
+    --ap-bg-chrome: var(--fd-bg-chrome);
+    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
+    --ap-bg-surface-dark: var(--fd-bg-surface-dark);
+    --ap-bg-selected: var(--fd-bg-selected);
+    --ap-bg-disabled: var(--fd-bg-disabled);
+    --ap-text-primary: var(--fd-text-primary);
+    --ap-text-secondary: var(--fd-text-secondary);
+    --ap-text-muted: var(--fd-text-muted);
+    --ap-text-inverse: var(--fd-text-inverse);
+    --ap-text-link: var(--fd-text-link);
+    --ap-border-subtle: var(--fd-border-subtle);
+    --ap-border-strong: var(--fd-border-strong);
+    --ap-action-primary: var(--fd-action-primary);
+    --ap-action-primary-text: var(--fd-action-primary-text);
+    --ap-action-emphasis: var(--fd-action-emphasis);
+    --ap-action-emphasis-text: var(--fd-action-emphasis-text);
+    --ap-focus: var(--fd-focus);
+    --ap-canvas: var(--fd-canvas);
+    --ap-surface: var(--fd-surface);
+    --ap-surface-subtle: var(--fd-surface-subtle);
+    --ap-foreground: var(--fd-foreground);
+    --ap-border: var(--fd-border);
+    --ap-muted: var(--fd-muted);
+    --ap-color-surface: var(--fd-color-surface);
+    --ap-color-canvas: var(--fd-color-canvas);
+    --ap-color-background: var(--fd-color-background);
+
     background: var(--fd-bg-surface-subtle);
     color: var(--fd-text-primary);
   }
@@ -1035,8 +1083,21 @@
     --fd-action-emphasis-text: #111111;
     --fd-focus: #0091ff;
     --fd-color-docs-chrome: #2b2e30;
-    --fd-color-surface: var(--fd-color-docs-chrome);
-    --fd-color-background: var(--fd-color-charcoal);
+    --fd-color-surface: #242628;
+    --fd-color-canvas: #1b1b1b;
+    --fd-color-foreground: #ffffff;
+    --fd-color-background: #1b1b1b;
+    --fd-canvas: var(--fd-bg-canvas);
+    --fd-surface: var(--fd-bg-surface);
+    --fd-surface-subtle: var(--fd-bg-surface-subtle);
+    --fd-foreground: var(--fd-text-primary);
+    --fd-border: var(--fd-border-subtle);
+    --fd-muted: var(--fd-text-muted);
+    --fd-foreground-soft: color-mix(
+      in srgb,
+      var(--fd-foreground) 8%,
+      transparent
+    );
 
     --fd-demo-canvas: var(--fd-bg-canvas);
     --fd-demo-surface: var(--fd-bg-surface);
@@ -1047,21 +1108,70 @@
     --fd-demo-border-strong: var(--fd-border-strong);
     --fd-demo-action: var(--fd-action-primary);
     --fd-demo-focus: var(--fd-focus);
+
+    /* Map downstream --ap-* tokens so legacy child components render with frame theme */
+    --ap-bg-canvas: var(--fd-bg-canvas);
+    --ap-bg-surface: var(--fd-bg-surface);
+    --ap-bg-chrome: var(--fd-bg-chrome);
+    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
+    --ap-bg-surface-dark: var(--fd-bg-surface-dark);
+    --ap-bg-selected: var(--fd-bg-selected);
+    --ap-bg-disabled: var(--fd-bg-disabled);
+    --ap-text-primary: var(--fd-text-primary);
+    --ap-text-secondary: var(--fd-text-secondary);
+    --ap-text-muted: var(--fd-text-muted);
+    --ap-text-inverse: var(--fd-text-inverse);
+    --ap-text-link: var(--fd-text-link);
+    --ap-border-subtle: var(--fd-border-subtle);
+    --ap-border-strong: var(--fd-border-strong);
+    --ap-action-primary: var(--fd-action-primary);
+    --ap-action-primary-text: var(--fd-action-primary-text);
+    --ap-action-emphasis: var(--fd-action-emphasis);
+    --ap-action-emphasis-text: var(--fd-action-emphasis-text);
+    --ap-focus: var(--fd-focus);
+    --ap-canvas: var(--fd-canvas);
+    --ap-surface: var(--fd-surface);
+    --ap-surface-subtle: var(--fd-surface-subtle);
+    --ap-foreground: var(--fd-foreground);
+    --ap-border: var(--fd-border);
+    --ap-muted: var(--fd-muted);
+    --ap-color-surface: var(--fd-color-surface);
+    --ap-color-canvas: var(--fd-color-canvas);
+    --ap-color-background: var(--fd-color-background);
+
     background: var(--fd-bg-surface-subtle);
     color: var(--fd-text-primary);
   }
 
   /* Scoped downstream ap/guest mappings only under their respective scope */
   [data-fd-demo][data-scope="ap"],
-  [data-fd-demo] [data-scope="ap"] {
+  [data-fd-demo] [data-scope="ap"],
+  [data-fd-demo].ap {
     --ap-bg-canvas: var(--fd-bg-canvas);
     --ap-bg-surface: var(--fd-bg-surface);
+    --ap-bg-chrome: var(--fd-bg-chrome);
+    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
+    --ap-bg-surface-dark: var(--fd-bg-surface-dark);
+    --ap-bg-selected: var(--fd-bg-selected);
+    --ap-bg-disabled: var(--fd-bg-disabled);
     --ap-text-primary: var(--fd-text-primary);
     --ap-text-secondary: var(--fd-text-secondary);
+    --ap-text-muted: var(--fd-text-muted);
+    --ap-text-inverse: var(--fd-text-inverse);
+    --ap-text-link: var(--fd-text-link);
     --ap-border-subtle: var(--fd-border-subtle);
     --ap-border-strong: var(--fd-border-strong);
     --ap-action-primary: var(--fd-action-primary);
+    --ap-action-primary-text: var(--fd-action-primary-text);
+    --ap-action-emphasis: var(--fd-action-emphasis);
+    --ap-action-emphasis-text: var(--fd-action-emphasis-text);
     --ap-focus: var(--fd-focus);
+    --ap-canvas: var(--fd-canvas);
+    --ap-surface: var(--fd-surface);
+    --ap-surface-subtle: var(--fd-surface-subtle);
+    --ap-foreground: var(--fd-foreground);
+    --ap-border: var(--fd-border);
+    --ap-muted: var(--fd-muted);
   }
 
   /* Overlays inside demo frame */
@@ -1118,21 +1228,34 @@
 
   /* Container queries for reflow inside frame */
   @container (max-width: 768px) {
-    [data-fd-demo] .ap-playground-examples {
+    [data-fd-demo] .ap-playground-examples,
+    [data-fd-demo] .ap-playground-example-list,
+    [data-fd-demo] .ap-playground-demo-content,
+    [data-fd-demo] .ap-playground-preview {
       gap: var(--fd-space-2);
     }
   }
 
   @container (max-width: 440px) {
-    [data-fd-demo] .ap-playground-examples {
+    [data-fd-demo] .ap-playground-examples,
+    [data-fd-demo] .ap-playground-example-list {
       flex-direction: column;
       align-items: stretch;
+    }
+    [data-fd-demo] .ap-playground-demo-content,
+    [data-fd-demo] .ap-playground-preview {
+      padding: var(--fd-space-2);
     }
   }
 
   @container (max-width: 375px) {
+    .fd-demo-frame,
     [data-fd-demo] {
-      padding: var(--fd-space-3);
+      padding: var(--fd-space-2);
+    }
+    [data-fd-demo] .ap-playground-demo-content,
+    [data-fd-demo] .ap-playground-preview {
+      padding: var(--fd-space-2);
     }
   }
 }

@@ -140,7 +140,12 @@ export function ComponentPlayground({
         >
           <ComponentDemo
             componentId={componentKey}
-            values={state.values}
+            values={{
+              ...state.values,
+              ...(componentKey === "modal" || componentKey === "drawer"
+                ? { onClose: () => changeValue("open", false) }
+                : {}),
+            }}
             odId="playground-live-preview"
             bare={true}
           />

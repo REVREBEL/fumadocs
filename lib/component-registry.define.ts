@@ -8,47 +8,33 @@ import type {
   ComponentDefinition,
   ComponentRuntime,
   DemoDefinition,
-  SerializableValue,
   TypedComponent,
 } from "./component-registry.types";
 
-export function asString(
-  value: SerializableValue | undefined,
-  fallback = "",
-): string {
+export function asString(value: unknown, fallback = ""): string {
   return typeof value === "string" ? value : fallback;
 }
 
-export function asBoolean(
-  value: SerializableValue | undefined,
-  fallback = false,
-): boolean {
+export function asBoolean(value: unknown, fallback = false): boolean {
   return typeof value === "boolean" ? value : fallback;
 }
 
-export function asNumber(
-  value: SerializableValue | undefined,
-  fallback = 0,
-): number {
+export function asNumber(value: unknown, fallback = 0): number {
   return typeof value === "number" ? value : fallback;
 }
 
-export function asArray(
-  value: SerializableValue | undefined,
-): readonly SerializableValue[] {
+export function asArray(value: unknown): readonly unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-export function asRecord(
-  value: SerializableValue | undefined,
-): Record<string, SerializableValue> {
+export function asRecord(value: unknown): Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value)
-    ? value
+    ? (value as Record<string, unknown>)
     : {};
 }
 
 export function oneOf<T extends string | number>(
-  value: SerializableValue | undefined,
+  value: unknown,
   allowed: readonly T[],
   fallback: T,
 ): T {
@@ -57,7 +43,7 @@ export function oneOf<T extends string | number>(
 
 export function createRuntime<TProps extends object>(
   component: ComponentType<TProps>,
-  prepare: (values: Record<string, SerializableValue>) => TProps,
+  prepare: (values: Record<string, unknown>) => TProps,
   demo: DemoDefinition,
 ): ComponentRuntime<TProps> {
   const binding: RuntimeBinding = {

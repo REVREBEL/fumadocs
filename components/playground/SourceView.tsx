@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { sourceFromState } from "@/lib/component-registry.source";
 import type { PlaygroundState } from "@/lib/component-registry.state";
 import type { RegisteredComponent } from "@/lib/component-registry.types";
@@ -13,20 +13,54 @@ export function SourceView({
   state: PlaygroundState;
 }) {
   const source = sourceFromState(entry, state);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = useCallback(async () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+      setCopyStatus("error");
+      timeoutRef.current = setTimeout(() => setCopyStatus("idle"), 2000);
+      return;
+    }
+
     try {
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(source.code);
-      }
+      await navigator.clipboard.writeText(source.code);
+      setCopyStatus("copied");
+      timeoutRef.current = setTimeout(() => setCopyStatus("idle"), 2000);
     } catch {
-      // Ignore clipboard write permission errors in headless environments
-    } finally {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopyStatus("error");
+      timeoutRef.current = setTimeout(() => setCopyStatus("idle"), 2000);
     }
   }, [source.code]);
+
+  const copyLabel =
+    copyStatus === "copied"
+      ? "Copied!"
+      : copyStatus === "error"
+        ? "Failed to copy"
+        : "Copy";
+
+  const copyAriaLabel =
+    copyStatus === "copied"
+      ? "Copied source code"
+      : copyStatus === "error"
+        ? "Failed to copy source code"
+        : "Copy source code";
 
   return (
     <section
@@ -47,10 +81,10 @@ export function SourceView({
           type="button"
           className="ap-playground-source__copy"
           onClick={handleCopy}
-          aria-label={copied ? "Copied source code" : "Copy source code"}
+          aria-label={copyAriaLabel}
           data-od-id="playground-source-copy"
         >
-          {copied ? "Copied!" : "Copy"}
+          {copyLabel}
         </button>
       </div>
       <pre>

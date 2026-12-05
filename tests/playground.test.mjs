@@ -161,3 +161,31 @@ test("FdDemoFrame is exported through the playground barrel with typed contract"
   assert.match(barrel, /type\s+FdDemoFrameTheme/);
   assert.match(barrel, /type\s+FdDemoFrameWidth/);
 });
+
+test("ComponentPlayground unknown component key fallback contract", () => {
+  const file = readFileSync("components/ComponentPlayground.tsx", "utf8");
+  assert.match(file, /if\s*\(!entry\)/);
+  assert.match(file, /data-od-id="playground-no-result"/);
+  assert.match(file, /No playground is registered for/);
+});
+
+test("Overlay components implement portal targeting and active escape stack", () => {
+  const file = readFileSync("components/primitives/overlays.tsx", "utf8");
+  assert.match(file, /portalTarget\?:\s*HTMLElement\s*\|\s*null/);
+  assert.match(file, /createPortal/);
+  assert.match(file, /activeOverlayStack/);
+  assert.match(file, /useOverlayEscape/);
+  assert.match(file, /topHandler === handler/);
+  assert.match(file, /event\.stopPropagation\(\)/);
+});
+
+test("SourceView implements timer management and copy error feedback", () => {
+  const file = readFileSync("components/playground/SourceView.tsx", "utf8");
+  assert.match(file, /useRef/);
+  assert.match(file, /timeoutRef/);
+  assert.match(file, /clearTimeout/);
+  assert.match(file, /navigator\.clipboard\.writeText/);
+  assert.match(file, /setCopyStatus\("copied"\)/);
+  assert.match(file, /setCopyStatus\("error"\)/);
+  assert.match(file, /Failed to copy/);
+});

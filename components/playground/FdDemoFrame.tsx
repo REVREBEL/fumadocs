@@ -51,7 +51,7 @@ export const FdDemoFrame = forwardRef<HTMLDivElement, FdDemoFrameProps>(
     return (
       <div
         ref={ref}
-        className={cn("fd-demo-frame", "ap-playground-preview", className)}
+        className={cn("fd-demo-frame", scope, className)}
         data-fd-demo="true"
         data-scope={scope}
         data-theme={theme !== "system" ? theme : undefined}

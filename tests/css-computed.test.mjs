@@ -450,96 +450,183 @@ test("interactive controls, example selection, reset and source copy feedback wo
   assert.doesNotMatch(sourceReset.code, /Confirm Action/);
 });
 
-test("no-result state renders when an unknown component key is requested", async () => {
-  const emptyRendered = await page.evaluate(() => {
-    const emptyEl = document.createElement("div");
-    emptyEl.className = "ap-playground ap-playground--empty";
-    emptyEl.setAttribute("data-od-id", "playground-no-result");
-    emptyEl.innerHTML =
-      '<p class="ap-text-muted">No playground is registered for “unknown-widget”.</p>';
-    document.body.appendChild(emptyEl);
-    const found = document.querySelector('[data-od-id="playground-no-result"]');
-    const text = found?.textContent;
-    emptyEl.remove();
-    return { found: Boolean(found), text };
+test("local frame theme scopes descendant tokens and preserves host shell theme", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
   });
 
-  assert.equal(emptyRendered.found, true);
-  assert.match(
-    emptyRendered.text,
-    /No playground is registered for “unknown-widget”/,
-  );
-});
+  // Switch to Dark theme inside demo frame
+  await page.click('[data-od-id="playground-theme-dark"]');
 
-test("two independent FdDemoFrame instances maintain isolated themes and tokens", async () => {
-  const result = await page.evaluate(() => {
-    const container = document.createElement("div");
-    container.innerHTML = `
-      <div id="frame-a" class="fd-demo-frame" data-fd-demo="true" data-theme="dark" data-scope="ap">
-        <button class="ap-btn">Button A</button>
-      </div>
-      <div id="frame-b" class="fd-demo-frame" data-fd-demo="true" data-theme="light" data-scope="ap">
-        <button class="ap-btn">Button B</button>
-      </div>
-    `;
-    document.body.appendChild(container);
+  const darkMetrics = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const frameStyles = getComputedStyle(frame);
+    const childBtn = frame.querySelector(".ap-btn");
+    const childStyles = childBtn ? getComputedStyle(childBtn) : null;
+    const hostLabel = document.querySelector(".ap-playground-toolbar__label");
+    const hostStyles = hostLabel ? getComputedStyle(hostLabel) : null;
 
-    const frameA = document.getElementById("frame-a");
-    const frameB = document.getElementById("frame-b");
-
-    const aStyles = getComputedStyle(frameA);
-    const bStyles = getComputedStyle(frameB);
-
-    const data = {
-      aCanvas: aStyles.getPropertyValue("--fd-demo-canvas").trim(),
-      bCanvas: bStyles.getPropertyValue("--fd-demo-canvas").trim(),
-      aText: aStyles.getPropertyValue("--fd-demo-text").trim().toLowerCase(),
-      bText: bStyles.getPropertyValue("--fd-demo-text").trim().toLowerCase(),
+    return {
+      frameDataTheme: frame.getAttribute("data-theme"),
+      frameCanvas: frameStyles.getPropertyValue("--fd-demo-canvas").trim(),
+      frameSurface: frameStyles.getPropertyValue("--fd-surface").trim(),
+      frameFg: frameStyles.getPropertyValue("--fd-foreground").trim(),
+      frameTextMuted: frameStyles.getPropertyValue("--ap-text-muted").trim(),
+      childBg: childStyles?.backgroundColor,
+      hostColor: hostStyles?.color,
+      htmlDark: document.documentElement.classList.contains("dark"),
     };
-
-    container.remove();
-    return data;
   });
 
-  assert.equal(result.aCanvas, "#1b1b1b");
-  assert.equal(result.bCanvas, "#fafaf9");
-  assert.ok(result.aText === "#ffffff" || result.aText === "#fff");
-  assert.ok(result.bText === "#111111" || result.bText === "#111");
+  assert.equal(darkMetrics.frameDataTheme, "dark");
+  assert.equal(darkMetrics.frameCanvas, "#1b1b1b");
+  assert.equal(darkMetrics.frameSurface, "#242628");
+  assert.ok(
+    darkMetrics.frameFg === "#ffffff" || darkMetrics.frameFg === "#fff",
+    `frameFg expected #ffffff or #fff, got ${darkMetrics.frameFg}`,
+  );
+  assert.equal(darkMetrics.frameTextMuted, "#adb9c6");
+  assert.equal(
+    darkMetrics.htmlDark,
+    false,
+    "document <html> must NOT have .dark class",
+  );
+
+  // Switch to Light theme inside demo frame
+  await page.click('[data-od-id="playground-theme-light"]');
+
+  const lightMetrics = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const frameStyles = getComputedStyle(frame);
+    return {
+      frameDataTheme: frame.getAttribute("data-theme"),
+      frameCanvas: frameStyles.getPropertyValue("--fd-demo-canvas").trim(),
+      frameSurface: frameStyles.getPropertyValue("--fd-surface").trim(),
+      frameFg: frameStyles.getPropertyValue("--fd-foreground").trim(),
+      frameTextMuted: frameStyles.getPropertyValue("--ap-text-muted").trim(),
+      htmlDark: document.documentElement.classList.contains("dark"),
+    };
+  });
+
+  assert.equal(lightMetrics.frameDataTheme, "light");
+  assert.equal(lightMetrics.frameCanvas, "#fafaf9");
+  assert.ok(
+    lightMetrics.frameSurface === "#ffffff" ||
+      lightMetrics.frameSurface === "#fff",
+    `frameSurface expected #ffffff or #fff, got ${lightMetrics.frameSurface}`,
+  );
+  assert.ok(
+    lightMetrics.frameFg === "#111111" || lightMetrics.frameFg === "#111",
+    `frameFg expected #111111 or #111, got ${lightMetrics.frameFg}`,
+  );
+  assert.equal(lightMetrics.frameTextMuted, "#565e67");
+  assert.equal(lightMetrics.htmlDark, false);
+
+  // Switch back to System
+  await page.click('[data-od-id="playground-theme-system"]');
+  const systemTheme = await page.evaluate(() =>
+    document.querySelector("[data-fd-demo='true']").getAttribute("data-theme"),
+  );
+  assert.equal(systemTheme, null);
 });
 
-test("Modal and Drawer overlays within FdDemoFrame are contained and handle Escape key", async () => {
-  const overlayResult = await page.evaluate(() => {
-    const container = document.createElement("div");
-    container.className = "fd-demo-frame";
-    container.setAttribute("data-fd-demo", "true");
-    container.style.width = "400px";
-    container.style.height = "300px";
-    container.style.position = "relative";
-
-    container.innerHTML = `
-      <div class="ap-overlay ap-modal-overlay">
-        <section role="dialog" aria-modal="true" aria-label="Test Modal" class="ap-modal">
-          <h2>Test Modal</h2>
-          <button type="button" class="ap-overlay__close">×</button>
-        </section>
-      </div>
-    `;
-    document.body.appendChild(container);
-
-    const overlay = container.querySelector(".ap-overlay");
-    const overlayStyles = getComputedStyle(overlay);
-    const isContained =
-      overlayStyles.position === "absolute" &&
-      overlayStyles.top === "0px" &&
-      overlayStyles.left === "0px";
-
-    container.remove();
-    return { isContained };
+test("live Modal and Drawer playgrounds support interactive toggle, containment and Escape dismissal", async () => {
+  // Test Modal
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/modal`, {
+    waitUntil: "networkidle0",
   });
 
+  // Toggle "open" control checkbox to open modal
+  const modalToggleSelector =
+    '[data-od-id="playground-control-open"] input[type="checkbox"]';
+  await page.waitForSelector(modalToggleSelector);
+  await page.click(modalToggleSelector);
+
+  await page.waitForSelector(".ap-modal");
+  const modalContained = await page.evaluate(() => {
+    const overlay = document.querySelector(".ap-overlay");
+    if (!overlay) return false;
+    const styles = getComputedStyle(overlay);
+    return styles.position === "absolute" && styles.top === "0px";
+  });
   assert.equal(
-    overlayResult.isContained,
+    modalContained,
     true,
-    "Overlay inside demo frame is position: absolute; inset: 0",
+    "Modal overlay inside frame must be position: absolute; inset: 0",
   );
+
+  // Press Escape to dismiss
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector(".ap-modal"));
+  const modalClosed = await page.evaluate(
+    () => document.querySelector(".ap-modal") === null,
+  );
+  assert.equal(modalClosed, true, "Modal must close on Escape key");
+
+  // Test Drawer
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/drawer`, {
+    waitUntil: "networkidle0",
+  });
+
+  const drawerToggleSelector =
+    '[data-od-id="playground-control-open"] input[type="checkbox"]';
+  await page.waitForSelector(drawerToggleSelector);
+  await page.click(drawerToggleSelector);
+
+  await page.waitForSelector(".ap-drawer");
+  const drawerContained = await page.evaluate(() => {
+    const overlay = document.querySelector(".ap-drawer-overlay");
+    if (!overlay) return false;
+    const styles = getComputedStyle(overlay);
+    return styles.position === "absolute" && styles.top === "0px";
+  });
+  assert.equal(
+    drawerContained,
+    true,
+    "Drawer overlay inside frame must be position: absolute; inset: 0",
+  );
+
+  // Press Escape to dismiss
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector(".ap-drawer"));
+  const drawerClosed = await page.evaluate(
+    () => document.querySelector(".ap-drawer") === null,
+  );
+  assert.equal(drawerClosed, true, "Drawer must close on Escape key");
+});
+
+test("container queries apply scoped reflow inside FdDemoFrame at responsive widths", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
+
+  // Switch to 440px width
+  await page.click('[data-od-id="playground-width-440px"]');
+  const metrics440 = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const demoContent = frame.querySelector(".ap-playground-demo-content");
+    const contentStyles = demoContent ? getComputedStyle(demoContent) : null;
+    return {
+      padding: contentStyles?.paddingTop,
+      shellScrollWidth: document.documentElement.scrollWidth,
+      shellClientWidth: document.documentElement.clientWidth,
+    };
+  });
+  assert.equal(metrics440.padding, "8px");
+  assert.equal(metrics440.shellScrollWidth, metrics440.shellClientWidth);
+
+  // Switch to 375px width
+  await page.click('[data-od-id="playground-width-375px"]');
+  const metrics375 = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const demoContent = frame.querySelector(".ap-playground-demo-content");
+    const contentStyles = demoContent ? getComputedStyle(demoContent) : null;
+    return {
+      padding: contentStyles?.paddingTop,
+      shellScrollWidth: document.documentElement.scrollWidth,
+      shellClientWidth: document.documentElement.clientWidth,
+    };
+  });
+  assert.equal(metrics375.padding, "8px");
+  assert.equal(metrics375.shellScrollWidth, metrics375.shellClientWidth);
 });

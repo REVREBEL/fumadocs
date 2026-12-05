@@ -13,7 +13,10 @@ export function exampleInstances(
 }
 
 export type RuntimeBinding = {
-  render: (props: Record<string, SerializableValue>, key?: string) => ReactNode;
+  render: (
+    props: Record<string, SerializableValue | unknown>,
+    key?: string,
+  ) => ReactNode;
 };
 
 export type ComponentResolver = (
@@ -21,7 +24,7 @@ export type ComponentResolver = (
 ) => RuntimeBinding | undefined;
 
 export type RenderOptions = {
-  values?: Record<string, SerializableValue>;
+  values?: Record<string, SerializableValue | unknown>;
   exampleId?: string;
   bare?: boolean;
 };
