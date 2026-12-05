@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { findMetadata, listMetadata } from "../lib/component-registry.data.ts";
 import {
@@ -148,4 +149,15 @@ test("every entry generates source with its real export name", () => {
       "Primary action",
     ),
   );
+});
+
+test("FdDemoFrame is exported through the playground barrel with typed contract", () => {
+  const barrel = readFileSync("components/playground/index.ts", "utf8");
+  assert.match(
+    barrel,
+    /export\s*\{[^}]*FdDemoFrame[^}]*\}\s*from\s*"\.\/FdDemoFrame"/,
+  );
+  assert.match(barrel, /type\s+FdDemoFrameProps/);
+  assert.match(barrel, /type\s+FdDemoFrameTheme/);
+  assert.match(barrel, /type\s+FdDemoFrameWidth/);
 });

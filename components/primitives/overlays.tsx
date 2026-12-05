@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 
 export type OverlayProps = {
   open: boolean;
@@ -9,10 +9,23 @@ export type OverlayProps = {
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
+  portalTarget?: HTMLElement | null;
 };
 
 export function Modal(props: OverlayProps) {
   const { open, onClose, title, description, children, footer } = props;
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
@@ -49,6 +62,18 @@ export function Modal(props: OverlayProps) {
 
 export function Drawer(props: OverlayProps) {
   const { open, onClose, title, description, children, footer } = props;
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
