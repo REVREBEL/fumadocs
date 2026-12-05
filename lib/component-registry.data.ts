@@ -14,6 +14,7 @@ import type { SurfaceProps } from "../components/primitives/layout";
 import type { OverlayProps } from "../components/primitives/overlays";
 import type { SegmentedControlProps } from "../components/primitives/segments";
 import type { BadgeProps } from "../components/primitives/status";
+import type { BookingButtonProps } from "../components/urban-cowboy/button";
 import type {
   ComponentCategory,
   ComponentInventory,

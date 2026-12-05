@@ -45,8 +45,6 @@ import {
 } from "@/components/primitives/segments";
 import { Badge, type BadgeProps } from "@/components/primitives/status";
 import {
-
-import {
   accordionMetadata,
   BADGE_VARIANTS,
   BOOKING_SIZES,
@@ -309,15 +307,6 @@ const prepareCardGrid = (
   children: cardChildren(values.cards),
 });
 
-const prepareBookingButton = (
-  values: Record<string, SerializableValue>,
-): BookingButtonProps => ({
-  variant: oneOf(values.variant, BOOKING_VARIANTS, "filled"),
-  tone: oneOf(values.tone, BOOKING_TONES, "lake-forest"),
-  size: oneOf(values.size, BOOKING_SIZES, "default"),
-  children: asString(values.children, "Book your stay"),
-});
-
 const entries = [
   defineComponent<ButtonProps>({
     metadata: buttonMetadata,
@@ -393,11 +382,6 @@ const entries = [
     metadata: drawerMetadata,
     component: Drawer,
     prepare: prepareOverlay,
-  }),
-  defineComponent<BookingButtonProps>({
-    metadata: bookingButtonMetadata,
-    component: BookingButton,
-    prepare: prepareBookingButton,
   }),
 ] as const;
 
