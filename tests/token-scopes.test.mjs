@@ -59,8 +59,10 @@ test("utility scopes target named classes in both ap and fd scopes", () => {
   assert.doesNotMatch(shellStyles, /\[class\*="ap-"\]/);
   for (const selector of [
     ".ap .ap-btn",
+    ".ap.ap-btn",
     ".fd .ap-btn",
     '[data-portal="ap"] .ap-btn',
+    '[data-portal="ap"].ap-btn',
     '[data-portal="fd"] .ap-btn',
   ]) {
     assert.ok(

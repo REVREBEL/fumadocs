@@ -53,7 +53,7 @@ export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ prefix, suffix, className = "", ...props }, ref) => (
-    <div className="flex items-center gap-fd-2 rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-ap-accent-focus">
+    <div className="flex items-center gap-fd-2 rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-fd-accent-focus">
       {prefix ? <span className="text-fd-text-muted">{prefix}</span> : null}
       <input
         ref={ref}
@@ -72,7 +72,7 @@ export const Textarea = React.forwardRef<
 >(({ className = "", ...props }, ref) => (
   <textarea
     ref={ref}
-    className={`w-full rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 font-fd-sans text-fd-base text-fd-text-primary placeholder:text-fd-text-muted focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+    className={`w-full rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 font-fd-sans text-fd-base text-fd-text-primary placeholder:text-fd-text-muted focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
     {...props}
   />
 ));
@@ -84,7 +84,7 @@ export const Select = React.forwardRef<
 >(({ className = "", children, ...props }, ref) => (
   <select
     ref={ref}
-    className={`h-10 w-full rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 font-fd-sans text-fd-base text-fd-text-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+    className={`h-10 w-full rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 font-fd-sans text-fd-base text-fd-text-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
     {...props}
   >
     {children}
@@ -102,7 +102,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       <input
         ref={ref}
         type="checkbox"
-        className={`size-4 rounded-fd-xs border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+        className={`size-4 rounded-fd-xs border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
         {...props}
       />
       {label}
@@ -117,7 +117,7 @@ export const Radio = React.forwardRef<HTMLInputElement, CheckboxProps>(
       <input
         ref={ref}
         type="radio"
-        className={`size-4 rounded-fd-full border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+        className={`size-4 rounded-fd-full border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
         {...props}
       />
       {label}
@@ -140,7 +140,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
         aria-checked={checked ?? defaultChecked ?? false}
         checked={checked}
         defaultChecked={defaultChecked}
-        className={`h-5 w-9 rounded-fd-full border border-fd-border-subtle bg-fd-bg-surface-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+        className={`h-5 w-9 rounded-fd-full border border-fd-border-subtle bg-fd-bg-surface-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
         {...props}
       />
       {label}
