@@ -3,48 +3,54 @@
   .fd-shell.fd,
   [data-fd-shell][data-portal="ap"],
   [data-fd-shell][data-portal="fd"] {
-    --fd-shell-surface: var(--fd-bg-chrome, #fafaf9);
-    --fd-shell-canvas: var(--fd-bg-surface, #ffffff);
-    --fd-shell-surface-subtle: var(--fd-bg-surface-subtle, #f4f6f4);
-    --fd-shell-border: var(--fd-border-subtle, #d0d2c8);
-    --fd-shell-text: var(--fd-text-primary, #111111);
-    --fd-shell-muted: var(--fd-text-muted, #6b7280);
-    --fd-shell-focus: var(--fd-focus, #0091ff);
-    --fd-shell-accent: var(--fd-color-amber, #ffb200);
-    --fd-shell-accent-border: var(--fd-color-marigold, #d99500);
-    --fd-shell-accent-text: var(--fd-color-foreground, #111111);
-    --fd-shell-accent-strong: var(--fd-color-gray-10, #111111);
+    --fd-shell-surface: var(--ap-bg-chrome, var(--fd-bg-chrome, #fafaf9));
+    --fd-shell-canvas: var(--ap-bg-surface, var(--fd-bg-surface, #ffffff));
+    --fd-shell-surface-subtle: var(--ap-bg-surface-subtle, var(--fd-bg-surface-subtle, #f4f6f4));
+    --fd-shell-border: var(--ap-border-subtle, var(--fd-border-subtle, #d0d2c8));
+    --fd-shell-text: var(--ap-text-primary, var(--fd-text-primary, #111111));
+    --fd-shell-muted: var(--ap-text-muted, var(--fd-text-muted, #6b7280));
+    --fd-shell-focus: var(--ap-focus, var(--fd-focus, #0091ff));
+    --fd-shell-accent: var(--ap-color-amber, var(--fd-color-amber, #ffb200));
+    --fd-shell-accent-border: var(--ap-color-marigold, var(--fd-color-marigold, #d99500));
+    --fd-shell-accent-text: var(--ap-color-foreground, var(--fd-color-foreground, #111111));
+    --fd-shell-accent-strong: var(--ap-color-gray-10, var(--fd-color-gray-10, #111111));
     --fd-shell-icon-inverse: #ffffff;
     --fd-shell-font-body: var(
-      --fd-font-body,
+      --ap-font-body,
+      var(--fd-font-body),
       system-ui,
       -apple-system,
       sans-serif
     );
     --fd-shell-font-mono: var(
-      --fd-font-mono,
+      --ap-font-mono,
+      var(--fd-font-mono),
       ui-monospace,
       SFMono-Regular,
       Menlo,
       monospace
     );
-    --fd-shell-radius-sm: var(--fd-radius-sm, 8px);
-    --fd-shell-radius-pill: var(--fd-radius-pill, 9999px);
+    --fd-shell-radius-sm: var(--ap-radius-sm, var(--fd-radius-sm, 8px));
+    --fd-shell-radius-pill: var(--ap-radius-pill, var(--fd-radius-pill, 9999px));
     --fd-shell-status-info: var(
-      --fd-status-info-border,
-      var(--fd-focus, #0091ff)
+      --ap-status-info-border,
+      var(--fd-status-info-border),
+      var(--ap-focus, var(--fd-focus, #0091ff))
     );
     --fd-shell-status-success: var(
-      --fd-status-success-border,
-      var(--fd-color-sprout, #00be43)
+      --ap-status-success-border,
+      var(--fd-status-success-border),
+      var(--ap-color-sprout, var(--fd-color-sprout, #00be43))
     );
     --fd-shell-status-warning: var(
-      --fd-status-warning-border,
-      var(--fd-color-amber, #ffb200)
+      --ap-status-warning-border,
+      var(--fd-status-warning-border),
+      var(--ap-color-amber, var(--fd-color-amber, #ffb200))
     );
     --fd-shell-status-error: var(
-      --fd-status-error-border,
-      var(--fd-color-ember, #ff6100)
+      --ap-status-error-border,
+      var(--fd-status-error-border),
+      var(--ap-color-ember, var(--fd-color-ember, #ff6100))
     );
   }
 }

@@ -365,6 +365,10 @@
   }
 
   .dark,
+  .ap.dark,
+  .fd.dark,
+  [data-portal="ap"].dark,
+  [data-portal="fd"].dark,
   .dark [data-portal="ap"],
   .dark [data-portal="fd"] {
     --fd-bg-canvas: #1b1b1b;
