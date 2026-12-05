@@ -173,16 +173,19 @@ export interface ComponentMetadata<TProps> {
 
 export interface ComponentRuntime<TProps extends object> {
   component: ComponentType<TProps>;
-  prepare: (values: Record<string, unknown>) => TProps;
+  prepare: (values: Record<string, SerializableValue>) => TProps;
   render: (props: TProps, key?: string) => ReactNode;
-  renderValues: (values: Record<string, unknown>, key?: string) => ReactNode;
+  renderValues: (
+    values: Record<string, SerializableValue>,
+    key?: string,
+  ) => ReactNode;
   renderExample: (exampleId: string) => ReactNode | undefined;
 }
 
 export interface ComponentDefinition<TProps extends object> {
   metadata: ComponentMetadata<TProps>;
   component: ComponentType<TProps>;
-  prepare: (values: Record<string, unknown>) => TProps;
+  prepare: (values: Record<string, SerializableValue>) => TProps;
 }
 
 export interface RegisteredComponent {

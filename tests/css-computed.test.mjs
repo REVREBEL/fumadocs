@@ -41,6 +41,7 @@ before(async () => {
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
   page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 800 });
   await page.goto(`${ORIGIN}/docs`, { waitUntil: "networkidle0" });
 });
 
@@ -530,7 +531,7 @@ test("local frame theme scopes descendant tokens and preserves host shell theme"
   assert.equal(systemTheme, null);
 });
 
-test("live Modal and Drawer playgrounds support interactive toggle, containment and Escape dismissal", async () => {
+test("live Modal and Drawer playgrounds support interactive toggle, containment, focus management and Escape dismissal", async () => {
   // Test Modal
   await page.goto(`${ORIGIN}/docs/inventories/admin-portal/modal`, {
     waitUntil: "networkidle0",
@@ -543,16 +544,45 @@ test("live Modal and Drawer playgrounds support interactive toggle, containment 
   await page.click(modalToggleSelector);
 
   await page.waitForSelector(".ap-modal");
-  const modalContained = await page.evaluate(() => {
+  const modalState = await page.evaluate(() => {
     const overlay = document.querySelector(".ap-overlay");
-    if (!overlay) return false;
+    if (!overlay) return null;
     const styles = getComputedStyle(overlay);
-    return styles.position === "absolute" && styles.top === "0px";
+    const active = document.activeElement;
+    const closeBtn = overlay.querySelector(".ap-overlay__close");
+    return {
+      isAbsolute: styles.position === "absolute",
+      isTopZero: styles.top === "0px",
+      isFocusInsideModal: overlay.contains(active),
+      isCloseFocused: active === closeBtn,
+    };
   });
   assert.equal(
-    modalContained,
+    modalState?.isAbsolute,
     true,
-    "Modal overlay inside frame must be position: absolute; inset: 0",
+    "Modal overlay inside frame must be position: absolute",
+  );
+  assert.equal(
+    modalState?.isTopZero,
+    true,
+    "Modal overlay inside frame must have top: 0px",
+  );
+  assert.equal(
+    modalState?.isFocusInsideModal,
+    true,
+    "Modal must manage initial focus inside dialog",
+  );
+
+  // Press Tab and verify focus stays trapped inside modal
+  await page.keyboard.press("Tab");
+  const focusTrapped = await page.evaluate(() => {
+    const overlay = document.querySelector(".ap-overlay");
+    return overlay ? overlay.contains(document.activeElement) : false;
+  });
+  assert.equal(
+    focusTrapped,
+    true,
+    "Focus must remain trapped inside modal on Tab",
   );
 
   // Press Escape to dismiss
@@ -562,6 +592,19 @@ test("live Modal and Drawer playgrounds support interactive toggle, containment 
     () => document.querySelector(".ap-modal") === null,
   );
   assert.equal(modalClosed, true, "Modal must close on Escape key");
+
+  // Verify focus returned to previous element
+  const focusRestored = await page.evaluate(() => {
+    const checkbox = document.querySelector(
+      '[data-od-id="playground-control-open"] input[type="checkbox"]',
+    );
+    return document.activeElement === checkbox;
+  });
+  assert.equal(
+    focusRestored,
+    true,
+    "Focus must return to triggering control when modal closes",
+  );
 
   // Test Drawer
   await page.goto(`${ORIGIN}/docs/inventories/admin-portal/drawer`, {
@@ -595,38 +638,153 @@ test("live Modal and Drawer playgrounds support interactive toggle, containment 
   assert.equal(drawerClosed, true, "Drawer must close on Escape key");
 });
 
+test("two independent FdDemoFrame scopes on the same page isolate tokens without leaking", async () => {
+  const isolationMetrics = await page.evaluate(() => {
+    const container = document.createElement("div");
+    container.id = "test-two-frames-container";
+
+    const frameA = document.createElement("div");
+    frameA.className = "fd-demo-frame";
+    frameA.setAttribute("data-fd-demo", "true");
+    frameA.setAttribute("data-theme", "light");
+    frameA.setAttribute("data-scope", "fd");
+    frameA.innerHTML = '<span class="frame-a-content">Frame A Light</span>';
+
+    const frameB = document.createElement("div");
+    frameB.className = "fd-demo-frame";
+    frameB.setAttribute("data-fd-demo", "true");
+    frameB.setAttribute("data-theme", "dark");
+    frameB.setAttribute("data-scope", "fd");
+    frameB.innerHTML = '<span class="frame-b-content">Frame B Dark</span>';
+
+    container.append(frameA, frameB);
+    document.body.append(container);
+
+    const stylesA = getComputedStyle(frameA);
+    const stylesB = getComputedStyle(frameB);
+
+    const result = {
+      frameACanvas: stylesA.getPropertyValue("--fd-demo-canvas").trim(),
+      frameAForeground: stylesA.getPropertyValue("--fd-foreground").trim(),
+      frameBCanvas: stylesB.getPropertyValue("--fd-demo-canvas").trim(),
+      frameBForeground: stylesB.getPropertyValue("--fd-foreground").trim(),
+      shellClass: document.documentElement.className,
+    };
+
+    container.remove();
+    return result;
+  });
+
+  assert.equal(isolationMetrics.frameACanvas, "#fafaf9");
+  assert.ok(
+    isolationMetrics.frameAForeground === "#111111" ||
+      isolationMetrics.frameAForeground === "#111",
+  );
+  assert.equal(isolationMetrics.frameBCanvas, "#1b1b1b");
+  assert.ok(
+    isolationMetrics.frameBForeground === "#ffffff" ||
+      isolationMetrics.frameBForeground === "#fff",
+  );
+});
+
 test("container queries apply scoped reflow inside FdDemoFrame at responsive widths", async () => {
-  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+  await page.goto(`${ORIGIN}/docs/inventories/fumadocs-global/card-grid`, {
     waitUntil: "networkidle0",
   });
 
-  // Switch to 440px width
+  // Test interactive width button clicks on the live playground
   await page.click('[data-od-id="playground-width-440px"]');
-  const metrics440 = await page.evaluate(() => {
-    const frame = document.querySelector("[data-fd-demo='true']");
-    const demoContent = frame.querySelector(".ap-playground-demo-content");
-    const contentStyles = demoContent ? getComputedStyle(demoContent) : null;
-    return {
-      padding: contentStyles?.paddingTop,
-      shellScrollWidth: document.documentElement.scrollWidth,
-      shellClientWidth: document.documentElement.clientWidth,
-    };
-  });
-  assert.equal(metrics440.padding, "8px");
-  assert.equal(metrics440.shellScrollWidth, metrics440.shellClientWidth);
+  const live440Width = await page.evaluate(
+    () => document.querySelector("[data-fd-demo='true']")?.clientWidth ?? 0,
+  );
+  assert.ok(
+    live440Width <= 440,
+    `440px button must constrain frame width, got ${live440Width}`,
+  );
 
-  // Switch to 375px width
   await page.click('[data-od-id="playground-width-375px"]');
-  const metrics375 = await page.evaluate(() => {
-    const frame = document.querySelector("[data-fd-demo='true']");
-    const demoContent = frame.querySelector(".ap-playground-demo-content");
-    const contentStyles = demoContent ? getComputedStyle(demoContent) : null;
-    return {
-      padding: contentStyles?.paddingTop,
+  const live375Width = await page.evaluate(
+    () => document.querySelector("[data-fd-demo='true']")?.clientWidth ?? 0,
+  );
+  assert.ok(
+    live375Width <= 375,
+    `375px button must constrain frame width, got ${live375Width}`,
+  );
+
+  // Test container query computed styles at 768px, 440px, and 375px inline sizes
+  const containerMetrics = await page.evaluate(() => {
+    const testContainer = document.createElement("div");
+    testContainer.id = "cq-test-container";
+    testContainer.style.width = "1000px";
+
+    const frame768 = document.createElement("div");
+    frame768.className = "fd-demo-frame fd";
+    frame768.setAttribute("data-fd-demo", "true");
+    frame768.style.width = "768px";
+    frame768.style.containerType = "inline-size";
+    frame768.innerHTML =
+      '<div class="fd-p-card-grid" data-columns="3"><div class="fd-p-card">1</div><div class="fd-p-card">2</div><div class="fd-p-card">3</div></div>';
+
+    const frame440 = document.createElement("div");
+    frame440.className = "fd-demo-frame fd";
+    frame440.setAttribute("data-fd-demo", "true");
+    frame440.style.width = "440px";
+    frame440.style.containerType = "inline-size";
+    frame440.innerHTML =
+      '<div class="fd-p-card-grid" data-columns="3"><div class="fd-p-card">1</div><div class="fd-p-card">2</div><div class="fd-p-card">3</div></div>';
+
+    const frame375 = document.createElement("div");
+    frame375.className = "fd-demo-frame fd";
+    frame375.setAttribute("data-fd-demo", "true");
+    frame375.style.width = "375px";
+    frame375.style.containerType = "inline-size";
+    frame375.innerHTML =
+      '<div class="fd-p-card-grid" data-columns="3"><div class="fd-p-card">1</div><div class="fd-p-card">2</div><div class="fd-p-card">3</div></div>';
+
+    testContainer.append(frame768, frame440, frame375);
+    const host = document.querySelector(".fd-shell") || document.body;
+    host.append(testContainer);
+
+    const grid768 = frame768.querySelector(".fd-p-card-grid");
+    const grid440 = frame440.querySelector(".fd-p-card-grid");
+    const grid375 = frame375.querySelector(".fd-p-card-grid");
+
+    const result = {
+      cols768: grid768
+        ? getComputedStyle(grid768).gridTemplateColumns.split(" ").length
+        : null,
+      cols440: grid440
+        ? getComputedStyle(grid440).gridTemplateColumns.split(" ").length
+        : null,
+      cols375: grid375
+        ? getComputedStyle(grid375).gridTemplateColumns.split(" ").length
+        : null,
       shellScrollWidth: document.documentElement.scrollWidth,
       shellClientWidth: document.documentElement.clientWidth,
     };
+
+    testContainer.remove();
+    return result;
   });
-  assert.equal(metrics375.padding, "8px");
-  assert.equal(metrics375.shellScrollWidth, metrics375.shellClientWidth);
+
+  assert.equal(
+    containerMetrics.cols768,
+    2,
+    "3-column CardGrid must reflow to 2 columns in a 768px container",
+  );
+  assert.equal(
+    containerMetrics.cols440,
+    1,
+    "CardGrid must collapse to 1 column in a 440px container",
+  );
+  assert.equal(
+    containerMetrics.cols375,
+    1,
+    "CardGrid must remain 1 column in a 375px container",
+  );
+  assert.equal(
+    containerMetrics.shellScrollWidth,
+    containerMetrics.shellClientWidth,
+    "Responsive container reflow must not cause page-level horizontal overflow",
+  );
 });

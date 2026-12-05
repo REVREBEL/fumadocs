@@ -1228,6 +1228,32 @@
 
   /* Container queries for reflow inside frame */
   @container (max-width: 768px) {
+    .fd-shell [data-fd-demo] .fd-p-card-grid,
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    .fd-shell [data-fd-demo] .ap-card-grid,
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="3"],
+    [data-fd-demo] .fd-p-card-grid,
+    [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    [data-fd-demo] .ap-card-grid,
+    [data-fd-demo] .ap-card-grid[data-columns="2"],
+    [data-fd-demo] .ap-card-grid[data-columns="3"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    [data-fd-demo] .ap-data-table {
+      font-size: var(--fd-text-xs);
+    }
+    [data-fd-demo] .ap-data-table-cell,
+    [data-fd-demo] .ap-data-table-header-cell {
+      padding: var(--fd-space-2);
+    }
+    [data-fd-demo] .fd-p-tabs__list,
+    [data-fd-demo] .ap-tabs__list {
+      gap: var(--fd-space-1);
+      flex-wrap: wrap;
+    }
     [data-fd-demo] .ap-playground-examples,
     [data-fd-demo] .ap-playground-example-list,
     [data-fd-demo] .ap-playground-demo-content,
@@ -1237,6 +1263,45 @@
   }
 
   @container (max-width: 440px) {
+    .fd-shell [data-fd-demo] .fd-p-card-grid,
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    .fd-shell [data-fd-demo] .ap-card-grid,
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="3"],
+    [data-fd-demo] .fd-p-card-grid,
+    [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    [data-fd-demo] .ap-card-grid,
+    [data-fd-demo] .ap-card-grid[data-columns="2"],
+    [data-fd-demo] .ap-card-grid[data-columns="3"] {
+      grid-template-columns: 1fr;
+    }
+    [data-fd-demo] .ap-form-field {
+      width: 100%;
+    }
+    [data-fd-demo] .ap-segmented-control {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    [data-fd-demo] .ap-segmented-control__option {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    [data-fd-demo] .ap-button-group {
+      flex-direction: column;
+      width: 100%;
+    }
+    [data-fd-demo] .ap-modal {
+      width: calc(100% - 16px);
+      max-width: calc(100% - 16px);
+      margin: var(--fd-space-2) auto;
+    }
+    [data-fd-demo] .ap-drawer {
+      width: 100%;
+      max-width: 100%;
+    }
     [data-fd-demo] .ap-playground-examples,
     [data-fd-demo] .ap-playground-example-list {
       flex-direction: column;
@@ -1256,6 +1321,23 @@
     [data-fd-demo] .ap-playground-demo-content,
     [data-fd-demo] .ap-playground-preview {
       padding: var(--fd-space-2);
+    }
+    [data-fd-demo] .ap-modal__footer,
+    [data-fd-demo] .ap-drawer__footer {
+      flex-direction: column;
+      gap: var(--fd-space-2);
+    }
+    [data-fd-demo] .ap-modal__footer .ap-button,
+    [data-fd-demo] .ap-drawer__footer .ap-button {
+      width: 100%;
+    }
+    [data-fd-demo] .ap-data-table-container {
+      overflow-x: auto;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    [data-fd-demo] .ap-input {
+      font-size: var(--fd-text-xs);
     }
   }
 }

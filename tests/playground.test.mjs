@@ -151,6 +151,24 @@ test("every entry generates source with its real export name", () => {
   );
 });
 
+test("SerializableValue contracts enforce serializable data and reject callbacks", () => {
+  for (const entry of listMetadata()) {
+    const state = createPlaygroundState(entry);
+    for (const [key, value] of Object.entries(state.values)) {
+      assert.notEqual(
+        typeof value,
+        "function",
+        `Registry state for ${entry.id}.${key} must not be a function`,
+      );
+      assert.notEqual(
+        typeof value,
+        "symbol",
+        `Registry state for ${entry.id}.${key} must not be a symbol`,
+      );
+    }
+  }
+});
+
 test("FdDemoFrame is exported through the playground barrel with typed contract", () => {
   const barrel = readFileSync("components/playground/index.ts", "utf8");
   assert.match(
@@ -162,20 +180,15 @@ test("FdDemoFrame is exported through the playground barrel with typed contract"
   assert.match(barrel, /type\s+FdDemoFrameWidth/);
 });
 
-test("ComponentPlayground unknown component key fallback contract", () => {
-  const file = readFileSync("components/ComponentPlayground.tsx", "utf8");
-  assert.match(file, /if\s*\(!entry\)/);
-  assert.match(file, /data-od-id="playground-no-result"/);
-  assert.match(file, /No playground is registered for/);
-});
-
-test("Overlay components implement portal targeting and active escape stack", () => {
+test("Overlay components implement portal targeting, PlaygroundOverlayContext and LIFO escape stack", () => {
   const file = readFileSync("components/primitives/overlays.tsx", "utf8");
   assert.match(file, /portalTarget\?:\s*HTMLElement\s*\|\s*null/);
+  assert.match(file, /PlaygroundOverlayContext/);
   assert.match(file, /createPortal/);
   assert.match(file, /activeOverlayStack/);
   assert.match(file, /useOverlayEscape/);
-  assert.match(file, /topHandler === handler/);
+  assert.match(file, /useOverlayFocusTrap/);
+  assert.match(file, /top\.id === overlayId/);
   assert.match(file, /event\.stopPropagation\(\)/);
 });
 

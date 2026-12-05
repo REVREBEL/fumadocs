@@ -80,6 +80,7 @@ import {
 import type {
   ComponentInventory,
   RegisteredComponent,
+  SerializableValue,
 } from "@/lib/component-registry.types";
 
 export {
@@ -88,7 +89,7 @@ export {
   listInventoryMetadata,
 } from "@/lib/component-registry.data";
 
-function stepChildren(value: unknown): ReactNode {
+function stepChildren(value: SerializableValue | undefined): ReactNode {
   return asArray(value).map((raw, index) => {
     const item = asRecord(raw);
     return createElement(
@@ -102,7 +103,7 @@ function stepChildren(value: unknown): ReactNode {
   });
 }
 
-function cardChildren(value: unknown): ReactNode {
+function cardChildren(value: SerializableValue | undefined): ReactNode {
   return asArray(value).map((raw, index) => {
     const item = asRecord(raw);
     return createElement(GridCard, {
@@ -115,7 +116,7 @@ function cardChildren(value: unknown): ReactNode {
   });
 }
 
-function tabItems(value: unknown): readonly TabItem[] {
+function tabItems(value: SerializableValue | undefined): readonly TabItem[] {
   return asArray(value).map((raw) => {
     const item = asRecord(raw);
     return {
@@ -127,7 +128,9 @@ function tabItems(value: unknown): readonly TabItem[] {
   });
 }
 
-function accordionItems(value: unknown): readonly AccordionItem[] {
+function accordionItems(
+  value: SerializableValue | undefined,
+): readonly AccordionItem[] {
   return asArray(value).map((raw) => {
     const item = asRecord(raw);
     return {
@@ -140,7 +143,7 @@ function accordionItems(value: unknown): readonly AccordionItem[] {
 }
 
 function segmentOptions(
-  value: unknown,
+  value: SerializableValue | undefined,
 ): readonly SegmentOption<"grid" | "list">[] {
   return asArray(value).map((raw) => {
     const item = asRecord(raw);
@@ -151,7 +154,9 @@ function segmentOptions(
   });
 }
 
-function tableColumns(value: unknown): readonly DataTableColumn<RoomRow>[] {
+function tableColumns(
+  value: SerializableValue | undefined,
+): readonly DataTableColumn<RoomRow>[] {
   return asArray(value).map((raw) => {
     const column = asRecord(raw);
     return {
@@ -162,7 +167,7 @@ function tableColumns(value: unknown): readonly DataTableColumn<RoomRow>[] {
   });
 }
 
-function tableRows(value: unknown): readonly RoomRow[] {
+function tableRows(value: SerializableValue | undefined): readonly RoomRow[] {
   return asArray(value).map((raw) => {
     const row = asRecord(raw);
     return {
@@ -173,7 +178,9 @@ function tableRows(value: unknown): readonly RoomRow[] {
   });
 }
 
-const prepareButton = (values: Record<string, unknown>): ButtonProps => ({
+const prepareButton = (
+  values: Record<string, SerializableValue>,
+): ButtonProps => ({
   variant: oneOf(values.variant, BUTTON_VARIANTS, "primary"),
   size: oneOf(values.size, BUTTON_SIZES, "md"),
   loading: asBoolean(values.loading),
@@ -182,7 +189,7 @@ const prepareButton = (values: Record<string, unknown>): ButtonProps => ({
 });
 
 const prepareIconButton = (
-  values: Record<string, unknown>,
+  values: Record<string, SerializableValue>,
 ): IconButtonProps => ({
   "aria-label": asString(values["aria-label"], "Add"),
   shape: oneOf(values.shape, ["square", "circle"] as const, "square"),
@@ -190,7 +197,9 @@ const prepareIconButton = (
   children: asString(values.children, "+"),
 });
 
-const prepareInput = (values: Record<string, unknown>): InputProps => ({
+const prepareInput = (
+  values: Record<string, SerializableValue>,
+): InputProps => ({
   placeholder: asString(values.placeholder),
   disabled: asBoolean(values.disabled),
   "aria-label": asString(values["aria-label"], "Playground input"),
@@ -199,7 +208,7 @@ const prepareInput = (values: Record<string, unknown>): InputProps => ({
 });
 
 const prepareFormField = (
-  values: Record<string, unknown>,
+  values: Record<string, SerializableValue>,
 ): NormalFormFieldProps => ({
   id: asString(values.id, "registry-form-field"),
   label: asString(values.label, "Email address"),
@@ -210,7 +219,7 @@ const prepareFormField = (
 });
 
 const prepareSegmentedControl = (
-  values: Record<string, unknown>,
+  values: Record<string, SerializableValue>,
 ): SegmentedControlProps<"grid" | "list"> => ({
   size: oneOf(values.size, BUTTON_SIZES, "md"),
   value: oneOf(values.value, ["grid", "list"] as const, "list"),
@@ -219,7 +228,9 @@ const prepareSegmentedControl = (
   onChange: () => undefined,
 });
 
-const prepareCard = (values: Record<string, unknown>): SurfaceProps => ({
+const prepareCard = (
+  values: Record<string, SerializableValue>,
+): SurfaceProps => ({
   variant: oneOf(values.variant, SURFACE_VARIANTS, "light"),
   radius: oneOf(values.radius, RADIUS_OPTIONS, "lg"),
   bordered: asBoolean(values.bordered, true),
@@ -227,7 +238,7 @@ const prepareCard = (values: Record<string, unknown>): SurfaceProps => ({
 });
 
 const prepareDataTable = (
-  values: Record<string, unknown>,
+  values: Record<string, SerializableValue>,
 ): DataTableProps<RoomRow> => ({
   density: oneOf(values.density, DENSITY_OPTIONS, "standard"),
   caption: asString(values.caption, "Room readiness"),
@@ -237,48 +248,56 @@ const prepareDataTable = (
   getKey: (row: RoomRow) => row.room,
 });
 
-const prepareBadge = (values: Record<string, unknown>): BadgeProps => ({
+const prepareBadge = (
+  values: Record<string, SerializableValue>,
+): BadgeProps => ({
   variant: oneOf(values.variant, BADGE_VARIANTS, "default"),
   children: asString(values.children, "Status"),
 });
 
-const prepareOverlay = (values: Record<string, unknown>): OverlayProps => ({
+const prepareOverlay = (
+  values: Record<string, SerializableValue>,
+): OverlayProps => ({
   open: asBoolean(values.open),
   title: asString(values.title, "Dialog"),
   description: asString(values.description) || undefined,
   children: asString(values.children, "Dialog body."),
   footer: asString(values.footer) || undefined,
-  onClose:
-    typeof values.onClose === "function"
-      ? (values.onClose as () => void)
-      : () => undefined,
 });
 
-const prepareCallout = (values: Record<string, unknown>): CalloutProps => ({
+const prepareCallout = (
+  values: Record<string, SerializableValue>,
+): CalloutProps => ({
   variant: oneOf(values.variant, STATUS_VARIANTS, "info"),
   title: asString(values.title, "Notice"),
   icon: asString(values.icon) || undefined,
   children: asString(values.children) || undefined,
 });
 
-const prepareTabs = (values: Record<string, unknown>): TabsProps => ({
+const prepareTabs = (values: Record<string, SerializableValue>): TabsProps => ({
   label: asString(values.label, "Content tabs"),
   items: tabItems(values.items),
   defaultValue: asString(values.defaultValue) || undefined,
 });
 
-const prepareSteps = (values: Record<string, unknown>): StepsProps => ({
+const prepareSteps = (
+  values: Record<string, SerializableValue>,
+): StepsProps => ({
   children: stepChildren(values.steps),
 });
 
-const prepareAccordion = (values: Record<string, unknown>): AccordionProps => ({
+const prepareAccordion = (
+  values: Record<string, SerializableValue>,
+): AccordionProps => ({
   multiple: asBoolean(values.multiple),
   label: asString(values.label, "Accordion"),
   items: accordionItems(values.items),
   defaultOpen: asArray(values.defaultOpen).map((entry) => asString(entry)),
 });
 
-const prepareCardGrid = (values: Record<string, unknown>): CardGridProps => ({
+const prepareCardGrid = (
+  values: Record<string, SerializableValue>,
+): CardGridProps => ({
   columns: oneOf(values.columns, [2, 3] as const, 2),
   children: cardChildren(values.cards),
 });
@@ -402,7 +421,7 @@ export function renderComponentExample(
 
 export function renderComponentWithValues(
   key: string,
-  values: Record<string, unknown>,
+  values: Record<string, SerializableValue>,
 ): ReactNode {
   return getTypedComponentEntry(key)?.runtime.renderValues(values) ?? null;
 }

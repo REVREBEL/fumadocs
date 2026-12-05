@@ -12,7 +12,7 @@ export function ComponentDemo({
   odId,
 }: {
   componentId: string;
-  values?: Record<string, SerializableValue | unknown>;
+  values?: Record<string, SerializableValue>;
   exampleId?: string;
   bare?: boolean;
   odId?: string;

@@ -11,6 +11,7 @@ import {
 import { PropControls } from "./playground/PropControls";
 import { SourceView } from "./playground/SourceView";
 import { usePlaygroundState } from "./playground/usePlaygroundState";
+import { PlaygroundOverlayContext } from "./primitives/overlays";
 
 export function ComponentPlayground({
   componentKey,
@@ -22,6 +23,7 @@ export function ComponentPlayground({
     usePlaygroundState(entry);
   const [frameWidth, setFrameWidth] = useState<FdDemoFrameWidth>("full");
   const [frameTheme, setFrameTheme] = useState<FdDemoFrameTheme>("system");
+  const [frameEl, setFrameEl] = useState<HTMLDivElement | null>(null);
 
   if (!entry) {
     return (
@@ -132,24 +134,27 @@ export function ComponentPlayground({
           onKeysChange={changeKeys}
           onReset={reset}
         />
-        <FdDemoFrame
-          theme={frameTheme}
-          scope={entry.styleScope}
-          width={frameWidth}
-          data-od-id="playground-live-frame"
+        <PlaygroundOverlayContext.Provider
+          value={{
+            onClose: () => changeValue("open", false),
+            portalTarget: frameEl,
+          }}
         >
-          <ComponentDemo
-            componentId={componentKey}
-            values={{
-              ...state.values,
-              ...(componentKey === "modal" || componentKey === "drawer"
-                ? { onClose: () => changeValue("open", false) }
-                : {}),
-            }}
-            odId="playground-live-preview"
-            bare={true}
-          />
-        </FdDemoFrame>
+          <FdDemoFrame
+            ref={setFrameEl}
+            theme={frameTheme}
+            scope={entry.styleScope}
+            width={frameWidth}
+            data-od-id="playground-live-frame"
+          >
+            <ComponentDemo
+              componentId={componentKey}
+              values={state.values}
+              odId="playground-live-preview"
+              bare={true}
+            />
+          </FdDemoFrame>
+        </PlaygroundOverlayContext.Provider>
       </div>
 
       <h3 data-od-id="playground-source-heading">Source</h3>
