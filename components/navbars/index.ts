@@ -1,3 +1,4 @@
+// Public foundation API. Import from this barrel, not its implementation files.
 export * from "./GridButtons";
 export * from "./icons";
 export * from "./LogoPill";

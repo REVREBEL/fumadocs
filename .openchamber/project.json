@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "projectActions": [
+    {
+      "id": "144880e3-b323-4178-bd13-deeef9d434ee",
+      "name": "Start Dev Server",
+      "command": "npm run dev",
+      "icon": "play"
+    },
+    {
+      "id": "aaf8944d-c82d-4e2e-9f8e-7f827b0c98d3",
+      "name": "Lint",
+      "command": "npm run lint",
+      "icon": "play"
+    }
+  ]
+}

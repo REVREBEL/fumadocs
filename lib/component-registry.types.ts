@@ -28,10 +28,7 @@ export type ComponentStatus =
 
 export type StyleScope = "ap" | "guest" | "independent";
 
-export type ComponentInventory =
-  | "fumadocs-global"
-  | "admin-portal"
-  | "urban-cowboy";
+export type ComponentInventory = "fumadocs-global" | "admin-portal";
 
 export type SelectOption<TValue extends string | number = string | number> = {
   value: TValue;

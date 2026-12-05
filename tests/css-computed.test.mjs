@@ -91,20 +91,29 @@ test("standalone .ap and [data-portal=ap] elements style their own ap-btn", asyn
     const descendant = document.createElement("button");
     descendant.className = "ap-btn ap-btn--primary";
     host.append(descendant);
-    document.body.append(self, portal, host);
+    // Add an unstyled button for comparison
+    const unstyled = document.createElement("button");
+    unstyled.className = "ap-btn--primary";
+    document.body.append(self, portal, host, unstyled);
     const values = {
       self: getComputedStyle(self).backgroundColor,
       portal: getComputedStyle(portal).backgroundColor,
       descendant: getComputedStyle(descendant).backgroundColor,
+      unstyled: getComputedStyle(unstyled).backgroundColor,
     };
     self.remove();
     portal.remove();
     host.remove();
+    unstyled.remove();
     return values;
   });
+  // Verify all three styled buttons get the utility background (not default browser button background)
   assert.notEqual(result.self, "rgba(0, 0, 0, 0)");
+  assert.notEqual(result.self, result.unstyled);
   assert.equal(result.self, result.descendant);
   assert.equal(result.portal, result.descendant);
+  assert.notEqual(result.portal, result.unstyled);
+  assert.notEqual(result.descendant, result.unstyled);
 });
 
 test("derived semantic tokens recompute in root dark and nested .fd.dark scopes", async () => {
@@ -175,4 +184,75 @@ test("canonical fd shell ignores --ap-* overrides while legacy ap shell honors t
   assert.equal(result.canonical, "rgb(1, 2, 3)");
   assert.equal(result.legacy, "rgb(4, 5, 6)");
   assert.equal(result.canonicalWithoutFdOverride, "#fafaf9");
+});
+
+// Exercise the real inventory cards, not just HTTP route availability.
+test("M2 inventory galleries group all registered entries and navigate to each playground", async () => {
+  const { COMPONENT_INVENTORIES, listInventoryMetadata } = await import(
+    "../lib/component-registry.data.ts"
+  );
+  const errors = [];
+  const onError = (error) => errors.push(error.message);
+  page.on("pageerror", onError);
+  try {
+    for (const inventory of COMPONENT_INVENTORIES) {
+      const url = `${ORIGIN}${inventory.href}/gallery`;
+      const entries = listInventoryMetadata(inventory.id);
+      const response = await page.goto(url, { waitUntil: "networkidle0" });
+      assert.equal(response.status(), 200, url);
+      const actual = await page.$$eval(
+        "[data-od-id^='inventory-group-']",
+        (groups) =>
+          groups.map((group) => ({
+            category: group.querySelector("h2").textContent.trim(),
+            cards: [...group.querySelectorAll("article[data-od-id]")].map(
+              (card) => ({
+                id: card
+                  .getAttribute("data-od-id")
+                  .replace("inventory-card-", ""),
+                href: card.querySelector("a").getAttribute("href"),
+              }),
+            ),
+          })),
+      );
+      const expected = new Map();
+      for (const entry of entries) {
+        if (!expected.has(entry.category)) expected.set(entry.category, []);
+        expected
+          .get(entry.category)
+          .push({ id: entry.id, href: `${inventory.href}/${entry.id}` });
+      }
+      assert.deepEqual(
+        actual,
+        [...expected].map(([category, cards]) => ({ category, cards })),
+      );
+      for (const entry of entries) {
+        await page.goto(url, { waitUntil: "networkidle0" });
+        const selector = `[data-od-id="inventory-card-${entry.id}"] a`;
+        await Promise.all([
+          page.waitForNavigation({ waitUntil: "networkidle0" }),
+          page.click(selector),
+        ]);
+        assert.equal(
+          new URL(page.url()).pathname,
+          `${inventory.href}/${entry.id}`,
+        );
+        await page.waitForSelector(
+          `section[aria-label="${entry.name} playground"]`,
+        );
+        assert.ok(
+          await page.$("[data-od-id='playground-live-preview']"),
+          entry.id,
+        );
+        assert.ok(await page.$("[data-od-id='playground-source']"), entry.id);
+        assert.doesNotMatch(
+          await page.evaluate(() => document.body.textContent),
+          /No playground is registered/,
+        );
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally {
+    page.off("pageerror", onError);
+  }
 });

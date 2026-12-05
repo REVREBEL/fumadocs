@@ -25,7 +25,7 @@ Deployment integration binds slots once:
 "use client";
 
 import type { SidebarProps } from "fumadocs-ui/layouts/notebook/slots/sidebar";
-import { ShellContainer, ShellHeader, ShellSidebar } from "@/components/fumadocs-shell/shell-primitives";
+import { ShellContainer, ShellHeader, ShellSidebar } from "@/components/fumadocs-shell";
 
 export const DocsShellContainer = ShellContainer;
 export const DocsShellHeader = ShellHeader;
@@ -117,3 +117,7 @@ Run `npm test` for resolver edge cases, `npm run types:check`, `npm run lint`, a
 ## Intentional exclusions
 
 The Fumadocs sidebar slot also accepts page-tree renderer overrides through `components`. The shell renders its own recursive tree from the resolved model, so that prop is intentionally not forwarded. `banner` and `footer` slots are forwarded; `collapsible` is read from the layout options. This exclusion is deliberate and avoids two competing page-tree renderers.
+
+## Public import boundary
+
+Application consumers import from the public barrels: `components/fumadocs-shell`, `components/navbars`, `components/presentation`, `components/primitives`, `components/playground`, `lib/component-registry`, and `styles/index.css`. Individual implementation modules, registry data/state/render/source/bindings, gallery composition, and CSS partials are internal. Generated snippets use the public component barrels; required host callbacks are identified in the snippet. The M2 acceptance tests enforce canonical consumer imports and validate generated source.

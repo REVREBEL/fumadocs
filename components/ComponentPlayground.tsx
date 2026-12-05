@@ -1,12 +1,10 @@
 "use client";
 
-import {
-  ComponentDemo,
-  PropControls,
-  SourceView,
-  usePlaygroundState,
-} from "@/components/playground";
 import { getComponentEntry } from "@/lib/component-registry";
+import { ComponentDemo } from "./playground/ComponentDemo";
+import { PropControls } from "./playground/PropControls";
+import { SourceView } from "./playground/SourceView";
+import { usePlaygroundState } from "./playground/usePlaygroundState";
 
 export function ComponentPlayground({
   componentKey,

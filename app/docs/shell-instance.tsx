@@ -6,7 +6,7 @@ import {
   ShellContainer,
   ShellHeader,
   ShellSidebar,
-} from "@/components/fumadocs-shell/shell-primitives";
+} from "@/components/fumadocs-shell";
 
 export function DocsShellContainer(props: ComponentProps<"div">) {
   return <ShellContainer {...props} />;
