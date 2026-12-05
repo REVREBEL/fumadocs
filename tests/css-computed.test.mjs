@@ -424,6 +424,18 @@ test("interactive controls, example selection, reset and source copy feedback wo
   assert.match(sourceEdited.code, /Confirm Action/);
   assert.match(sourceEdited.code, /\(edited\)/);
 
+  // Stub clipboard writing in browser to verify generated source is written
+  await page.evaluate(() => {
+    window.__copiedText = "";
+    if (!navigator.clipboard) {
+      navigator.clipboard = {};
+    }
+    navigator.clipboard.writeText = async (text) => {
+      window.__copiedText = text;
+      return Promise.resolve();
+    };
+  });
+
   // Test Copy button
   const copyBtn = '[data-od-id="playground-source-copy"]';
   await page.click(copyBtn);
@@ -434,6 +446,13 @@ test("interactive controls, example selection, reset and source copy feedback wo
   );
   const copyText = await page.$eval(copyBtn, (el) => el.textContent.trim());
   assert.equal(copyText, "Copied!");
+
+  const clipboardWritten = await page.evaluate(() => window.__copiedText);
+  assert.match(
+    clipboardWritten,
+    /Confirm Action/,
+    "Clipboard must receive the generated source code with edited prop values",
+  );
 
   // Test Reset button
   const resetBtn = '[data-od-id="playground-reset"]';
