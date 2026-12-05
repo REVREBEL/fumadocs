@@ -3,10 +3,10 @@ import { defineFumadocsShellConfig } from "@/components/fumadocs-shell";
 
 export const docsShellConfig = defineFumadocsShellConfig({
   logo: brandMark,
-  logoAlt: "Urban Cowboy documentation",
+  logoAlt: "Fumadocs documentation",
   brandLabel: "Docs",
   brandHref: "/docs",
-  brandAriaLabel: "Urban Cowboy documentation",
+  brandAriaLabel: "Fumadocs documentation",
   themeLabel: "AUTO",
   navigation: {
     sectionOrder: ["design-system", "primitives", "components"],
@@ -18,10 +18,6 @@ export const docsShellConfig = defineFumadocsShellConfig({
       "/docs/design-system/foundations": "palette",
       "/docs/design-system/distribution": "layers",
       "/docs/components": "grid",
-      "/docs/components/urban-cowboy": "grid",
-      "/docs/admin-portal": "settings",
     },
   },
-  scopeClass: "ap",
-  portalAttribute: "ap",
 });

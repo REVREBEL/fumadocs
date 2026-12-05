@@ -1,4 +1,12 @@
 {
   "title": "Fumadocs Global Components",
-  "pages": ["index", "gallery", "callout", "tabs", "steps", "accordion", "card-grid"]
+  "pages": [
+    "index",
+    "gallery",
+    "callout",
+    "tabs",
+    "steps",
+    "accordion",
+    "card-grid"
+  ]
 }

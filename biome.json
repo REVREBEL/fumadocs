@@ -20,7 +20,9 @@
       "!build",
       "!.source",
       "!research",
-      "!styles/docsearch.css"
+      "!styles/docsearch.css",
+      "!plans/fumadocs-master-blueprint-expanded.html",
+      "!plans/fumadocs-master-blueprint-implementation-plan.md"
     ]
   },
   "formatter": {
