@@ -57,16 +57,12 @@
     );
     --ap-background-image-build-white: var(--fd-background-image-build-white);
     --ap-bg-canvas: var(--fd-bg-canvas);
-    --ap-bg-chrome: var(--fd-bg-chrome);
     --ap-bg-disabled: var(--fd-bg-disabled);
     --ap-bg-selected: var(--fd-bg-selected);
-    --ap-bg-surface: var(--fd-bg-surface);
     --ap-bg-surface-dark: var(--fd-bg-surface-dark);
-    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
     --ap-border: var(--fd-border);
     --ap-border-dark: var(--fd-border-dark);
     --ap-border-strong: var(--fd-border-strong);
-    --ap-border-subtle: var(--fd-border-subtle);
     --ap-border-width-2px: var(--fd-border-width-2px);
     --ap-breakpoint-lg: var(--fd-breakpoint-lg);
     --ap-breakpoint-md: var(--fd-breakpoint-md);
@@ -87,7 +83,6 @@
     --ap-color-accent: var(--fd-color-accent);
     --ap-color-accent-dark: var(--fd-color-accent-dark);
     --ap-color-accent-secondary: var(--fd-color-accent-secondary);
-    --ap-color-amber: var(--fd-color-amber);
     --ap-color-background: var(--fd-color-background);
     --ap-color-black: var(--fd-color-black);
     --ap-color-blue: var(--fd-color-blue);
@@ -101,11 +96,8 @@
     --ap-color-charcoal: var(--fd-color-charcoal);
     --ap-color-current: var(--fd-color-current);
     --ap-color-docs-chrome: var(--fd-color-docs-chrome);
-    --ap-color-ember: var(--fd-color-ember);
-    --ap-color-foreground: var(--fd-color-foreground);
     --ap-color-graphite: var(--fd-color-graphite);
     --ap-color-gray: var(--fd-color-gray);
-    --ap-color-gray-10: var(--fd-color-gray-10);
     --ap-color-gray-16: var(--fd-color-gray-16);
     --ap-color-gray-20: var(--fd-color-gray-20);
     --ap-color-gray-22: var(--fd-color-gray-22);
@@ -127,7 +119,6 @@
     --ap-color-linen: var(--fd-color-linen);
     --ap-color-linen-border: var(--fd-color-linen-border);
     --ap-color-link-blue: var(--fd-color-link-blue);
-    --ap-color-marigold: var(--fd-color-marigold);
     --ap-color-marigold-deep: var(--fd-color-marigold-deep);
     --ap-color-mist: var(--fd-color-mist);
     --ap-color-muted: var(--fd-color-muted);
@@ -149,7 +140,6 @@
     --ap-color-red-dark: var(--fd-color-red-dark);
     --ap-color-red-neon: var(--fd-color-red-neon);
     --ap-color-signal-blue: var(--fd-color-signal-blue);
-    --ap-color-sprout: var(--fd-color-sprout);
     --ap-color-sprout-green: var(--fd-color-sprout-green);
     --ap-color-steel: var(--fd-color-steel);
     --ap-color-surface: var(--fd-color-surface);
@@ -187,9 +177,7 @@
     --ap-ease-out: var(--fd-ease-out);
     --ap-ease-smooth: var(--fd-ease-smooth);
     --ap-focus: var(--fd-focus);
-    --ap-font-body: var(--fd-font-body);
     --ap-font-display: var(--fd-font-display);
-    --ap-font-mono: var(--fd-font-mono);
     --ap-font-sans: var(--fd-font-sans);
     --ap-font-weight-bold: var(--fd-font-weight-bold);
     --ap-font-weight-regular: var(--fd-font-weight-regular);
@@ -226,8 +214,6 @@
     --ap-radius-lg: var(--fd-radius-lg);
     --ap-radius-md: var(--fd-radius-md);
     --ap-radius-none: var(--fd-radius-none);
-    --ap-radius-pill: var(--fd-radius-pill);
-    --ap-radius-sm: var(--fd-radius-sm);
     --ap-radius-xs: var(--fd-radius-xs);
     --ap-scale-spacing: var(--fd-scale-spacing);
     --ap-shadow-lg: var(--fd-shadow-lg);
@@ -312,8 +298,6 @@
     --ap-text-lg: var(--fd-text-lg);
     --ap-text-link: var(--fd-text-link);
     --ap-text-md: var(--fd-text-md);
-    --ap-text-muted: var(--fd-text-muted);
-    --ap-text-primary: var(--fd-text-primary);
     --ap-text-secondary: var(--fd-text-secondary);
     --ap-text-sm: var(--fd-text-sm);
     --ap-text-underline-offset-code: var(--fd-text-underline-offset-code);

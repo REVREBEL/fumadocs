@@ -9,7 +9,6 @@
     /* ---------- Primitive palette ---------- */
     --ap-color-canvas: var(--fd-color-canvas);
     --ap-color-surface: var(--fd-color-surface);
-    --ap-color-foreground: var(--fd-color-foreground);
     --ap-color-charcoal: var(--fd-color-charcoal);
     --ap-color-mist: var(--fd-color-mist);
     --ap-color-putty-lighter: var(--fd-color-putty-lighter);
@@ -20,12 +19,8 @@
     --ap-color-steel: var(--fd-color-steel);
     --ap-color-pewter: var(--fd-color-pewter);
     --ap-color-graphite: var(--fd-color-graphite);
-    --ap-color-ember: var(--fd-color-ember);
-    --ap-color-amber: var(--fd-color-amber);
-    --ap-color-marigold: var(--fd-color-marigold);
     --ap-color-signal-blue: var(--fd-color-signal-blue);
     --ap-color-link-blue: var(--fd-color-link-blue);
-    --ap-color-sprout: var(--fd-color-sprout);
     --ap-color-blue-highlight: var(--fd-color-blue-highlight);
 
     /* Extended research primitives retained for existing components */
@@ -51,24 +46,17 @@
 
     /* ---------- Semantic roles (light) ---------- */
     --ap-bg-canvas: var(--fd-bg-canvas);
-    --ap-bg-surface: var(--fd-bg-surface);
-    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
-    --ap-bg-chrome: var(--fd-bg-chrome);
     --ap-bg-surface-dark: var(--fd-bg-surface-dark);
     --ap-bg-selected: var(--fd-bg-selected);
     --ap-bg-disabled: var(--fd-bg-disabled);
-    --ap-text-primary: var(--fd-text-primary);
     --ap-text-secondary: var(--fd-text-secondary);
-    --ap-text-muted: var(--fd-text-muted);
     --ap-text-inverse: var(--fd-text-inverse);
     --ap-text-link: var(--fd-text-link);
-    --ap-border-subtle: var(--fd-border-subtle);
     --ap-border-strong: var(--fd-border-strong);
     --ap-action-primary: var(--fd-action-primary);
     --ap-action-primary-text: var(--fd-action-primary-text);
     --ap-action-emphasis: var(--fd-action-emphasis);
     --ap-action-emphasis-text: var(--fd-action-emphasis-text);
-    --ap-focus: var(--fd-focus);
 
     /* Retained aliases used by existing styles */
     --ap-canvas: var(--fd-canvas);
@@ -127,7 +115,6 @@
     --ap-color-gray-underline: var(--fd-color-gray-underline);
     --ap-color-gray-dark: var(--fd-color-gray-dark);
     --ap-color-gray-text-dark: var(--fd-color-gray-text-dark);
-    --ap-color-gray-10: var(--fd-color-gray-10);
     --ap-color-gray-16: var(--fd-color-gray-16);
     --ap-color-gray-20: var(--fd-color-gray-20);
     --ap-color-gray-22: var(--fd-color-gray-22);
@@ -176,24 +163,17 @@
   .dark [data-portal="fd"] {
     color-scheme: dark;
     --ap-bg-canvas: var(--fd-bg-canvas);
-    --ap-bg-surface: var(--fd-bg-surface);
-    --ap-bg-chrome: var(--fd-bg-chrome);
-    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
     --ap-bg-surface-dark: var(--fd-bg-surface-dark);
     --ap-bg-selected: var(--fd-bg-selected);
     --ap-bg-disabled: var(--fd-bg-disabled);
-    --ap-text-primary: var(--fd-text-primary);
     --ap-text-secondary: var(--fd-text-secondary);
-    --ap-text-muted: var(--fd-text-muted);
     --ap-text-inverse: var(--fd-text-inverse);
     --ap-text-link: var(--fd-text-link);
-    --ap-border-subtle: var(--fd-border-subtle);
     --ap-border-strong: var(--fd-border-strong);
     --ap-action-primary: var(--fd-action-primary);
     --ap-action-primary-text: var(--fd-action-primary-text);
     --ap-action-emphasis: var(--fd-action-emphasis);
     --ap-action-emphasis-text: var(--fd-action-emphasis-text);
-    --ap-focus: var(--fd-focus);
 
     --ap-status-success-bg: var(--fd-status-success-bg);
     --ap-status-success-text: var(--fd-status-success-text);

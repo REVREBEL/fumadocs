@@ -62,11 +62,9 @@
     /* ---------- Geometry ---------- */
     --ap-radius-none: var(--fd-radius-none);
     --ap-radius-xs: var(--fd-radius-xs);
-    --ap-radius-sm: var(--fd-radius-sm);
     --ap-radius-md: var(--fd-radius-md);
     --ap-radius-lg: var(--fd-radius-lg);
     --ap-radius-card: var(--fd-radius-card);
-    --ap-radius-pill: var(--fd-radius-pill);
     --ap-radius-full: var(--fd-radius-full);
     --ap-scale-spacing: var(--fd-scale-spacing);
     --ap-radius-1: var(--fd-radius-1);
