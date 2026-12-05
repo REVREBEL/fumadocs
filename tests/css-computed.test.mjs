@@ -79,6 +79,34 @@ test("utility rules style only their named class in .ap and [data-portal=ap] sco
   assert.equal(result.otherBorder, "0px");
 });
 
+test("standalone .ap and [data-portal=ap] elements style their own ap-btn", async () => {
+  const result = await page.evaluate(() => {
+    const self = document.createElement("button");
+    self.className = "ap ap-btn ap-btn--primary";
+    const portal = document.createElement("button");
+    portal.className = "ap-btn ap-btn--primary";
+    portal.setAttribute("data-portal", "ap");
+    const host = document.createElement("div");
+    host.className = "ap";
+    const descendant = document.createElement("button");
+    descendant.className = "ap-btn ap-btn--primary";
+    host.append(descendant);
+    document.body.append(self, portal, host);
+    const values = {
+      self: getComputedStyle(self).backgroundColor,
+      portal: getComputedStyle(portal).backgroundColor,
+      descendant: getComputedStyle(descendant).backgroundColor,
+    };
+    self.remove();
+    portal.remove();
+    host.remove();
+    return values;
+  });
+  assert.notEqual(result.self, "rgba(0, 0, 0, 0)");
+  assert.equal(result.self, result.descendant);
+  assert.equal(result.portal, result.descendant);
+});
+
 test("derived semantic tokens recompute in root dark and nested .fd.dark scopes", async () => {
   const result = await page.evaluate(() => {
     const root = document.documentElement;
