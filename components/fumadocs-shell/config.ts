@@ -39,8 +39,8 @@ export function resolveShellConfig(
     labels: { ...defaultShellLabels, ...config.labels },
     features: { ...defaultShellFeatures, ...config.features },
     dimensions: { ...defaultShellDimensions, ...config.dimensions },
-    scopeClass: config.scopeClass ?? "ap",
-    portalAttribute: config.portalAttribute ?? config.scopeClass ?? "ap",
+    scopeClass: config.scopeClass ?? "fd",
+    portalAttribute: config.portalAttribute ?? config.scopeClass ?? "fd",
   };
 }
 

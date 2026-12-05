@@ -11,64 +11,64 @@
 
 @layer base {
   .ap,
-  [data-portal="ap"] {
-    --ap-font-sans:
-      var(--font-aeonik), "Inter", system-ui, -apple-system, BlinkMacSystemFont,
-      var(--font-segoe-ui), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --ap-font-body: var(--ap-font-sans);
-    --ap-font-display:
-      var(--font-rotonto-cabin), "Mabry Pro Black", "Cooper Black", Georgia,
-      "Times New Roman", serif;
-    --ap-font-mono:
-      var(--font-jetbrains-mono), "IBM Plex Mono", "Geist Mono", ui-monospace,
-      SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  .fd,
+  [data-portal="ap"],
+  [data-portal="fd"] {
+    --ap-font-sans: var(--fd-font-sans);
+    --ap-font-body: var(--fd-font-body);
+    --ap-font-display: var(--fd-font-display);
+    --ap-font-mono: var(--fd-font-mono);
     /* ---------- Text Weight ---------- */
-    --ap-font-weight-regular: 400;
-    --ap-font-weight-bold: 700;
+    --ap-font-weight-regular: var(--fd-font-weight-regular);
+    --ap-font-weight-bold: var(--fd-font-weight-bold);
     /* ---------- Text Size ---------- */
-    --ap-text-xs: 0.75rem;
-    --ap-text-sm: 0.875rem;
-    --ap-text-base: 1rem;
-    --ap-text-md: 1.125rem;
-    --ap-text-lg: 1.3125rem;
-    --ap-text-xl: 1.5rem;
-    --ap-text-2xl: 3.125rem;
-    --ap-text-3xl: 4.125rem;
-    --ap-text-4xl: 3rem;
-    --ap-text-5xl: 3.125rem;
-    --ap-text-6xl: 4.125rem;
+    --ap-text-xs: var(--fd-text-xs);
+    --ap-text-sm: var(--fd-text-sm);
+    --ap-text-base: var(--fd-text-base);
+    --ap-text-md: var(--fd-text-md);
+    --ap-text-lg: var(--fd-text-lg);
+    --ap-text-xl: var(--fd-text-xl);
+    --ap-text-2xl: var(--fd-text-2xl);
+    --ap-text-3xl: var(--fd-text-3xl);
+    --ap-text-4xl: var(--fd-text-4xl);
+    --ap-text-5xl: var(--fd-text-5xl);
+    --ap-text-6xl: var(--fd-text-6xl);
     /* ---------- Text Underline ---------- */
-    --ap-text-underline-offset-mono: 0.125em;
-    --ap-text-underline-offset-heading: 0.22em;
-    --ap-text-underline-offset-heading-2: 0.23em;
-    --ap-text-underline-offset-heading-4: 0.28em;
-    --ap-text-underline-offset-normal: 0.3em;
-    --ap-text-underline-offset-code: 0.125em;
+    --ap-text-underline-offset-mono: var(--fd-text-underline-offset-mono);
+    --ap-text-underline-offset-heading: var(--fd-text-underline-offset-heading);
+    --ap-text-underline-offset-heading-2: var(
+      --fd-text-underline-offset-heading-2
+    );
+    --ap-text-underline-offset-heading-4: var(
+      --fd-text-underline-offset-heading-4
+    );
+    --ap-text-underline-offset-normal: var(--fd-text-underline-offset-normal);
+    --ap-text-underline-offset-code: var(--fd-text-underline-offset-code);
 
-    --ap-leading-none: 1;
-    --ap-leading-tight: 1.15;
-    --ap-leading-heading: 1.15;
-    --ap-leading-heading-2: 1.2;
-    --ap-leading-heading-4: 1.4;
-    --ap-leading-heading-sm: 1.05;
-    --ap-leading-base: 1.5;
-    --ap-leading-normal: 1.5;
-    --ap-leading-snug: 1.4;
-    --ap-leading-relaxed: 1.65;
-    --ap-leading-code: 1.6;
-    --ap-leading-mono: 1.2;
+    --ap-leading-none: var(--fd-leading-none);
+    --ap-leading-tight: var(--fd-leading-tight);
+    --ap-leading-heading: var(--fd-leading-heading);
+    --ap-leading-heading-2: var(--fd-leading-heading-2);
+    --ap-leading-heading-4: var(--fd-leading-heading-4);
+    --ap-leading-heading-sm: var(--fd-leading-heading-sm);
+    --ap-leading-base: var(--fd-leading-base);
+    --ap-leading-normal: var(--fd-leading-normal);
+    --ap-leading-snug: var(--fd-leading-snug);
+    --ap-leading-relaxed: var(--fd-leading-relaxed);
+    --ap-leading-code: var(--fd-leading-code);
+    --ap-leading-mono: var(--fd-leading-mono);
 
     /* ---------- Tracking / Gaps ---------- */
-    --ap-tracking-normal: 0em;
-    --ap-tracking-tight: -0.01em;
-    --ap-tracking-base: 0.02em;
-    --ap-tracking-wide: 0.02em;
-    --ap-tracking-mono-caps: 0.08em;
+    --ap-tracking-normal: var(--fd-tracking-normal);
+    --ap-tracking-tight: var(--fd-tracking-tight);
+    --ap-tracking-base: var(--fd-tracking-base);
+    --ap-tracking-wide: var(--fd-tracking-wide);
+    --ap-tracking-mono-caps: var(--fd-tracking-mono-caps);
 
-    font-family: var(--ap-font-sans);
-    font-size: var(--ap-text-base);
-    line-height: var(--ap-leading-base);
-    letter-spacing: var(--ap-tracking-base);
-    color: var(--ap-text-primary);
+    font-family: var(--fd-font-sans);
+    font-size: var(--fd-text-base);
+    line-height: var(--fd-leading-base);
+    letter-spacing: var(--fd-tracking-base);
+    color: var(--fd-text-primary);
   }
 }

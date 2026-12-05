@@ -80,7 +80,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     const sizeClass =
       size === "sm" ? "size-8" : size === "lg" ? "size-12" : "size-10";
     const radiusClass =
-      shape === "circle" ? "rounded-ap-full" : "rounded-ap-md";
+      shape === "circle" ? "rounded-fd-full" : "rounded-fd-md";
     return (
       <button
         ref={ref}
