@@ -5,11 +5,11 @@ import { createElement } from "react";
 import {
   BADGE_VARIANTS,
   BOOKING_SIZES,
-  COMPONENT_INVENTORIES,
   BOOKING_TONES,
   BOOKING_VARIANTS,
   BUTTON_SIZES,
   BUTTON_VARIANTS,
+  COMPONENT_INVENTORIES,
   componentMetadata,
   DENSITY_OPTIONS,
   findMetadata,
