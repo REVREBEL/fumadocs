@@ -49,7 +49,7 @@ The server layout supplies the Fumadocs source tree and native sidebar provider/
 | `labels` | no | built-in English defaults | `navigation`, `quickLinks`, `toggleNavigation`, `theme`. |
 | `features` | no | all enabled | `search`, `theme`, `actions`, `footer`, `toc` visibility switches. |
 | `dimensions` | no | `84px` header, `308px` sidebar | Supplied as `--fd-shell-config-*` variables; CSS resolves effective dimensions, so responsive overrides still win on small screens. |
-| `scopeClass`, `portalAttribute` | no | `ap` | Apply the deployment theme scope to the shell and its portaled overlays. A custom value still receives self-contained shell token defaults. |
+| `scopeClass`, `portalAttribute` | no | `fd` | Apply the deployment theme scope to the shell and its portaled overlays. The canonical default is application-neutral; downstream deployments may supply their own scope. A custom value still receives self-contained shell token defaults. |
 
 `sectionOrder` matches stable `$id` values, canonical paths or documented labels. Unmatched sections are appended in tree order; nothing is silently dropped. `exclude` hides by the same keys and also applies to folder index pages. `labels` renames a section or link by stable id or canonical path only, so display-label collisions cannot rename unrelated pages.
 

@@ -18,18 +18,18 @@ export const FormField = ({
   const helperId = id ? `${id}-helper` : undefined;
   const errorId = id ? `${id}-error` : undefined;
   return (
-    <div className="flex flex-col gap-ap-2">
+    <div className="flex flex-col gap-fd-2">
       {label ? (
         <label
           htmlFor={id}
-          className="font-ap-sans text-ap-sm text-ap-text-primary"
+          className="font-fd-sans text-fd-sm text-fd-text-primary"
         >
           {label}
         </label>
       ) : null}
       {children}
       {helperText ? (
-        <p id={helperId} className="font-ap-sans text-ap-xs text-ap-text-muted">
+        <p id={helperId} className="font-fd-sans text-fd-xs text-fd-text-muted">
           {helperText}
         </p>
       ) : null}
@@ -37,7 +37,7 @@ export const FormField = ({
         <p
           id={errorId}
           role="alert"
-          className="font-ap-sans text-ap-xs text-ap-status-danger-text"
+          className="font-fd-sans text-fd-xs text-fd-status-danger-text"
         >
           {error}
         </p>
@@ -53,14 +53,14 @@ export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ prefix, suffix, className = "", ...props }, ref) => (
-    <div className="flex items-center gap-ap-2 rounded-ap-md border border-ap-border-subtle bg-ap-bg-surface px-ap-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-ap-accent-focus">
-      {prefix ? <span className="text-ap-text-muted">{prefix}</span> : null}
+    <div className="flex items-center gap-fd-2 rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-fd-accent-focus">
+      {prefix ? <span className="text-fd-text-muted">{prefix}</span> : null}
       <input
         ref={ref}
-        className={`w-full bg-transparent font-ap-sans text-ap-base text-ap-text-primary placeholder:text-ap-text-muted focus:outline-none ${className}`.trim()}
+        className={`w-full bg-transparent font-fd-sans text-fd-base text-fd-text-primary placeholder:text-fd-text-muted focus:outline-none ${className}`.trim()}
         {...props}
       />
-      {suffix ? <span className="text-ap-text-muted">{suffix}</span> : null}
+      {suffix ? <span className="text-fd-text-muted">{suffix}</span> : null}
     </div>
   ),
 );
@@ -72,7 +72,7 @@ export const Textarea = React.forwardRef<
 >(({ className = "", ...props }, ref) => (
   <textarea
     ref={ref}
-    className={`w-full rounded-ap-md border border-ap-border-subtle bg-ap-bg-surface px-ap-3 py-2 font-ap-sans text-ap-base text-ap-text-primary placeholder:text-ap-text-muted focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+    className={`w-full rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 font-fd-sans text-fd-base text-fd-text-primary placeholder:text-fd-text-muted focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
     {...props}
   />
 ));
@@ -84,7 +84,7 @@ export const Select = React.forwardRef<
 >(({ className = "", children, ...props }, ref) => (
   <select
     ref={ref}
-    className={`h-10 w-full rounded-ap-md border border-ap-border-subtle bg-ap-bg-surface px-ap-3 font-ap-sans text-ap-base text-ap-text-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+    className={`h-10 w-full rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 font-fd-sans text-fd-base text-fd-text-primary focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
     {...props}
   >
     {children}
@@ -98,11 +98,11 @@ type CheckboxProps = React.InputHTMLAttributes<HTMLInputElement> & {
 
 export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   ({ label, className = "", ...props }, ref) => (
-    <label className="inline-flex items-center gap-ap-2 font-ap-sans text-ap-base text-ap-text-primary">
+    <label className="inline-flex items-center gap-fd-2 font-fd-sans text-fd-base text-fd-text-primary">
       <input
         ref={ref}
         type="checkbox"
-        className={`size-4 rounded-ap-xs border border-ap-border-subtle accent-ap-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+        className={`size-4 rounded-fd-xs border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
         {...props}
       />
       {label}
@@ -113,11 +113,11 @@ Checkbox.displayName = "Checkbox";
 
 export const Radio = React.forwardRef<HTMLInputElement, CheckboxProps>(
   ({ label, className = "", ...props }, ref) => (
-    <label className="inline-flex items-center gap-ap-2 font-ap-sans text-ap-base text-ap-text-primary">
+    <label className="inline-flex items-center gap-fd-2 font-fd-sans text-fd-base text-fd-text-primary">
       <input
         ref={ref}
         type="radio"
-        className={`size-4 rounded-ap-full border border-ap-border-subtle accent-ap-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+        className={`size-4 rounded-fd-full border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
         {...props}
       />
       {label}
@@ -132,7 +132,7 @@ type SwitchProps = React.InputHTMLAttributes<HTMLInputElement> & {
 
 export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
   ({ label, className = "", checked, defaultChecked, ...props }, ref) => (
-    <label className="inline-flex items-center gap-ap-2 font-ap-sans text-ap-base text-ap-text-primary">
+    <label className="inline-flex items-center gap-fd-2 font-fd-sans text-fd-base text-fd-text-primary">
       <input
         ref={ref}
         type="checkbox"
@@ -140,7 +140,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
         aria-checked={checked ?? defaultChecked ?? false}
         checked={checked}
         defaultChecked={defaultChecked}
-        className={`h-5 w-9 rounded-ap-full border border-ap-border-subtle bg-ap-bg-surface-subtle accent-ap-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-ap-accent-focus ${className}`.trim()}
+        className={`h-5 w-9 rounded-fd-full border border-fd-border-subtle bg-fd-bg-surface-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
         {...props}
       />
       {label}

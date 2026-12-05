@@ -47,7 +47,7 @@ function Action({ action }: { action: TopNavAction }) {
 }
 
 export function TopNavbar({
-  brandLabel = "Admin Portal",
+  brandLabel = "Documentation",
   brandHref,
   logo,
   searchPlaceholder = "Search documentation",
