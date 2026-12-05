@@ -72,17 +72,17 @@
     color: var(--fd-foreground);
   }
 
-  .ap [class*="ap-"],
+  .ap .ap-shell,
   .fd .ap-shell,
-  [data-portal="ap"] [class*="ap-"],
+  [data-portal="ap"] .ap-shell,
   [data-portal="fd"] .ap-shell {
     background-color: var(--fd-bg-canvas);
     min-height: 100%;
   }
 
-  .ap [class*="ap-"],
+  .ap .ap-container,
   .fd .ap-container,
-  [data-portal="ap"] [class*="ap-"],
+  [data-portal="ap"] .ap-container,
   [data-portal="fd"] .ap-container {
     max-width: var(--fd-container-max);
     margin-inline: auto;

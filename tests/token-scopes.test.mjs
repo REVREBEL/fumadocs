@@ -54,11 +54,20 @@ test("base scope selectors cover both canonical fd and downstream ap", () => {
   );
 });
 
-test("utility scopes cover both canonical fd and downstream ap", () => {
-  assert.match(utilities, /\.ap \[class\*="ap-"\]/);
-  assert.match(utilities, /\[data-portal="ap"\] \[class\*="ap-"\]/);
-  assert.match(utilities, /\.fd \.ap-surface-light/);
-  assert.match(utilities, /\[data-portal="fd"\] \.ap-surface-light/);
+test("utility scopes target named classes in both ap and fd scopes", () => {
+  assert.doesNotMatch(utilities, /\[class\*="ap-"\]/);
+  assert.doesNotMatch(shellStyles, /\[class\*="ap-"\]/);
+  for (const selector of [
+    ".ap .ap-btn",
+    ".fd .ap-btn",
+    '[data-portal="ap"] .ap-btn',
+    '[data-portal="fd"] .ap-btn',
+  ]) {
+    assert.ok(
+      utilities.includes(selector),
+      `missing utility selector ${selector}`,
+    );
+  }
 });
 
 test("dark scopes cascade for both portal scopes", () => {
@@ -75,11 +84,30 @@ test("dark scopes cascade for both portal scopes", () => {
   }
 });
 
-test("shell theme supports canonical scope and preserves legacy override path", () => {
-  assert.match(shellTheme, /\.fd-shell\.fd/);
-  assert.match(shellTheme, /\[data-fd-shell\]\[data-portal="fd"\]/);
-  assert.match(
-    shellTheme,
-    /--fd-shell-surface:\s*var\(--ap-bg-chrome,\s*var\(--fd-bg-chrome/,
+test("shell theme splits canonical fd and legacy ap override paths", () => {
+  const canonical = shellTheme.slice(shellTheme.indexOf(".fd-shell.fd"));
+  const legacy = shellTheme.slice(
+    shellTheme.indexOf(".fd-shell.ap"),
+    shellTheme.indexOf(".fd-shell.fd"),
   );
+  assert.match(canonical, /\[data-fd-shell\]\[data-portal="fd"\]/);
+  assert.match(canonical, /--fd-shell-surface:\s*var\(--fd-bg-chrome/);
+  assert.doesNotMatch(canonical, /var\(--ap-/);
+  assert.match(legacy, /--fd-shell-surface:\s*var\(--ap-bg-chrome/);
+});
+
+test("dark scopes recompute derived semantic aliases", () => {
+  const dark = foundation.slice(foundation.indexOf(".fd.dark,"));
+  for (const token of [
+    "--fd-canvas",
+    "--fd-foreground",
+    "--fd-foreground-soft",
+    "--fd-accent-soft",
+  ]) {
+    assert.match(
+      dark,
+      new RegExp(`${token}:[^;]*var\\(--fd-`),
+      `missing ${token}`,
+    );
+  }
 });
