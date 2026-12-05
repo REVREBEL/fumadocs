@@ -1,253 +1,188 @@
 {
   "migration": "M2 \u2014 Registry and inventory",
-  "version": "1.0.0",
-  "description": "Preservation manifest for component registry and inventory migration. Records component metadata, SHA-256 token prefixes, and export boundaries before downstream relocation.",
+  "version": "1.1.0",
+  "description": "M2 correction manifest. Records relocated downstream files with verified SHA-256 hashes and destination paths, and the canonical registry/inventory boundary state at PR head.",
   "created": "2026-12-05",
   "base_commit": "67fad33",
-  "inventories": {
-    "fumadocs-global": {
-      "label": "Fumadocs Global Components",
-      "description": "Documentation shell, navigation, search and styling-independent presentation primitives.",
-      "components": [
-        {
-          "id": "callout",
-          "tokens": [
-            "--fd-shell-border",
-            "--fd-shell-surface-subtle",
-            "--fd-shell-text",
-            "--fd-p-status"
-          ],
-          "inventory": "fumadocs-global",
-          "category": "Presentation"
-        },
-        {
-          "id": "tabs",
-          "tokens": [
-            "--fd-shell-border",
-            "--fd-shell-text",
-            "--fd-shell-muted"
-          ],
-          "inventory": "fumadocs-global",
-          "category": "Presentation"
-        },
-        {
-          "id": "steps",
-          "tokens": [
-            "--fd-shell-border",
-            "--fd-shell-text",
-            "--fd-shell-muted"
-          ],
-          "inventory": "fumadocs-global",
-          "category": "Presentation"
-        },
-        {
-          "id": "accordion",
-          "tokens": [
-            "--fd-shell-border",
-            "--fd-shell-text",
-            "--fd-shell-muted"
-          ],
-          "inventory": "fumadocs-global",
-          "category": "Presentation"
-        },
-        {
-          "id": "card-grid",
-          "tokens": [
-            "--fd-shell-border",
-            "--fd-shell-surface-subtle",
-            "--fd-shell-text"
-          ],
-          "inventory": "fumadocs-global",
-          "category": "Presentation"
-        }
-      ],
-      "componentCount": 5
-    },
-    "admin-portal": {
-      "label": "Admin Portal Components",
-      "description": "Administrative UI: actions, forms, tables, overlays, status and operational workflows.",
-      "components": [
-        {
-          "id": "button",
-          "tokens": [
-            "--ap-action-primary",
-            "--ap-action-primary-text",
-            "--ap-action-emphasis",
-            "--ap-action-emphasis-text",
-            "--ap-radius-md"
-          ],
-          "inventory": "admin-portal",
-          "category": "Actions"
-        },
-        {
-          "id": "icon-button",
-          "tokens": [
-            "--ap-action-primary",
-            "--ap-radius-md",
-            "--ap-radius-full"
-          ],
-          "inventory": "admin-portal",
-          "category": "Actions"
-        },
-        {
-          "id": "input",
-          "tokens": [
-            "--ap-bg-surface",
-            "--ap-border-subtle",
-            "--ap-text-primary",
-            "--ap-text-muted",
-            "--ap-focus"
-          ],
-          "inventory": "admin-portal",
-          "category": "Forms"
-        },
-        {
-          "id": "form-field",
-          "tokens": [
-            "--ap-text-primary",
-            "--ap-text-muted",
-            "--ap-status-danger-text"
-          ],
-          "inventory": "admin-portal",
-          "category": "Forms"
-        },
-        {
-          "id": "segmented-control",
-          "tokens": [
-            "--ap-bg-surface",
-            "--ap-border-subtle",
-            "--ap-text-primary"
-          ],
-          "inventory": "admin-portal",
-          "category": "Forms"
-        },
-        {
-          "id": "card",
-          "tokens": [
-            "--ap-bg-surface",
-            "--ap-bg-surface-subtle",
-            "--ap-border-subtle",
-            "--ap-radius-lg"
-          ],
-          "inventory": "admin-portal",
-          "category": "Layout"
-        },
-        {
-          "id": "data-table",
-          "tokens": [
-            "--ap-border-subtle",
-            "--ap-text-primary",
-            "--ap-bg-surface-subtle"
-          ],
-          "inventory": "admin-portal",
-          "category": "Data Display"
-        },
-        {
-          "id": "badge",
-          "tokens": [
-            "--ap-status-success-bg",
-            "--ap-status-success-text",
-            "--ap-status-warning-bg",
-            "--ap-status-error-text"
-          ],
-          "inventory": "admin-portal",
-          "category": "Feedback"
-        },
-        {
-          "id": "modal",
-          "tokens": [
-            "--ap-bg-surface",
-            "--ap-border-subtle",
-            "--ap-overlay-backdrop"
-          ],
-          "inventory": "admin-portal",
-          "category": "Feedback"
-        },
-        {
-          "id": "drawer",
-          "tokens": [
-            "--ap-bg-surface",
-            "--ap-border-subtle",
-            "--ap-overlay-backdrop"
-          ],
-          "inventory": "admin-portal",
-          "category": "Feedback"
-        }
-      ],
-      "componentCount": 10
-    },
-    "urban-cowboy": {
-      "label": "Urban Cowboy Components",
-      "description": "Guest-facing booking components from the application.",
-      "components": [
-        {
-          "id": "booking-button",
-          "tokens": [
-            "--uc-color-lake-forest",
-            "--uc-color-copper",
-            "--uc-color-oxblood"
-          ],
-          "inventory": "urban-cowboy",
-          "category": "Actions"
-        }
-      ],
-      "componentCount": 1
-    }
-  },
-  "canonical_dependency_isolation": {
-    "removed_from_foundation": [
-      "BookingButton",
-      "prepareBookingButton",
-      "defineComponent<BookingButtonProps>"
+  "canonical_registry": {
+    "inventories": [
+      "fumadocs-global",
+      "admin-portal"
     ],
-    "urban_cowboy_preserved_in": "urban-cowboy inventory with full metadata",
-    "foundation_no longer imports": "components/urban-cowboy/button",
-    "status": "completed"
-  },
-  "export_boundaries": {
-    "export_name_consistency": "verified",
-    "all_export_names_match_source": true,
-    "token_strategy": "canonical tokens (--fd-*) for foundation, application tokens (--ap-*) and urban tokens (--uc-*) remain separately versioned",
-    "downstream_relocation": {
-      "booking_button": "moved from foundation entries to urban-cowboy inventory only",
-      "source_path": "components/urban-cowboy/button.tsx",
-      "export_name": "BookingButton"
-    }
+    "componentCount": 15,
+    "components": [
+      {
+        "id": "button",
+        "inventory": "admin-portal",
+        "category": "Actions"
+      },
+      {
+        "id": "icon-button",
+        "inventory": "admin-portal",
+        "category": "Actions"
+      },
+      {
+        "id": "input",
+        "inventory": "admin-portal",
+        "category": "Forms"
+      },
+      {
+        "id": "form-field",
+        "inventory": "admin-portal",
+        "category": "Forms"
+      },
+      {
+        "id": "segmented-control",
+        "inventory": "admin-portal",
+        "category": "Forms"
+      },
+      {
+        "id": "card",
+        "inventory": "admin-portal",
+        "category": "Layout"
+      },
+      {
+        "id": "data-table",
+        "inventory": "admin-portal",
+        "category": "Data Display"
+      },
+      {
+        "id": "badge",
+        "inventory": "admin-portal",
+        "category": "Feedback"
+      },
+      {
+        "id": "modal",
+        "inventory": "admin-portal",
+        "category": "Feedback"
+      },
+      {
+        "id": "callout",
+        "inventory": "fumadocs-global",
+        "category": "Presentation"
+      },
+      {
+        "id": "tabs",
+        "inventory": "fumadocs-global",
+        "category": "Presentation"
+      },
+      {
+        "id": "steps",
+        "inventory": "fumadocs-global",
+        "category": "Presentation"
+      },
+      {
+        "id": "accordion",
+        "inventory": "fumadocs-global",
+        "category": "Presentation"
+      },
+      {
+        "id": "card-grid",
+        "inventory": "fumadocs-global",
+        "category": "Presentation"
+      },
+      {
+        "id": "drawer",
+        "inventory": "admin-portal",
+        "category": "Feedback"
+      }
+    ]
   },
   "downstream_relocation": {
-    "status": "completed",
-    "urban_cowboy_components": "components/urban-cowboy/ preserved as downstream application library, not imported by canonical foundation",
-    "admin_components": "remain in admin-portal inventory, not in canonical foundation",
-    "foundation_components": "fumadocs-global (5 presentation) + admin-portal forms/layout/data (10 total) = 15 core components",
-    "total_foundational_components": 15
-  },
-  "browser_acceptance": {
-    "test_status": "62/63 passing (1 pre-existing failure in css-computed.test.mjs)",
-    "m2_regression_coverage": "pending",
-    "notes": "M2 regression tests to be added for registry integrity, inventory split, state/source generation and navigation invariants"
-  },
-  "public_export_boundary": {
-    "enforcement_status": "outstanding",
-    "verified_exports": [
-      "All 16 components have consistent export names matching source files",
-      "All components have docs routes starting with '/'",
-      "All components have a11yNotes populated"
-    ],
-    "outstanding": [
-      "Formal export boundary enforcement policy document",
-      "Automated export boundary validation in CI"
+    "status": "completed_for_listed_files",
+    "files": [
+      {
+        "sourcePath": "components/urban-cowboy/button.tsx",
+        "destinationPath": "downstream/components/urban-cowboy/button.tsx",
+        "sha256": "7ca54e06feb934a978bb77db761535fd5a6853a8b04268f09bf1fc014bc520bc",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/urban-cowboy/card.tsx",
+        "destinationPath": "downstream/components/urban-cowboy/card.tsx",
+        "sha256": "106601924981d9ea247c9feed1c90ab4655edab2e1e015da2f13fb7e52587b9f",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/urban-cowboy/pill.tsx",
+        "destinationPath": "downstream/components/urban-cowboy/pill.tsx",
+        "sha256": "8c91a8d728495cb91990e2d2783272aa76a46561d0cc65bd76379e1a44886ebe",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/urban-cowboy/component-playground.tsx",
+        "destinationPath": "downstream/components/urban-cowboy/component-playground.tsx",
+        "sha256": "bde353a10920255e9a1ee31f86e8b73c3dda6f79181a280ca7904c000770e679",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/PricingCard.tsx",
+        "destinationPath": "downstream/components/PricingCard.tsx",
+        "sha256": "1fa75cf313c4ca7d905ba74b3f43def9aab8ac4466baa68881bea675189ff101",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/AdminNav.tsx",
+        "destinationPath": "downstream/components/AdminNav.tsx",
+        "sha256": "d5be11b8ae7c0948c08e3ac5577d540e6d2ada1f387949aeb8bc91d086234196",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/AdminResourcePanel.tsx",
+        "destinationPath": "downstream/components/AdminResourcePanel.tsx",
+        "sha256": "d228648b9f43de9f7b407b189be8b8191f6c059b3203ef3b3e2e6a7e3f1caae2",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/DashboardPanelHost.tsx",
+        "destinationPath": "downstream/components/DashboardPanelHost.tsx",
+        "sha256": "6a3bb1aa3b1bff5d1e4249d1d34e564da051f15803e19192c6aa344cc065924d",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      },
+      {
+        "sourcePath": "components/SignOutButton.tsx",
+        "destinationPath": "downstream/components/SignOutButton.tsx",
+        "sha256": "5c88f884b1c24c1496b31ba4c82e44dbff40242a388c30515a5c46e5dcb27f42",
+        "byteForByteCopy": false,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; import repointed to canonical alias (@/components/primitives/actions) so downstream file remains typecheckable."
+      },
+      {
+        "sourcePath": "content/docs/components/urban-cowboy.mdx",
+        "destinationPath": "downstream/content/docs/components/urban-cowboy.mdx",
+        "sha256": "80139493159c586879519bf90859418a0c54f89656879c554413e77d335eae65",
+        "byteForByteCopy": true,
+        "importsRepointed": true,
+        "notes": "Moved out of canonical tree; no remaining canonical imports to source path."
+      }
     ]
   },
   "thirty_family_mapping": {
-    "note": "Foundation contains 15 core components across 3 inventories. Full 30-family mapping requires additional application-specific components to be defined downstream. This manifest documents the canonical foundation mapping.",
-    "foundation_components_by_category": {
-      "Actions": ["button", "icon-button", "booking-button"],
-      "Forms": ["input", "form-field", "segmented-control"],
-      "Layout": ["card", "data-table"],
-      "Data Display": ["data-table"],
-      "Feedback": ["badge", "modal", "drawer", "callout"],
-      "Presentation": ["callout", "tabs", "steps", "accordion", "card-grid"]
-    },
-    "total_unique_components": 16
+    "status": "outstanding",
+    "note": "Canonical registry currently maps 15 implemented components across 6 categories/2 inventories. A full 30-family documentation-family to component/variant/MDX-only mapping is not yet produced in this correction."
+  },
+  "public_export_boundary": {
+    "enforcement_status": "outstanding",
+    "note": "No formal barrel/internal-boundary policy or automated enforcement added in this correction."
+  },
+  "browser_acceptance": {
+    "status": "partial",
+    "note": "Full node test suite passes in this environment after installing dependencies (66/66). M2-specific browser gallery grouping/navigation checks not added."
   }
 }

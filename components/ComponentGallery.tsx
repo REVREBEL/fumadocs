@@ -9,7 +9,6 @@ import {
   NavButton,
   SearchBar,
 } from "./navbars";
-import { PricingCard } from "./PricingCard";
 import { Button, IconButton } from "./primitives/actions";
 import { FeatureCard, FeatureCardGrid } from "./primitives/FeatureCards";
 import {
@@ -30,9 +29,6 @@ import {
 import { Card, Container, Divider, Stack, Surface } from "./primitives/layout";
 import { Avatar, Badge, Skeleton, Spinner } from "./primitives/status";
 import { Code, Heading, Kbd, Link, Text } from "./primitives/typography";
-import { BookingButton } from "./urban-cowboy/button";
-import { BookingCard } from "./urban-cowboy/card";
-import { BookingPill } from "./urban-cowboy/pill";
 
 function Section({
   id,
@@ -77,10 +73,6 @@ export function ComponentGallery() {
             A visual inventory of the React components in this project. Each
             example renders the actual component source.
           </p>
-          <div className="mux-hero-actions">
-            <BookingButton tone="copper">Book your stay</BookingButton>
-            <BookingButton variant="outline">Explore components</BookingButton>
-          </div>
         </div>
         <Section id="actions" title="Actions">
           <Example title="Button variants">
@@ -91,24 +83,6 @@ export function ComponentGallery() {
               <Button variant="ghost">Ghost</Button>
               <Button variant="destructive">Destructive</Button>
               <IconButton aria-label="Add">+</IconButton>
-            </div>
-          </Example>
-          <Example title="Booking buttons">
-            <div className="flex flex-wrap gap-3">
-              <BookingButton>Filled</BookingButton>
-              <BookingButton variant="outline">Outline</BookingButton>
-              <BookingButton variant="transparent">Transparent</BookingButton>
-              <BookingButton tone="copper">Copper</BookingButton>
-              <BookingButton tone="oxblood">Oxblood</BookingButton>
-            </div>
-          </Example>
-          <Example title="Pills">
-            <div className="flex flex-wrap gap-2">
-              <BookingPill>Available</BookingPill>
-              <BookingPill tone="copper">Best rate</BookingPill>
-              <BookingPill tone="oxblood" variant="outline">
-                Limited
-              </BookingPill>
             </div>
           </Example>
         </Section>
@@ -171,10 +145,10 @@ export function ComponentGallery() {
                 Dark surface
               </Surface>
               <Card className="p-5">Card component</Card>
-              <BookingCard>
-                <h3 className="text-xl">Booking card</h3>
+              <Card className="p-5">
+                <h3 className="text-xl">Composed card</h3>
                 <p>Composed content in a reusable card.</p>
-              </BookingCard>
+              </Card>
             </div>
           </Example>
           <Example title="Containers and stacks">
@@ -263,22 +237,8 @@ export function ComponentGallery() {
             </div>
           </Example>
         </Section>
-        <Section id="pricing" title="Pricing components">
-          <Example title="Pricing card">
-            <PricingCard
-              name="Stay Awhile"
-              features={[
-                "Flexible arrival",
-                "Breakfast included",
-                "Best available room",
-              ]}
-              ctaLabel="Choose this rate"
-              ctaHref="#overview"
-            />
-          </Example>
-        </Section>
         <footer className="mux-gallery-footer">
-          URBAN COWBOY · COMPONENT LIBRARY · BUILT WITH FUMADOCS
+          FUMADOCS · COMPONENT LIBRARY
         </footer>
       </main>
     </div>

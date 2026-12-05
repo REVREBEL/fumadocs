@@ -47,13 +47,9 @@ import { Badge, type BadgeProps } from "@/components/primitives/status";
 import {
   accordionMetadata,
   BADGE_VARIANTS,
-  BOOKING_SIZES,
-  BOOKING_TONES,
-  BOOKING_VARIANTS,
   BUTTON_SIZES,
   BUTTON_VARIANTS,
   badgeMetadata,
-  bookingButtonMetadata,
   buttonMetadata,
   calloutMetadata,
   cardGridMetadata,
@@ -307,58 +303,6 @@ const prepareCardGrid = (
   children: cardChildren(values.cards),
 });
 
-type BookingButtonPreviewProps = {
-  variant?: "filled" | "outline" | "transparent";
-  tone?: "lake-forest" | "copper" | "oxblood" | "oxidized-teal" | "paper";
-  size?: "small" | "default" | "large";
-  children?: ReactNode;
-};
-
-function BookingButtonPreview({
-  variant = "filled",
-  tone = "lake-forest",
-  size = "default",
-  children = "Book your stay",
-}: BookingButtonPreviewProps) {
-  const tones = {
-    "lake-forest": "bg-[#0e301a] text-[#ebe8e0] border-[#3e5948]",
-    copper: "bg-[#9a5636] text-[#f1efe9] border-[#9a5636]",
-    oxblood: "bg-[#69253a] text-[#f1efe9] border-[#69253a]",
-    "oxidized-teal": "bg-[#236b7d] text-[#faf9f9] border-[#236b7d]",
-    paper: "bg-[#faf9f9] text-[#343833] border-[#343833]",
-  } as const;
-  const sizes = {
-    small: "px-4 py-2 text-xs",
-    default: "px-6 py-3 text-sm",
-    large: "px-8 py-4 text-base",
-  } as const;
-  const paint = tones[tone];
-  const text = paint.split(" ").find((value) => value.startsWith("text-"));
-  const style =
-    variant === "filled"
-      ? paint
-      : variant === "outline"
-        ? `bg-transparent border-current ${text}`
-        : `bg-transparent border-transparent ${text}`;
-  return createElement(
-    "button",
-    {
-      type: "button",
-      className: `inline-flex items-center justify-center rounded-full border font-semibold uppercase tracking-wider transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9a5636] ${sizes[size]} ${style}`,
-    },
-    children,
-  );
-}
-
-const prepareBookingButton = (
-  values: Record<string, SerializableValue>,
-): BookingButtonPreviewProps => ({
-  variant: oneOf(values.variant, BOOKING_VARIANTS, "filled"),
-  tone: oneOf(values.tone, BOOKING_TONES, "lake-forest"),
-  size: oneOf(values.size, BOOKING_SIZES, "default"),
-  children: asString(values.children, "Book your stay"),
-});
-
 const entries = [
   defineComponent<ButtonProps>({
     metadata: buttonMetadata,
@@ -434,11 +378,6 @@ const entries = [
     metadata: drawerMetadata,
     component: Drawer,
     prepare: prepareOverlay,
-  }),
-  defineComponent<BookingButtonPreviewProps>({
-    metadata: bookingButtonMetadata,
-    component: BookingButtonPreview,
-    prepare: prepareBookingButton,
   }),
 ] as const;
 

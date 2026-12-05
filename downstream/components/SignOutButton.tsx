@@ -1,4 +1,4 @@
-import { Button } from "./primitives/actions";
+import { Button } from "@/components/primitives/actions";
 
 /** Preview-only sign-out control; the form is inert inside the design system. */
 export function SignOutButton() {

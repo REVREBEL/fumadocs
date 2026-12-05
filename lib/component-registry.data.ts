@@ -21,13 +21,6 @@ import type {
   SelectOption,
 } from "./component-registry.types";
 
-type BookingButtonProps = {
-  variant?: "filled" | "outline" | "transparent";
-  tone?: "lake-forest" | "copper" | "oxblood" | "oxidized-teal" | "paper";
-  size?: "small" | "default" | "large";
-  children?: string;
-};
-
 export const BUTTON_VARIANTS = [
   "primary",
   "secondary",
@@ -87,23 +80,6 @@ export const DENSITY_OPTIONS = [
   "standard",
   "spacious",
 ] as const satisfies readonly NonNullable<DataTableProps<RoomRow>["density"]>[];
-export const BOOKING_VARIANTS = [
-  "filled",
-  "outline",
-  "transparent",
-] as const satisfies readonly NonNullable<BookingButtonProps["variant"]>[];
-export const BOOKING_TONES = [
-  "lake-forest",
-  "copper",
-  "oxblood",
-  "oxidized-teal",
-  "paper",
-] as const satisfies readonly NonNullable<BookingButtonProps["tone"]>[];
-export const BOOKING_SIZES = [
-  "small",
-  "default",
-  "large",
-] as const satisfies readonly NonNullable<BookingButtonProps["size"]>[];
 
 export const COMPONENT_INVENTORIES = [
   {
@@ -119,12 +95,6 @@ export const COMPONENT_INVENTORIES = [
     description:
       "Administrative UI: actions, forms, tables, overlays, status and operational workflows.",
     href: "/docs/inventories/admin-portal",
-  },
-  {
-    id: "urban-cowboy",
-    label: "Urban Cowboy Components",
-    description: "Guest-facing booking components from the application.",
-    href: "/docs/inventories/urban-cowboy",
   },
 ] as const satisfies readonly {
   id: ComponentInventory;
@@ -1533,87 +1503,6 @@ export const drawerMetadata: ComponentMetadata<OverlayProps> = {
   status: "ready for visual review",
 };
 
-export const bookingButtonMetadata: ComponentMetadata<BookingButtonProps> = {
-  id: "booking-button",
-  inventory: "urban-cowboy",
-  name: "Booking Button",
-  category: "Actions",
-  description:
-    "Guest-facing booking action from the Urban Cowboy application, with filled, outline and transparent treatments.",
-  sourcePath: "components/urban-cowboy/button.tsx",
-  exportName: "BookingButton",
-  propsType: "BookingButtonProps",
-  propSchema: [
-    {
-      name: "variant",
-      type: '"filled" | "outline" | "transparent"',
-      control: { kind: "select", options: labeled(BOOKING_VARIANTS) },
-      default: "filled",
-    },
-    {
-      name: "tone",
-      type: '"lake-forest" | "copper" | "oxblood" | "oxidized-teal" | "paper"',
-      control: { kind: "select", options: labeled(BOOKING_TONES) },
-      default: "lake-forest",
-    },
-    {
-      name: "size",
-      type: '"small" | "default" | "large"',
-      control: { kind: "select", options: labeled(BOOKING_SIZES) },
-      default: "default",
-    },
-    { name: "children", type: "ReactNode", control: { kind: "text" } },
-  ],
-  facets: {
-    variants: BOOKING_VARIANTS,
-    sizes: BOOKING_SIZES,
-    modes: [],
-    states: ["hover", "focus", "disabled"],
-  },
-  defaults: {
-    variant: "filled",
-    tone: "lake-forest",
-    size: "default",
-    children: "Book your stay",
-  },
-  demo: {
-    componentId: "booking-button",
-    initialProps: {
-      variant: "filled",
-      tone: "lake-forest",
-      size: "default",
-      children: "Book your stay",
-    },
-    examples: [
-      {
-        id: "filled",
-        label: "Filled",
-        props: { variant: "filled", tone: "lake-forest" },
-      },
-      {
-        id: "outline",
-        label: "Outline",
-        props: { variant: "outline", tone: "copper" },
-      },
-      {
-        id: "transparent",
-        label: "Transparent",
-        props: { variant: "transparent", tone: "oxblood" },
-      },
-    ],
-    preview: { scope: "guest", layout: "row" },
-  },
-  docs: {
-    route: "/docs/design-system/primitives/booking-button",
-    a11yNotes:
-      "The booking action keeps its visible label in every treatment; disabled state blocks submission.",
-    related: [],
-  },
-  tokens: ["--uc-color-lake-forest", "--uc-color-copper", "--uc-color-oxblood"],
-  styleScope: "guest",
-  status: "approved",
-};
-
 export const componentMetadata: readonly ComponentMetadata<unknown>[] = [
   buttonMetadata,
   iconButtonMetadata,
@@ -1630,7 +1519,6 @@ export const componentMetadata: readonly ComponentMetadata<unknown>[] = [
   accordionMetadata,
   cardGridMetadata,
   drawerMetadata,
-  bookingButtonMetadata,
 ];
 
 export function listMetadata(): readonly ComponentMetadata<unknown>[] {
