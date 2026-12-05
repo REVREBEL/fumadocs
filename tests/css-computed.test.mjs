@@ -41,6 +41,7 @@ before(async () => {
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
   page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 800 });
   await page.goto(`${ORIGIN}/docs`, { waitUntil: "networkidle0" });
 });
 
@@ -255,4 +256,571 @@ test("M2 inventory galleries group all registered entries and navigate to each p
   } finally {
     page.off("pageerror", onError);
   }
+});
+
+test("FdDemoFrame renders data-fd-demo, data-scope, container-type, and CSS containment", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
+  const frameInfo = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    if (!frame) return null;
+    const styles = getComputedStyle(frame);
+    return {
+      hasDataFdDemo: frame.getAttribute("data-fd-demo") === "true",
+      scope: frame.getAttribute("data-scope"),
+      containerType:
+        styles.containerType || styles.getPropertyValue("container-type"),
+      contain: styles.contain || styles.getPropertyValue("contain"),
+      position: styles.position,
+    };
+  });
+
+  assert.ok(frameInfo, "FdDemoFrame element found in live playground");
+  assert.equal(frameInfo.hasDataFdDemo, true);
+  assert.equal(frameInfo.scope, "ap");
+  assert.match(frameInfo.containerType, /inline-size/);
+  assert.ok(
+    frameInfo.contain === "content" ||
+      (frameInfo.contain.includes("layout") &&
+        frameInfo.contain.includes("paint")),
+    `contain was: ${frameInfo.contain}`,
+  );
+  assert.equal(frameInfo.position, "relative");
+});
+
+test("responsive frame width selection reflows inside frame without shell layout change", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
+  const widths = ["768px", "440px", "375px", "full"];
+
+  for (const w of widths) {
+    const widthBtnSelector = `[data-od-id="playground-width-${w}"]`;
+    await page.waitForSelector(widthBtnSelector);
+    await page.click(widthBtnSelector);
+
+    const frameMetrics = await page.evaluate(() => {
+      const frame = document.querySelector("[data-fd-demo='true']");
+      const styles = getComputedStyle(frame);
+      return {
+        dataWidth: frame.getAttribute("data-width"),
+        maxWidth: styles.maxWidth,
+        frameClientWidth: frame.clientWidth,
+        shellScrollWidth: document.documentElement.scrollWidth,
+        shellClientWidth: document.documentElement.clientWidth,
+      };
+    }, w);
+
+    assert.equal(frameMetrics.dataWidth, w);
+    if (w !== "full") {
+      assert.equal(frameMetrics.maxWidth, w);
+      assert.ok(
+        frameMetrics.frameClientWidth <= Number.parseInt(w, 10),
+        `Frame clientWidth ${frameMetrics.frameClientWidth} <= ${w}`,
+      );
+    }
+    assert.equal(
+      frameMetrics.shellScrollWidth,
+      frameMetrics.shellClientWidth,
+      "Shell width should match scrollWidth (no layout overflow)",
+    );
+  }
+});
+
+test("local frame theme switches without mutating document class or shell theme", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
+  const initialHtmlClasses = await page.evaluate(
+    () => document.documentElement.className,
+  );
+
+  // Switch to Dark theme inside demo frame
+  await page.click('[data-od-id="playground-theme-dark"]');
+
+  const darkMetrics = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const frameStyles = getComputedStyle(frame);
+    return {
+      frameDataTheme: frame.getAttribute("data-theme"),
+      frameBg: frameStyles.backgroundColor,
+      frameText: frameStyles.color,
+      frameDemoCanvas: frameStyles.getPropertyValue("--fd-demo-canvas").trim(),
+      htmlClass: document.documentElement.className,
+      htmlDark: document.documentElement.classList.contains("dark"),
+    };
+  });
+
+  assert.equal(darkMetrics.frameDataTheme, "dark");
+  assert.equal(darkMetrics.frameDemoCanvas, "#1b1b1b");
+  assert.equal(
+    darkMetrics.htmlDark,
+    false,
+    "document <html> must NOT have .dark class",
+  );
+  assert.equal(darkMetrics.htmlClass, initialHtmlClasses);
+
+  // Switch to Light theme inside demo frame
+  await page.click('[data-od-id="playground-theme-light"]');
+
+  const lightMetrics = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const frameStyles = getComputedStyle(frame);
+    return {
+      frameDataTheme: frame.getAttribute("data-theme"),
+      frameDemoCanvas: frameStyles.getPropertyValue("--fd-demo-canvas").trim(),
+      htmlDark: document.documentElement.classList.contains("dark"),
+    };
+  });
+
+  assert.equal(lightMetrics.frameDataTheme, "light");
+  assert.equal(lightMetrics.frameDemoCanvas, "#fafaf9");
+  assert.equal(lightMetrics.htmlDark, false);
+
+  // Switch back to System
+  await page.click('[data-od-id="playground-theme-system"]');
+  const systemTheme = await page.evaluate(() =>
+    document.querySelector("[data-fd-demo='true']").getAttribute("data-theme"),
+  );
+  assert.equal(systemTheme, null);
+});
+
+test("interactive controls, example selection, reset and source copy feedback work", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
+  // Select "loading" example
+  await page.click('[data-od-id="playground-select-loading"]');
+  await page.waitForSelector('[data-od-id="playground-example-loading"]');
+
+  const sourceLoading = await page.evaluate(() => {
+    const sourceEl = document.querySelector('[data-od-id="playground-source"]');
+    return {
+      code: sourceEl.querySelector("code").textContent,
+      example: sourceEl.getAttribute("data-example"),
+      edited: sourceEl.getAttribute("data-edited"),
+    };
+  });
+
+  assert.equal(sourceLoading.example, "loading");
+  assert.equal(sourceLoading.edited, "false");
+  assert.match(sourceLoading.code, /loading=\{true\}/);
+
+  // Edit children input
+  const inputSelector = '[data-od-id="playground-control-children"] input';
+  await page.click(inputSelector, { clickCount: 3 });
+  await page.type(inputSelector, "Confirm Action");
+
+  const sourceEdited = await page.evaluate(() => {
+    const sourceEl = document.querySelector('[data-od-id="playground-source"]');
+    return {
+      code: sourceEl.querySelector("code").textContent,
+      edited: sourceEl.getAttribute("data-edited"),
+    };
+  });
+
+  assert.equal(sourceEdited.edited, "true");
+  assert.match(sourceEdited.code, /Confirm Action/);
+  assert.match(sourceEdited.code, /\(edited\)/);
+
+  // Stub clipboard writing in browser to verify generated source is written
+  await page.evaluate(() => {
+    window.__copiedText = "";
+    if (!navigator.clipboard) {
+      navigator.clipboard = {};
+    }
+    navigator.clipboard.writeText = async (text) => {
+      window.__copiedText = text;
+      return Promise.resolve();
+    };
+  });
+
+  // Test Copy button
+  const copyBtn = '[data-od-id="playground-source-copy"]';
+  await page.click(copyBtn);
+  await page.waitForFunction(
+    (sel) => document.querySelector(sel)?.textContent?.trim() === "Copied!",
+    {},
+    copyBtn,
+  );
+  const copyText = await page.$eval(copyBtn, (el) => el.textContent.trim());
+  assert.equal(copyText, "Copied!");
+
+  const clipboardWritten = await page.evaluate(() => window.__copiedText);
+  assert.match(
+    clipboardWritten,
+    /Confirm Action/,
+    "Clipboard must receive the generated source code with edited prop values",
+  );
+
+  // Test Reset button
+  const resetBtn = '[data-od-id="playground-reset"]';
+  await page.click(resetBtn);
+
+  const sourceReset = await page.evaluate(() => {
+    const sourceEl = document.querySelector('[data-od-id="playground-source"]');
+    return {
+      code: sourceEl.querySelector("code").textContent,
+      edited: sourceEl.getAttribute("data-edited"),
+    };
+  });
+
+  assert.equal(sourceReset.edited, "false");
+  assert.doesNotMatch(sourceReset.code, /Confirm Action/);
+});
+
+test("local frame theme scopes descendant tokens and preserves host shell theme", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
+
+  // Switch to Dark theme inside demo frame
+  await page.click('[data-od-id="playground-theme-dark"]');
+
+  const darkMetrics = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const frameStyles = getComputedStyle(frame);
+    const childBtn = frame.querySelector(".ap-btn");
+    const childStyles = childBtn ? getComputedStyle(childBtn) : null;
+    const hostLabel = document.querySelector(".ap-playground-toolbar__label");
+    const hostStyles = hostLabel ? getComputedStyle(hostLabel) : null;
+
+    return {
+      frameDataTheme: frame.getAttribute("data-theme"),
+      frameCanvas: frameStyles.getPropertyValue("--fd-demo-canvas").trim(),
+      frameSurface: frameStyles.getPropertyValue("--fd-surface").trim(),
+      frameFg: frameStyles.getPropertyValue("--fd-foreground").trim(),
+      frameTextMuted: frameStyles.getPropertyValue("--ap-text-muted").trim(),
+      childBg: childStyles?.backgroundColor,
+      hostColor: hostStyles?.color,
+      htmlDark: document.documentElement.classList.contains("dark"),
+    };
+  });
+
+  assert.equal(darkMetrics.frameDataTheme, "dark");
+  assert.equal(darkMetrics.frameCanvas, "#1b1b1b");
+  assert.equal(darkMetrics.frameSurface, "#242628");
+  assert.ok(
+    darkMetrics.frameFg === "#ffffff" || darkMetrics.frameFg === "#fff",
+    `frameFg expected #ffffff or #fff, got ${darkMetrics.frameFg}`,
+  );
+  assert.equal(darkMetrics.frameTextMuted, "#adb9c6");
+  assert.equal(
+    darkMetrics.htmlDark,
+    false,
+    "document <html> must NOT have .dark class",
+  );
+
+  // Switch to Light theme inside demo frame
+  await page.click('[data-od-id="playground-theme-light"]');
+
+  const lightMetrics = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const frameStyles = getComputedStyle(frame);
+    return {
+      frameDataTheme: frame.getAttribute("data-theme"),
+      frameCanvas: frameStyles.getPropertyValue("--fd-demo-canvas").trim(),
+      frameSurface: frameStyles.getPropertyValue("--fd-surface").trim(),
+      frameFg: frameStyles.getPropertyValue("--fd-foreground").trim(),
+      frameTextMuted: frameStyles.getPropertyValue("--ap-text-muted").trim(),
+      htmlDark: document.documentElement.classList.contains("dark"),
+    };
+  });
+
+  assert.equal(lightMetrics.frameDataTheme, "light");
+  assert.equal(lightMetrics.frameCanvas, "#fafaf9");
+  assert.ok(
+    lightMetrics.frameSurface === "#ffffff" ||
+      lightMetrics.frameSurface === "#fff",
+    `frameSurface expected #ffffff or #fff, got ${lightMetrics.frameSurface}`,
+  );
+  assert.ok(
+    lightMetrics.frameFg === "#111111" || lightMetrics.frameFg === "#111",
+    `frameFg expected #111111 or #111, got ${lightMetrics.frameFg}`,
+  );
+  assert.equal(lightMetrics.frameTextMuted, "#565e67");
+  assert.equal(lightMetrics.htmlDark, false);
+
+  // Switch back to System
+  await page.click('[data-od-id="playground-theme-system"]');
+  const systemTheme = await page.evaluate(() =>
+    document.querySelector("[data-fd-demo='true']").getAttribute("data-theme"),
+  );
+  assert.equal(systemTheme, null);
+});
+
+test("live Modal and Drawer playgrounds support interactive toggle, containment, focus management and Escape dismissal", async () => {
+  // Test Modal
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/modal`, {
+    waitUntil: "networkidle0",
+  });
+
+  // Toggle "open" control checkbox to open modal
+  const modalToggleSelector =
+    '[data-od-id="playground-control-open"] input[type="checkbox"]';
+  await page.waitForSelector(modalToggleSelector);
+  await page.click(modalToggleSelector);
+
+  await page.waitForSelector(".ap-modal");
+  const modalState = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const overlay = document.querySelector(".ap-overlay");
+    if (!frame || !overlay) return null;
+    const styles = getComputedStyle(overlay);
+    const active = document.activeElement;
+    const closeBtn = overlay.querySelector(".ap-overlay__close");
+    return {
+      isInsideFrame: frame.contains(overlay),
+      isAbsolute: styles.position === "absolute",
+      isTopZero: styles.top === "0px",
+      isFocusInsideModal: overlay.contains(active),
+      isCloseFocused: active === closeBtn,
+    };
+  });
+  assert.equal(
+    modalState?.isInsideFrame,
+    true,
+    "Modal overlay must be portaled directly inside the demo frame",
+  );
+  assert.equal(
+    modalState?.isAbsolute,
+    true,
+    "Modal overlay inside frame must be position: absolute",
+  );
+  assert.equal(
+    modalState?.isTopZero,
+    true,
+    "Modal overlay inside frame must have top: 0px",
+  );
+  assert.equal(
+    modalState?.isFocusInsideModal,
+    true,
+    "Modal must manage initial focus inside dialog",
+  );
+
+  // Press Tab and verify focus stays trapped inside modal
+  await page.keyboard.press("Tab");
+  const focusTrapped = await page.evaluate(() => {
+    const overlay = document.querySelector(".ap-overlay");
+    return overlay ? overlay.contains(document.activeElement) : false;
+  });
+  assert.equal(
+    focusTrapped,
+    true,
+    "Focus must remain trapped inside modal on Tab",
+  );
+
+  // Press Escape to dismiss
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector(".ap-modal"));
+  const modalClosed = await page.evaluate(
+    () => document.querySelector(".ap-modal") === null,
+  );
+  assert.equal(modalClosed, true, "Modal must close on Escape key");
+
+  // Verify focus returned to previous element
+  const focusRestored = await page.evaluate(() => {
+    const checkbox = document.querySelector(
+      '[data-od-id="playground-control-open"] input[type="checkbox"]',
+    );
+    return document.activeElement === checkbox;
+  });
+  assert.equal(
+    focusRestored,
+    true,
+    "Focus must return to triggering control when modal closes",
+  );
+
+  // Test Drawer
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/drawer`, {
+    waitUntil: "networkidle0",
+  });
+
+  const drawerToggleSelector =
+    '[data-od-id="playground-control-open"] input[type="checkbox"]';
+  await page.waitForSelector(drawerToggleSelector);
+  await page.click(drawerToggleSelector);
+
+  await page.waitForSelector(".ap-drawer");
+  const drawerState = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
+    const overlay = document.querySelector(".ap-drawer-overlay");
+    if (!frame || !overlay) return null;
+    const styles = getComputedStyle(overlay);
+    return {
+      isInsideFrame: frame.contains(overlay),
+      isAbsolute: styles.position === "absolute",
+      isTopZero: styles.top === "0px",
+    };
+  });
+  assert.equal(
+    drawerState?.isInsideFrame,
+    true,
+    "Drawer overlay must be portaled directly inside the demo frame",
+  );
+  assert.equal(
+    drawerState?.isAbsolute && drawerState?.isTopZero,
+    true,
+    "Drawer overlay inside frame must be position: absolute; inset: 0",
+  );
+
+  // Press Escape to dismiss
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.querySelector(".ap-drawer"));
+  const drawerClosed = await page.evaluate(
+    () => document.querySelector(".ap-drawer") === null,
+  );
+  assert.equal(drawerClosed, true, "Drawer must close on Escape key");
+});
+
+test("two independent FdDemoFrame scopes on the same page isolate tokens without leaking", async () => {
+  const isolationMetrics = await page.evaluate(() => {
+    const container = document.createElement("div");
+    container.id = "test-two-frames-container";
+
+    const frameA = document.createElement("div");
+    frameA.className = "fd-demo-frame";
+    frameA.setAttribute("data-fd-demo", "true");
+    frameA.setAttribute("data-theme", "light");
+    frameA.setAttribute("data-scope", "fd");
+    frameA.innerHTML = '<span class="frame-a-content">Frame A Light</span>';
+
+    const frameB = document.createElement("div");
+    frameB.className = "fd-demo-frame";
+    frameB.setAttribute("data-fd-demo", "true");
+    frameB.setAttribute("data-theme", "dark");
+    frameB.setAttribute("data-scope", "fd");
+    frameB.innerHTML = '<span class="frame-b-content">Frame B Dark</span>';
+
+    container.append(frameA, frameB);
+    document.body.append(container);
+
+    const stylesA = getComputedStyle(frameA);
+    const stylesB = getComputedStyle(frameB);
+
+    const result = {
+      frameACanvas: stylesA.getPropertyValue("--fd-demo-canvas").trim(),
+      frameAForeground: stylesA.getPropertyValue("--fd-foreground").trim(),
+      frameBCanvas: stylesB.getPropertyValue("--fd-demo-canvas").trim(),
+      frameBForeground: stylesB.getPropertyValue("--fd-foreground").trim(),
+      shellClass: document.documentElement.className,
+    };
+
+    container.remove();
+    return result;
+  });
+
+  assert.equal(isolationMetrics.frameACanvas, "#fafaf9");
+  assert.ok(
+    isolationMetrics.frameAForeground === "#111111" ||
+      isolationMetrics.frameAForeground === "#111",
+  );
+  assert.equal(isolationMetrics.frameBCanvas, "#1b1b1b");
+  assert.ok(
+    isolationMetrics.frameBForeground === "#ffffff" ||
+      isolationMetrics.frameBForeground === "#fff",
+  );
+});
+
+test("container queries apply scoped reflow inside FdDemoFrame at responsive widths", async () => {
+  await page.goto(`${ORIGIN}/docs/inventories/fumadocs-global/card-grid`, {
+    waitUntil: "networkidle0",
+  });
+
+  // Test interactive width button clicks on the live playground
+  await page.click('[data-od-id="playground-width-440px"]');
+  const live440Width = await page.evaluate(
+    () => document.querySelector("[data-fd-demo='true']")?.clientWidth ?? 0,
+  );
+  assert.ok(
+    live440Width > 0 && live440Width <= 440,
+    `440px button must constrain frame width, got ${live440Width}`,
+  );
+
+  await page.click('[data-od-id="playground-width-375px"]');
+  const live375Width = await page.evaluate(
+    () => document.querySelector("[data-fd-demo='true']")?.clientWidth ?? 0,
+  );
+  assert.ok(
+    live375Width > 0 && live375Width <= 375,
+    `375px button must constrain frame width, got ${live375Width}`,
+  );
+
+  // Test container query computed styles at 768px, 440px, and 375px inline sizes
+  const containerMetrics = await page.evaluate(() => {
+    const testContainer = document.createElement("div");
+    testContainer.id = "cq-test-container";
+    testContainer.style.width = "1000px";
+
+    const frame768 = document.createElement("div");
+    frame768.className = "fd-demo-frame fd";
+    frame768.setAttribute("data-fd-demo", "true");
+    frame768.style.width = "768px";
+    frame768.style.containerType = "inline-size";
+    frame768.innerHTML =
+      '<div class="fd-p-card-grid" data-columns="3"><div class="fd-p-card">1</div><div class="fd-p-card">2</div><div class="fd-p-card">3</div></div>';
+
+    const frame440 = document.createElement("div");
+    frame440.className = "fd-demo-frame fd";
+    frame440.setAttribute("data-fd-demo", "true");
+    frame440.style.width = "440px";
+    frame440.style.containerType = "inline-size";
+    frame440.innerHTML =
+      '<div class="fd-p-card-grid" data-columns="3"><div class="fd-p-card">1</div><div class="fd-p-card">2</div><div class="fd-p-card">3</div></div>';
+
+    const frame375 = document.createElement("div");
+    frame375.className = "fd-demo-frame fd";
+    frame375.setAttribute("data-fd-demo", "true");
+    frame375.style.width = "375px";
+    frame375.style.containerType = "inline-size";
+    frame375.innerHTML =
+      '<div class="fd-p-card-grid" data-columns="3"><div class="fd-p-card">1</div><div class="fd-p-card">2</div><div class="fd-p-card">3</div></div>';
+
+    testContainer.append(frame768, frame440, frame375);
+    const host = document.querySelector(".fd-shell") || document.body;
+    host.append(testContainer);
+
+    const grid768 = frame768.querySelector(".fd-p-card-grid");
+    const grid440 = frame440.querySelector(".fd-p-card-grid");
+    const grid375 = frame375.querySelector(".fd-p-card-grid");
+
+    const result = {
+      cols768: grid768
+        ? getComputedStyle(grid768).gridTemplateColumns.split(" ").length
+        : null,
+      cols440: grid440
+        ? getComputedStyle(grid440).gridTemplateColumns.split(" ").length
+        : null,
+      cols375: grid375
+        ? getComputedStyle(grid375).gridTemplateColumns.split(" ").length
+        : null,
+      shellScrollWidth: document.documentElement.scrollWidth,
+      shellClientWidth: document.documentElement.clientWidth,
+    };
+
+    testContainer.remove();
+    return result;
+  });
+
+  assert.equal(
+    containerMetrics.cols768,
+    2,
+    "3-column CardGrid must reflow to 2 columns in a 768px container",
+  );
+  assert.equal(
+    containerMetrics.cols440,
+    1,
+    "CardGrid must collapse to 1 column in a 440px container",
+  );
+  assert.equal(
+    containerMetrics.cols375,
+    1,
+    "CardGrid must remain 1 column in a 375px container",
+  );
+  assert.equal(
+    containerMetrics.shellScrollWidth,
+    containerMetrics.shellClientWidth,
+    "Responsive container reflow must not cause page-level horizontal overflow",
+  );
 });

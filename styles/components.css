@@ -919,11 +919,425 @@
     border-radius: var(--fd-radius-md);
     background: var(--fd-bg-surface-subtle);
   }
+  .ap-playground-source__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fd-space-3);
+    margin-bottom: var(--fd-space-2);
+  }
+  .ap-playground-source__title {
+    font-size: var(--fd-text-xs);
+    color: var(--fd-text-secondary);
+    font-family: var(--fd-font-mono);
+  }
+  .ap-playground-source__copy {
+    min-height: var(--fd-control-height-xs);
+    padding: var(--fd-space-1) var(--fd-space-3);
+    border: var(--fd-border-width) solid var(--fd-border-subtle);
+    border-radius: var(--fd-radius-pill);
+    background: var(--fd-bg-surface);
+    color: var(--fd-text-primary);
+    font-size: var(--fd-text-xs);
+    cursor: pointer;
+  }
+  .ap-playground-source__copy:hover {
+    border-color: var(--fd-border-strong);
+  }
   .ap-playground-source pre {
     margin: 0;
     font-family: var(--fd-font-mono);
     font-size: var(--fd-text-xs);
     line-height: 1.6;
     white-space: pre;
+  }
+
+  /* ---------- FdDemoFrame & Scoped Demo Isolation ---------- */
+  .fd-demo-frame,
+  [data-fd-demo] {
+    container-type: inline-size;
+    contain: layout paint style;
+    position: relative;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    font-family: var(--fd-font-sans);
+    transition: max-width var(--fd-duration-normal) var(--fd-ease-default);
+
+    /* Map --fd-demo-* tokens to canonical tokens */
+    --fd-demo-canvas: var(--fd-canvas, var(--fd-bg-canvas));
+    --fd-demo-surface: var(--fd-surface, var(--fd-bg-surface));
+    --fd-demo-surface-subtle: var(
+      --fd-surface-subtle,
+      var(--fd-bg-surface-subtle)
+    );
+    --fd-demo-text: var(--fd-foreground, var(--fd-text-primary));
+    --fd-demo-text-secondary: var(--fd-text-secondary);
+    --fd-demo-border: var(--fd-border, var(--fd-border-subtle));
+    --fd-demo-border-strong: var(--fd-border-strong);
+    --fd-demo-action: var(--fd-action-primary);
+    --fd-demo-focus: var(--fd-focus);
+  }
+
+  /* Scoped Local Theme Overrides without global document mutation */
+  [data-fd-demo][data-theme="light"] {
+    color-scheme: light;
+    --fd-bg-canvas: #fafaf9;
+    --fd-bg-surface: #ffffff;
+    --fd-bg-chrome: #ffffff;
+    --fd-bg-surface-subtle: #f4f4f2;
+    --fd-bg-surface-dark: #1b1b1b;
+    --fd-bg-selected: #e8f2fc;
+    --fd-bg-disabled: #e2e4dd;
+    --fd-text-primary: #111111;
+    --fd-text-secondary: #565e67;
+    --fd-text-muted: #565e67;
+    --fd-text-inverse: #ffffff;
+    --fd-text-link: #0066cc;
+    --fd-border-subtle: #d0d2c8;
+    --fd-border-strong: #828c97;
+    --fd-action-primary: #ffb200;
+    --fd-action-primary-text: #111111;
+    --fd-action-emphasis: #ff6100;
+    --fd-action-emphasis-text: #ffffff;
+    --fd-focus: #0066cc;
+    --fd-color-docs-chrome: #f4f6f4;
+    --fd-color-surface: #ffffff;
+    --fd-color-canvas: #fafaf9;
+    --fd-color-foreground: #111111;
+    --fd-color-background: #ffffff;
+    --fd-canvas: var(--fd-bg-canvas);
+    --fd-surface: var(--fd-bg-surface);
+    --fd-surface-subtle: var(--fd-bg-surface-subtle);
+    --fd-foreground: var(--fd-text-primary);
+    --fd-border: var(--fd-border-subtle);
+    --fd-muted: var(--fd-text-muted);
+    --fd-foreground-soft: color-mix(
+      in srgb,
+      var(--fd-foreground) 8%,
+      transparent
+    );
+
+    --fd-demo-canvas: var(--fd-bg-canvas);
+    --fd-demo-surface: var(--fd-bg-surface);
+    --fd-demo-surface-subtle: var(--fd-bg-surface-subtle);
+    --fd-demo-text: var(--fd-text-primary);
+    --fd-demo-text-secondary: var(--fd-text-secondary);
+    --fd-demo-border: var(--fd-border-subtle);
+    --fd-demo-border-strong: var(--fd-border-strong);
+    --fd-demo-action: var(--fd-action-primary);
+    --fd-demo-focus: var(--fd-focus);
+
+    /* Map downstream --ap-* tokens so legacy child components render with frame theme */
+    --ap-bg-canvas: var(--fd-bg-canvas);
+    --ap-bg-surface: var(--fd-bg-surface);
+    --ap-bg-chrome: var(--fd-bg-chrome);
+    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
+    --ap-bg-surface-dark: var(--fd-bg-surface-dark);
+    --ap-bg-selected: var(--fd-bg-selected);
+    --ap-bg-disabled: var(--fd-bg-disabled);
+    --ap-text-primary: var(--fd-text-primary);
+    --ap-text-secondary: var(--fd-text-secondary);
+    --ap-text-muted: var(--fd-text-muted);
+    --ap-text-inverse: var(--fd-text-inverse);
+    --ap-text-link: var(--fd-text-link);
+    --ap-border-subtle: var(--fd-border-subtle);
+    --ap-border-strong: var(--fd-border-strong);
+    --ap-action-primary: var(--fd-action-primary);
+    --ap-action-primary-text: var(--fd-action-primary-text);
+    --ap-action-emphasis: var(--fd-action-emphasis);
+    --ap-action-emphasis-text: var(--fd-action-emphasis-text);
+    --ap-focus: var(--fd-focus);
+    --ap-canvas: var(--fd-canvas);
+    --ap-surface: var(--fd-surface);
+    --ap-surface-subtle: var(--fd-surface-subtle);
+    --ap-foreground: var(--fd-foreground);
+    --ap-border: var(--fd-border);
+    --ap-muted: var(--fd-muted);
+    --ap-color-surface: var(--fd-color-surface);
+    --ap-color-canvas: var(--fd-color-canvas);
+    --ap-color-background: var(--fd-color-background);
+
+    background: var(--fd-bg-surface-subtle);
+    color: var(--fd-text-primary);
+  }
+
+  [data-fd-demo][data-theme="dark"] {
+    color-scheme: dark;
+    --fd-bg-canvas: #1b1b1b;
+    --fd-bg-surface: #242628;
+    --fd-bg-chrome: #242628;
+    --fd-bg-surface-subtle: #2b2e30;
+    --fd-bg-surface-dark: #161819;
+    --fd-bg-selected: #004e9b;
+    --fd-bg-disabled: #323232;
+    --fd-text-primary: #ffffff;
+    --fd-text-secondary: #adb9c6;
+    --fd-text-muted: #adb9c6;
+    --fd-text-inverse: #000000;
+    --fd-text-link: #0091ff;
+    --fd-border-subtle: #3a3e42;
+    --fd-border-strong: #828c97;
+    --fd-action-primary: #ffb200;
+    --fd-action-primary-text: #111111;
+    --fd-action-emphasis: #ff6100;
+    --fd-action-emphasis-text: #111111;
+    --fd-focus: #0091ff;
+    --fd-color-docs-chrome: #2b2e30;
+    --fd-color-surface: #242628;
+    --fd-color-canvas: #1b1b1b;
+    --fd-color-foreground: #ffffff;
+    --fd-color-background: #1b1b1b;
+    --fd-canvas: var(--fd-bg-canvas);
+    --fd-surface: var(--fd-bg-surface);
+    --fd-surface-subtle: var(--fd-bg-surface-subtle);
+    --fd-foreground: var(--fd-text-primary);
+    --fd-border: var(--fd-border-subtle);
+    --fd-muted: var(--fd-text-muted);
+    --fd-foreground-soft: color-mix(
+      in srgb,
+      var(--fd-foreground) 8%,
+      transparent
+    );
+
+    --fd-demo-canvas: var(--fd-bg-canvas);
+    --fd-demo-surface: var(--fd-bg-surface);
+    --fd-demo-surface-subtle: var(--fd-bg-surface-subtle);
+    --fd-demo-text: var(--fd-text-primary);
+    --fd-demo-text-secondary: var(--fd-text-secondary);
+    --fd-demo-border: var(--fd-border-subtle);
+    --fd-demo-border-strong: var(--fd-border-strong);
+    --fd-demo-action: var(--fd-action-primary);
+    --fd-demo-focus: var(--fd-focus);
+
+    /* Map downstream --ap-* tokens so legacy child components render with frame theme */
+    --ap-bg-canvas: var(--fd-bg-canvas);
+    --ap-bg-surface: var(--fd-bg-surface);
+    --ap-bg-chrome: var(--fd-bg-chrome);
+    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
+    --ap-bg-surface-dark: var(--fd-bg-surface-dark);
+    --ap-bg-selected: var(--fd-bg-selected);
+    --ap-bg-disabled: var(--fd-bg-disabled);
+    --ap-text-primary: var(--fd-text-primary);
+    --ap-text-secondary: var(--fd-text-secondary);
+    --ap-text-muted: var(--fd-text-muted);
+    --ap-text-inverse: var(--fd-text-inverse);
+    --ap-text-link: var(--fd-text-link);
+    --ap-border-subtle: var(--fd-border-subtle);
+    --ap-border-strong: var(--fd-border-strong);
+    --ap-action-primary: var(--fd-action-primary);
+    --ap-action-primary-text: var(--fd-action-primary-text);
+    --ap-action-emphasis: var(--fd-action-emphasis);
+    --ap-action-emphasis-text: var(--fd-action-emphasis-text);
+    --ap-focus: var(--fd-focus);
+    --ap-canvas: var(--fd-canvas);
+    --ap-surface: var(--fd-surface);
+    --ap-surface-subtle: var(--fd-surface-subtle);
+    --ap-foreground: var(--fd-foreground);
+    --ap-border: var(--fd-border);
+    --ap-muted: var(--fd-muted);
+    --ap-color-surface: var(--fd-color-surface);
+    --ap-color-canvas: var(--fd-color-canvas);
+    --ap-color-background: var(--fd-color-background);
+
+    background: var(--fd-bg-surface-subtle);
+    color: var(--fd-text-primary);
+  }
+
+  /* Scoped downstream ap/guest mappings only under their respective scope */
+  [data-fd-demo][data-scope="ap"],
+  [data-fd-demo] [data-scope="ap"],
+  [data-fd-demo].ap {
+    --ap-bg-canvas: var(--fd-bg-canvas);
+    --ap-bg-surface: var(--fd-bg-surface);
+    --ap-bg-chrome: var(--fd-bg-chrome);
+    --ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
+    --ap-bg-surface-dark: var(--fd-bg-surface-dark);
+    --ap-bg-selected: var(--fd-bg-selected);
+    --ap-bg-disabled: var(--fd-bg-disabled);
+    --ap-text-primary: var(--fd-text-primary);
+    --ap-text-secondary: var(--fd-text-secondary);
+    --ap-text-muted: var(--fd-text-muted);
+    --ap-text-inverse: var(--fd-text-inverse);
+    --ap-text-link: var(--fd-text-link);
+    --ap-border-subtle: var(--fd-border-subtle);
+    --ap-border-strong: var(--fd-border-strong);
+    --ap-action-primary: var(--fd-action-primary);
+    --ap-action-primary-text: var(--fd-action-primary-text);
+    --ap-action-emphasis: var(--fd-action-emphasis);
+    --ap-action-emphasis-text: var(--fd-action-emphasis-text);
+    --ap-focus: var(--fd-focus);
+    --ap-canvas: var(--fd-canvas);
+    --ap-surface: var(--fd-surface);
+    --ap-surface-subtle: var(--fd-surface-subtle);
+    --ap-foreground: var(--fd-foreground);
+    --ap-border: var(--fd-border);
+    --ap-muted: var(--fd-muted);
+  }
+
+  /* Overlays inside demo frame */
+  [data-fd-demo] .ap-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Playground Toolbar */
+  .ap-playground-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fd-space-3);
+  }
+  .ap-playground-toolbar__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--fd-space-4);
+  }
+  .ap-playground-toolbar__group {
+    display: flex;
+    align-items: center;
+    gap: var(--fd-space-2);
+  }
+  .ap-playground-toolbar__label {
+    font-size: var(--fd-text-xs);
+    color: var(--fd-text-secondary);
+    font-weight: var(--fd-font-weight-medium);
+  }
+  .ap-playground-toolbar__btn {
+    min-height: var(--fd-control-height-xs);
+    padding: var(--fd-space-1) var(--fd-space-3);
+    border: var(--fd-border-width) solid var(--fd-border-subtle);
+    border-radius: var(--fd-radius-pill);
+    background: var(--fd-bg-surface);
+    color: var(--fd-text-secondary);
+    font-size: var(--fd-text-xs);
+    cursor: pointer;
+    transition: all var(--fd-duration-fast) var(--fd-ease-default);
+  }
+  .ap-playground-toolbar__btn:hover {
+    border-color: var(--fd-border-strong);
+    color: var(--fd-text-primary);
+  }
+  .ap-playground-toolbar__btn[aria-pressed="true"] {
+    background: var(--fd-action-primary);
+    border-color: var(--fd-action-primary);
+    color: var(--fd-action-primary-text);
+    font-weight: var(--fd-font-weight-bold);
+  }
+
+  /* Container queries for reflow inside frame */
+  @container (max-width: 768px) {
+    .fd-shell [data-fd-demo] .fd-p-card-grid,
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    .fd-shell [data-fd-demo] .ap-card-grid,
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="3"],
+    [data-fd-demo] .fd-p-card-grid,
+    [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    [data-fd-demo] .ap-card-grid,
+    [data-fd-demo] .ap-card-grid[data-columns="2"],
+    [data-fd-demo] .ap-card-grid[data-columns="3"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    [data-fd-demo] .ap-data-table {
+      font-size: var(--fd-text-xs);
+    }
+    [data-fd-demo] .ap-data-table-cell,
+    [data-fd-demo] .ap-data-table-header-cell {
+      padding: var(--fd-space-2);
+    }
+    [data-fd-demo] .fd-p-tabs__list,
+    [data-fd-demo] .ap-tabs__list {
+      gap: var(--fd-space-1);
+      flex-wrap: wrap;
+    }
+    [data-fd-demo] .ap-playground-examples,
+    [data-fd-demo] .ap-playground-example-list,
+    [data-fd-demo] .ap-playground-demo-content,
+    [data-fd-demo] .ap-playground-preview {
+      gap: var(--fd-space-2);
+    }
+  }
+
+  @container (max-width: 440px) {
+    .fd-shell [data-fd-demo] .fd-p-card-grid,
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    .fd-shell [data-fd-demo] .ap-card-grid,
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="2"],
+    .fd-shell [data-fd-demo] .ap-card-grid[data-columns="3"],
+    [data-fd-demo] .fd-p-card-grid,
+    [data-fd-demo] .fd-p-card-grid[data-columns="2"],
+    [data-fd-demo] .fd-p-card-grid[data-columns="3"],
+    [data-fd-demo] .ap-card-grid,
+    [data-fd-demo] .ap-card-grid[data-columns="2"],
+    [data-fd-demo] .ap-card-grid[data-columns="3"] {
+      grid-template-columns: 1fr;
+    }
+    [data-fd-demo] .ap-form-field {
+      width: 100%;
+    }
+    [data-fd-demo] .ap-segmented-control {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    [data-fd-demo] .ap-segmented-control__option {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+    [data-fd-demo] .ap-button-group {
+      flex-direction: column;
+      width: 100%;
+    }
+    [data-fd-demo] .ap-modal {
+      width: calc(100% - 16px);
+      max-width: calc(100% - 16px);
+      margin: var(--fd-space-2) auto;
+    }
+    [data-fd-demo] .ap-drawer {
+      width: 100%;
+      max-width: 100%;
+    }
+    [data-fd-demo] .ap-playground-examples,
+    [data-fd-demo] .ap-playground-example-list {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    [data-fd-demo] .ap-playground-demo-content,
+    [data-fd-demo] .ap-playground-preview {
+      padding: var(--fd-space-2);
+    }
+  }
+
+  @container (max-width: 375px) {
+    .fd-demo-frame,
+    [data-fd-demo] {
+      padding: var(--fd-space-2);
+    }
+    [data-fd-demo] .ap-playground-demo-content,
+    [data-fd-demo] .ap-playground-preview {
+      padding: var(--fd-space-2);
+    }
+    [data-fd-demo] .ap-modal__footer,
+    [data-fd-demo] .ap-drawer__footer {
+      flex-direction: column;
+      gap: var(--fd-space-2);
+    }
+    [data-fd-demo] .ap-modal__footer .ap-button,
+    [data-fd-demo] .ap-drawer__footer .ap-button {
+      width: 100%;
+    }
+    [data-fd-demo] .ap-data-table-container {
+      overflow-x: auto;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    [data-fd-demo] .ap-input {
+      font-size: var(--fd-text-xs);
+    }
   }
 }

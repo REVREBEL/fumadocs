@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { findMetadata, listMetadata } from "../lib/component-registry.data.ts";
 import {
@@ -148,4 +149,62 @@ test("every entry generates source with its real export name", () => {
       "Primary action",
     ),
   );
+});
+
+test("SerializableValue contracts enforce serializable data and reject callbacks", () => {
+  for (const entry of listMetadata()) {
+    const state = createPlaygroundState(entry);
+    for (const [key, value] of Object.entries(state.values)) {
+      assert.notEqual(
+        typeof value,
+        "function",
+        `Registry state for ${entry.id}.${key} must not be a function`,
+      );
+      assert.notEqual(
+        typeof value,
+        "symbol",
+        `Registry state for ${entry.id}.${key} must not be a symbol`,
+      );
+    }
+  }
+});
+
+test("FdDemoFrame is exported through the playground barrel with typed contract", () => {
+  const barrel = readFileSync("components/playground/index.ts", "utf8");
+  assert.match(
+    barrel,
+    /export\s*\{[^}]*FdDemoFrame[^}]*\}\s*from\s*"\.\/FdDemoFrame"/,
+  );
+  assert.match(barrel, /type\s+FdDemoFrameProps/);
+  assert.match(barrel, /type\s+FdDemoFrameTheme/);
+  assert.match(barrel, /type\s+FdDemoFrameWidth/);
+});
+
+test("ComponentPlayground unknown component key fallback contract", () => {
+  const file = readFileSync("components/ComponentPlayground.tsx", "utf8");
+  assert.match(file, /if\s*\(!entry\)/);
+  assert.match(file, /data-od-id="playground-no-result"/);
+  assert.match(file, /No playground is registered for/);
+});
+
+test("Overlay components implement portal targeting, PlaygroundOverlayContext and coordinated escape manager", () => {
+  const file = readFileSync("components/primitives/overlays.tsx", "utf8");
+  assert.match(file, /portalTarget\?:\s*HTMLElement\s*\|\s*null/);
+  assert.match(file, /PlaygroundOverlayContext/);
+  assert.match(file, /createPortal/);
+  assert.match(file, /activeOverlays/);
+  assert.match(file, /useOverlayEscape/);
+  assert.match(file, /useOverlayFocusTrap/);
+  assert.match(file, /event\.stopPropagation\(\)/);
+});
+
+test("SourceView implements timer management and copy error feedback", () => {
+  const file = readFileSync("components/playground/SourceView.tsx", "utf8");
+  assert.match(file, /useRef/);
+  assert.match(file, /timeoutRef/);
+  assert.match(file, /clearTimeout/);
+  assert.match(file, /navigator\.clipboard\.writeText/);
+  assert.match(file, /setCopyStatus\("copied"\)/);
+  assert.match(file, /setCopyStatus\("error"\)/);
+  assert.match(file, /Failed to copy/);
 });

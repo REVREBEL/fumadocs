@@ -233,6 +233,21 @@
     margin-top: auto;
   }
 
+  @container (max-width: 768px) {
+    .fd-p-card-grid,
+    .fd-p-card-grid[data-columns="3"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (max-width: 440px) {
+    .fd-p-card-grid,
+    .fd-p-card-grid[data-columns="2"],
+    .fd-p-card-grid[data-columns="3"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   @media (max-width: 640px) {
     .fd-shell .fd-p-card-grid,
     .fd-shell .fd-p-card-grid[data-columns="3"] {

@@ -243,7 +243,12 @@ export function PropControls({
           </div>
         );
       })}
-      <button type="button" aria-label="Reset properties" onClick={onReset}>
+      <button
+        type="button"
+        aria-label="Reset properties"
+        data-od-id="playground-reset"
+        onClick={onReset}
+      >
         Reset
       </button>
     </fieldset>

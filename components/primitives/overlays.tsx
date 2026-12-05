@@ -1,6 +1,21 @@
 "use client";
 
-import type { ReactNode } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+} from "react";
+import { createPortal } from "react-dom";
+
+export type PlaygroundOverlayContextValue = {
+  portalTarget?: HTMLElement | null;
+  onClose?: () => void;
+};
+
+export const PlaygroundOverlayContext =
+  createContext<PlaygroundOverlayContextValue>({});
 
 export type OverlayProps = {
   open: boolean;
@@ -9,14 +24,215 @@ export type OverlayProps = {
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
+  portalTarget?: HTMLElement | null;
 };
 
+type ActiveOverlay = {
+  id: string;
+  getContainer: () => HTMLElement | null;
+  close: () => void;
+};
+
+// Coordinated active overlay registry
+const activeOverlays: ActiveOverlay[] = [];
+
+if (typeof window !== "undefined") {
+  // Single global Escape listener that coordinates frame and stack ownership
+  window.addEventListener(
+    "keydown",
+    (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || activeOverlays.length === 0) return;
+
+      const activeEl = document.activeElement;
+
+      // 1. If focus is inside a specific open overlay, close that overlay
+      for (let i = activeOverlays.length - 1; i >= 0; i--) {
+        const overlay = activeOverlays[i];
+        const container = overlay.getContainer();
+        if (container && activeEl && container.contains(activeEl)) {
+          event.stopPropagation();
+          event.preventDefault();
+          overlay.close();
+          return;
+        }
+      }
+
+      // 2. If focus is inside a specific demo frame, close topmost overlay in that frame
+      if (activeEl) {
+        const activeFrame = activeEl.closest("[data-fd-demo]");
+        if (activeFrame) {
+          for (let i = activeOverlays.length - 1; i >= 0; i--) {
+            const overlay = activeOverlays[i];
+            const container = overlay.getContainer();
+            if (container && activeFrame.contains(container)) {
+              event.stopPropagation();
+              event.preventDefault();
+              overlay.close();
+              return;
+            }
+          }
+        }
+      }
+
+      // 3. Otherwise close the topmost active overlay
+      const top = activeOverlays[activeOverlays.length - 1];
+      if (top) {
+        event.stopPropagation();
+        event.preventDefault();
+        top.close();
+      }
+    },
+    true, // capture phase to preempt competing handlers
+  );
+}
+
+function useOverlayEscape(
+  open: boolean,
+  onClose: () => void,
+  getContainer: () => HTMLElement | null,
+) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const overlayIdRef = useRef<string>("");
+  if (!overlayIdRef.current) {
+    overlayIdRef.current = `overlay-${Math.random().toString(36).slice(2, 9)}`;
+  }
+
+  useEffect(() => {
+    if (!open) return;
+
+    const overlayId = overlayIdRef.current;
+    const entry: ActiveOverlay = {
+      id: overlayId,
+      getContainer,
+      close: () => onCloseRef.current(),
+    };
+
+    activeOverlays.push(entry);
+
+    return () => {
+      const index = activeOverlays.findIndex((item) => item.id === overlayId);
+      if (index !== -1) {
+        activeOverlays.splice(index, 1);
+      }
+    };
+  }, [open, getContainer]);
+}
+
+function useOverlayFocusTrap(
+  open: boolean,
+  containerRef: React.RefObject<HTMLElement | null>,
+) {
+  const previousActiveElementRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const containerEl = containerRef.current;
+    if (!containerEl) return;
+
+    // Capture triggering element on initial open
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement &&
+      !containerEl.contains(document.activeElement)
+    ) {
+      previousActiveElementRef.current = document.activeElement;
+    }
+
+    const focusableSelector =
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])';
+
+    const getFocusables = () =>
+      Array.from(
+        containerEl.querySelectorAll<HTMLElement>(focusableSelector),
+      ).filter((el) => {
+        // Exclude elements inside nested open overlays
+        const nestedOverlay = el.closest(".ap-overlay");
+        return (
+          nestedOverlay === containerEl &&
+          (el.offsetParent !== null ||
+            el === document.activeElement ||
+            el.tabIndex >= 0)
+        );
+      });
+
+    // Initial focus
+    const focusables = getFocusables();
+    if (focusables.length > 0) {
+      focusables[0].focus();
+    } else {
+      containerEl.focus();
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+
+      // If activeElement is inside a nested overlay inside this container, let nested trap handle it
+      const activeEl = document.activeElement;
+      if (activeEl) {
+        const closestOverlay = activeEl.closest(".ap-overlay");
+        if (closestOverlay && closestOverlay !== containerEl) {
+          return;
+        }
+      }
+
+      const elements = getFocusables();
+      if (elements.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+
+      if (event.shiftKey) {
+        if (
+          document.activeElement === first ||
+          document.activeElement === containerEl
+        ) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    containerEl.addEventListener("keydown", handleKeyDown);
+    return () => {
+      containerEl.removeEventListener("keydown", handleKeyDown);
+      if (
+        previousActiveElementRef.current &&
+        typeof previousActiveElementRef.current.focus === "function" &&
+        document.contains(previousActiveElementRef.current)
+      ) {
+        previousActiveElementRef.current.focus();
+      }
+    };
+  }, [open, containerRef]);
+}
+
 export function Modal(props: OverlayProps) {
-  const { open, onClose, title, description, children, footer } = props;
+  const context = useContext(PlaygroundOverlayContext);
+  const { open, title, description, children, footer } = props;
+  const onClose = context.onClose ?? props.onClose;
+  const portalTarget = props.portalTarget ?? context.portalTarget;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useOverlayEscape(open, onClose, () => containerRef.current);
+  useOverlayFocusTrap(open, containerRef);
+
   if (!open) return null;
 
-  return (
-    <div className="ap-overlay ap-modal-overlay">
+  const content = (
+    <div
+      className="ap-overlay ap-modal-overlay"
+      ref={containerRef}
+      tabIndex={-1}
+    >
       <section
         role="dialog"
         aria-modal="true"
@@ -45,14 +261,32 @@ export function Modal(props: OverlayProps) {
       </section>
     </div>
   );
+
+  if (portalTarget) {
+    return createPortal(content, portalTarget);
+  }
+
+  return content;
 }
 
 export function Drawer(props: OverlayProps) {
-  const { open, onClose, title, description, children, footer } = props;
+  const context = useContext(PlaygroundOverlayContext);
+  const { open, title, description, children, footer } = props;
+  const onClose = context.onClose ?? props.onClose;
+  const portalTarget = props.portalTarget ?? context.portalTarget;
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useOverlayEscape(open, onClose, () => containerRef.current);
+  useOverlayFocusTrap(open, containerRef);
+
   if (!open) return null;
 
-  return (
-    <div className="ap-overlay ap-drawer-overlay">
+  const content = (
+    <div
+      className="ap-overlay ap-drawer-overlay"
+      ref={containerRef}
+      tabIndex={-1}
+    >
       <section
         role="dialog"
         aria-modal="true"
@@ -83,4 +317,10 @@ export function Drawer(props: OverlayProps) {
       </section>
     </div>
   );
+
+  if (portalTarget) {
+    return createPortal(content, portalTarget);
+  }
+
+  return content;
 }

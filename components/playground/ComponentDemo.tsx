@@ -25,7 +25,7 @@ export function ComponentDemo({
 
   return (
     <div
-      className="ap-playground-preview"
+      className={bare ? "ap-playground-demo-content" : "ap-playground-preview"}
       data-od-id={odId ?? `playground-demo-${exampleId ?? componentId}`}
       data-scope={entry?.styleScope}
     >

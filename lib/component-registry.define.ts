@@ -43,7 +43,7 @@ export function asRecord(
   value: SerializableValue | undefined,
 ): Record<string, SerializableValue> {
   return value !== null && typeof value === "object" && !Array.isArray(value)
-    ? value
+    ? (value as Record<string, SerializableValue>)
     : {};
 }
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "css": {
     "parser": {
       "tailwindDirectives": true
@@ -19,6 +19,7 @@
       "!dist",
       "!build",
       "!.source",
+      "!.agents",
       "!downstream",
       "!research",
       "!styles/docsearch.css",
