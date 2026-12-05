@@ -45,9 +45,7 @@ import {
 } from "@/components/primitives/segments";
 import { Badge, type BadgeProps } from "@/components/primitives/status";
 import {
-  BookingButton,
-  type BookingButtonProps,
-} from "@/components/urban-cowboy/button";
+
 import {
   accordionMetadata,
   BADGE_VARIANTS,
