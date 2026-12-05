@@ -180,15 +180,21 @@ test("FdDemoFrame is exported through the playground barrel with typed contract"
   assert.match(barrel, /type\s+FdDemoFrameWidth/);
 });
 
-test("Overlay components implement portal targeting, PlaygroundOverlayContext and LIFO escape stack", () => {
+test("ComponentPlayground unknown component key fallback contract", () => {
+  const file = readFileSync("components/ComponentPlayground.tsx", "utf8");
+  assert.match(file, /if\s*\(!entry\)/);
+  assert.match(file, /data-od-id="playground-no-result"/);
+  assert.match(file, /No playground is registered for/);
+});
+
+test("Overlay components implement portal targeting, PlaygroundOverlayContext and coordinated escape manager", () => {
   const file = readFileSync("components/primitives/overlays.tsx", "utf8");
   assert.match(file, /portalTarget\?:\s*HTMLElement\s*\|\s*null/);
   assert.match(file, /PlaygroundOverlayContext/);
   assert.match(file, /createPortal/);
-  assert.match(file, /activeOverlayStack/);
+  assert.match(file, /activeOverlays/);
   assert.match(file, /useOverlayEscape/);
   assert.match(file, /useOverlayFocusTrap/);
-  assert.match(file, /top\.id === overlayId/);
   assert.match(file, /event\.stopPropagation\(\)/);
 });
 

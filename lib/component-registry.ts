@@ -263,6 +263,7 @@ const prepareOverlay = (
   description: asString(values.description) || undefined,
   children: asString(values.children, "Dialog body."),
   footer: asString(values.footer) || undefined,
+  onClose: () => {},
 });
 
 const prepareCallout = (

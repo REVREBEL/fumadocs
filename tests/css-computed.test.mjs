@@ -545,18 +545,25 @@ test("live Modal and Drawer playgrounds support interactive toggle, containment,
 
   await page.waitForSelector(".ap-modal");
   const modalState = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
     const overlay = document.querySelector(".ap-overlay");
-    if (!overlay) return null;
+    if (!frame || !overlay) return null;
     const styles = getComputedStyle(overlay);
     const active = document.activeElement;
     const closeBtn = overlay.querySelector(".ap-overlay__close");
     return {
+      isInsideFrame: frame.contains(overlay),
       isAbsolute: styles.position === "absolute",
       isTopZero: styles.top === "0px",
       isFocusInsideModal: overlay.contains(active),
       isCloseFocused: active === closeBtn,
     };
   });
+  assert.equal(
+    modalState?.isInsideFrame,
+    true,
+    "Modal overlay must be portaled directly inside the demo frame",
+  );
   assert.equal(
     modalState?.isAbsolute,
     true,
@@ -617,14 +624,24 @@ test("live Modal and Drawer playgrounds support interactive toggle, containment,
   await page.click(drawerToggleSelector);
 
   await page.waitForSelector(".ap-drawer");
-  const drawerContained = await page.evaluate(() => {
+  const drawerState = await page.evaluate(() => {
+    const frame = document.querySelector("[data-fd-demo='true']");
     const overlay = document.querySelector(".ap-drawer-overlay");
-    if (!overlay) return false;
+    if (!frame || !overlay) return null;
     const styles = getComputedStyle(overlay);
-    return styles.position === "absolute" && styles.top === "0px";
+    return {
+      isInsideFrame: frame.contains(overlay),
+      isAbsolute: styles.position === "absolute",
+      isTopZero: styles.top === "0px",
+    };
   });
   assert.equal(
-    drawerContained,
+    drawerState?.isInsideFrame,
+    true,
+    "Drawer overlay must be portaled directly inside the demo frame",
+  );
+  assert.equal(
+    drawerState?.isAbsolute && drawerState?.isTopZero,
     true,
     "Drawer overlay inside frame must be position: absolute; inset: 0",
   );
@@ -698,7 +715,7 @@ test("container queries apply scoped reflow inside FdDemoFrame at responsive wid
     () => document.querySelector("[data-fd-demo='true']")?.clientWidth ?? 0,
   );
   assert.ok(
-    live440Width <= 440,
+    live440Width > 0 && live440Width <= 440,
     `440px button must constrain frame width, got ${live440Width}`,
   );
 
@@ -707,7 +724,7 @@ test("container queries apply scoped reflow inside FdDemoFrame at responsive wid
     () => document.querySelector("[data-fd-demo='true']")?.clientWidth ?? 0,
   );
   assert.ok(
-    live375Width <= 375,
+    live375Width > 0 && live375Width <= 375,
     `375px button must constrain frame width, got ${live375Width}`,
   );
 
