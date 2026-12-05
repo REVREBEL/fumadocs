@@ -3,341 +3,271 @@
    foundation files above; this file only registers them for utilities. */
 @layer base {
   .ap,
-  .fd,
-  [data-portal="ap"],
-  [data-portal="fd"] {
+  [data-portal="ap"] {
     /* ---------- Spacing ---------- */
-    --ap-space-1: var(--fd-space-1);
-    --ap-space-2: var(--fd-space-2);
-    --ap-space-3: var(--fd-space-3);
-    --ap-space-4: var(--fd-space-4);
-    --ap-space-5: var(--fd-space-5);
-    --ap-space-6: var(--fd-space-6);
-    --ap-space-7: var(--fd-space-7);
-    --ap-space-8: var(--fd-space-8);
-    --ap-space-14: var(--fd-space-14);
-    --ap-space-16: var(--fd-space-16);
-    --ap-space-21: var(--fd-space-21);
-    --ap-space-28: var(--fd-space-28);
-    --ap-space-half-px: var(--fd-space-half-px);
+    --ap-space-1: 4px;
+    --ap-space-2: 8px;
+    --ap-space-3: 14px;
+    --ap-space-4: 16px;
+    --ap-space-5: 28px;
+    --ap-space-6: 32px;
+    --ap-space-7: 48px;
+    --ap-space-8: 64px;
+    --ap-space-14: 56px;
+    --ap-space-16: 64px;
+    --ap-space-21: 84px;
+    --ap-space-28: 112px;
+    --ap-space-half-px: 0.5px;
 
-    --ap-spacing: var(--fd-spacing);
-    --ap-spacing-2px: var(--fd-spacing-2px);
+    --ap-spacing: 1.75rem;
+    --ap-spacing-2px: 2px;
     --ap-spacing-0\.5px: 0.5px;
     --ap-spacing-0\.125: calc(var(--spacing) * 0.125);
-    --ap-max-width-content: var(--fd-max-width-content);
-    --ap-spacing-content: var(--fd-spacing-content);
+    --ap-max-width-content: 42rem;
+    --ap-spacing-content: var(--ap-max-width-content);
 
     /* Administrative 4px-grid steps, distinct from reference-specific steps */
-    --ap-space-grid-1: var(--fd-space-grid-1);
-    --ap-space-grid-2: var(--fd-space-grid-2);
-    --ap-space-grid-3: var(--fd-space-grid-3);
-    --ap-space-grid-4: var(--fd-space-grid-4);
-    --ap-space-grid-5: var(--fd-space-grid-5);
-    --ap-space-grid-6: var(--fd-space-grid-6);
-    --ap-space-grid-7: var(--fd-space-grid-7);
-    --ap-space-grid-8: var(--fd-space-grid-8);
+    --ap-space-grid-1: 4px;
+    --ap-space-grid-2: 8px;
+    --ap-space-grid-3: 12px;
+    --ap-space-grid-4: 16px;
+    --ap-space-grid-5: 20px;
+    --ap-space-grid-6: 24px;
+    --ap-space-grid-7: 28px;
+    --ap-space-grid-8: 32px;
 
     /* Width */
-    --ap-width-full-1px: var(--fd-width-full-1px);
-    --ap-width-full-2px: var(--fd-width-full-2px);
-    --ap-width-full-1: var(--fd-width-full-1);
-    --ap-height-full-1px: var(--fd-height-full-1px);
-    --ap-height-full-2px: var(--fd-height-full-2px);
+    --ap-width-full-1px: calc(100% + 1px);
+    --ap-width-full-2px: calc(100% + 2px);
+    --ap-width-full-1: calc(100% + var(--spacing));
+    --ap-height-full-1px: calc(100% + 1px);
+    --ap-height-full-2px: calc(100% + 2px);
 
     /* ---------- Layout ---------- */
-    --ap-canvas-grid-charcoal: var(--fd-canvas-grid-charcoal);
-    --ap-canvas-grid-deep: var(--fd-canvas-grid-deep);
-    --ap-canvas-grid-white: var(--fd-canvas-grid-white);
-    --ap-canvas-grid: var(--fd-canvas-grid);
-    --ap-container: var(--fd-container);
-    --ap-container-max: var(--fd-container-max);
-    --ap-gutter: var(--fd-gutter);
-    --ap-sidebar-width: var(--fd-sidebar-width);
-    --ap-topbar-height: var(--fd-topbar-height);
-    --ap-grid-size: var(--fd-grid-size);
-    --ap-grid-subdivision: var(--fd-grid-subdivision);
-    --ap-border-width-2px: var(--fd-border-width-2px);
+    --ap-canvas-grid-charcoal: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDI2MjgiIC8+PC9zdmc+);
+    --ap-canvas-grid-deep: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMGQyYzgiIC8+Cjwvc3ZnPg==);
+    --ap-canvas-grid-white: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIC8+Cjwvc3ZnPg==);
+    --ap-canvas-grid: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU0ZGQiIC8+Cjwvc3ZnPg==);
+    --ap-container: 1200px;
+    --ap-container-max: var(--ap-container);
+    --ap-gutter: 1.5rem;
+    --ap-sidebar-width: 288px;
+    --ap-topbar-height: 72px;
+    --ap-grid-size: 56px;
+    --ap-grid-subdivision: 28px;
+    --ap-border-width-2px: 2px;
 
     /* ---------- Geometry ---------- */
-    --ap-radius-none: var(--fd-radius-none);
-    --ap-radius-xs: var(--fd-radius-xs);
-    --ap-radius-md: var(--fd-radius-md);
-    --ap-radius-lg: var(--fd-radius-lg);
-    --ap-radius-card: var(--fd-radius-card);
-    --ap-radius-full: var(--fd-radius-full);
-    --ap-scale-spacing: var(--fd-scale-spacing);
-    --ap-radius-1: var(--fd-radius-1);
-    --ap-card-radius: var(--fd-card-radius);
-    --ap-card-background: var(--fd-card-background);
-    --ap-card-border: var(--fd-card-border);
-    --ap-card-padding-block: var(--fd-card-padding-block);
-    --ap-card-padding-inline: var(--fd-card-padding-inline);
-    --ap-card-gap: var(--fd-card-gap);
-    --ap-card-shadow: var(--fd-card-shadow);
-    --ap-divider: var(--fd-divider);
+    --ap-radius-none: 0px;
+    --ap-radius-xs: 2px;
+    --ap-radius-sm: 7px;
+    --ap-radius-md: 14px;
+    --ap-radius-lg: 28px;
+    --ap-radius-card: 28px;
+    --ap-radius-pill: 112px;
+    --ap-radius-full: 9999px;
+    --ap-scale-spacing: 28px;
+    --ap-radius-1: var(--ap-scale-spacing);
+    --ap-card-radius: 28px;
+    --ap-card-background: #ffffff;
+    --ap-card-border: 1px solid #d0d2c8;
+    --ap-card-padding-block: 28px;
+    --ap-card-padding-inline: 28px;
+    --ap-card-gap: 0px;
+    --ap-card-shadow: none;
+    --ap-divider: 1px solid #e2e4dd;
 
     /* ---------- Actions ---------- */
-    --ap-cta-height: var(--fd-cta-height);
-    --ap-cta-border: var(--fd-cta-border);
-    --ap-cta-text: var(--fd-cta-text);
-    --ap-cta-hover-lift: var(--fd-cta-hover-lift);
-    --ap-control-height-xs: var(--fd-control-height-xs);
-    --ap-control-height-sm: var(--fd-control-height-sm);
-    --ap-control-height: var(--fd-control-height);
-    --ap-control-height-lg: var(--fd-control-height-lg);
-    --ap-control-height-xl: var(--fd-control-height-xl);
+    --ap-cta-height: 56px;
+    --ap-cta-border: #ff6100;
+    --ap-cta-text: #111111;
+    --ap-cta-hover-lift: -2px;
+    --ap-control-height-xs: 28px;
+    --ap-control-height-sm: 32px;
+    --ap-control-height: 40px;
+    --ap-control-height-lg: 48px;
+    --ap-control-height-xl: 56px;
 
     /* ---------- Density ---------- */
-    --ap-density-compact-control: var(--fd-density-compact-control);
-    --ap-density-compact-row: var(--fd-density-compact-row);
-    --ap-density-compact-panel: var(--fd-density-compact-panel);
-    --ap-density-standard-control: var(--fd-density-standard-control);
-    --ap-density-standard-row: var(--fd-density-standard-row);
-    --ap-density-standard-panel: var(--fd-density-standard-panel);
-    --ap-density-spacious-control: var(--fd-density-spacious-control);
-    --ap-density-spacious-row: var(--fd-density-spacious-row);
-    --ap-density-spacious-panel: var(--fd-density-spacious-panel);
+    --ap-density-compact-control: var(--ap-control-height-sm);
+    --ap-density-compact-row: 36px;
+    --ap-density-compact-panel: 12px;
+    --ap-density-standard-control: var(--ap-control-height);
+    --ap-density-standard-row: 48px;
+    --ap-density-standard-panel: 20px;
+    --ap-density-spacious-control: var(--ap-control-height-lg);
+    --ap-density-spacious-row: 64px;
+    --ap-density-spacious-panel: 28px;
 
     /* ---------- Elevation and stacking ---------- */
-    --ap-shadow-none: var(--fd-shadow-none);
-    --ap-shadow-subtle: var(--fd-shadow-subtle);
-    --ap-shadow-xs: var(--fd-shadow-xs);
-    --ap-shadow-sm: var(--fd-shadow-sm);
-    --ap-shadow-md: var(--fd-shadow-md);
-    --ap-shadow-lg: var(--fd-shadow-lg);
-    --ap-z-content: var(--fd-z-content);
-    --ap-z-sticky: var(--fd-z-sticky);
-    --ap-z-header: var(--fd-z-header);
-    --ap-z-floating: var(--fd-z-floating);
-    --ap-z-dropdown: var(--fd-z-dropdown);
-    --ap-z-popover: var(--fd-z-popover);
-    --ap-z-drawer: var(--fd-z-drawer);
-    --ap-z-modal-overlay: var(--fd-z-modal-overlay);
-    --ap-z-modal: var(--fd-z-modal);
-    --ap-z-toast: var(--fd-z-toast);
-    --ap-z-tooltip: var(--fd-z-tooltip);
-    --ap-z-overlay: var(--fd-z-overlay);
+    --ap-shadow-none: none;
+    --ap-shadow-subtle: none;
+    --ap-shadow-xs: 0 1px 0
+      color-mix(in srgb, var(--ap-text-primary) 6%, transparent);
+    --ap-shadow-sm:
+      0 1px 2px color-mix(in srgb, var(--ap-text-primary) 8%, transparent),
+      0 1px 3px color-mix(in srgb, var(--ap-text-primary) 4%, transparent);
+    --ap-shadow-md:
+      0 6px 24px color-mix(in srgb, var(--ap-text-primary) 8%, transparent),
+      0 2px 6px color-mix(in srgb, var(--ap-text-primary) 4%, transparent);
+    --ap-shadow-lg:
+      0 24px 60px color-mix(in srgb, var(--ap-text-primary) 16%, transparent),
+      0 8px 16px color-mix(in srgb, var(--ap-text-primary) 8%, transparent);
+    --ap-z-content: 0;
+    --ap-z-sticky: 20;
+    --ap-z-header: 30;
+    --ap-z-floating: 40;
+    --ap-z-dropdown: 50;
+    --ap-z-popover: 60;
+    --ap-z-drawer: 70;
+    --ap-z-modal-overlay: 80;
+    --ap-z-modal: 90;
+    --ap-z-toast: 100;
+    --ap-z-tooltip: 110;
+    --ap-z-overlay: var(--ap-z-modal-overlay);
 
     /* ---------- Motion ---------- */
-    --ap-duration-fast: var(--fd-duration-fast);
-    --ap-duration-base: var(--fd-duration-base);
-    --ap-duration-gentle: var(--fd-duration-gentle);
-    --ap-duration-normal: var(--fd-duration-normal);
-    --ap-duration-slow: var(--fd-duration-slow);
-    --ap-motion-duration-cta: var(--fd-motion-duration-cta);
-    --ap-motion-duration-scale: var(--fd-motion-duration-scale);
-    --ap-motion-duration-fade: var(--fd-motion-duration-fade);
-    --ap-motion-duration-accordion: var(--fd-motion-duration-accordion);
-    --ap-motion-button-throb: var(--fd-motion-button-throb);
-    --ap-ease-out: var(--fd-ease-out);
-    --ap-ease-fast: var(--fd-ease-fast);
-    --ap-ease-smooth: var(--fd-ease-smooth);
-    --ap-motion-ease-out: var(--fd-motion-ease-out);
-    --ap-motion-ease-in-out: var(--fd-motion-ease-in-out);
+    --ap-duration-fast: 150ms;
+    --ap-duration-base: 220ms;
+    --ap-duration-gentle: 250ms;
+    --ap-duration-normal: 200ms;
+    --ap-duration-slow: 400ms;
+    --ap-motion-duration-cta: 120ms;
+    --ap-motion-duration-scale: 150ms;
+    --ap-motion-duration-fade: 200ms;
+    --ap-motion-duration-accordion: 200ms;
+    --ap-motion-button-throb: 0.5s ease-in-out 2;
+    --ap-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ap-ease-fast: cubic-bezier(0.45, 0.15, 0.6, 0.9);
+    --ap-ease-smooth: cubic-bezier(0.25, 0.8, 0.4, 1);
+    --ap-motion-ease-out: cubic-bezier(0.2, 0.3, 0.65, 1);
+    --ap-motion-ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
 
     /* ---------- Breakpoints (compile-time lengths) ---------- */
-    --ap-breakpoint-sm: var(--fd-breakpoint-sm);
-    --ap-breakpoint-md: var(--fd-breakpoint-md);
-    --ap-breakpoint-lg: var(--fd-breakpoint-lg);
-    --ap-breakpoint-xl: var(--fd-breakpoint-xl);
+    --ap-breakpoint-sm: 504px;
+    --ap-breakpoint-md: 784px;
+    --ap-breakpoint-lg: 1176px;
+    --ap-breakpoint-xl: 1456px;
   }
 }
 
 @layer theme {
   .ap,
-  .fd,
-  [data-portal="ap"],
-  [data-portal="fd"] {
-    --ap-background-image-build-black: var(--fd-background-image-build-black);
-    --ap-background-image-build-charcoal: var(
-      --fd-background-image-build-charcoal
-    );
-    --ap-background-image-build-gray: var(--fd-background-image-build-gray);
-    --ap-background-image-build-gray-dark: var(
-      --fd-background-image-build-gray-dark
-    );
-    --ap-background-image-build-putty: var(--fd-background-image-build-putty);
-    --ap-background-image-build-putty-deep: var(
-      --fd-background-image-build-putty-deep
-    );
-    --ap-background-image-build-white: var(--fd-background-image-build-white);
+  [data-portal="ap"] {
+    --ap-background-image-build-black: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIC8+PC9zdmc+);
+    --ap-background-image-build-charcoal: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiMyNDI2MjgiIC8+PC9zdmc+);
+    --ap-background-image-build-gray: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM4MjhDOTciIC8+PC9zdmc+);
+    --ap-background-image-build-gray-dark: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NjVlNjciIC8+PC9zdmc+Cg==);
+    --ap-background-image-build-putty: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMmU0ZGQiIC8+Cjwvc3ZnPg==);
+    --ap-background-image-build-putty-deep: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkMGQyYzgiIC8+Cjwvc3ZnPg==);
+    --ap-background-image-build-white: url(data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYgNTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTAgNTZWME0yOCA1NlYwTTU2IDU2VjBNNTYgMjhIME01NiAyOEgwTTU2IDBIME01NiA1NkgwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIC8+Cjwvc3ZnPg==);
 
-    --ap-animate-perspective-spin: var(--fd-animate-perspective-spin);
-    --ap-animate-radix-collapsible-content-down: var(
-      --fd-animate-radix-collapsible-content-down
-    );
-    --ap-animate-radix-collapsible-content-up: var(
-      --fd-animate-radix-collapsible-content-up
-    );
-    --ap-animate-radix-accordion-content-down: var(
-      --fd-animate-radix-accordion-content-down
-    );
-    --ap-animate-radix-accordion-content-up: var(
-      --fd-animate-radix-accordion-content-up
-    );
-    --ap-animate-from-right: var(--fd-animate-from-right);
-    --ap-animate-to-right: var(--fd-animate-to-right);
-    --ap-animate-from-top: var(--fd-animate-from-top);
-    --ap-animate-to-top: var(--fd-animate-to-top);
-    --ap-animate-from-bottom: var(--fd-animate-from-bottom);
+    --ap-animate-perspective-spin: perspective-spin 0.5s
+      var(--ease-in-out-energetic);
+    --ap-animate-radix-collapsible-content-down: radix-collapsible-content-down
+      0.2s var(--ease-in-out-energetic);
+    --ap-animate-radix-collapsible-content-up: radix-collapsible-content-up 0.2s
+      var(--ease-in-out-energetic);
+    --ap-animate-radix-accordion-content-down: radix-accordion-content-down 0.2s
+      var(--ease-in-out-energetic);
+    --ap-animate-radix-accordion-content-up: radix-accordion-content-up 0.2s
+      var(--ease-in-out-energetic);
+    --ap-animate-from-right: from-right 0.2s var(--ease-in-out-energetic);
+    --ap-animate-to-right: to-right 0.2s var(--ease-in-out-energetic);
+    --ap-animate-from-top: from-top 0.2s var(--ease-in-out-energetic);
+    --ap-animate-to-top: to-top 0.2s var(--ease-in-out-energetic);
+    --ap-animate-from-bottom: from-bottom 0.2s var(--ease-in-out-energetic);
     --ap-animate-from-bottom-0\.5: from-bottom-0\.5 0.2s
       var(--ease-in-out-energetic);
-    --ap-animate-appear: var(--fd-animate-appear);
-    --ap-animate-fade-in: var(--fd-animate-fade-in);
-    --ap-animate-fade-out: var(--fd-animate-fade-out);
-    --ap-animate-scale-in: var(--fd-animate-scale-in);
-    --ap-animate-scale-out: var(--fd-animate-scale-out);
+    --ap-animate-appear: appear 0.2s step-end;
+    --ap-animate-fade-in: appear 0.2s var(--ease-in-out-energetic);
+    --ap-animate-fade-out: disappear 0.2s var(--ease-in-out-energetic);
+    --ap-animate-scale-in: scale-in 0.15s var(--ease-in-out-energetic);
+    --ap-animate-scale-out: scale-out 0.15s var(--ease-in-out-energetic)
+      forwards;
     --ap-animate-fly-in-0\.125: fly-in-0\.125 0.125s
       var(--ease-in-out-energetic);
-    --ap-animate-blink: var(--fd-animate-blink);
-    --ap-animate-button-throb: var(--fd-animate-button-throb);
-    --ap-animate-button-throb-color: var(--fd-animate-button-throb-color);
-    --ap-animate-lava-lamp: var(--fd-animate-lava-lamp);
-    --ap-animate-typewriter-4: var(--fd-animate-typewriter-4);
+    --ap-animate-blink: blink 1s steps(1, end) infinite;
+    --ap-animate-button-throb: button-throb 0.5s ease-in-out 2;
+    --ap-animate-button-throb-color: button-throb-color 0.5s ease-in-out 2;
+    --ap-animate-lava-lamp: lava-lamp 15s ease infinite;
+    --ap-animate-typewriter-4: typewriter-4 1s 1s steps(4, end) infinite;
   }
 }
 
 /* Single Tailwind v4 registration for the whole design system. */
 @theme inline {
-  --color-ap-bg-canvas: var(--fd-bg-canvas);
-  --color-fd-bg-canvas: var(--fd-bg-canvas);
-  --color-ap-bg-surface: var(--fd-bg-surface);
-  --color-fd-bg-surface: var(--fd-bg-surface);
-  --color-ap-bg-surface-subtle: var(--fd-bg-surface-subtle);
-  --color-fd-bg-surface-subtle: var(--fd-bg-surface-subtle);
-  --color-ap-bg-surface-dark: var(--fd-bg-surface-dark);
-  --color-fd-bg-surface-dark: var(--fd-bg-surface-dark);
-  --color-ap-bg-selected: var(--fd-bg-selected);
-  --color-fd-bg-selected: var(--fd-bg-selected);
-  --color-ap-bg-disabled: var(--fd-bg-disabled);
-  --color-fd-bg-disabled: var(--fd-bg-disabled);
-  --color-ap-text-primary: var(--fd-text-primary);
-  --color-fd-text-primary: var(--fd-text-primary);
-  --color-ap-text-secondary: var(--fd-text-secondary);
-  --color-fd-text-secondary: var(--fd-text-secondary);
-  --color-ap-text-muted: var(--fd-text-muted);
-  --color-fd-text-muted: var(--fd-text-muted);
-  --color-ap-text-inverse: var(--fd-text-inverse);
-  --color-fd-text-inverse: var(--fd-text-inverse);
-  --color-ap-text-link: var(--fd-text-link);
-  --color-fd-text-link: var(--fd-text-link);
-  --color-ap-border-subtle: var(--fd-border-subtle);
-  --color-fd-border-subtle: var(--fd-border-subtle);
-  --color-ap-border-strong: var(--fd-border-strong);
-  --color-fd-border-strong: var(--fd-border-strong);
-  --color-ap-action-primary: var(--fd-action-primary);
-  --color-fd-action-primary: var(--fd-action-primary);
-  --color-ap-action-primary-text: var(--fd-action-primary-text);
-  --color-fd-action-primary-text: var(--fd-action-primary-text);
-  --color-ap-action-emphasis: var(--fd-action-emphasis);
-  --color-fd-action-emphasis: var(--fd-action-emphasis);
-  --color-ap-focus: var(--fd-focus);
-  --color-fd-focus: var(--fd-focus);
-  --color-ap-accent: var(--fd-accent);
-  --color-fd-accent: var(--fd-accent);
-  --color-ap-accent-amber: var(--fd-accent-amber);
-  --color-fd-accent-amber: var(--fd-accent-amber);
-  --color-ap-accent-ember: var(--fd-accent-ember);
-  --color-fd-accent-ember: var(--fd-accent-ember);
-  --color-ap-accent-marigold: var(--fd-accent-marigold);
-  --color-fd-accent-marigold: var(--fd-accent-marigold);
-  --color-ap-accent-link: var(--fd-accent-link);
-  --color-fd-accent-link: var(--fd-accent-link);
-  --color-ap-accent-focus: var(--fd-accent-focus);
-  --color-fd-accent-focus: var(--fd-accent-focus);
-  --color-ap-status-success-bg: var(--fd-status-success-bg);
-  --color-fd-status-success-bg: var(--fd-status-success-bg);
-  --color-ap-status-success-text: var(--fd-status-success-text);
-  --color-fd-status-success-text: var(--fd-status-success-text);
-  --color-ap-status-warning-bg: var(--fd-status-warning-bg);
-  --color-fd-status-warning-bg: var(--fd-status-warning-bg);
-  --color-ap-status-warning-text: var(--fd-status-warning-text);
-  --color-fd-status-warning-text: var(--fd-status-warning-text);
-  --color-ap-status-error-bg: var(--fd-status-error-bg);
-  --color-fd-status-error-bg: var(--fd-status-error-bg);
-  --color-ap-status-error-text: var(--fd-status-error-text);
-  --color-fd-status-error-text: var(--fd-status-error-text);
-  --color-ap-status-info-bg: var(--fd-status-info-bg);
-  --color-fd-status-info-bg: var(--fd-status-info-bg);
-  --color-ap-status-info-text: var(--fd-status-info-text);
-  --color-fd-status-info-text: var(--fd-status-info-text);
-  --color-ap-status-danger-bg: var(--fd-status-danger-bg);
-  --color-fd-status-danger-bg: var(--fd-status-danger-bg);
-  --color-ap-status-danger-text: var(--fd-status-danger-text);
-  --color-fd-status-danger-text: var(--fd-status-danger-text);
+  --color-ap-bg-canvas: var(--ap-bg-canvas);
+  --color-ap-bg-surface: var(--ap-bg-surface);
+  --color-ap-bg-surface-subtle: var(--ap-bg-surface-subtle);
+  --color-ap-bg-surface-dark: var(--ap-bg-surface-dark);
+  --color-ap-bg-selected: var(--ap-bg-selected);
+  --color-ap-bg-disabled: var(--ap-bg-disabled);
+  --color-ap-text-primary: var(--ap-text-primary);
+  --color-ap-text-secondary: var(--ap-text-secondary);
+  --color-ap-text-muted: var(--ap-text-muted);
+  --color-ap-text-inverse: var(--ap-text-inverse);
+  --color-ap-text-link: var(--ap-text-link);
+  --color-ap-border-subtle: var(--ap-border-subtle);
+  --color-ap-border-strong: var(--ap-border-strong);
+  --color-ap-action-primary: var(--ap-action-primary);
+  --color-ap-action-primary-text: var(--ap-action-primary-text);
+  --color-ap-action-emphasis: var(--ap-action-emphasis);
+  --color-ap-focus: var(--ap-focus);
+  --color-ap-accent: var(--ap-accent);
+  --color-ap-accent-amber: var(--ap-accent-amber);
+  --color-ap-accent-ember: var(--ap-accent-ember);
+  --color-ap-accent-marigold: var(--ap-accent-marigold);
+  --color-ap-accent-link: var(--ap-accent-link);
+  --color-ap-accent-focus: var(--ap-accent-focus);
+  --color-ap-status-success-bg: var(--ap-status-success-bg);
+  --color-ap-status-success-text: var(--ap-status-success-text);
+  --color-ap-status-warning-bg: var(--ap-status-warning-bg);
+  --color-ap-status-warning-text: var(--ap-status-warning-text);
+  --color-ap-status-error-bg: var(--ap-status-error-bg);
+  --color-ap-status-error-text: var(--ap-status-error-text);
+  --color-ap-status-info-bg: var(--ap-status-info-bg);
+  --color-ap-status-info-text: var(--ap-status-info-text);
+  --color-ap-status-danger-bg: var(--ap-status-danger-bg);
+  --color-ap-status-danger-text: var(--ap-status-danger-text);
 
-  --font-ap-display: var(--fd-font-display);
-  --font-fd-display: var(--fd-font-display);
-  --font-ap-body: var(--fd-font-body);
-  --font-fd-body: var(--fd-font-body);
-  --font-ap-mono: var(--fd-font-mono);
-  --font-fd-mono: var(--fd-font-mono);
+  --font-ap-display: var(--ap-font-display);
+  --font-ap-body: var(--ap-font-body);
+  --font-ap-mono: var(--ap-font-mono);
 
-  --leading-ap-heading: var(--fd-leading-heading);
-  --leading-fd-heading: var(--fd-leading-heading);
-  --leading-ap-heading-2: var(--fd-leading-heading-2);
-  --leading-fd-heading-2: var(--fd-leading-heading-2);
-  --leading-ap-mono: var(--fd-leading-mono);
-  --leading-fd-mono: var(--fd-leading-mono);
-  --leading-ap-normal: var(--fd-leading-normal);
-  --leading-fd-normal: var(--fd-leading-normal);
+  --leading-ap-heading: var(--ap-leading-heading);
+  --leading-ap-heading-2: var(--ap-leading-heading-2);
+  --leading-ap-mono: var(--ap-leading-mono);
+  --leading-ap-normal: var(--ap-leading-normal);
 
-  --spacing-ap-1: var(--fd-space-1);
-  --spacing-fd-1: var(--fd-space-1);
-  --spacing-ap-2: var(--fd-space-2);
-  --spacing-fd-2: var(--fd-space-2);
-  --spacing-ap-3: var(--fd-space-3);
-  --spacing-fd-3: var(--fd-space-3);
-  --spacing-ap-4: var(--fd-space-4);
-  --spacing-fd-4: var(--fd-space-4);
-  --spacing-ap-5: var(--fd-space-5);
-  --spacing-fd-5: var(--fd-space-5);
-  --spacing-ap-6: var(--fd-space-6);
-  --spacing-fd-6: var(--fd-space-6);
-  --spacing-ap-7: var(--fd-space-7);
-  --spacing-fd-7: var(--fd-space-7);
-  --spacing-ap-8: var(--fd-space-8);
-  --spacing-fd-8: var(--fd-space-8);
-  --spacing-ap-14: var(--fd-space-14);
-  --spacing-fd-14: var(--fd-space-14);
-  --spacing-ap-16: var(--fd-space-16);
-  --spacing-fd-16: var(--fd-space-16);
-  --spacing-ap-21: var(--fd-space-21);
-  --spacing-fd-21: var(--fd-space-21);
-  --spacing-ap-28: var(--fd-space-28);
-  --spacing-fd-28: var(--fd-space-28);
+  --spacing-ap-1: var(--ap-space-1);
+  --spacing-ap-2: var(--ap-space-2);
+  --spacing-ap-3: var(--ap-space-3);
+  --spacing-ap-4: var(--ap-space-4);
+  --spacing-ap-5: var(--ap-space-5);
+  --spacing-ap-6: var(--ap-space-6);
+  --spacing-ap-7: var(--ap-space-7);
+  --spacing-ap-8: var(--ap-space-8);
+  --spacing-ap-14: var(--ap-space-14);
+  --spacing-ap-16: var(--ap-space-16);
+  --spacing-ap-21: var(--ap-space-21);
+  --spacing-ap-28: var(--ap-space-28);
 
-  --radius-ap-none: var(--fd-radius-none);
-  --radius-fd-none: var(--fd-radius-none);
-  --radius-ap-xs: var(--fd-radius-xs);
-  --radius-fd-xs: var(--fd-radius-xs);
-  --radius-ap-sm: var(--fd-radius-sm);
-  --radius-fd-sm: var(--fd-radius-sm);
-  --radius-ap-md: var(--fd-radius-md);
-  --radius-fd-md: var(--fd-radius-md);
-  --radius-ap-lg: var(--fd-radius-lg);
-  --radius-fd-lg: var(--fd-radius-lg);
-  --radius-ap-1: var(--fd-radius-1);
-  --radius-fd-1: var(--fd-radius-1);
-  --radius-ap-card: var(--fd-radius-card);
-  --radius-fd-card: var(--fd-radius-card);
-  --radius-ap-pill: var(--fd-radius-pill);
-  --radius-fd-pill: var(--fd-radius-pill);
-  --radius-ap-full: var(--fd-radius-full);
-  --radius-fd-full: var(--fd-radius-full);
+  --radius-ap-none: var(--ap-radius-none);
+  --radius-ap-xs: var(--ap-radius-xs);
+  --radius-ap-sm: var(--ap-radius-sm);
+  --radius-ap-md: var(--ap-radius-md);
+  --radius-ap-lg: var(--ap-radius-lg);
+  --radius-ap-1: var(--ap-radius-1);
+  --radius-ap-card: var(--ap-radius-card);
+  --radius-ap-pill: var(--ap-radius-pill);
+  --radius-ap-full: var(--ap-radius-full);
 
   --breakpoint-ap-sm: 504px;
-  --breakpoint-fd-sm: 504px;
   --breakpoint-ap-md: 784px;
-  --breakpoint-fd-md: 784px;
   --breakpoint-ap-lg: 1176px;
-  --breakpoint-fd-lg: 1176px;
   --breakpoint-ap-xl: 1456px;
-  --breakpoint-fd-xl: 1456px;
 
-  --ease-ap-out: var(--fd-ease-out);
-  --ease-fd-out: var(--fd-ease-out);
-  --ease-ap-in-out: var(--fd-motion-ease-in-out);
-  --ease-fd-in-out: var(--fd-motion-ease-in-out);
+  --ease-ap-out: var(--ap-ease-out);
+  --ease-ap-in-out: var(--ap-motion-ease-in-out);
 }

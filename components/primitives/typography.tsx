@@ -10,24 +10,24 @@ export const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(
     const Tag = as;
     const sizeClass =
       size === "xs"
-        ? "text-fd-xs"
+        ? "text-ap-xs"
         : size === "sm"
-          ? "text-fd-sm"
+          ? "text-ap-sm"
           : size === "base"
-            ? "text-fd-base"
+            ? "text-ap-base"
             : size === "md"
-              ? "text-fd-md"
+              ? "text-ap-md"
               : size === "lg"
-                ? "text-fd-lg"
+                ? "text-ap-lg"
                 : size === "xl"
-                  ? "text-fd-xl"
+                  ? "text-ap-xl"
                   : size === "2xl"
-                    ? "text-fd-2xl"
-                    : "text-fd-3xl";
+                    ? "text-ap-2xl"
+                    : "text-ap-3xl";
     return (
       <Tag
         ref={ref}
-        className={`font-fd-display text-fd-text-primary tracking-fd-tight leading-fd-tight ${sizeClass} ${className}`.trim()}
+        className={`font-ap-display text-ap-text-primary tracking-ap-tight leading-ap-tight ${sizeClass} ${className}`.trim()}
         {...props}
       >
         {children}
@@ -58,18 +58,18 @@ export const Text = React.forwardRef<HTMLParagraphElement, TextProps>(
     const Tag = as as React.ElementType;
     const sizeClass =
       size === "xs"
-        ? "text-fd-xs"
+        ? "text-ap-xs"
         : size === "sm"
-          ? "text-fd-sm"
+          ? "text-ap-sm"
           : size === "base"
-            ? "text-fd-base"
+            ? "text-ap-base"
             : size === "md"
-              ? "text-fd-md"
-              : "text-fd-lg";
+              ? "text-ap-md"
+              : "text-ap-lg";
     return (
       <Tag
         ref={ref}
-        className={`${mono ? "font-fd-mono" : "font-fd-sans"} ${sizeClass} text-fd-text-primary ${className}`.trim()}
+        className={`${mono ? "font-ap-mono" : "font-ap-sans"} ${sizeClass} text-ap-text-primary ${className}`.trim()}
         {...props}
       >
         {children}
@@ -102,7 +102,7 @@ export const Code = React.forwardRef<
 >(({ className = "", children, ...props }, ref) => (
   <code
     ref={ref}
-    className={`font-fd-mono text-fd-xs text-fd-text-primary bg-fd-bg-surface-subtle px-1 py-0.5 rounded-fd-xs ${className}`.trim()}
+    className={`font-ap-mono text-ap-xs text-ap-text-primary bg-ap-bg-surface-subtle px-1 py-0.5 rounded-ap-xs ${className}`.trim()}
     {...props}
   >
     {children}
@@ -116,7 +116,7 @@ export const Kbd = React.forwardRef<
 >(({ className = "", children, ...props }, ref) => (
   <kbd
     ref={ref}
-    className={`font-fd-mono text-fd-xs px-1.5 py-0.5 rounded-fd-xs border border-fd-border-subtle bg-fd-bg-surface text-fd-text-primary ${className}`.trim()}
+    className={`font-ap-mono text-ap-xs px-1.5 py-0.5 rounded-ap-xs border border-ap-border-subtle bg-ap-bg-surface text-ap-text-primary ${className}`.trim()}
     {...props}
   >
     {children}

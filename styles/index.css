@@ -1,6 +1,5 @@
 /* admin-app/styles/index.css */
 /* Token values follow the verified mux.com/pricing research export. */
-@import "./foundation.css";
 @import "./colors.css";
 @import "./typography.css";
 @import "./theme.css";
@@ -15,77 +14,69 @@
 @import "./docsearch.css";
 @import "./fumadocs-editor.css";
 @import "./overrides.css";
-@import "./ap-aliases.css";
 
 @custom-variant ap (&:where(.ap *, [data-portal="ap"] *));
-@custom-variant fd (&:where(.fd *, [data-portal="fd"] *));
 
 @layer base, components, utilities;
 
 @layer base {
   .ap,
-  .fd,
-  [data-portal="ap"],
-  [data-portal="fd"] {
+  [data-portal="ap"] {
     color-scheme: light dark;
-    background: var(--fd-canvas);
-    color: var(--fd-foreground);
-    font-family: var(--fd-font-body);
-    font-size: var(--fd-text-base);
-    line-height: var(--fd-leading-normal);
+    background: var(--ap-canvas);
+    color: var(--ap-foreground);
+    font-family: var(--ap-font-body);
+    font-size: var(--ap-text-base);
+    line-height: var(--ap-leading-normal);
     -webkit-font-smoothing: antialiased;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) *,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) *::before,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) *::after {
+  :is(.ap, [data-portal="ap"]) *,
+  :is(.ap, [data-portal="ap"]) *::before,
+  :is(.ap, [data-portal="ap"]) *::after {
     box-sizing: border-box;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) h1,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) h2,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) h3 {
-    font-family: var(--fd-font-display);
-    line-height: var(--fd-leading-tight);
+  :is(.ap, [data-portal="ap"]) h1,
+  :is(.ap, [data-portal="ap"]) h2,
+  :is(.ap, [data-portal="ap"]) h3 {
+    font-family: var(--ap-font-display);
+    line-height: var(--ap-leading-tight);
     letter-spacing: -0.02em;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) button,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) input,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) select,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) textarea {
+  :is(.ap, [data-portal="ap"]) button,
+  :is(.ap, [data-portal="ap"]) input,
+  :is(.ap, [data-portal="ap"]) select,
+  :is(.ap, [data-portal="ap"]) textarea {
     font: inherit;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) button,
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) a {
+  :is(.ap, [data-portal="ap"]) button,
+  :is(.ap, [data-portal="ap"]) a {
     -webkit-tap-highlight-color: transparent;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) :focus-visible {
-    outline: 2px solid var(--fd-focus);
+  :is(.ap, [data-portal="ap"]) :focus-visible {
+    outline: 2px solid var(--ap-focus);
     outline-offset: 3px;
   }
 
-  :is(.ap, .fd, [data-portal="ap"], [data-portal="fd"]) ::selection {
-    background: var(--fd-accent);
-    color: var(--fd-foreground);
+  :is(.ap, [data-portal="ap"]) ::selection {
+    background: var(--ap-accent);
+    color: var(--ap-foreground);
   }
 
   .ap .ap-shell,
-  .fd .ap-shell,
-  [data-portal="ap"] .ap-shell,
-  [data-portal="fd"] .ap-shell {
-    background-color: var(--fd-bg-canvas);
+  [data-portal="ap"] .ap-shell {
+    background-color: var(--ap-bg-canvas);
     min-height: 100%;
   }
 
   .ap .ap-container,
-  .fd .ap-container,
-  [data-portal="ap"] .ap-container,
-  [data-portal="fd"] .ap-container {
-    max-width: var(--fd-container-max);
+  [data-portal="ap"] .ap-container {
+    max-width: var(--ap-container-max);
     margin-inline: auto;
-    padding-inline: var(--fd-gutter);
+    padding-inline: var(--ap-gutter);
   }
 }
