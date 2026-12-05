@@ -18,7 +18,7 @@ The design system lives in the Fumadocs repository while the production Admin Po
 | Directory structure | All canonical primitives live under `components/primitives/` and are exported from one barrel (`components/primitives/index.ts`). |
 | Package dependencies | Reuse the installed React, Tailwind v4 and Fumadocs dependencies; no second UI library. |
 | TypeScript exports | Public surface is the barrel; props are exported types, not inferred internals. |
-| CSS imports and tokens | Canonical components reference `--fd-*` tokens through the shared stylesheet entry, never a per-component import. `--ap-*` names are temporary compatibility aliases and are removed before distribution. |
+| CSS imports and tokens | Components reference `--ap-*` tokens only; styles come from the shared stylesheet entry, never a per-component import. |
 | Client/server boundaries | Stateful primitives declare `"use client"`; presentational primitives stay server-compatible. |
 | Asset references | Components do not embed local asset paths; assets are passed in or resolved by the consumer. |
 | Component registration | Every public component has one registry entry with its source path, route, variants and status. |

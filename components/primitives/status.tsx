@@ -32,9 +32,9 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
     const themed =
       status !== "default"
         ? {
-            backgroundColor: `var(--fd-status-${status}-bg)`,
-            color: `var(--fd-status-${status}-text)`,
-            borderColor: `var(--fd-status-${status}-border)`,
+            backgroundColor: `var(--ap-status-${status}-bg)`,
+            color: `var(--ap-status-${status}-text)`,
+            borderColor: `var(--ap-status-${status}-border)`,
           }
         : undefined;
     return (
@@ -61,7 +61,7 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
   ({ src, alt, initials, className = "", ...props }, ref) => (
     <div
       ref={ref}
-      className={`inline-flex size-10 items-center justify-center overflow-hidden rounded-fd-full border border-fd-border-subtle bg-fd-bg-surface-subtle font-fd-sans text-fd-sm text-fd-text-primary ${className}`.trim()}
+      className={`inline-flex size-10 items-center justify-center overflow-hidden rounded-ap-full border border-ap-border-subtle bg-ap-bg-surface-subtle font-ap-sans text-ap-sm text-ap-text-primary ${className}`.trim()}
       {...props}
     >
       {src ? (
@@ -80,7 +80,7 @@ export const Skeleton = React.forwardRef<
 >(({ className = "", ...props }, ref) => (
   <div
     ref={ref}
-    className={`animate-pulse rounded-fd-md bg-fd-bg-surface-subtle ${className}`.trim()}
+    className={`animate-pulse rounded-ap-md bg-ap-bg-surface-subtle ${className}`.trim()}
     {...props}
   />
 ));
@@ -94,7 +94,7 @@ export const Spinner = React.forwardRef<
     ref={ref}
     role="status"
     aria-label="Loading"
-    className={`inline-block size-5 animate-spin rounded-fd-full border-2 border-fd-border-subtle border-t-ap-accent-ember ${className}`.trim()}
+    className={`inline-block size-5 animate-spin rounded-ap-full border-2 border-ap-border-subtle border-t-ap-accent-ember ${className}`.trim()}
     {...props}
   />
 ));

@@ -184,9 +184,9 @@ function ThemePanel({ mode }: { mode: "light" | "dark" }) {
               key={status}
               className="ap-foundation-status"
               style={{
-                backgroundColor: `var(--fd-status-${status}-bg)`,
-                color: `var(--fd-status-${status}-text)`,
-                borderColor: `var(--fd-status-${status}-border)`,
+                backgroundColor: `var(--ap-status-${status}-bg)`,
+                color: `var(--ap-status-${status}-text)`,
+                borderColor: `var(--ap-status-${status}-border)`,
               }}
             >
               {status}
@@ -216,7 +216,7 @@ function ThemePanel({ mode }: { mode: "light" | "dark" }) {
 
 export function FoundationsGallery() {
   return (
-    <div className="fd ap-foundation" data-portal="fd">
+    <div className="ap ap-foundation" data-portal="ap">
       <Section title="Primitive palette">
         <ColorList rows={PRIMITIVES} />
       </Section>
@@ -254,7 +254,7 @@ export function FoundationsGallery() {
               <span
                 aria-hidden="true"
                 className="ap-foundation-space"
-                style={{ width: `var(--fd-space-${step})` }}
+                style={{ width: `var(--ap-space-${step})` }}
               />
               <code className="ap-foundation-code">--ap-space-{step}</code>
             </li>
@@ -269,7 +269,7 @@ export function FoundationsGallery() {
               <span
                 aria-hidden="true"
                 className="ap-foundation-space"
-                style={{ width: `var(--fd-space-grid-${step})` }}
+                style={{ width: `var(--ap-space-grid-${step})` }}
               />
               <code className="ap-foundation-code">--ap-space-grid-{step}</code>
             </li>

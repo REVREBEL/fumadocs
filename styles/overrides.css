@@ -9,9 +9,9 @@
     --lightningcss-light: ;
     --lightningcss-dark: initial;
     color-scheme: dark;
-    --ap-color-docs-chrome: var(--fd-color-docs-chrome);
-    --ap-color-surface: var(--fd-color-surface);
-    --ap-color-background: var(--fd-color-background);
+    --ap-color-docs-chrome: #2b2e30;
+    --ap-color-surface: var(--ap-color-docs-chrome);
+    --ap-color-background: var(--ap-color-charcoal);
   }
 
   .list-decimal .list-decimal {
@@ -32,7 +32,7 @@
   }
 
   body [id] {
-    scroll-margin-top: calc(var(--fd-spacing) * 4);
+    scroll-margin-top: calc(var(--ap-spacing) * 4);
   }
 
   a a {
@@ -61,45 +61,45 @@
   }
 
   [data-docs-root] h2 code {
-    background-color: var(--fd-color-gray-96) !important;
-    font-size: var(--fd-text-lg) !important;
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-lg) !important;
     color: currentColor !important;
   }
 
   .dark [data-docs-root] h2 code {
-    background-color: var(--fd-color-gray-22) !important;
+    background-color: var(--ap-color-gray-22) !important;
   }
 
   [data-docs-root] h3 code {
-    background-color: var(--fd-color-gray-96) !important;
-    font-size: var(--fd-text-md) !important;
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-md) !important;
     color: currentColor !important;
   }
 
   .dark [data-docs-root] h3 code {
-    background-color: var(--fd-color-gray-22) !important;
+    background-color: var(--ap-color-gray-22) !important;
   }
 
   [data-docs-root] h4 code,
   [data-docs-root] .callout-header code {
-    background-color: var(--fd-color-gray-96) !important;
-    font-size: var(--fd-text-base) !important;
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-base) !important;
     color: currentColor !important;
   }
 
   .dark [data-docs-root] h4 code,
   .dark [data-docs-root] .callout-header code {
-    background-color: var(--fd-color-gray-22) !important;
+    background-color: var(--ap-color-gray-22) !important;
   }
 
   [data-docs-root] .toc code {
-    background-color: var(--fd-color-gray-96) !important;
-    font-size: var(--fd-text-xs) !important;
+    background-color: var(--ap-color-gray-96) !important;
+    font-size: var(--ap-text-xs) !important;
     color: currentColor !important;
   }
 
   .dark [data-docs-root] .toc code {
-    background-color: var(--fd-color-gray-22) !important;
+    background-color: var(--ap-color-gray-22) !important;
   }
 
   [data-docs-root] .callout h1,
@@ -110,7 +110,7 @@
   [data-docs-root] .callout h2 code,
   [data-docs-root] .callout h3 code,
   [data-docs-root] .callout h4 code {
-    font-size: var(--fd-text-md);
+    font-size: var(--ap-text-md);
   }
 
   [data-docs-root] .table td code {
@@ -119,5 +119,5 @@
 }
 
 .media-container {
-  --ap-spacing: var(--fd-spacing);
+  --ap-spacing: inherit;
 }

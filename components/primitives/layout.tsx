@@ -112,7 +112,7 @@ export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
   ) => (
     <div
       ref={ref}
-      className={`flex ${direction === "vertical" ? "flex-col" : "flex-row"} gap-fd-${gap} ${className}`.trim()}
+      className={`flex ${direction === "vertical" ? "flex-col" : "flex-row"} gap-ap-${gap} ${className}`.trim()}
       {...props}
     >
       {children}

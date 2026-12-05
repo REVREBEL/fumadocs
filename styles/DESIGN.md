@@ -6,20 +6,6 @@
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-## Canonical token architecture (M1)
-
-The canonical Fumadocs foundation is application-independent. **Literal token values live only in `styles/foundation.css` under `--fd-*` names.** Everything else consumes them.
-
-| Layer                 | File                                                    | Contract                                                                                                                                     |
-| --------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canonical source      | `styles/foundation.css`                                 | `--fd-*` primitives, semantic roles, status, type, spacing, radius, motion, z-index. Literal values; dark overrides on `.dark`.              |
-| Migration aliases     | `styles/ap-aliases.css`                                 | Every `--ap-*` name is `var(--fd-…)`. Aliases point **to** canonical tokens; the reverse is forbidden. Temporary — removed before M8.        |
-| Tailwind registration | `styles/theme.css`                                      | `@theme inline` registers both `*-fd-*` and `*-ap-*` utilities during migration so existing class names keep working.                        |
-| Shell roles           | `styles/fumadocs-shell.css`, `styles/shell-theme-*.css` | Components read only `--fd-shell-*` roles. The neutral `.fd` scope maps them to canonical tokens; downstream scopes provide their own theme. |
-| Presentation roles    | `styles/presentation.css`                               | Components read only `--fd-p-*` / `--fd-shell-*` roles.                                                                                      |
-
-Scope rules: the canonical shell default is `scopeClass="fd"` and `data-portal="fd"`. Portals and overlays must carry the same scope so tokens resolve outside the component tree; `.ap` and `guides-scope` remain valid downstream scopes. The migration preserves every previous computed value, so visual appearance and public component props are unchanged. M1 does not relocate application components — that is gated by the M2 preservation inventory in the implementation plan.
-
 Mux is a sunlit engineering workshop rendered in warm olive paper: a light, spacious developer-tool surface where the canvas itself (#e2e4dd, a warm sage-gray) feels like a drafting table, and crisp white cards sit on top like printed spec sheets. The system is deliberately low-chroma — the background, borders, and text carry the visual weight, while two warm accents (vivid orange #ff6100 and vivid yellow #ffb200) arrive as small functional punctuation: filled CTAs, hairline section dividers, and tiny AI labels. Typography is dual: a geometric neo-grotesque (Aeonik) for nearly everything, and a chunky display face (Rotonto) reserved for the biggest hero headlines, giving each page a clear two-register rhythm. Components are rounded generously — 28px card radii, 112–9999px pill buttons — making the interface feel hand-built and approachable rather than enterprise-precise. Dark product surfaces (#242628) appear as inset panels (transcript viewers, video player chrome) so the rest of the page stays calm and warm.
 
 ## Tokens — Colors
