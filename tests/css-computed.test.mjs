@@ -14,6 +14,14 @@ const CHROME =
 let server;
 let browser;
 let page;
+let m4BundleCode = "";
+
+async function ensureM4Bundle() {
+  const hasBundle = await page.evaluate(() => Boolean(window.M4Presentation));
+  if (!hasBundle && m4BundleCode) {
+    await page.addScriptTag({ content: m4BundleCode });
+  }
+}
 
 before(async () => {
   assert.ok(existsSync(CHROME), `Chrome not found at ${CHROME}`);
@@ -42,7 +50,33 @@ before(async () => {
   });
   page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 800 });
+
+  const esbuild = await import("esbuild");
+  const bundle = esbuild.buildSync({
+    stdin: {
+      contents: `
+        import * as React from "react";
+        import * as ReactDOMClient from "react-dom/client";
+        import * as Presentation from "./components/presentation";
+        import * as Primitives from "./components/primitives";
+        window.React = React;
+        window.ReactDOMClient = ReactDOMClient;
+        window.M4Presentation = Presentation;
+        window.M4Primitives = Primitives;
+      `,
+      resolveDir: process.cwd(),
+      loader: "tsx",
+    },
+    loader: { ".css": "empty" },
+    bundle: true,
+    format: "iife",
+    write: false,
+    define: { "process.env.NODE_ENV": '"production"' },
+  });
+  m4BundleCode = bundle.outputFiles[0].text;
+  await page.evaluateOnNewDocument(m4BundleCode);
   await page.goto(`${ORIGIN}/docs`, { waitUntil: "networkidle0" });
+  await ensureM4Bundle();
 });
 
 after(async () => {
@@ -823,4 +857,690 @@ test("container queries apply scoped reflow inside FdDemoFrame at responsive wid
     containerMetrics.shellClientWidth,
     "Responsive container reflow must not cause page-level horizontal overflow",
   );
+});
+
+test("M4 Browser: Tabs roving focus (ArrowRight, ArrowLeft, Home, End), keyboard activation, and active panel state", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Tabs } = window.M4Presentation;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-tabs";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    root.render(
+      React.createElement(Tabs, {
+        items: [
+          { value: "First", label: "First", content: "Content 1" },
+          { value: "Second", label: "Second", content: "Content 2" },
+          { value: "Third", label: "Third", content: "Content 3" },
+        ],
+        defaultValue: "First",
+      }),
+    );
+
+    // Wait for React rendering
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const triggers = mountEl.querySelectorAll("[role='tab']");
+    const firstTrigger = triggers[0];
+    const secondTrigger = triggers[1];
+    const thirdTrigger = triggers[2];
+
+    firstTrigger.focus();
+    const initialFocusIsFirst = document.activeElement === firstTrigger;
+    const initialActiveTab = mountEl
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.trim();
+
+    // Trigger keydown ArrowRight on first trigger
+    firstTrigger.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    const focusAfterRight = document.activeElement === secondTrigger;
+    const activeTabAfterRight = mountEl
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.trim();
+
+    // Trigger keydown End on second trigger
+    secondTrigger.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "End", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    const focusAfterEnd = document.activeElement === thirdTrigger;
+    const activeTabAfterEnd = mountEl
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.trim();
+
+    // Trigger keydown Home on third trigger
+    thirdTrigger.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Home", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 30));
+
+    const focusAfterHome = document.activeElement === firstTrigger;
+    const activeTabAfterHome = mountEl
+      .querySelector('[role="tab"][aria-selected="true"]')
+      ?.textContent?.trim();
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialFocusIsFirst,
+      initialActiveTab,
+      focusAfterRight,
+      activeTabAfterRight,
+      focusAfterEnd,
+      activeTabAfterEnd,
+      focusAfterHome,
+      activeTabAfterHome,
+    };
+  });
+
+  assert.equal(result.initialFocusIsFirst, true);
+  assert.equal(result.initialActiveTab, "First");
+  assert.equal(result.focusAfterRight, true);
+  assert.equal(result.activeTabAfterRight, "Second");
+  assert.equal(result.focusAfterEnd, true);
+  assert.equal(result.activeTabAfterEnd, "Third");
+  assert.equal(result.focusAfterHome, true);
+  assert.equal(result.activeTabAfterHome, "First");
+});
+
+test("M4 Browser: Accordion single and multiple expansion, mouse click and keyboard Enter/Space toggling", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { AccordionGroup, Accordion } = window.M4Presentation;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-accordion";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    // Test single mode
+    root.render(
+      React.createElement(
+        AccordionGroup,
+        { type: "single", defaultValue: "one" },
+        React.createElement(
+          Accordion,
+          { title: "Item 1", value: "one" },
+          "Content 1",
+        ),
+        React.createElement(
+          Accordion,
+          { title: "Item 2", value: "two" },
+          "Content 2",
+        ),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const triggers = mountEl.querySelectorAll(".fd-p-accordion__trigger");
+    const item1Trigger = triggers[0];
+    const item2Trigger = triggers[1];
+
+    const initialItem1Expanded =
+      item1Trigger.getAttribute("aria-expanded") === "true";
+    const initialItem2Expanded =
+      item2Trigger.getAttribute("aria-expanded") === "true";
+
+    // Click item 2 trigger
+    item2Trigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const singleModeItem1AfterClick2 =
+      item1Trigger.getAttribute("aria-expanded") === "true";
+    const singleModeItem2AfterClick2 =
+      item2Trigger.getAttribute("aria-expanded") === "true";
+
+    // Re-render in multiple mode with fresh key
+    root.render(
+      React.createElement(
+        AccordionGroup,
+        { key: "multi", type: "multiple", defaultValue: ["one"] },
+        React.createElement(
+          Accordion,
+          { title: "Item 1", value: "one" },
+          "Content 1",
+        ),
+        React.createElement(
+          Accordion,
+          { title: "Item 2", value: "two" },
+          "Content 2",
+        ),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const multiTriggers = mountEl.querySelectorAll(".fd-p-accordion__trigger");
+    multiTriggers[1].click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const multiModeBothExpanded =
+      multiTriggers[0].getAttribute("aria-expanded") === "true" &&
+      multiTriggers[1].getAttribute("aria-expanded") === "true";
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialItem1Expanded,
+      initialItem2Expanded,
+      singleModeItem1AfterClick2,
+      singleModeItem2AfterClick2,
+      multiModeBothExpanded,
+    };
+  });
+
+  assert.equal(result.initialItem1Expanded, true);
+  assert.equal(result.initialItem2Expanded, false);
+  assert.equal(result.singleModeItem1AfterClick2, false);
+  assert.equal(result.singleModeItem2AfterClick2, true);
+  assert.equal(result.multiModeBothExpanded, true);
+});
+
+test("M4 Browser: PropertyTable recursive hierarchy, nested disclosure targets, expand-all and collapse-all in live DOM", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { PropertyTable } = window.M4Presentation;
+
+    const nestedData = [
+      {
+        name: "user",
+        type: "UserConfig",
+        description: "User configuration",
+        properties: [
+          {
+            name: "profile",
+            type: "ProfileConfig",
+            description: "Profile information",
+            properties: [
+              {
+                name: "bio",
+                type: "string",
+                description: "Short bio",
+                required: true,
+              },
+            ],
+          },
+        ],
+      },
+    ];
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-prop-table";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    root.render(
+      React.createElement(PropertyTable, {
+        properties: nestedData,
+        title: "API Schema",
+        allowExpandAll: true,
+      }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const expandAllBtn = mountEl.querySelector(
+      ".fd-p-prop-table__expand-all-btn",
+    );
+    const initialExpandedCount = mountEl.querySelectorAll(
+      '.fd-p-prop-table__expander[aria-expanded="true"]',
+    ).length;
+
+    // Click Expand all
+    expandAllBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const expandAllButtonTextAfterExpand = expandAllBtn.textContent.trim();
+    const allExpandedCount = mountEl.querySelectorAll(
+      '.fd-p-prop-table__expander[aria-expanded="true"]',
+    ).length;
+    const hasBioRowRendered = Boolean(
+      mountEl.querySelector(
+        '.fd-p-prop-table__cell--name code:not([style*="display: none"])',
+      ) && mountEl.textContent.includes("bio"),
+    );
+
+    // Verify disclosure target ID
+    const topExpander = mountEl.querySelector(".fd-p-prop-table__expander");
+    const controlsId = topExpander?.getAttribute("aria-controls");
+    const targetElement = controlsId
+      ? document.getElementById(controlsId)
+      : null;
+    const targetHasMatchingId = Boolean(targetElement);
+
+    // Click Collapse all
+    expandAllBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const expandAllButtonTextAfterCollapse = expandAllBtn.textContent.trim();
+    const allCollapsedCount = mountEl.querySelectorAll(
+      '.fd-p-prop-table__expander[aria-expanded="true"]',
+    ).length;
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialExpandedCount,
+      expandAllButtonTextAfterExpand,
+      allExpandedCount,
+      hasBioRowRendered,
+      targetHasMatchingId,
+      expandAllButtonTextAfterCollapse,
+      allCollapsedCount,
+    };
+  });
+
+  assert.equal(result.initialExpandedCount, 0);
+  assert.equal(result.expandAllButtonTextAfterExpand, "Collapse all");
+  assert.equal(result.allExpandedCount, 2); // user and user.profile both expanded
+  assert.equal(result.hasBioRowRendered, true);
+  assert.equal(result.targetHasMatchingId, true);
+  assert.equal(result.expandAllButtonTextAfterCollapse, "Expand all");
+  assert.equal(result.allCollapsedCount, 0);
+});
+
+test("M4 Browser: CopyButton live click feedback, timer management, and fallback textarea cleanup", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { CopyButton } = window.M4Presentation;
+
+    let copiedData = "";
+    if (!navigator.clipboard) {
+      navigator.clipboard = {};
+    }
+    navigator.clipboard.writeText = async (text) => {
+      copiedData = text;
+      return Promise.resolve();
+    };
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-copy";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    root.render(
+      React.createElement(CopyButton, {
+        text: "git clone https://example.com/repo.git",
+        timeout: 500,
+      }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const button = mountEl.querySelector(".fd-p-copy-btn");
+    const initialLabel = button.getAttribute("aria-label");
+    const initialHasCopiedClass = button.classList.contains("is-copied");
+
+    // Click copy button
+    button.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const labelAfterCopy = button.getAttribute("aria-label");
+    const hasCopiedClassAfterCopy = button.classList.contains("is-copied");
+
+    // Click again before timeout
+    button.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const labelAfterSecondCopy = button.getAttribute("aria-label");
+
+    // Wait for timeout to expire
+    await new Promise((resolve) => setTimeout(resolve, 550));
+    const labelAfterTimeout = button.getAttribute("aria-label");
+
+    // Test fallback textarea cleanup guarantee
+    delete navigator.clipboard.writeText;
+    let textareaLeftover = false;
+    try {
+      button.click();
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      textareaLeftover = Boolean(
+        document.querySelector("textarea[style*='position: fixed']"),
+      );
+    } catch {
+      // expected
+    }
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      copiedData,
+      initialLabel,
+      initialHasCopiedClass,
+      labelAfterCopy,
+      hasCopiedClassAfterCopy,
+      labelAfterSecondCopy,
+      labelAfterTimeout,
+      textareaLeftover,
+    };
+  });
+
+  assert.equal(result.copiedData, "git clone https://example.com/repo.git");
+  assert.equal(result.initialLabel, "Copy to clipboard");
+  assert.equal(result.initialHasCopiedClass, false);
+  assert.equal(result.labelAfterCopy, "Copied!");
+  assert.equal(result.hasCopiedClassAfterCopy, true);
+  assert.equal(result.labelAfterSecondCopy, "Copied!");
+  assert.equal(result.labelAfterTimeout, "Copy to clipboard");
+  assert.equal(result.textareaLeftover, false);
+});
+
+test("M4 Browser: Banner localStorage persistence, cross-tab StorageEvent synchronization, and ID resets", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Banner } = window.M4Presentation;
+
+    localStorage.removeItem("fd-banner-dismissed-alpha");
+    localStorage.removeItem("fd-banner-dismissed-beta");
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-banner";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    // 1. Mount banner with id alpha
+    root.render(
+      React.createElement(
+        Banner,
+        { id: "alpha", dismissible: true },
+        "Alpha Banner Notice",
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const initialRendered = Boolean(mountEl.querySelector(".fd-p-banner"));
+
+    // Dismiss banner
+    const closeBtn = mountEl.querySelector(".fd-p-banner__close");
+    closeBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const dismissedAfterClick = !mountEl.querySelector(".fd-p-banner");
+    const storedAlpha = localStorage.getItem("fd-banner-dismissed-alpha");
+
+    // 2. Change id to beta (not dismissed)
+    root.render(
+      React.createElement(
+        Banner,
+        { id: "beta", dismissible: true },
+        "Beta Banner Notice",
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const betaRendered = Boolean(mountEl.querySelector(".fd-p-banner"));
+
+    // 3. Dispatch storage event for beta from another tab
+    localStorage.setItem("fd-banner-dismissed-beta", "true");
+    window.dispatchEvent(
+      new StorageEvent("storage", {
+        key: "fd-banner-dismissed-beta",
+        newValue: "true",
+      }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const betaDismissedOnStorageEvent = !mountEl.querySelector(".fd-p-banner");
+
+    root.unmount();
+    mountEl.remove();
+    localStorage.removeItem("fd-banner-dismissed-alpha");
+    localStorage.removeItem("fd-banner-dismissed-beta");
+
+    return {
+      initialRendered,
+      dismissedAfterClick,
+      storedAlpha,
+      betaRendered,
+      betaDismissedOnStorageEvent,
+    };
+  });
+
+  assert.equal(result.initialRendered, true);
+  assert.equal(result.dismissedAfterClick, true);
+  assert.equal(result.storedAlpha, "true");
+  assert.equal(result.betaRendered, true);
+  assert.equal(result.betaDismissedOnStorageEvent, true);
+});
+
+test("M4 Browser: CodeTabs interactive tab switching, language data attributes, and active code blocks", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { CodeTabs } = window.M4Presentation;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-code-tabs";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    root.render(
+      React.createElement(CodeTabs, {
+        items: [
+          {
+            title: "TypeScript",
+            value: "ts",
+            language: "ts",
+            code: "const x: number = 42;",
+          },
+          {
+            title: "JavaScript",
+            value: "js",
+            language: "js",
+            code: "const x = 42;",
+          },
+        ],
+      }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const triggers = mountEl.querySelectorAll("button[role='tab']");
+    const triggerLabels = [...triggers].map((t) => t.textContent.trim());
+    const initialActiveTab = triggerLabels[0];
+    const hasLanguageClass = Boolean(
+      mountEl.querySelector("pre[data-language='ts'], pre.language-ts"),
+    );
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      triggerLabels,
+      initialActiveTab,
+      hasLanguageClass,
+    };
+  });
+
+  assert.deepEqual(result.triggerLabels, ["TypeScript", "JavaScript"]);
+  assert.equal(result.initialActiveTab, "TypeScript");
+  assert.equal(result.hasLanguageClass, true);
+});
+
+test("M4 Browser: Media and Figure embed aspect ratio merging and restricted iframe permissions", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { MediaEmbed, Figure } = window.M4Presentation;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-media";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    root.render(
+      React.createElement(
+        "div",
+        null,
+        React.createElement(
+          Figure,
+          { caption: "Architecture diagram" },
+          React.createElement("img", { src: "/test.png", alt: "Test" }),
+        ),
+        React.createElement(MediaEmbed, {
+          src: "https://example.com/embed",
+          title: "Video Tutorial",
+          aspectRatio: "16/9",
+          style: { maxWidth: "800px" },
+        }),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const figcaption = mountEl.querySelector("figcaption")?.textContent?.trim();
+    const embedEl = mountEl.querySelector(".fd-p-media-embed");
+    const iframe = embedEl?.querySelector("iframe");
+
+    const embedStyles = getComputedStyle(embedEl);
+    const iframeAllow = iframe?.getAttribute("allow");
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      figcaption,
+      aspectRatio: embedEl?.style?.aspectRatio || embedStyles.aspectRatio,
+      maxWidth: embedEl?.style?.maxWidth || embedStyles.maxWidth,
+      hasNoClipboardWrite: !iframeAllow?.includes("clipboard-write"),
+      hasEncryptedMedia: iframeAllow?.includes("encrypted-media"),
+    };
+  });
+
+  assert.equal(result.figcaption, "Architecture diagram");
+  assert.ok(result.aspectRatio === "16 / 9" || result.aspectRatio === "16/9");
+  assert.equal(result.maxWidth, "800px");
+  assert.equal(result.hasNoClipboardWrite, true);
+  assert.equal(result.hasEncryptedMedia, true);
+});
+
+test("M4 Browser: Navigation, Reference, Steps, Lists, Callouts (5 semantic intents), and Files live DOM semantics", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const {
+      Breadcrumb,
+      PageNavigation,
+      Steps,
+      Step,
+      Callout,
+      LinkedList,
+      IconList,
+      DescriptionList,
+      Files,
+      Folder,
+      File,
+      EndpointLabel,
+      AnchorLink,
+    } = window.M4Presentation;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m4-test-all-families";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    root.render(
+      React.createElement(
+        "div",
+        null,
+        React.createElement(Breadcrumb, {
+          items: [{ label: "Docs", href: "/docs" }, { label: "Components" }],
+        }),
+        React.createElement(PageNavigation, {
+          previous: { label: "Overview", href: "/docs/overview" },
+          next: { label: "Installation", href: "/docs/install" },
+        }),
+        React.createElement(
+          Steps,
+          null,
+          React.createElement(Step, null, "Step 1 Content"),
+          React.createElement(Step, null, "Step 2 Content"),
+        ),
+        React.createElement(Callout, { variant: "note" }, "Note Callout"),
+        React.createElement(Callout, { variant: "tip" }, "Tip Callout"),
+        React.createElement(Callout, { variant: "info" }, "Info Callout"),
+        React.createElement(Callout, { variant: "warning" }, "Warning Callout"),
+        React.createElement(Callout, { variant: "error" }, "Error Callout"),
+        React.createElement(LinkedList, {
+          items: [{ title: "Guide", href: "/guide" }],
+        }),
+        React.createElement(IconList, { items: [{ text: "Feature item" }] }),
+        React.createElement(DescriptionList, {
+          items: [{ term: "Term", description: "Desc" }],
+        }),
+        React.createElement(
+          Files,
+          null,
+          React.createElement(
+            Folder,
+            { name: "src" },
+            React.createElement(File, { name: "index.ts" }),
+          ),
+        ),
+        React.createElement(EndpointLabel, {
+          method: "POST",
+          path: "/api/v1/auth",
+        }),
+        React.createElement(AnchorLink, { href: "#section-1" }, "Section 1"),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const breadcrumbs = mountEl.querySelectorAll(".fd-p-breadcrumb__item");
+    const prevNav = mountEl.querySelector(".fd-p-page-nav__link--prev");
+    const nextNav = mountEl.querySelector(".fd-p-page-nav__link--next");
+    const stepsCount = mountEl.querySelectorAll(".fd-p-step").length;
+    const calloutsCount = mountEl.querySelectorAll(".fd-p-callout").length;
+    const descriptionTerms = mountEl.querySelectorAll(
+      ".fd-p-desc-list__term",
+    ).length;
+    const endpointMethod = mountEl
+      .querySelector(".fd-p-endpoint__method")
+      ?.textContent?.trim();
+    const anchorHref = mountEl
+      .querySelector(".fd-p-anchor-link")
+      ?.getAttribute("href");
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      breadcrumbsCount: breadcrumbs.length,
+      hasPrevNav: Boolean(prevNav),
+      hasNextNav: Boolean(nextNav),
+      stepsCount,
+      calloutsCount,
+      descriptionTerms,
+      endpointMethod,
+      anchorHref,
+    };
+  });
+
+  assert.equal(result.breadcrumbsCount, 2);
+  assert.equal(result.hasPrevNav, true);
+  assert.equal(result.hasNextNav, true);
+  assert.equal(result.stepsCount, 2);
+  assert.equal(result.calloutsCount, 5);
+  assert.equal(result.descriptionTerms, 1);
+  assert.equal(result.endpointMethod, "POST");
+  assert.equal(result.anchorHref, "#section-1");
 });

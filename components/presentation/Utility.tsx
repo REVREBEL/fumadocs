@@ -52,9 +52,10 @@ export function CopyButton({
       throw new Error("Clipboard API not available");
     } catch (primaryError) {
       // Fallback for non-secure contexts or permission denials
+      let textarea: HTMLTextAreaElement | null = null;
       try {
         if (typeof document === "undefined") throw primaryError;
-        const textarea = document.createElement("textarea");
+        textarea = document.createElement("textarea");
         textarea.value = text;
         textarea.style.position = "fixed";
         textarea.style.opacity = "0";
@@ -63,7 +64,6 @@ export function CopyButton({
         textarea.focus();
         textarea.select();
         const success = document.execCommand("copy");
-        document.body.removeChild(textarea);
         if (success) {
           triggerSuccess();
         } else {
@@ -71,6 +71,10 @@ export function CopyButton({
         }
       } catch (fallbackError) {
         onError?.(fallbackError);
+      } finally {
+        if (textarea?.parentNode) {
+          textarea.parentNode.removeChild(textarea);
+        }
       }
     }
   };

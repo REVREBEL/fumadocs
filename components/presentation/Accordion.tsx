@@ -19,6 +19,8 @@ export type AccordionItemData = {
   disabled?: boolean;
 };
 
+export type AccordionItem = AccordionItemData;
+
 type AccordionGroupContextValue = {
   type: "single" | "multiple";
   value: readonly string[];

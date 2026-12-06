@@ -60,8 +60,10 @@ export type PropertyRowProps = {
   deprecated?: boolean;
   description?: ReactNode;
   depth?: number;
+  pathKey?: string;
   expanded?: boolean;
-  onToggle?: (name: string) => void;
+  expandedMap?: Record<string, boolean>;
+  onToggle?: (key: string) => void;
 };
 
 export function PropertyRow({
@@ -74,7 +76,9 @@ export function PropertyRow({
   deprecated,
   description,
   depth = 0,
+  pathKey,
   expanded: controlledExpanded,
+  expandedMap,
   onToggle,
 }: PropertyRowProps) {
   const rowItem: PropertyItem = item ?? {
@@ -85,6 +89,7 @@ export function PropertyRow({
     deprecated,
     description,
   };
+  const currentKey = pathKey ?? rowItem.name;
   const [internalExpanded, setInternalExpanded] = useState(false);
   const rowId = useId();
   const childRowId = `${rowId}-nested`;
@@ -93,11 +98,15 @@ export function PropertyRow({
   );
 
   const isExpanded =
-    controlledExpanded !== undefined ? controlledExpanded : internalExpanded;
+    controlledExpanded !== undefined
+      ? controlledExpanded
+      : expandedMap !== undefined
+        ? (expandedMap[currentKey] ?? false)
+        : internalExpanded;
 
   const handleToggle = () => {
     if (onToggle) {
-      onToggle(rowItem.name);
+      onToggle(currentKey);
     } else {
       setInternalExpanded(!internalExpanded);
     }
@@ -158,6 +167,14 @@ export function PropertyRow({
                     key={child.name}
                     item={child}
                     depth={depth + 1}
+                    pathKey={`${currentKey}.${child.name}`}
+                    expandedMap={expandedMap}
+                    expanded={
+                      expandedMap
+                        ? (expandedMap[`${currentKey}.${child.name}`] ?? false)
+                        : undefined
+                    }
+                    onToggle={onToggle}
                   />
                 ))}
               </tbody>
@@ -167,6 +184,29 @@ export function PropertyRow({
       ) : null}
     </>
   );
+}
+
+function hasNestedProps(items: readonly PropertyItem[]): boolean {
+  return items.some(
+    (item) =>
+      Boolean(item.properties && item.properties.length > 0) ||
+      (item.properties ? hasNestedProps(item.properties) : false),
+  );
+}
+
+function collectAllNestedKeys(
+  items: readonly PropertyItem[],
+  prefix = "",
+): string[] {
+  const keys: string[] = [];
+  for (const item of items) {
+    const key = prefix ? `${prefix}.${item.name}` : item.name;
+    if (item.properties && item.properties.length > 0) {
+      keys.push(key);
+      keys.push(...collectAllNestedKeys(item.properties, key));
+    }
+  }
+  return keys;
 }
 
 export type PropertyTableProps = {
@@ -187,28 +227,25 @@ export function PropertyTable({
   className = "",
 }: PropertyTableProps) {
   const safeProperties = properties ?? [];
-  const hasAnyNested = safeProperties.some(
-    (p) => p.properties && p.properties.length > 0,
-  );
+  const hasAnyNested = hasNestedProps(safeProperties);
   const [allExpanded, setAllExpanded] = useState(false);
   const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
 
   const toggleAll = () => {
     const next = !allExpanded;
     setAllExpanded(next);
+    const allKeys = collectAllNestedKeys(safeProperties);
     const newMap: Record<string, boolean> = {};
-    for (const p of safeProperties) {
-      if (p.properties && p.properties.length > 0) {
-        newMap[p.name] = next;
-      }
+    for (const key of allKeys) {
+      newMap[key] = next;
     }
     setExpandedMap(newMap);
   };
 
-  const toggleOne = (name: string) => {
+  const toggleOne = (key: string) => {
     setExpandedMap((current) => ({
       ...current,
-      [name]: !current[name],
+      [key]: !current[key],
     }));
   };
 
@@ -259,7 +296,9 @@ export function PropertyTable({
                   <PropertyRow
                     key={prop.name}
                     item={prop}
+                    pathKey={prop.name}
                     expanded={expandedMap[prop.name] ?? false}
+                    expandedMap={expandedMap}
                     onToggle={toggleOne}
                   />
                 ))}
