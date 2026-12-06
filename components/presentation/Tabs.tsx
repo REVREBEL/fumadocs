@@ -1,7 +1,21 @@
 "use client";
 
+import {
+  Tab as BaseTab,
+  Tabs as BaseTabs,
+  TabsContent as BaseTabsContent,
+  TabsList as BaseTabsList,
+  TabsTrigger as BaseTabsTrigger,
+} from "fumadocs-ui/components/tabs";
 import { type KeyboardEvent, type ReactNode, useId, useState } from "react";
 import { resolveShellIcon } from "@/components/navbars/icons";
+
+export {
+  BaseTab as Tab,
+  BaseTabsContent as TabsContent,
+  BaseTabsList as TabsList,
+  BaseTabsTrigger as TabsTrigger,
+};
 
 export type TabItem = {
   value: string;
@@ -11,11 +25,12 @@ export type TabItem = {
 };
 
 export type TabsProps = {
-  items: readonly TabItem[];
+  items?: readonly TabItem[];
   defaultValue?: string;
   value?: string;
   onValueChange?: (value: string) => void;
   label?: string;
+  children?: ReactNode;
   className?: string;
 };
 
@@ -25,12 +40,23 @@ export function Tabs({
   value,
   onValueChange,
   label = "Content tabs",
+  children,
   className = "",
 }: TabsProps) {
   const instanceId = useId();
-  const [internal, setInternal] = useState(defaultValue ?? items[0]?.value);
+  const [internal, setInternal] = useState(defaultValue ?? items?.[0]?.value);
   const selected = value ?? internal;
   const tabRefs: Array<HTMLButtonElement | null> = [];
+
+  if (!items && children) {
+    return (
+      <BaseTabs defaultValue={defaultValue} className={className}>
+        {children}
+      </BaseTabs>
+    );
+  }
+
+  const itemsList = items ?? [];
 
   const select = (itemValue: string) => {
     if (value === undefined) setInternal(itemValue);
@@ -41,7 +67,7 @@ export function Tabs({
     event: KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) => {
-    const last = items.length - 1;
+    const last = itemsList.length - 1;
     let next = index;
     if (event.key === "ArrowRight") next = index === last ? 0 : index + 1;
     else if (event.key === "ArrowLeft") next = index === 0 ? last : index - 1;
@@ -49,14 +75,14 @@ export function Tabs({
     else if (event.key === "End") next = last;
     else return;
     event.preventDefault();
-    select(items[next].value);
+    select(itemsList[next].value);
     tabRefs[next]?.focus();
   };
 
   return (
     <div className={["fd-p-tabs", className].filter(Boolean).join(" ")}>
       <div className="fd-p-tabs__list" role="tablist" aria-label={label}>
-        {items.map((item, index) => {
+        {itemsList.map((item, index) => {
           const tabId = `${instanceId}-tab-${index}`;
           const panelId = `${instanceId}-panel-${index}`;
           const isSelected = item.value === selected;
@@ -86,7 +112,7 @@ export function Tabs({
           );
         })}
       </div>
-      {items.map((item, index) => (
+      {itemsList.map((item, index) => (
         <div
           key={item.value}
           id={`${instanceId}-panel-${index}`}
