@@ -39,14 +39,14 @@ export function Banner({
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    if (storageKey && typeof window !== "undefined") {
-      try {
-        if (localStorage.getItem(storageKey) === "true") {
-          setDismissed(true);
-        }
-      } catch {
-        // Storage access might be restricted; ignore
-      }
+    if (!storageKey || typeof window === "undefined") {
+      setDismissed(false);
+      return;
+    }
+    try {
+      setDismissed(localStorage.getItem(storageKey) === "true");
+    } catch {
+      setDismissed(false);
     }
   }, [storageKey]);
 

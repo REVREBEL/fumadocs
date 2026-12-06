@@ -34,7 +34,8 @@ export function Figure({
 export type MediaEmbedProps = ComponentProps<"div"> & {
   src: string;
   title: string;
-  aspectRatio?: "16/9" | "4/3" | "1/1" | "21/9";
+  aspectRatio?: "16/9" | "4/3" | "1/1" | "21/9" | (string & {});
+  allow?: string;
   allowFullScreen?: boolean;
   className?: string;
 };
@@ -43,6 +44,7 @@ export function MediaEmbed({
   src,
   title,
   aspectRatio = "16/9",
+  allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture",
   allowFullScreen = true,
   className = "",
   ...props
@@ -56,7 +58,7 @@ export function MediaEmbed({
       <iframe
         src={src}
         title={title}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allow={allow}
         allowFullScreen={allowFullScreen}
         className="fd-p-media-embed__iframe"
       />

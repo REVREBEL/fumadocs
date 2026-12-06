@@ -363,6 +363,8 @@
   }
 
   @container (max-width: 760px) {
+    .fd-shell .fd-p-grid[data-columns="3"],
+    .fd-shell .fd-p-grid[data-columns="4"],
     .fd-p-grid[data-columns="3"],
     .fd-p-grid[data-columns="4"] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -370,6 +372,10 @@
   }
 
   @container (max-width: 420px) {
+    .fd-shell .fd-p-grid,
+    .fd-shell .fd-p-grid[data-columns="2"],
+    .fd-shell .fd-p-grid[data-columns="3"],
+    .fd-shell .fd-p-grid[data-columns="4"],
     .fd-p-grid,
     .fd-p-grid[data-columns="2"],
     .fd-p-grid[data-columns="3"],

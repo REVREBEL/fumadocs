@@ -15,24 +15,93 @@ export type PropertyItem = {
   properties?: readonly PropertyItem[];
 };
 
-export type PropertyTableProps = {
-  properties: readonly PropertyItem[];
-  title?: string;
-  caption?: string;
-  allowExpandAll?: boolean;
+export type PropertyExpanderProps = {
+  expanded: boolean;
+  onToggle: () => void;
+  controlsId: string;
+  label?: string;
   className?: string;
+};
+
+export function PropertyExpander({
+  expanded,
+  onToggle,
+  controlsId,
+  label = "Toggle nested properties",
+  className = "",
+}: PropertyExpanderProps) {
+  return (
+    <button
+      type="button"
+      className={["fd-p-prop-table__expander", className]
+        .filter(Boolean)
+        .join(" ")}
+      aria-expanded={expanded}
+      aria-controls={controlsId}
+      aria-label={label}
+      onClick={onToggle}
+    >
+      <ChevronIcon
+        className={["fd-p-prop-table__chevron", expanded ? "is-expanded" : ""]
+          .filter(Boolean)
+          .join(" ")}
+      />
+    </button>
+  );
+}
+
+export type PropertyRowProps = {
+  item?: PropertyItem;
+  name?: string;
+  type?: string;
+  default?: string;
+  defaultValue?: string;
+  required?: boolean;
+  deprecated?: boolean;
+  description?: ReactNode;
+  depth?: number;
+  expanded?: boolean;
+  onToggle?: (name: string) => void;
 };
 
 export function PropertyRow({
   item,
+  name,
+  type,
+  default: defaultVal,
+  defaultValue,
+  required,
+  deprecated,
+  description,
   depth = 0,
-}: {
-  item: PropertyItem;
-  depth?: number;
-}) {
-  const [expanded, setExpanded] = useState(false);
+  expanded: controlledExpanded,
+  onToggle,
+}: PropertyRowProps) {
+  const rowItem: PropertyItem = item ?? {
+    name: name ?? "",
+    type: type ?? "",
+    default: defaultVal ?? defaultValue,
+    required,
+    deprecated,
+    description,
+  };
+  const [internalExpanded, setInternalExpanded] = useState(false);
   const rowId = useId();
-  const hasChildren = Boolean(item.properties && item.properties.length > 0);
+  const childRowId = `${rowId}-nested`;
+  const hasChildren = Boolean(
+    rowItem.properties && rowItem.properties.length > 0,
+  );
+
+  const isExpanded =
+    controlledExpanded !== undefined ? controlledExpanded : internalExpanded;
+
+  const handleToggle = () => {
+    if (onToggle) {
+      onToggle(rowItem.name);
+    } else {
+      setInternalExpanded(!internalExpanded);
+    }
+  };
 
   return (
     <>
@@ -43,33 +112,22 @@ export function PropertyRow({
             style={{ paddingLeft: `${depth * 20}px` }}
           >
             {hasChildren ? (
-              <button
-                type="button"
-                className="fd-p-prop-table__expander"
-                aria-expanded={expanded}
-                aria-controls={`${rowId}-nested`}
-                aria-label={`Toggle nested properties for ${item.name}`}
-                onClick={() => setExpanded(!expanded)}
-              >
-                <ChevronIcon
-                  className={[
-                    "fd-p-prop-table__chevron",
-                    expanded ? "is-expanded" : "",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                />
-              </button>
+              <PropertyExpander
+                expanded={isExpanded}
+                controlsId={childRowId}
+                label={`Toggle nested properties for ${rowItem.name}`}
+                onToggle={handleToggle}
+              />
             ) : (
               <span className="fd-p-prop-table__spacer" />
             )}
-            <code className="fd-p-prop-table__name">{item.name}</code>
-            {item.required ? (
+            <code className="fd-p-prop-table__name">{rowItem.name}</code>
+            {rowItem.required ? (
               <span className="fd-p-prop-table__badge fd-p-prop-table__badge--required">
                 required
               </span>
             ) : null}
-            {item.deprecated ? (
+            {rowItem.deprecated ? (
               <span className="fd-p-prop-table__badge fd-p-prop-table__badge--deprecated">
                 deprecated
               </span>
@@ -77,41 +135,101 @@ export function PropertyRow({
           </div>
         </td>
         <td className="fd-p-prop-table__cell fd-p-prop-table__cell--type">
-          <code className="fd-p-prop-table__type">{item.type}</code>
+          <code className="fd-p-prop-table__type">{rowItem.type}</code>
         </td>
         <td className="fd-p-prop-table__cell fd-p-prop-table__cell--default">
-          {item.default ? (
-            <code className="fd-p-prop-table__default">{item.default}</code>
+          {rowItem.default ? (
+            <code className="fd-p-prop-table__default">{rowItem.default}</code>
           ) : (
             <span className="fd-p-prop-table__empty">—</span>
           )}
         </td>
         <td className="fd-p-prop-table__cell fd-p-prop-table__cell--desc">
-          {item.description}
+          {rowItem.description}
         </td>
       </tr>
-      {hasChildren && expanded
-        ? item.properties?.map((child) => (
-            <PropertyRow key={child.name} item={child} depth={depth + 1} />
-          ))
-        : null}
+      {hasChildren && isExpanded ? (
+        <tr id={childRowId} className="fd-p-prop-table__nested-row">
+          <td colSpan={4} className="fd-p-prop-table__nested-cell">
+            <table className="fd-p-prop-table fd-p-prop-table--nested">
+              <tbody>
+                {rowItem.properties?.map((child) => (
+                  <PropertyRow
+                    key={child.name}
+                    item={child}
+                    depth={depth + 1}
+                  />
+                ))}
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      ) : null}
     </>
   );
 }
 
+export type PropertyTableProps = {
+  properties?: readonly PropertyItem[];
+  title?: string;
+  caption?: string;
+  allowExpandAll?: boolean;
+  children?: ReactNode;
+  className?: string;
+};
+
 export function PropertyTable({
-  properties,
+  properties = [],
   title,
   caption,
+  allowExpandAll = true,
+  children,
   className = "",
 }: PropertyTableProps) {
+  const safeProperties = properties ?? [];
+  const hasAnyNested = safeProperties.some(
+    (p) => p.properties && p.properties.length > 0,
+  );
+  const [allExpanded, setAllExpanded] = useState(false);
+  const [expandedMap, setExpandedMap] = useState<Record<string, boolean>>({});
+
+  const toggleAll = () => {
+    const next = !allExpanded;
+    setAllExpanded(next);
+    const newMap: Record<string, boolean> = {};
+    for (const p of safeProperties) {
+      if (p.properties && p.properties.length > 0) {
+        newMap[p.name] = next;
+      }
+    }
+    setExpandedMap(newMap);
+  };
+
+  const toggleOne = (name: string) => {
+    setExpandedMap((current) => ({
+      ...current,
+      [name]: !current[name],
+    }));
+  };
+
   return (
     <div
       className={["fd-p-prop-table-wrapper", className]
         .filter(Boolean)
         .join(" ")}
     >
-      {title ? <h4 className="fd-p-prop-table__title">{title}</h4> : null}
+      <div className="fd-p-prop-table__header-row">
+        {title ? <h4 className="fd-p-prop-table__title">{title}</h4> : null}
+        {allowExpandAll && hasAnyNested ? (
+          <button
+            type="button"
+            className="fd-p-prop-table__expand-all-btn"
+            onClick={toggleAll}
+          >
+            {allExpanded ? "Collapse all" : "Expand all"}
+          </button>
+        ) : null}
+      </div>
       <div className="fd-p-prop-table__scroll">
         <table
           className="fd-p-prop-table"
@@ -135,9 +253,16 @@ export function PropertyTable({
             </tr>
           </thead>
           <tbody>
-            {properties.map((prop) => (
-              <PropertyRow key={prop.name} item={prop} />
-            ))}
+            {children
+              ? children
+              : safeProperties.map((prop) => (
+                  <PropertyRow
+                    key={prop.name}
+                    item={prop}
+                    expanded={expandedMap[prop.name] ?? false}
+                    onToggle={toggleOne}
+                  />
+                ))}
           </tbody>
         </table>
       </div>

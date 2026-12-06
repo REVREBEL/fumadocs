@@ -81,7 +81,8 @@ export function ComparisonTable({
                   </span>
                 ) : null}
               </td>
-              {feature.values.map((val, valIndex) => {
+              {columns.map((col, colIndex) => {
+                const val = feature.values[colIndex];
                 let renderedValue: ReactNode;
                 if (typeof val === "boolean") {
                   renderedValue = val ? (
@@ -97,17 +98,23 @@ export function ComparisonTable({
                       <span className="sr-only">Not supported</span>
                     </span>
                   );
+                } else if (val === undefined || val === null) {
+                  renderedValue = (
+                    <span className="text-fd-muted" aria-hidden="true">
+                      —
+                    </span>
+                  );
                 } else {
                   renderedValue = val;
                 }
-                const key = `${feature.name}-${columns[valIndex] ?? valIndex}`;
+                const key = `${feature.name}-${col}-${colIndex}`;
                 return (
                   <td
                     key={key}
                     className={[
                       "fd-p-table__td",
                       "text-center",
-                      highlightColumn === valIndex ? "is-highlighted" : "",
+                      highlightColumn === colIndex ? "is-highlighted" : "",
                     ]
                       .filter(Boolean)
                       .join(" ")}

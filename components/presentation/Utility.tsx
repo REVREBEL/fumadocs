@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckIcon, CopyIcon } from "@/components/navbars/icons";
 
 export type CopyButtonProps = {
@@ -8,6 +8,7 @@ export type CopyButtonProps = {
   label?: string;
   copiedLabel?: string;
   timeout?: number;
+  onError?: (error: unknown) => void;
   className?: string;
 };
 
@@ -16,34 +17,60 @@ export function CopyButton({
   label = "Copy to clipboard",
   copiedLabel = "Copied!",
   timeout = 2000,
+  onError,
   className = "",
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), timeout);
-    return () => clearTimeout(timer);
-  }, [copied, timeout]);
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerSuccess = () => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    setCopied(true);
+    timerRef.current = setTimeout(() => {
+      setCopied(false);
+      timerRef.current = null;
+    }, timeout);
+  };
 
   const onCopy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-    } catch {
-      // Fallback for older browsers or permission denials
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        triggerSuccess();
+        return;
+      }
+      throw new Error("Clipboard API not available");
+    } catch (primaryError) {
+      // Fallback for non-secure contexts or permission denials
       try {
+        if (typeof document === "undefined") throw primaryError;
         const textarea = document.createElement("textarea");
         textarea.value = text;
         textarea.style.position = "fixed";
         textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
         document.body.appendChild(textarea);
+        textarea.focus();
         textarea.select();
-        document.execCommand("copy");
+        const success = document.execCommand("copy");
         document.body.removeChild(textarea);
-        setCopied(true);
-      } catch {
-        // Copy failed
+        if (success) {
+          triggerSuccess();
+        } else {
+          onError?.(primaryError);
+        }
+      } catch (fallbackError) {
+        onError?.(fallbackError);
       }
     }
   };
