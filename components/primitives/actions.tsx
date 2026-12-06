@@ -1,17 +1,23 @@
 import React from "react";
 
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "ghost"
+  | "danger"
+  | "subtle"
+  | "link"
+  | "emphasis"
+  | "destructive"
+  | "ember"
+  | "amber";
+
+export type ButtonSize = "sm" | "md" | "lg";
+
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?:
-    | "primary"
-    | "secondary"
-    | "outline"
-    | "ghost"
-    | "emphasis"
-    | "destructive"
-    | "link"
-    | "ember"
-    | "amber";
-  size?: "sm" | "md" | "lg";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   loading?: boolean;
 };
 
@@ -24,6 +30,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       disabled,
       className = "",
       children,
+      type = "button",
       ...props
     },
     ref,
@@ -41,24 +48,33 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 ? "ap-btn--outline"
                 : variant === "ghost"
                   ? "ap-btn--ghost"
-                  : variant === "link"
-                    ? "ap-btn--link"
-                    : "ap-btn--destructive";
+                  : variant === "subtle"
+                    ? "ap-btn--subtle"
+                    : variant === "link"
+                      ? "ap-btn--link"
+                      : "ap-btn--destructive"; // covers "danger" and "destructive"
+
     const sizeClass =
       size === "sm"
         ? "ap-btn--sm"
         : size === "lg"
           ? "ap-btn--lg"
           : "ap-btn--md";
+
     return (
       <button
         ref={ref}
+        type={type}
         disabled={disabled || loading}
-        aria-busy={loading || undefined}
+        aria-busy={loading ? "true" : undefined}
         className={`ap-btn ${variantClass} ${sizeClass} ${loading ? "ap-btn--loading" : ""} ${className}`.trim()}
         {...props}
       >
-        {loading ? <span className="ap-animate-pulse-subtle">…</span> : null}
+        {loading ? (
+          <span className="ap-animate-pulse-subtle" aria-hidden="true">
+            …
+          </span>
+        ) : null}
         {children}
       </button>
     );
@@ -69,12 +85,19 @@ Button.displayName = "Button";
 export type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   "aria-label": string;
   shape?: "square" | "circle";
-  size?: "sm" | "md" | "lg";
+  size?: ButtonSize;
 };
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   (
-    { shape = "square", size = "md", className = "", children, ...props },
+    {
+      shape = "square",
+      size = "md",
+      className = "",
+      type = "button",
+      children,
+      ...props
+    },
     ref,
   ) => {
     const sizeClass =
@@ -84,6 +107,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
     return (
       <button
         ref={ref}
+        type={type}
         className={`ap-btn ap-btn--ghost ${sizeClass} ${radiusClass} p-0 ${className}`.trim()}
         {...props}
       >

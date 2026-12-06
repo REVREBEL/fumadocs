@@ -18,13 +18,21 @@ export const PlaygroundOverlayContext =
   createContext<PlaygroundOverlayContextValue>({});
 
 export type OverlayProps = {
-  open: boolean;
+  open?: boolean;
+  isOpen?: boolean;
   onClose: () => void;
+  onCancel?: () => void;
+  onConfirm?: () => void;
   title: string;
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
   portalTarget?: HTMLElement | null;
+  className?: string;
+};
+
+export type DrawerProps = OverlayProps & {
+  side?: "left" | "right" | "top" | "bottom" | "mobile";
 };
 
 type ActiveOverlay = {
@@ -217,7 +225,8 @@ function useOverlayFocusTrap(
 
 export function Modal(props: OverlayProps) {
   const context = useContext(PlaygroundOverlayContext);
-  const { open, title, description, children, footer } = props;
+  const open = props.open ?? props.isOpen ?? false;
+  const { title, description, children, footer, className = "" } = props;
   const onClose = context.onClose ?? props.onClose;
   const portalTarget = props.portalTarget ?? context.portalTarget;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -229,7 +238,7 @@ export function Modal(props: OverlayProps) {
 
   const content = (
     <div
-      className="ap-overlay ap-modal-overlay"
+      className={`ap-overlay ap-modal-overlay ${className}`.trim()}
       ref={containerRef}
       tabIndex={-1}
     >
@@ -257,7 +266,32 @@ export function Modal(props: OverlayProps) {
           </p>
         ) : null}
         <div className="ap-modal__body">{children}</div>
-        {footer ? <footer className="ap-modal__footer">{footer}</footer> : null}
+        {footer ? (
+          <footer className="ap-modal__footer">{footer}</footer>
+        ) : (
+          (props.onConfirm || props.onCancel) && (
+            <footer className="ap-modal__footer flex justify-end gap-fd-2">
+              {props.onCancel ? (
+                <button
+                  type="button"
+                  className="ap-btn ap-btn--ghost ap-btn--sm"
+                  onClick={props.onCancel}
+                >
+                  Cancel
+                </button>
+              ) : null}
+              {props.onConfirm ? (
+                <button
+                  type="button"
+                  className="ap-btn ap-btn--primary ap-btn--sm"
+                  onClick={props.onConfirm}
+                >
+                  Confirm
+                </button>
+              ) : null}
+            </footer>
+          )
+        )}
       </section>
     </div>
   );
@@ -269,9 +303,17 @@ export function Modal(props: OverlayProps) {
   return content;
 }
 
-export function Drawer(props: OverlayProps) {
+export function Drawer(props: DrawerProps) {
   const context = useContext(PlaygroundOverlayContext);
-  const { open, title, description, children, footer } = props;
+  const open = props.open ?? props.isOpen ?? false;
+  const {
+    title,
+    description,
+    children,
+    footer,
+    side = "right",
+    className = "",
+  } = props;
   const onClose = context.onClose ?? props.onClose;
   const portalTarget = props.portalTarget ?? context.portalTarget;
   const containerRef = useRef<HTMLDivElement>(null);
@@ -283,7 +325,7 @@ export function Drawer(props: OverlayProps) {
 
   const content = (
     <div
-      className="ap-overlay ap-drawer-overlay"
+      className={`ap-overlay ap-drawer-overlay ap-drawer-overlay--${side} ${className}`.trim()}
       ref={containerRef}
       tabIndex={-1}
     >
@@ -292,7 +334,7 @@ export function Drawer(props: OverlayProps) {
         aria-modal="true"
         aria-label={title}
         aria-describedby={description ? "ap-drawer-description" : undefined}
-        className="ap-drawer"
+        className={`ap-drawer ap-drawer--${side}`}
       >
         <header className="ap-drawer__header">
           <h2 className="ap-drawer__title">{title}</h2>
@@ -313,7 +355,30 @@ export function Drawer(props: OverlayProps) {
         <div className="ap-drawer__body">{children}</div>
         {footer ? (
           <footer className="ap-drawer__footer">{footer}</footer>
-        ) : null}
+        ) : (
+          (props.onConfirm || props.onCancel) && (
+            <footer className="ap-drawer__footer flex justify-end gap-fd-2">
+              {props.onCancel ? (
+                <button
+                  type="button"
+                  className="ap-btn ap-btn--ghost ap-btn--sm"
+                  onClick={props.onCancel}
+                >
+                  Cancel
+                </button>
+              ) : null}
+              {props.onConfirm ? (
+                <button
+                  type="button"
+                  className="ap-btn ap-btn--primary ap-btn--sm"
+                  onClick={props.onConfirm}
+                >
+                  Confirm
+                </button>
+              ) : null}
+            </footer>
+          )
+        )}
       </section>
     </div>
   );

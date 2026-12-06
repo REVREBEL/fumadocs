@@ -1,13 +1,20 @@
 import React from "react";
 
+export type BadgeCategory =
+  | "status"
+  | "label"
+  | "version"
+  | "required"
+  | "deprecated";
+
 export type BadgeVariant =
   | "default"
   | "success"
   | "warn"
-  | "danger"
-  | "info"
   | "warning"
+  | "danger"
   | "error"
+  | "info"
   | "pending"
   | "active"
   | "inactive"
@@ -15,10 +22,15 @@ export type BadgeVariant =
   | "published"
   | "archived"
   | "processing"
-  | "disabled";
+  | "disabled"
+  | "label"
+  | "version"
+  | "required"
+  | "deprecated";
 
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> & {
   variant?: BadgeVariant;
+  category?: BadgeCategory;
 };
 
 const STATUS_ALIASES: Partial<Record<BadgeVariant, string>> = {
@@ -27,20 +39,53 @@ const STATUS_ALIASES: Partial<Record<BadgeVariant, string>> = {
 };
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ variant = "default", className = "", children, style, ...props }, ref) => {
+  (
+    {
+      variant = "default",
+      category,
+      className = "",
+      children,
+      style,
+      ...props
+    },
+    ref,
+  ) => {
+    const effectiveCategory: BadgeCategory =
+      category ??
+      (variant === "label" ||
+      variant === "version" ||
+      variant === "required" ||
+      variant === "deprecated"
+        ? (variant as BadgeCategory)
+        : "status");
+
     const status = STATUS_ALIASES[variant] ?? variant;
+
+    const categoryClass = `ap-badge--${effectiveCategory}`;
+    const variantClass = status !== "default" ? `ap-badge--${status}` : "";
+    let extraClasses = "";
+    if (effectiveCategory === "version") {
+      extraClasses = "font-mono";
+    } else if (effectiveCategory === "required") {
+      extraClasses = "font-bold";
+    } else if (effectiveCategory === "deprecated") {
+      extraClasses = "line-through opacity-75";
+    }
+
     const themed =
-      status !== "default"
+      status !== "default" && effectiveCategory === "status"
         ? {
             backgroundColor: `var(--fd-status-${status}-bg)`,
             color: `var(--fd-status-${status}-text)`,
             borderColor: `var(--fd-status-${status}-border)`,
           }
         : undefined;
+
     return (
       <span
         ref={ref}
-        className={`ap-badge ${className}`.trim()}
+        data-category={effectiveCategory}
+        className={`ap-badge ${categoryClass} ${variantClass} ${extraClasses} ${className}`.trim()}
         style={{ ...themed, ...style }}
         {...props}
       >
@@ -51,7 +96,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 );
 Badge.displayName = "Badge";
 
-type AvatarProps = React.HTMLAttributes<HTMLDivElement> & {
+export type AvatarProps = React.HTMLAttributes<HTMLDivElement> & {
   src?: string;
   alt?: string;
   initials?: string;
