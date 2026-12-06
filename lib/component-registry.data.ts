@@ -26,6 +26,8 @@ export const BUTTON_VARIANTS = [
   "secondary",
   "outline",
   "ghost",
+  "danger",
+  "subtle",
   "emphasis",
   "destructive",
   "link",
@@ -134,7 +136,7 @@ export const buttonMetadata: ComponentMetadata<ButtonProps> = {
   propSchema: [
     {
       name: "variant",
-      type: '"primary" | "secondary" | "outline" | "ghost" | "emphasis" | "destructive" | "link" | "ember" | "amber"',
+      type: '"primary" | "secondary" | "outline" | "ghost" | "danger" | "subtle" | "emphasis" | "destructive" | "link" | "ember" | "amber"',
       control: { kind: "select", options: labeled(BUTTON_VARIANTS) },
       default: "primary",
       description: "Visual treatment of the action.",
@@ -721,7 +723,7 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
   facets: {
     variants: ["default"],
     sizes: DENSITY_OPTIONS,
-    modes: [],
+    modes: ["sortable", "filterable", "expandable"],
     states: ["empty"],
   },
   defaults: { density: "standard", caption: "Room readiness" },
@@ -810,7 +812,14 @@ export const badgeMetadata: ComponentMetadata<BadgeProps> = {
   facets: {
     variants: BADGE_VARIANTS,
     sizes: ["md"],
-    modes: ["status", "classification"],
+    modes: [
+      "status",
+      "label",
+      "version",
+      "required",
+      "deprecated",
+      "classification",
+    ],
     states: ["aliased"],
   },
   defaults: { variant: "success", children: "Published" },

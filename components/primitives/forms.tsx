@@ -15,10 +15,12 @@ import React, {
  * ------------------------------------------------------------------------- */
 export type FormFieldContextValue = {
   id?: string;
+  labelId?: string;
   helperId?: string;
   errorId?: string;
   required?: boolean;
   hasError?: boolean;
+  disabled?: boolean;
 };
 
 export const FormFieldContext = createContext<FormFieldContextValue>({});
@@ -52,6 +54,7 @@ export const FormLabel = forwardRef<HTMLLabelElement, FormLabelProps>(
       required: propRequired,
       className = "",
       htmlFor: propHtmlFor,
+      id: propId,
       children,
       ...props
     },
@@ -59,11 +62,13 @@ export const FormLabel = forwardRef<HTMLLabelElement, FormLabelProps>(
   ) => {
     const ctx = useContext(FormFieldContext);
     const htmlFor = propHtmlFor ?? ctx.id;
+    const id = propId ?? ctx.labelId;
     const required = propRequired ?? ctx.required;
 
     return (
       <label
         ref={ref}
+        id={id}
         htmlFor={htmlFor}
         className={`ap-form-label font-fd-sans text-fd-sm font-medium text-fd-text-primary ${className}`.trim()}
         {...props}
@@ -186,12 +191,14 @@ export const FormField = ({
 }: FormFieldProps) => {
   const generatedId = useId();
   const id = propId ?? generatedId;
+  const labelId = label ? `${id}-label` : undefined;
   const helperId = helperText ? `${id}-helper` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const hasError = Boolean(error);
 
   const contextValue: FormFieldContextValue = {
     id,
+    labelId,
     helperId,
     errorId,
     required,
@@ -204,7 +211,7 @@ export const FormField = ({
         className={`ap-form-field flex flex-col gap-fd-2 ${className}`.trim()}
       >
         {label ? (
-          <FormLabel htmlFor={id} required={required}>
+          <FormLabel id={labelId} htmlFor={id} required={required}>
             {label}
           </FormLabel>
         ) : null}
@@ -460,6 +467,8 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const id = propId ?? ctx.id;
     const required = propRequired ?? ctx.required;
 
+    const [isIndeterminate, setIsIndeterminate] = React.useState(indeterminate);
+
     // Connect both forwardedRef and innerRef
     React.useImperativeHandle(
       forwardedRef,
@@ -467,12 +476,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     );
 
     useEffect(() => {
+      setIsIndeterminate(indeterminate);
       if (innerRef.current) {
         innerRef.current.indeterminate = Boolean(indeterminate);
       }
     }, [indeterminate]);
 
-    const ariaChecked = indeterminate
+    const ariaChecked = isIndeterminate
       ? "mixed"
       : propAriaChecked !== undefined
         ? propAriaChecked
@@ -483,6 +493,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           : undefined;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setIsIndeterminate(false);
       // When indeterminate, change resolves to definite checked
       if (innerRef.current) {
         innerRef.current.indeterminate = false;
@@ -547,6 +558,8 @@ export type RadioGroupProps = {
   orientation?: "horizontal" | "vertical";
   className?: string;
   children: ReactNode;
+  "aria-describedby"?: string;
+  "aria-invalid"?: boolean | "true" | "false";
 };
 
 export const RadioGroup = ({
@@ -557,11 +570,15 @@ export const RadioGroup = ({
   label,
   ariaLabel,
   ariaLabelledBy,
-  disabled,
+  disabled: propDisabled,
   orientation = "vertical",
   className = "",
   children,
+  "aria-describedby": propDescribedBy,
+  "aria-invalid": propAriaInvalid,
 }: RadioGroupProps) => {
+  const formCtx = useContext(FormFieldContext);
+  const disabled = Boolean(propDisabled || formCtx.disabled);
   const generatedName = useId();
   const name = propName ?? generatedName;
   const labelId = useId();
@@ -627,7 +644,16 @@ export const RadioGroup = ({
   };
 
   const effectiveLabelledBy =
-    ariaLabelledBy ?? (label && !ariaLabel ? labelId : undefined);
+    ariaLabelledBy ??
+    formCtx.labelId ??
+    (label && !ariaLabel ? labelId : undefined);
+
+  const describedBy =
+    [formCtx.helperId, formCtx.errorId, propDescribedBy]
+      .filter(Boolean)
+      .join(" ") || undefined;
+
+  const ariaInvalid = propAriaInvalid ?? (formCtx.hasError ? true : undefined);
 
   return (
     <RadioGroupContext.Provider value={contextValue}>
@@ -636,6 +662,8 @@ export const RadioGroup = ({
         role="radiogroup"
         aria-label={ariaLabel}
         aria-labelledby={effectiveLabelledBy}
+        aria-describedby={describedBy}
+        aria-invalid={ariaInvalid}
         aria-orientation={orientation}
         onKeyDown={handleKeyDown}
         className={`ap-radio-group flex ${orientation === "horizontal" ? "flex-row gap-fd-4" : "flex-col gap-fd-2"} ${className}`.trim()}
@@ -673,15 +701,20 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
       label,
       className = "",
       onChange,
+      "aria-describedby": propDescribedBy,
+      "aria-invalid": propAriaInvalid,
       ...props
     },
     ref,
   ) => {
+    const formCtx = useContext(FormFieldContext);
     const groupCtx = useContext(RadioGroupContext);
     const generatedId = useId();
     const id = propId ?? generatedId;
     const name = propName ?? groupCtx.name;
-    const disabled = Boolean(groupCtx.disabled || propDisabled);
+    const disabled = Boolean(
+      groupCtx.disabled || formCtx.disabled || propDisabled,
+    );
     const isChecked =
       propChecked ??
       (groupCtx.value !== undefined && propValue !== undefined
@@ -694,6 +727,14 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
       }
       onChange?.(e);
     };
+
+    const describedBy =
+      [formCtx.helperId, formCtx.errorId, propDescribedBy]
+        .filter(Boolean)
+        .join(" ") || undefined;
+
+    const ariaInvalid =
+      propAriaInvalid ?? (formCtx.hasError ? true : undefined);
 
     return (
       <label
@@ -708,6 +749,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
           value={propValue}
           checked={isChecked}
           disabled={disabled}
+          aria-describedby={describedBy}
+          aria-invalid={ariaInvalid}
           onChange={handleChange}
           className={`size-4 rounded-fd-full border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
           {...props}
@@ -724,14 +767,9 @@ Radio.displayName = "Radio";
  * ------------------------------------------------------------------------- */
 export type SwitchProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
-  "type" | "onChange"
+  "type"
 > & {
   label?: ReactNode;
-  checked?: boolean;
-  defaultChecked?: boolean;
-  onChange?: (
-    eventOrChecked: React.ChangeEvent<HTMLInputElement> | boolean,
-  ) => void;
   onCheckedChange?: (checked: boolean) => void;
 };
 
@@ -743,37 +781,29 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
       className = "",
       checked: controlledChecked,
       defaultChecked,
-      disabled,
+      disabled: propDisabled,
       required: propRequired,
       onChange,
       onCheckedChange,
       onKeyDown,
       "aria-describedby": propDescribedBy,
       "aria-invalid": propAriaInvalid,
+      "aria-checked": propAriaChecked,
       ...props
     },
     ref,
   ) => {
-    const [internalChecked, setInternalChecked] = React.useState<
-      boolean | undefined
-    >(defaultChecked);
     const isControlled = controlledChecked !== undefined;
-    const isChecked = isControlled ? controlledChecked : internalChecked;
     const generatedId = useId();
     const ctx = useContext(FormFieldContext);
     const id = propId ?? ctx.id ?? generatedId;
+    const disabled = Boolean(propDisabled || ctx.disabled);
     const required = propRequired ?? ctx.required;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       if (disabled) return;
-      const nextChecked = e.target.checked;
-      if (!isControlled) {
-        setInternalChecked(nextChecked);
-      }
-      if (typeof onChange === "function") {
-        onChange(e);
-      }
-      onCheckedChange?.(nextChecked);
+      onChange?.(e);
+      onCheckedChange?.(e.target.checked);
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -790,6 +820,15 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
 
     const ariaInvalid = propAriaInvalid ?? (ctx.hasError ? true : undefined);
 
+    const ariaChecked =
+      propAriaChecked !== undefined
+        ? propAriaChecked
+        : isControlled
+          ? controlledChecked
+            ? "true"
+            : "false"
+          : undefined;
+
     return (
       <label
         htmlFor={id}
@@ -800,9 +839,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           id={id}
           type="checkbox"
           role="switch"
-          aria-checked={
-            isChecked !== undefined ? (isChecked ? "true" : "false") : undefined
-          }
+          aria-checked={ariaChecked}
           aria-invalid={ariaInvalid}
           aria-describedby={describedBy}
           checked={controlledChecked}

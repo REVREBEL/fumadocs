@@ -597,6 +597,8 @@
               "secondary",
               "outline",
               "ghost",
+              "danger",
+              "subtle",
               "emphasis",
               "destructive",
               "link",
@@ -644,7 +646,7 @@
           "facets": {
             "variants": ["default"],
             "sizes": ["compact", "standard", "spacious"],
-            "modes": [],
+            "modes": ["sortable", "filterable", "expandable"],
             "states": ["empty"]
           },
           "status": "registered"
@@ -688,7 +690,14 @@
               "disabled"
             ],
             "sizes": ["md"],
-            "modes": ["status", "classification"],
+            "modes": [
+              "status",
+              "label",
+              "version",
+              "required",
+              "deprecated",
+              "classification"
+            ],
             "states": ["aliased"]
           },
           "status": "registered"

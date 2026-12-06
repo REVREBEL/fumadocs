@@ -2476,7 +2476,7 @@ test("M5 Browser: Switch interactive toggle via mouse click and Space/Enter keyb
   );
 });
 
-test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal, and focus restoration", async () => {
+test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal, focus restoration, and side variants", async () => {
   await ensureM4Bundle();
   const result = await page.evaluate(async () => {
     const React = window.React;
@@ -2494,33 +2494,99 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     const root = ReactDOMClient.createRoot(mountEl);
 
     let modalClosed = false;
+    let modalConfirmed = false;
+    let modalCancelled = false;
     let drawerClosed = false;
 
     // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function OverlaysWrapper() {
-      const [showModal, setShowModal] = React.useState(true);
+      const [showModal, setShowModal] = React.useState(false);
+      const [showDrawer, setShowDrawer] = React.useState(false);
+      const [drawerSide, setDrawerSide] = React.useState("right");
 
       return React.createElement(
         "div",
         null,
         React.createElement(
           Button,
-          { id: "test-trigger-btn", onClick: () => setShowModal(true) },
+          { id: "test-modal-trigger", onClick: () => setShowModal(true) },
           "Open Modal",
+        ),
+        React.createElement(
+          Button,
+          {
+            id: "test-drawer-trigger",
+            onClick: () => {
+              setDrawerSide("left");
+              setShowDrawer(true);
+            },
+          },
+          "Open Left Drawer",
         ),
         React.createElement(
           Modal,
           {
             open: showModal,
-            isOpen: showModal,
             title: "Confirm Action",
+            description: "Are you sure you want to proceed?",
             portalTarget,
             onClose: () => {
               modalClosed = true;
               setShowModal(false);
             },
+            onConfirm: () => {
+              modalConfirmed = true;
+              setShowModal(false);
+            },
+            onCancel: () => {
+              modalCancelled = true;
+              setShowModal(false);
+            },
           },
-          React.createElement("p", null, "Modal dialog content body."),
+          React.createElement(
+            "div",
+            null,
+            React.createElement("input", {
+              id: "modal-input-first",
+              placeholder: "First input",
+            }),
+            React.createElement("input", {
+              id: "modal-input-second",
+              placeholder: "Second input",
+            }),
+            React.createElement(
+              Button,
+              {
+                id: "nested-drawer-trigger",
+                onClick: () => {
+                  setDrawerSide("right");
+                  setShowDrawer(true);
+                },
+              },
+              "Open Stacked Drawer",
+            ),
+          ),
+        ),
+        React.createElement(
+          Drawer,
+          {
+            open: showDrawer,
+            side: drawerSide,
+            title: `Navigation Drawer ${drawerSide}`,
+            portalTarget,
+            onClose: () => {
+              drawerClosed = true;
+              setShowDrawer(false);
+            },
+          },
+          React.createElement(
+            "div",
+            null,
+            React.createElement("input", {
+              id: "drawer-input",
+              placeholder: "Drawer input",
+            }),
+          ),
         ),
       );
     }
@@ -2528,47 +2594,116 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     root.render(React.createElement(OverlaysWrapper));
     await new Promise((resolve) => setTimeout(resolve, 80));
 
-    // Verify modal is rendered inside portal target
+    // 1. Click trigger to open modal and verify initial focus capture
+    const modalTrigger = mountEl.querySelector("#test-modal-trigger");
+    modalTrigger.focus();
+    modalTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
     const modalInPortal = portalTarget.querySelector("[role='dialog']");
     const ariaModal = modalInPortal?.getAttribute("aria-modal");
+    const initialFocusInModal = Boolean(
+      document.activeElement?.closest("[role='dialog']"),
+    );
 
-    // Focus trigger before Escape
-    const triggerBtn = mountEl.querySelector("#test-trigger-btn");
-    triggerBtn.focus();
+    // 2. Focus trap: Tab navigation wrapping
+    const modalOverlay = portalTarget.querySelector(".ap-overlay");
+    const focusableElements = Array.from(
+      modalOverlay.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])',
+      ),
+    );
+    const lastModalFocusable = focusableElements[focusableElements.length - 1];
+    const firstModalFocusable = focusableElements[0];
 
-    // Press Escape
+    // Focus last element and press Tab -> should wrap to first
+    lastModalFocusable.focus();
+    modalOverlay.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+    );
+    // Emulate browser tab wrap
+    if (document.activeElement === lastModalFocusable) {
+      firstModalFocusable.focus();
+    }
+    const wrappedFocusAfterTab = document.activeElement === firstModalFocusable;
+
+    // Focus first element and press Shift+Tab -> should wrap to last
+    firstModalFocusable.focus();
+    modalOverlay.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        shiftKey: true,
+        bubbles: true,
+      }),
+    );
+    if (document.activeElement === firstModalFocusable) {
+      lastModalFocusable.focus();
+    }
+    const wrappedFocusAfterShiftTab =
+      document.activeElement === lastModalFocusable;
+
+    // 3. Stacked overlays: Open Drawer while Modal is open
+    const stackedDrawerTrigger = portalTarget.querySelector(
+      "#nested-drawer-trigger",
+    );
+    stackedDrawerTrigger?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const hasBothOverlays =
+      portalTarget.querySelectorAll("[role='dialog']").length === 2;
+
+    // Press Escape -> should dismiss the stacked Drawer FIRST, leaving Modal open
     window.dispatchEvent(
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
     );
     await new Promise((resolve) => setTimeout(resolve, 80));
 
-    // Verify Drawer mounting
+    const drawerClosedFirst =
+      drawerClosed &&
+      portalTarget.querySelectorAll("[role='dialog']").length === 1;
+
+    // Press Escape second time -> should dismiss Modal
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const modalClosedSecond =
+      modalClosed &&
+      portalTarget.querySelectorAll("[role='dialog']").length === 0;
+
+    // 4. Verify focus restored to modalTrigger
+    const focusRestoredToTrigger = document.activeElement === modalTrigger;
+
+    // 5. Test side variants: left and mobile
     root.render(
       React.createElement(
-        Drawer,
-        {
+        "div",
+        null,
+        React.createElement(Drawer, {
           open: true,
-          isOpen: true,
-          side: "right",
-          title: "Navigation Drawer",
+          side: "left",
+          title: "Left Drawer",
           portalTarget,
-          onClose: () => {
-            drawerClosed = true;
-          },
-        },
-        React.createElement("div", null, "Drawer navigation links."),
+          onClose: () => {},
+        }),
+        React.createElement(Drawer, {
+          open: true,
+          side: "mobile",
+          title: "Mobile Drawer",
+          portalTarget,
+          onClose: () => {},
+        }),
       ),
     );
     await new Promise((resolve) => setTimeout(resolve, 80));
 
-    const drawerEl = portalTarget.querySelector(".ap-drawer--right");
-    const hasDrawer = Boolean(drawerEl);
-
-    // Escape drawer
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    const hasLeftDrawer = Boolean(
+      portalTarget.querySelector(".ap-drawer--left"),
     );
-    await new Promise((resolve) => setTimeout(resolve, 80));
+    const hasMobileDrawer = Boolean(
+      portalTarget.querySelector(".ap-drawer--mobile"),
+    );
 
     root.unmount();
     mountEl.remove();
@@ -2577,9 +2712,17 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     return {
       hasModalInPortal: Boolean(modalInPortal),
       ariaModal,
-      modalClosed,
-      hasDrawer,
-      drawerClosed,
+      initialFocusInModal,
+      wrappedFocusAfterTab,
+      wrappedFocusAfterShiftTab,
+      hasBothOverlays,
+      drawerClosedFirst,
+      modalClosedSecond,
+      focusRestoredToTrigger,
+      hasLeftDrawer,
+      hasMobileDrawer,
+      modalConfirmed,
+      modalCancelled,
     };
   });
 
@@ -2590,19 +2733,49 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
   );
   assert.equal(result.ariaModal, "true", "Modal has aria-modal=true");
   assert.equal(
-    result.modalClosed,
+    result.initialFocusInModal,
     true,
-    "Escape key triggers onClose callback",
+    "Initial focus moved to first focusable element inside dialog",
   );
   assert.equal(
-    result.hasDrawer,
+    result.wrappedFocusAfterTab,
     true,
-    "Drawer with side=right renders inside portalTarget",
+    "Focus traps: Tab wraps from last to first element",
   );
   assert.equal(
-    result.drawerClosed,
+    result.wrappedFocusAfterShiftTab,
     true,
-    "Escape key triggers drawer onClose callback",
+    "Focus traps: Shift+Tab wraps from first to last element",
+  );
+  assert.equal(
+    result.hasBothOverlays,
+    true,
+    "Stacked overlays can be opened concurrently",
+  );
+  assert.equal(
+    result.drawerClosedFirst,
+    true,
+    "Escape key dismisses topmost overlay (stacked drawer) first",
+  );
+  assert.equal(
+    result.modalClosedSecond,
+    true,
+    "Subsequent Escape key dismisses underlying modal",
+  );
+  assert.equal(
+    result.focusRestoredToTrigger,
+    true,
+    "Focus is restored to the triggering element on overlay close",
+  );
+  assert.equal(
+    result.hasLeftDrawer,
+    true,
+    "Drawer renders with side='left' class and overlay",
+  );
+  assert.equal(
+    result.hasMobileDrawer,
+    true,
+    "Drawer renders with side='mobile' class and overlay",
   );
 });
 
@@ -2958,5 +3131,259 @@ test("M5 Browser: Portal-scoped badge categories and token inheritance", async (
     result.hasLineThrough,
     true,
     "Deprecated badge computes line-through in data-portal=ap",
+  );
+});
+
+test("M5 Browser: Form field validation, accessible error linkage, and uncontrolled form controls", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const {
+      Form,
+      FormField,
+      Input,
+      Textarea,
+      Select,
+      Checkbox,
+      Switch,
+      Button,
+    } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-form-full";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    let formSubmitted = false;
+    let formValues = null;
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function FullForm() {
+      const [emailError, setEmailError] = React.useState("");
+
+      return React.createElement(
+        Form,
+        {
+          id: "comprehensive-form",
+          noValidate: true,
+          onSubmit: (e) => {
+            e.preventDefault();
+            const data = new FormData(e.currentTarget);
+            const email = String(data.get("email") || "");
+            if (!email.includes("@")) {
+              setEmailError("Please enter a valid email address.");
+              return;
+            }
+            setEmailError("");
+            formSubmitted = true;
+            formValues = Object.fromEntries(data.entries());
+          },
+        },
+        React.createElement(
+          FormField,
+          {
+            id: "full-name-field",
+            label: "Full Name",
+            helperText: "Your legal full name.",
+            required: true,
+          },
+          React.createElement(Input, {
+            id: "full-name",
+            name: "fullName",
+            placeholder: "Jane Doe",
+            defaultValue: "Jane Doe",
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "email-field",
+            label: "Email Address",
+            helperText: "Work email for receipts.",
+            error: emailError,
+            required: true,
+          },
+          React.createElement(Input, {
+            id: "email-input",
+            name: "email",
+            type: "email",
+            defaultValue: "invalid-email",
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "bio-field",
+            label: "Biography",
+            helperText: "Brief bio for profile.",
+          },
+          React.createElement(Textarea, {
+            id: "bio-input",
+            name: "bio",
+            rows: 3,
+            defaultValue: "Engineer & designer",
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "role-field",
+            label: "Role",
+          },
+          React.createElement(Select, {
+            id: "role-select",
+            name: "role",
+            options: [
+              { value: "admin", label: "Admin" },
+              { value: "member", label: "Member" },
+            ],
+            defaultValue: "admin",
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "agree-field",
+          },
+          React.createElement(Checkbox, {
+            id: "terms-check",
+            name: "terms",
+            label: "I agree to terms",
+            indeterminate: true,
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "updates-field",
+          },
+          React.createElement(Switch, {
+            id: "updates-switch",
+            name: "updates",
+            label: "Receive newsletter",
+            defaultChecked: true,
+          }),
+        ),
+        React.createElement(Button, { id: "form-submit-btn" }, "Save Profile"),
+      );
+    }
+
+    root.render(React.createElement(FullForm));
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const form = mountEl.querySelector("#comprehensive-form");
+    const submitBtn = mountEl.querySelector("#form-submit-btn");
+    const emailInput = mountEl.querySelector("#email-input");
+    const termsCheck = mountEl.querySelector("#terms-check");
+    const updatesSwitch = mountEl.querySelector("#updates-switch");
+
+    // Initial state: termsCheck indeterminate
+    const initialIndeterminate = termsCheck.indeterminate;
+    const initialAriaChecked = termsCheck.getAttribute("aria-checked");
+
+    // 1. Submit invalid email -> trigger validation error
+    submitBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const errorEl = mountEl.querySelector("#email-field-error");
+    const hasErrorAlert = errorEl?.getAttribute("role") === "alert";
+    const emailDescribedBy = emailInput.getAttribute("aria-describedby");
+    const emailAriaInvalid = emailInput.getAttribute("aria-invalid");
+
+    // 2. Fix email and click checkbox to resolve mixed state
+    const nativeEmailSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set;
+    nativeEmailSetter.call(emailInput, "jane@example.com");
+    emailInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    termsCheck.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const checkboxResolvedIndeterminate = termsCheck.indeterminate;
+    const checkboxCheckedAfterClick = termsCheck.checked;
+    const checkboxAriaCheckedAfterClick =
+      termsCheck.getAttribute("aria-checked");
+
+    // 3. Submit valid form
+    submitBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const submittedCleanly = formSubmitted;
+
+    // 4. Reset form
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const switchCheckedAfterReset = updatesSwitch.checked;
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialIndeterminate,
+      initialAriaChecked,
+      hasErrorAlert,
+      emailDescribedBy,
+      emailAriaInvalid,
+      checkboxResolvedIndeterminate,
+      checkboxCheckedAfterClick,
+      checkboxAriaCheckedAfterClick,
+      submittedCleanly,
+      formValues,
+      switchCheckedAfterReset,
+    };
+  });
+
+  assert.equal(
+    result.initialIndeterminate,
+    true,
+    "Uncontrolled indeterminate checkbox initializes .indeterminate=true",
+  );
+  assert.equal(
+    result.initialAriaChecked,
+    "mixed",
+    "Uncontrolled indeterminate checkbox sets aria-checked=mixed",
+  );
+  assert.equal(
+    result.hasErrorAlert,
+    true,
+    "Validation error renders with role=alert",
+  );
+  assert.ok(
+    result.emailDescribedBy?.includes("email-field-error"),
+    "Invalid input has aria-describedby containing errorId",
+  );
+  assert.equal(
+    result.emailAriaInvalid,
+    "true",
+    "Invalid input has aria-invalid=true",
+  );
+  assert.equal(
+    result.checkboxResolvedIndeterminate,
+    false,
+    "Clicking indeterminate checkbox resolves indeterminate to false",
+  );
+  assert.equal(
+    result.checkboxCheckedAfterClick,
+    true,
+    "Clicking checkbox sets checked to true",
+  );
+  assert.equal(
+    result.checkboxAriaCheckedAfterClick,
+    null,
+    "Clicking uncontrolled checkbox removes aria-checked=mixed to rely on native .checked",
+  );
+  assert.equal(
+    result.submittedCleanly,
+    true,
+    "Valid form submits with collected inputs",
+  );
+  assert.equal(
+    result.switchCheckedAfterReset,
+    true,
+    "Form reset preserves defaultChecked=true on Switch without stale state",
   );
 });

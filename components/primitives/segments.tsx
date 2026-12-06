@@ -41,11 +41,14 @@ export function SegmentedControl<T extends string>({
 
     e.preventDefault();
     const activeEl = document.activeElement;
-    const currentIndex = enabledOptions.findIndex((opt) =>
-      activeEl instanceof HTMLInputElement && activeEl.value === opt.value
-        ? true
-        : opt.value === value,
+    const focusedIndex = enabledOptions.findIndex(
+      (opt) =>
+        activeEl instanceof HTMLInputElement && activeEl.value === opt.value,
     );
+    const currentIndex =
+      focusedIndex >= 0
+        ? focusedIndex
+        : enabledOptions.findIndex((opt) => opt.value === value);
 
     let nextIndex = 0;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
@@ -60,17 +63,18 @@ export function SegmentedControl<T extends string>({
 
     const nextOption = enabledOptions[nextIndex];
     if (nextOption) {
-      onChange(nextOption.value);
-      // Focus corresponding input
       const inputs = fieldsetRef.current?.querySelectorAll<HTMLInputElement>(
-        'input[type="radio"]',
+        'input[type="radio"]:not([disabled])',
       );
-      if (inputs) {
-        const targetInput = Array.from(inputs).find(
-          (input) => input.value === nextOption.value,
-        );
-        targetInput?.focus();
-        targetInput?.click();
+      const targetInput = inputs
+        ? Array.from(inputs).find((input) => input.value === nextOption.value)
+        : null;
+
+      if (targetInput) {
+        targetInput.focus();
+        targetInput.click();
+      } else {
+        onChange(nextOption.value);
       }
     }
   };

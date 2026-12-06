@@ -561,6 +561,40 @@ test("Input, Form, and FormField provide complete accessible error and descripti
     "FormField must merge caller aria-describedby with helper/error ids",
   );
 
+  // Standalone FormField with RadioGroup
+  const formFieldRadioMarkup = renderToStaticMarkup(
+    createElement(
+      FormField,
+      {
+        id: "radio-group-field",
+        label: "Billing Plan",
+        helperText: "Select your monthly tier.",
+        error: "Please pick a plan.",
+        required: true,
+      },
+      createElement(
+        RadioGroup,
+        { name: "tier" },
+        createElement(Radio, { value: "hobby", label: "Hobby" }),
+        createElement(Radio, { value: "pro", label: "Pro" }),
+      ),
+    ),
+  );
+  assert.ok(
+    formFieldRadioMarkup.includes('aria-labelledby="radio-group-field-label"'),
+    "RadioGroup must consume FormFieldContext labelId for aria-labelledby",
+  );
+  assert.ok(
+    formFieldRadioMarkup.includes(
+      'aria-describedby="radio-group-field-helper radio-group-field-error"',
+    ),
+    "RadioGroup must consume FormFieldContext helperId and errorId for aria-describedby",
+  );
+  assert.ok(
+    formFieldRadioMarkup.includes('aria-invalid="true"'),
+    "RadioGroup must consume FormFieldContext hasError for aria-invalid",
+  );
+
   // Standalone Form, FormLabel, FieldDescription, FieldError
   const standaloneFormMarkup = renderToStaticMarkup(
     createElement(
@@ -866,7 +900,15 @@ test("RadioGroup enforces role=radiogroup, mutual exclusion, and orientation", (
  * ------------------------------------------------------------------------- */
 test("Switch renders role=switch, aria-checked, on/off and disabled states", () => {
   const onMarkup = renderToStaticMarkup(
-    createElement(Switch, { checked: true, label: "Dark Mode" }),
+    createElement(Switch, {
+      checked: true,
+      label: "Dark Mode",
+      onCheckedChange: () => {},
+      onChange: (e) => {
+        // Standard ChangeEvent handler contract
+        const _target = e.target.checked;
+      },
+    }),
   );
   assert.ok(onMarkup.includes('role="switch"'), "Switch must have role=switch");
   assert.ok(

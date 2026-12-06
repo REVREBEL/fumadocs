@@ -164,6 +164,8 @@ function tableColumns(
       key: asString(column.key),
       label: asString(column.label),
       align: column.align === "end" ? ("end" as const) : undefined,
+      sortable:
+        column.sortable !== undefined ? asBoolean(column.sortable) : undefined,
     };
   });
 }
@@ -246,8 +248,10 @@ const prepareDataTable = (
   emptyMessage: asString(values.emptyMessage, "No records to display."),
   sortKey: asString(values.sortKey) || undefined,
   sortDir:
-    values.sortDir === "asc" || values.sortDir === "desc"
-      ? values.sortDir
+    values.sortDir === "asc" ||
+    values.sortDir === "desc" ||
+    values.sortDir === null
+      ? (values.sortDir as "asc" | "desc" | null)
       : undefined,
   filterable: asBoolean(values.filterable),
   filterPlaceholder: asString(values.filterPlaceholder, "Filter records..."),

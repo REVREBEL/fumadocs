@@ -13,7 +13,7 @@ export type DataTableColumn<T> = {
 export type DataTableProps<T> = {
   columns: readonly DataTableColumn<T>[];
   rows: readonly T[];
-  getKey: (row: T, index: number) => string;
+  getKey?: (row: T, index: number) => string;
   caption?: string;
   emptyMessage?: string;
   density?: "compact" | "standard" | "spacious";
@@ -133,14 +133,14 @@ export function DataTable<T extends Record<string, unknown>>({
     onToggleRow?.(rowKey);
   };
 
-  // Process rows: filter then sort
+  // Process rows: attach source originalIndex, then filter and sort
   const processedRows = useMemo(() => {
-    let result = [...rows];
+    let result = rows.map((row, originalIndex) => ({ row, originalIndex }));
 
     // Filter
     if (currentFilterValue.trim()) {
       const q = currentFilterValue.toLowerCase().trim();
-      result = result.filter((row) =>
+      result = result.filter(({ row }) =>
         columns.some((col) => {
           const val = row[col.key];
           return (
@@ -154,7 +154,7 @@ export function DataTable<T extends Record<string, unknown>>({
 
     // Sort
     if (currentSortKey && currentSortDir) {
-      result.sort((a, b) => {
+      result.sort(({ row: a }, { row: b }) => {
         const aVal = a[currentSortKey];
         const bVal = b[currentSortKey];
         if (aVal === bVal) return 0;
@@ -264,10 +264,10 @@ export function DataTable<T extends Record<string, unknown>>({
                 </td>
               </tr>
             ) : (
-              processedRows.map((row, index) => {
+              processedRows.map(({ row, originalIndex }) => {
                 const rowKey = getKey
-                  ? getKey(row, index)
-                  : ((row.id ?? index) as string);
+                  ? getKey(row, originalIndex)
+                  : ((row.id ?? originalIndex) as string);
                 const isExpanded = currentExpandedSet.has(rowKey);
 
                 return (
