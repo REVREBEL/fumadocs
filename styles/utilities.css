@@ -442,14 +442,20 @@
   }
   .ap .ap-badge--label,
   .fd .ap-badge--label,
-  .ap.ap-badge--label {
+  .ap.ap-badge--label,
+  [data-portal="ap"] .ap-badge--label,
+  [data-portal="fd"] .ap-badge--label,
+  [data-portal="ap"].ap-badge--label {
     background-color: var(--fd-bg-surface-subtle);
     color: var(--fd-text-secondary);
     border: var(--fd-border-width) solid var(--fd-border-subtle);
   }
   .ap .ap-badge--version,
   .fd .ap-badge--version,
-  .ap.ap-badge--version {
+  .ap.ap-badge--version,
+  [data-portal="ap"] .ap-badge--version,
+  [data-portal="fd"] .ap-badge--version,
+  [data-portal="ap"].ap-badge--version {
     font-family: var(--fd-font-mono);
     background-color: var(--fd-bg-surface-subtle);
     color: var(--fd-text-primary);
@@ -457,14 +463,20 @@
   }
   .ap .ap-badge--required,
   .fd .ap-badge--required,
-  .ap.ap-badge--required {
+  .ap.ap-badge--required,
+  [data-portal="ap"] .ap-badge--required,
+  [data-portal="fd"] .ap-badge--required,
+  [data-portal="ap"].ap-badge--required {
     font-weight: var(--fd-font-weight-bold);
     color: var(--fd-status-danger-text);
     background-color: var(--fd-status-danger-bg);
   }
   .ap .ap-badge--deprecated,
   .fd .ap-badge--deprecated,
-  .ap.ap-badge--deprecated {
+  .ap.ap-badge--deprecated,
+  [data-portal="ap"] .ap-badge--deprecated,
+  [data-portal="fd"] .ap-badge--deprecated,
+  [data-portal="ap"].ap-badge--deprecated {
     text-decoration: line-through;
     opacity: 0.75;
     color: var(--fd-text-muted);

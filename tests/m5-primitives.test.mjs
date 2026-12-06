@@ -198,6 +198,31 @@ test("Button renders 7 model variants, legacy variants, sizes, and states", () =
     iconCircle.includes("rounded-fd-full"),
     "Circle IconButton should have rounded-fd-full",
   );
+
+  // Button & IconButton form submit type defaults
+  const defaultBtnMarkup = renderToStaticMarkup(
+    createElement(Button, null, "Save"),
+  );
+  assert.ok(
+    !defaultBtnMarkup.includes('type="button"'),
+    "Button without explicit type should not have type=button default",
+  );
+
+  const explicitTypeMarkup = renderToStaticMarkup(
+    createElement(Button, { type: "button" }, "Cancel"),
+  );
+  assert.ok(
+    explicitTypeMarkup.includes('type="button"'),
+    "Button with explicit type=button should preserve it",
+  );
+
+  const defaultIconBtnMarkup = renderToStaticMarkup(
+    createElement(IconButton, { "aria-label": "Submit" }, "+"),
+  );
+  assert.ok(
+    !defaultIconBtnMarkup.includes('type="button"'),
+    "IconButton without explicit type should not have type=button default",
+  );
 });
 
 /* -------------------------------------------------------------------------
@@ -340,6 +365,30 @@ test("DataTable handles sorting, filtering, row expansion, empty state, and dens
   assert.ok(
     !expandMarkup.includes("Details for Beta"),
     "Should not render detail content for collapsed row",
+  );
+
+  // Controlled sort with sortDir: null (unsorted)
+  const sortNullMarkup = renderToStaticMarkup(
+    createElement(DataTable, {
+      columns,
+      rows,
+      getKey: (r) => r.id,
+      sortKey: "name",
+      sortDir: null,
+    }),
+  );
+  assert.ok(
+    sortNullMarkup.includes('aria-sort="none"'),
+    "Controlled sort with sortDir=null should set aria-sort=none",
+  );
+
+  // Verify immediate placement: Alpha row -> Details for Alpha -> Beta row
+  const alphaIndex = expandMarkup.indexOf("Alpha");
+  const detailsIndex = expandMarkup.indexOf("Details for Alpha");
+  const betaIndex = expandMarkup.indexOf("Beta");
+  assert.ok(
+    alphaIndex < detailsIndex && detailsIndex < betaIndex,
+    "Expanded row must be placed immediately after its parent row and before subsequent rows",
   );
 });
 
@@ -491,6 +540,25 @@ test("Input, Form, and FormField provide complete accessible error and descripti
   assert.ok(
     formFieldMarkup.includes('aria-invalid="true"'),
     "Input in error state must have aria-invalid=true",
+  );
+
+  // FormField preserving caller-supplied aria-describedby
+  const customDescribedByMarkup = renderToStaticMarkup(
+    createElement(
+      FormField,
+      {
+        id: "desc-field",
+        label: "Username",
+        helperText: "Choose a handle.",
+      },
+      createElement(Input, { "aria-describedby": "custom-tooltip" }),
+    ),
+  );
+  assert.ok(
+    customDescribedByMarkup.includes(
+      'aria-describedby="desc-field-helper custom-tooltip"',
+    ),
+    "FormField must merge caller aria-describedby with helper/error ids",
   );
 
   // Standalone Form, FormLabel, FieldDescription, FieldError
@@ -665,6 +733,24 @@ test("Select supports single/multiple selection, options array, and optgroups", 
     "Should render option value ny",
   );
 
+  // Contiguous option order preservation across groups
+  const interleavedMarkup = renderToStaticMarkup(
+    createElement(Select, {
+      options: [
+        { value: "a1", label: "A1", group: "Group A" },
+        { value: "b1", label: "B1", group: "Group B" },
+        { value: "a2", label: "A2", group: "Group A" },
+      ],
+    }),
+  );
+  const a1Pos = interleavedMarkup.indexOf("A1");
+  const b1Pos = interleavedMarkup.indexOf("B1");
+  const a2Pos = interleavedMarkup.indexOf("A2");
+  assert.ok(
+    a1Pos < b1Pos && b1Pos < a2Pos,
+    "Select must preserve caller-supplied option order",
+  );
+
   // Multiple select
   const multiMarkup = renderToStaticMarkup(
     createElement(
@@ -749,6 +835,29 @@ test("RadioGroup enforces role=radiogroup, mutual exclusion, and orientation", (
   assert.ok(
     radioMarkup.includes("disabled"),
     "Pickup radio should be disabled",
+  );
+
+  // Disabled RadioGroup disables all child radios and associates label
+  const disabledGroupMarkup = renderToStaticMarkup(
+    createElement(
+      RadioGroup,
+      {
+        name: "plan",
+        label: "Subscription Plan",
+        disabled: true,
+      },
+      createElement(Radio, { value: "free", label: "Free" }),
+      createElement(Radio, { value: "pro", label: "Pro" }),
+    ),
+  );
+  assert.ok(
+    disabledGroupMarkup.includes("aria-labelledby="),
+    "RadioGroup with label should have aria-labelledby",
+  );
+  assert.equal(
+    (disabledGroupMarkup.match(/disabled/g) || []).length,
+    2,
+    "Disabled RadioGroup must disable all child radios",
   );
 });
 
@@ -852,7 +961,7 @@ test("Modal and Drawer render dialogs with accessibility contracts, titles, and 
     "Modal must have aria-label with title",
   );
   assert.ok(
-    modalMarkup.includes('aria-describedby="ap-modal-description"'),
+    modalMarkup.includes("aria-describedby="),
     "Modal must link description with aria-describedby",
   );
   assert.ok(

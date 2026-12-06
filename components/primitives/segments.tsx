@@ -40,12 +40,19 @@ export function SegmentedControl<T extends string>({
     if (enabledOptions.length === 0) return;
 
     e.preventDefault();
-    const currentIndex = enabledOptions.findIndex((opt) => opt.value === value);
+    const activeEl = document.activeElement;
+    const currentIndex = enabledOptions.findIndex((opt) =>
+      activeEl instanceof HTMLInputElement && activeEl.value === opt.value
+        ? true
+        : opt.value === value,
+    );
 
     let nextIndex = 0;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       nextIndex =
-        currentIndex < enabledOptions.length - 1 ? currentIndex + 1 : 0;
+        currentIndex >= 0 && currentIndex < enabledOptions.length - 1
+          ? currentIndex + 1
+          : 0;
     } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
       nextIndex =
         currentIndex > 0 ? currentIndex - 1 : enabledOptions.length - 1;
@@ -63,6 +70,7 @@ export function SegmentedControl<T extends string>({
           (input) => input.value === nextOption.value,
         );
         targetInput?.focus();
+        targetInput?.click();
       }
     }
   };

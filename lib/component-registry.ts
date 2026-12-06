@@ -46,6 +46,7 @@ import {
 import { Badge, type BadgeProps } from "@/components/primitives/status";
 import {
   accordionMetadata,
+  BADGE_CATEGORIES,
   BADGE_VARIANTS,
   BUTTON_SIZES,
   BUTTON_VARIANTS,
@@ -243,6 +244,13 @@ const prepareDataTable = (
   density: oneOf(values.density, DENSITY_OPTIONS, "standard"),
   caption: asString(values.caption, "Room readiness"),
   emptyMessage: asString(values.emptyMessage, "No records to display."),
+  sortKey: asString(values.sortKey) || undefined,
+  sortDir:
+    values.sortDir === "asc" || values.sortDir === "desc"
+      ? values.sortDir
+      : undefined,
+  filterable: asBoolean(values.filterable),
+  filterPlaceholder: asString(values.filterPlaceholder, "Filter records..."),
   columns: tableColumns(values.columns),
   rows: tableRows(values.rows),
   getKey: (row: RoomRow) => row.room,
@@ -252,6 +260,9 @@ const prepareBadge = (
   values: Record<string, SerializableValue>,
 ): BadgeProps => ({
   variant: oneOf(values.variant, BADGE_VARIANTS, "default"),
+  category: values.category
+    ? oneOf(values.category, BADGE_CATEGORIES, "status")
+    : undefined,
   children: asString(values.children, "Status"),
 });
 

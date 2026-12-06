@@ -30,7 +30,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       disabled,
       className = "",
       children,
-      type = "button",
+      type,
       ...props
     },
     ref,
@@ -90,14 +90,7 @@ export type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   (
-    {
-      shape = "square",
-      size = "md",
-      className = "",
-      type = "button",
-      children,
-      ...props
-    },
+    { shape = "square", size = "md", className = "", type, children, ...props },
     ref,
   ) => {
     const sizeClass =

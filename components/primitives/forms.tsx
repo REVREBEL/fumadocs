@@ -237,6 +237,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       required: propRequired,
       disabled,
       readOnly,
+      "aria-describedby": propDescribedBy,
+      "aria-invalid": propAriaInvalid,
       ...props
     },
     ref,
@@ -246,12 +248,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const required = propRequired ?? ctx.required;
 
     const describedBy =
-      [ctx.helperId, ctx.errorId, props["aria-describedby"]]
-        .filter(Boolean)
-        .join(" ") || undefined;
+      [ctx.helperId, ctx.errorId, propDescribedBy].filter(Boolean).join(" ") ||
+      undefined;
 
-    const ariaInvalid =
-      props["aria-invalid"] ?? (ctx.hasError ? true : undefined);
+    const ariaInvalid = propAriaInvalid ?? (ctx.hasError ? true : undefined);
 
     return (
       <div className="flex items-center gap-fd-2 rounded-fd-md border border-fd-border-subtle bg-fd-bg-surface px-fd-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-fd-accent-focus">
@@ -292,6 +292,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       required: propRequired,
       disabled,
       readOnly,
+      "aria-describedby": propDescribedBy,
+      "aria-invalid": propAriaInvalid,
       ...props
     },
     ref,
@@ -301,12 +303,10 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const required = propRequired ?? ctx.required;
 
     const describedBy =
-      [ctx.helperId, ctx.errorId, props["aria-describedby"]]
-        .filter(Boolean)
-        .join(" ") || undefined;
+      [ctx.helperId, ctx.errorId, propDescribedBy].filter(Boolean).join(" ") ||
+      undefined;
 
-    const ariaInvalid =
-      props["aria-invalid"] ?? (ctx.hasError ? true : undefined);
+    const ariaInvalid = propAriaInvalid ?? (ctx.hasError ? true : undefined);
 
     const resizeClass =
       resize === "none"
@@ -357,6 +357,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       children,
       required: propRequired,
       disabled,
+      "aria-describedby": propDescribedBy,
+      "aria-invalid": propAriaInvalid,
       ...props
     },
     ref,
@@ -366,34 +368,36 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
     const required = propRequired ?? ctx.required;
 
     const describedBy =
-      [ctx.helperId, ctx.errorId, props["aria-describedby"]]
-        .filter(Boolean)
-        .join(" ") || undefined;
+      [ctx.helperId, ctx.errorId, propDescribedBy].filter(Boolean).join(" ") ||
+      undefined;
 
-    const ariaInvalid =
-      props["aria-invalid"] ?? (ctx.hasError ? true : undefined);
+    const ariaInvalid = propAriaInvalid ?? (ctx.hasError ? true : undefined);
 
-    // Group options if options prop provided with group property
+    // Group options while preserving caller-supplied contiguous order
     const groupedContent = React.useMemo(() => {
       if (!options) return null;
-      const groups = new Map<string | undefined, SelectOptionItem[]>();
+      const segments: Array<{ group?: string; items: SelectOptionItem[] }> = [];
       for (const opt of options) {
-        const groupList = groups.get(opt.group) ?? [];
-        groupList.push(opt);
-        groups.set(opt.group, groupList);
+        const lastSegment = segments[segments.length - 1];
+        if (lastSegment && lastSegment.group === opt.group) {
+          lastSegment.items.push(opt);
+        } else {
+          segments.push({ group: opt.group, items: [opt] });
+        }
       }
 
-      return Array.from(groups.entries()).map(([groupName, items]) => {
-        if (!groupName) {
-          return items.map((opt) => (
+      return segments.map((seg) => {
+        if (!seg.group) {
+          return seg.items.map((opt) => (
             <option key={opt.value} value={opt.value} disabled={opt.disabled}>
               {opt.label}
             </option>
           ));
         }
+        const groupKey = `${seg.group}-${seg.items[0]?.value ?? "grp"}`;
         return (
-          <optgroup key={groupName} label={groupName}>
-            {items.map((opt) => (
+          <optgroup key={groupKey} label={seg.group}>
+            {seg.items.map((opt) => (
               <option key={opt.value} value={opt.value} disabled={opt.disabled}>
                 {opt.label}
               </option>
@@ -442,7 +446,11 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       defaultChecked,
       disabled,
       className = "",
+      required: propRequired,
       onChange,
+      "aria-checked": propAriaChecked,
+      "aria-describedby": propDescribedBy,
+      "aria-invalid": propAriaInvalid,
       ...props
     },
     forwardedRef,
@@ -450,6 +458,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const innerRef = useRef<HTMLInputElement>(null);
     const ctx = useContext(FormFieldContext);
     const id = propId ?? ctx.id;
+    const required = propRequired ?? ctx.required;
 
     // Connect both forwardedRef and innerRef
     React.useImperativeHandle(
@@ -463,10 +472,15 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
       }
     }, [indeterminate]);
 
-    const isMixed = indeterminate;
-    const ariaChecked = isMixed
+    const ariaChecked = indeterminate
       ? "mixed"
-      : (checked ?? defaultChecked ?? false);
+      : propAriaChecked !== undefined
+        ? propAriaChecked
+        : checked !== undefined
+          ? checked
+            ? "true"
+            : "false"
+          : undefined;
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       // When indeterminate, change resolves to definite checked
@@ -477,9 +491,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     };
 
     const describedBy =
-      [ctx.helperId, ctx.errorId, props["aria-describedby"]]
-        .filter(Boolean)
-        .join(" ") || undefined;
+      [ctx.helperId, ctx.errorId, propDescribedBy].filter(Boolean).join(" ") ||
+      undefined;
+
+    const ariaInvalid = propAriaInvalid ?? (ctx.hasError ? true : undefined);
 
     return (
       <label
@@ -493,7 +508,9 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           checked={checked}
           defaultChecked={defaultChecked}
           disabled={disabled}
+          required={required}
           aria-checked={ariaChecked}
+          aria-invalid={ariaInvalid}
           aria-describedby={describedBy}
           onChange={handleChange}
           className={`size-4 rounded-fd-xs border border-fd-border-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
@@ -547,6 +564,7 @@ export const RadioGroup = ({
 }: RadioGroupProps) => {
   const generatedName = useId();
   const name = propName ?? generatedName;
+  const labelId = useId();
   const [internalValue, setInternalValue] = React.useState<string | undefined>(
     defaultValue,
   );
@@ -576,13 +594,20 @@ export const RadioGroup = ({
     if (radios.length === 0) return;
 
     e.preventDefault();
+    const activeEl = document.activeElement;
     const currentIndex = radios.findIndex(
-      (r) => r.value === currentValue || r === document.activeElement,
+      (r) =>
+        r === activeEl ||
+        (!radios.includes(activeEl as HTMLInputElement) &&
+          r.value === currentValue),
     );
 
     let nextIndex = 0;
     if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-      nextIndex = currentIndex < radios.length - 1 ? currentIndex + 1 : 0;
+      nextIndex =
+        currentIndex >= 0 && currentIndex < radios.length - 1
+          ? currentIndex + 1
+          : 0;
     } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       nextIndex = currentIndex > 0 ? currentIndex - 1 : radios.length - 1;
     }
@@ -590,8 +615,7 @@ export const RadioGroup = ({
     const nextRadio = radios[nextIndex];
     if (nextRadio) {
       nextRadio.focus();
-      nextRadio.checked = true;
-      handleValueChange(nextRadio.value);
+      nextRadio.click();
     }
   };
 
@@ -602,19 +626,25 @@ export const RadioGroup = ({
     onChange: handleValueChange,
   };
 
+  const effectiveLabelledBy =
+    ariaLabelledBy ?? (label && !ariaLabel ? labelId : undefined);
+
   return (
     <RadioGroupContext.Provider value={contextValue}>
       <div
         ref={groupRef}
         role="radiogroup"
         aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledBy}
+        aria-labelledby={effectiveLabelledBy}
         aria-orientation={orientation}
         onKeyDown={handleKeyDown}
         className={`ap-radio-group flex ${orientation === "horizontal" ? "flex-row gap-fd-4" : "flex-col gap-fd-2"} ${className}`.trim()}
       >
         {label ? (
-          <span className="font-fd-sans text-fd-sm font-semibold text-fd-text-primary">
+          <span
+            id={labelId}
+            className="font-fd-sans text-fd-sm font-semibold text-fd-text-primary"
+          >
             {label}
           </span>
         ) : null}
@@ -651,7 +681,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(
     const generatedId = useId();
     const id = propId ?? generatedId;
     const name = propName ?? groupCtx.name;
-    const disabled = propDisabled ?? groupCtx.disabled;
+    const disabled = Boolean(groupCtx.disabled || propDisabled);
     const isChecked =
       propChecked ??
       (groupCtx.value !== undefined && propValue !== undefined
@@ -699,7 +729,10 @@ export type SwitchProps = Omit<
   label?: ReactNode;
   checked?: boolean;
   defaultChecked?: boolean;
-  onChange?: (checked: boolean) => void;
+  onChange?: (
+    eventOrChecked: React.ChangeEvent<HTMLInputElement> | boolean,
+  ) => void;
+  onCheckedChange?: (checked: boolean) => void;
 };
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
@@ -709,37 +742,53 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
       label,
       className = "",
       checked: controlledChecked,
-      defaultChecked = false,
+      defaultChecked,
       disabled,
+      required: propRequired,
       onChange,
+      onCheckedChange,
       onKeyDown,
+      "aria-describedby": propDescribedBy,
+      "aria-invalid": propAriaInvalid,
       ...props
     },
     ref,
   ) => {
-    const [internalChecked, setInternalChecked] =
-      React.useState(defaultChecked);
+    const [internalChecked, setInternalChecked] = React.useState<
+      boolean | undefined
+    >(defaultChecked);
     const isControlled = controlledChecked !== undefined;
     const isChecked = isControlled ? controlledChecked : internalChecked;
     const generatedId = useId();
-    const id = propId ?? generatedId;
+    const ctx = useContext(FormFieldContext);
+    const id = propId ?? ctx.id ?? generatedId;
+    const required = propRequired ?? ctx.required;
 
-    const toggle = () => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
       if (disabled) return;
-      const nextChecked = !isChecked;
+      const nextChecked = e.target.checked;
       if (!isControlled) {
         setInternalChecked(nextChecked);
       }
-      onChange?.(nextChecked);
+      if (typeof onChange === "function") {
+        onChange(e);
+      }
+      onCheckedChange?.(nextChecked);
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-      if (e.key === "Enter" || e.key === " ") {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
         e.preventDefault();
-        toggle();
+        e.currentTarget.click();
       }
       onKeyDown?.(e);
     };
+
+    const describedBy =
+      [ctx.helperId, ctx.errorId, propDescribedBy].filter(Boolean).join(" ") ||
+      undefined;
+
+    const ariaInvalid = propAriaInvalid ?? (ctx.hasError ? true : undefined);
 
     return (
       <label
@@ -751,10 +800,16 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(
           id={id}
           type="checkbox"
           role="switch"
-          aria-checked={isChecked ? "true" : "false"}
-          checked={isChecked}
+          aria-checked={
+            isChecked !== undefined ? (isChecked ? "true" : "false") : undefined
+          }
+          aria-invalid={ariaInvalid}
+          aria-describedby={describedBy}
+          checked={controlledChecked}
+          defaultChecked={defaultChecked}
           disabled={disabled}
-          onChange={toggle}
+          required={required}
+          onChange={handleChange}
           onKeyDown={handleKeyDown}
           className={`h-5 w-9 rounded-fd-full border border-fd-border-subtle bg-fd-bg-surface-subtle accent-fd-accent-amber focus-visible:outline focus-visible:outline-2 focus-visible:outline-fd-accent-focus ${className}`.trim()}
           {...props}

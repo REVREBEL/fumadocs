@@ -37,6 +37,13 @@ export const BUTTON_SIZES = [
   "md",
   "lg",
 ] as const satisfies readonly NonNullable<ButtonProps["size"]>[];
+export const BADGE_CATEGORIES = [
+  "status",
+  "label",
+  "version",
+  "required",
+  "deprecated",
+] as const satisfies readonly NonNullable<BadgeProps["category"]>[];
 export const BADGE_VARIANTS = [
   "default",
   "success",
@@ -667,6 +674,33 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
       default: "No records to display.",
     },
     {
+      name: "sortKey",
+      type: "string",
+      control: { kind: "text" },
+      description: "Controlled column key to sort by.",
+    },
+    {
+      name: "sortDir",
+      type: '"asc" | "desc"',
+      control: {
+        kind: "select",
+        options: labeled(["asc", "desc"] as const),
+      },
+      description: "Sort direction.",
+    },
+    {
+      name: "filterable",
+      type: "boolean",
+      control: { kind: "toggle" },
+      default: false,
+    },
+    {
+      name: "filterPlaceholder",
+      type: "string",
+      control: { kind: "text" },
+      default: "Filter records...",
+    },
+    {
       name: "columns",
       type: "readonly DataTableColumn[]",
       control: { kind: "slot", source: "runtime" },
@@ -762,6 +796,14 @@ export const badgeMetadata: ComponentMetadata<BadgeProps> = {
       control: { kind: "select", options: labeled(BADGE_VARIANTS) },
       default: "default",
       description: "warn and danger are aliases of warning and error.",
+    },
+    {
+      name: "category",
+      type: "BadgeCategory",
+      control: { kind: "select", options: labeled(BADGE_CATEGORIES) },
+      default: "status",
+      description:
+        "Visual category: status, label, version, required, or deprecated.",
     },
     { name: "children", type: "ReactNode", control: { kind: "text" } },
   ],

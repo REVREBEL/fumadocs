@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useMemo, useState } from "react";
+import { Fragment, type ReactNode, useMemo, useState } from "react";
 
 export type DataTableColumn<T> = {
   key: string;
@@ -64,7 +64,9 @@ export function DataTable<T extends Record<string, unknown>>({
   const isSortControlled = controlledSortKey !== undefined;
   const currentSortKey = isSortControlled ? controlledSortKey : internalSortKey;
   const currentSortDir = isSortControlled
-    ? (controlledSortDir ?? "asc")
+    ? controlledSortDir === undefined
+      ? "asc"
+      : controlledSortDir
     : (internalSortDir ?? null);
 
   const handleSort = (columnKey: string) => {
@@ -263,63 +265,60 @@ export function DataTable<T extends Record<string, unknown>>({
               </tr>
             ) : (
               processedRows.map((row, index) => {
-                const rowKey = getKey(row, index);
+                const rowKey = getKey
+                  ? getKey(row, index)
+                  : ((row.id ?? index) as string);
                 const isExpanded = currentExpandedSet.has(rowKey);
 
                 return (
-                  <tr key={rowKey}>
-                    {hasExpand ? (
-                      <td className="w-10 text-center">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleRow(rowKey)}
-                          aria-expanded={isExpanded}
-                          aria-label={
-                            isExpanded
-                              ? `Collapse row ${rowKey}`
-                              : `Expand row ${rowKey}`
+                  <Fragment key={rowKey}>
+                    <tr>
+                      {hasExpand ? (
+                        <td className="w-10 text-center">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleRow(rowKey)}
+                            aria-expanded={isExpanded}
+                            aria-label={
+                              isExpanded
+                                ? `Collapse row ${rowKey}`
+                                : `Expand row ${rowKey}`
+                            }
+                            className="ap-data-table__expand-btn"
+                          >
+                            {isExpanded ? "▾" : "▸"}
+                          </button>
+                        </td>
+                      ) : null}
+                      {columns.map((column) => (
+                        <td
+                          key={column.key}
+                          className={
+                            column.align === "end"
+                              ? "ap-data-table__cell--end"
+                              : undefined
                           }
-                          className="ap-data-table__expand-btn"
                         >
-                          {isExpanded ? "▾" : "▸"}
-                        </button>
-                      </td>
-                    ) : null}
-                    {columns.map((column) => (
-                      <td
-                        key={column.key}
-                        className={
-                          column.align === "end"
-                            ? "ap-data-table__cell--end"
-                            : undefined
-                        }
+                          {column.render
+                            ? column.render(row)
+                            : String(row[column.key] ?? "—")}
+                        </td>
+                      ))}
+                    </tr>
+                    {hasExpand && isExpanded ? (
+                      <tr
+                        key={`${rowKey}-expanded`}
+                        className="ap-data-table__expanded-row"
                       >
-                        {column.render
-                          ? column.render(row)
-                          : String(row[column.key] ?? "—")}
-                      </td>
-                    ))}
-                  </tr>
+                        <td colSpan={totalColumns}>
+                          {renderExpandedRow ? renderExpandedRow(row) : null}
+                        </td>
+                      </tr>
+                    ) : null}
+                  </Fragment>
                 );
               })
             )}
-            {hasExpand &&
-              processedRows.map((row, index) => {
-                const rowKey = getKey(row, index);
-                const isExpanded = currentExpandedSet.has(rowKey);
-                if (!isExpanded) return null;
-
-                return (
-                  <tr
-                    key={`${rowKey}-expanded`}
-                    className="ap-data-table__expanded-row"
-                  >
-                    <td colSpan={totalColumns}>
-                      {renderExpandedRow ? renderExpandedRow(row) : null}
-                    </td>
-                  </tr>
-                );
-              })}
           </tbody>
         </table>
       </div>

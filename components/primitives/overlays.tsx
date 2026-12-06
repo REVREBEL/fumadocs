@@ -5,6 +5,7 @@ import {
   type ReactNode,
   useContext,
   useEffect,
+  useId,
   useRef,
 } from "react";
 import { createPortal } from "react-dom";
@@ -230,6 +231,8 @@ export function Modal(props: OverlayProps) {
   const onClose = context.onClose ?? props.onClose;
   const portalTarget = props.portalTarget ?? context.portalTarget;
   const containerRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const descId = useId();
 
   useOverlayEscape(open, onClose, () => containerRef.current);
   useOverlayFocusTrap(open, containerRef);
@@ -245,12 +248,15 @@ export function Modal(props: OverlayProps) {
       <section
         role="dialog"
         aria-modal="true"
-        aria-label={title}
-        aria-describedby={description ? "ap-modal-description" : undefined}
+        aria-labelledby={title ? titleId : undefined}
+        aria-label={typeof title === "string" ? title : undefined}
+        aria-describedby={description ? descId : undefined}
         className="ap-modal"
       >
         <header className="ap-modal__header">
-          <h2 className="ap-modal__title">{title}</h2>
+          <h2 id={titleId} className="ap-modal__title">
+            {title}
+          </h2>
           <button
             type="button"
             className="ap-overlay__close"
@@ -261,7 +267,7 @@ export function Modal(props: OverlayProps) {
           </button>
         </header>
         {description ? (
-          <p id="ap-modal-description" className="ap-modal__description">
+          <p id={descId} className="ap-modal__description">
             {description}
           </p>
         ) : null}
@@ -317,6 +323,8 @@ export function Drawer(props: DrawerProps) {
   const onClose = context.onClose ?? props.onClose;
   const portalTarget = props.portalTarget ?? context.portalTarget;
   const containerRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const descId = useId();
 
   useOverlayEscape(open, onClose, () => containerRef.current);
   useOverlayFocusTrap(open, containerRef);
@@ -332,12 +340,15 @@ export function Drawer(props: DrawerProps) {
       <section
         role="dialog"
         aria-modal="true"
-        aria-label={title}
-        aria-describedby={description ? "ap-drawer-description" : undefined}
+        aria-labelledby={title ? titleId : undefined}
+        aria-label={typeof title === "string" ? title : undefined}
+        aria-describedby={description ? descId : undefined}
         className={`ap-drawer ap-drawer--${side}`}
       >
         <header className="ap-drawer__header">
-          <h2 className="ap-drawer__title">{title}</h2>
+          <h2 id={titleId} className="ap-drawer__title">
+            {title}
+          </h2>
           <button
             type="button"
             className="ap-overlay__close"
@@ -348,7 +359,7 @@ export function Drawer(props: DrawerProps) {
           </button>
         </header>
         {description ? (
-          <p id="ap-drawer-description" className="ap-drawer__description">
+          <p id={descId} className="ap-drawer__description">
             {description}
           </p>
         ) : null}

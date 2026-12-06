@@ -2051,6 +2051,7 @@ test("M5 Browser: DataTable interactive sorting, column search filtering, and ro
     document.body.appendChild(mountEl);
     const root = ReactDOMClient.createRoot(mountEl);
 
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function TestTableWrapper() {
       const [filterVal, setFilterVal] = React.useState("");
       const [expanded, setExpanded] = React.useState([]);
@@ -2219,6 +2220,7 @@ test("M5 Browser: Checkbox indeterminate transition and mixed-to-definite resolu
     document.body.appendChild(mountEl);
     const root = ReactDOMClient.createRoot(mountEl);
 
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function CheckboxWrapper() {
       const [checked, setChecked] = React.useState(false);
       const [indeterminate, setIndeterminate] = React.useState(true);
@@ -2288,6 +2290,7 @@ test("M5 Browser: RadioGroup and SegmentedControl roving arrow key navigation", 
     document.body.appendChild(mountEl);
     const root = ReactDOMClient.createRoot(mountEl);
 
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function RovingWrapper() {
       const [radioVal, setRadioVal] = React.useState("email");
       const [segVal, setSegVal] = React.useState("day");
@@ -2405,12 +2408,13 @@ test("M5 Browser: Switch interactive toggle via mouse click and Space/Enter keyb
     document.body.appendChild(mountEl);
     const root = ReactDOMClient.createRoot(mountEl);
 
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function SwitchWrapper() {
       const [checked, setChecked] = React.useState(false);
       return React.createElement(Switch, {
         label: "Dark Mode",
         checked,
-        onChange: setChecked,
+        onCheckedChange: setChecked,
       });
     }
 
@@ -2492,6 +2496,7 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     let modalClosed = false;
     let drawerClosed = false;
 
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function OverlaysWrapper() {
       const [showModal, setShowModal] = React.useState(true);
 
@@ -2663,5 +2668,295 @@ test("M5 Browser: Button loading mode with aria-busy=true and disabled state", a
     result.clickCount,
     0,
     "Disabled loading button does not trigger onClick",
+  );
+});
+
+test("M5 Browser: Button native form submit and form reset with Switch", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Button, Switch } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-form-submit";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    let submitted = false;
+    let switchChangeEventFired = false;
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function TestForm() {
+      return React.createElement(
+        "form",
+        {
+          id: "native-test-form",
+          onSubmit: (e) => {
+            e.preventDefault();
+            submitted = true;
+          },
+        },
+        React.createElement(Switch, {
+          id: "test-switch",
+          name: "notifications",
+          defaultChecked: true,
+          onChange: (e) => {
+            if (e?.target) {
+              switchChangeEventFired = true;
+            }
+          },
+        }),
+        React.createElement(Button, { id: "submit-btn" }, "Submit"),
+      );
+    }
+
+    root.render(React.createElement(TestForm));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const form = mountEl.querySelector("#native-test-form");
+    const submitBtn = mountEl.querySelector("#submit-btn");
+    const switchInput = mountEl.querySelector("#test-switch");
+
+    const initialSwitchChecked = switchInput.checked;
+
+    // Toggle switch via click to false
+    switchInput.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const switchCheckedAfterClick = switchInput.checked;
+
+    // Native form submit via Button click
+    submitBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    // Native form reset
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const switchCheckedAfterReset = switchInput.checked;
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialSwitchChecked,
+      switchCheckedAfterClick,
+      switchChangeEventFired,
+      submitted,
+      switchCheckedAfterReset,
+    };
+  });
+
+  assert.equal(
+    result.initialSwitchChecked,
+    true,
+    "Switch starts with defaultChecked=true",
+  );
+  assert.equal(
+    result.switchCheckedAfterClick,
+    false,
+    "Switch toggles to false on click",
+  );
+  assert.equal(
+    result.switchChangeEventFired,
+    true,
+    "Switch onChange receives standard ChangeEvent",
+  );
+  assert.equal(
+    result.submitted,
+    true,
+    "Button without explicit type submits enclosing form",
+  );
+  assert.equal(
+    result.switchCheckedAfterReset,
+    true,
+    "Form reset restores Switch to defaultChecked=true",
+  );
+});
+
+test("M5 Browser: DataTable combined sorting, filtering, and row expansion with stable keys", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { DataTable } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-data-table";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    const columns = [
+      { key: "id", label: "ID", sortable: true },
+      { key: "name", label: "Name", sortable: true },
+      { key: "role", label: "Role" },
+    ];
+
+    const rows = [
+      { id: "u1", name: "Charlie", role: "Admin" },
+      { id: "u2", name: "Alice", role: "Developer" },
+      { id: "u3", name: "Bob", role: "Designer" },
+    ];
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function TableWrapper() {
+      return React.createElement(DataTable, {
+        columns,
+        rows,
+        getKey: (r) => r.id,
+        filterable: true,
+        defaultSortKey: "name",
+        defaultSortDir: "asc",
+        defaultExpandedRows: ["u2"],
+        renderExpandedRow: (r) =>
+          React.createElement(
+            "div",
+            { id: `expanded-${r.id}` },
+            `Expanded for ${r.name}`,
+          ),
+      });
+    }
+
+    root.render(React.createElement(TableWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    // 1. Initial sorted state (Alice, Bob, Charlie)
+    const rowNamesInitial = Array.from(
+      mountEl.querySelectorAll(
+        "tbody tr:not(.ap-data-table__expanded-row) td:nth-child(3)",
+      ),
+    ).map((td) => td.textContent.trim());
+
+    // 2. Expanded row for Alice (u2)
+    const hasAliceExpanded = Boolean(mountEl.querySelector("#expanded-u2"));
+
+    // 3. Filter by "Bob"
+    const filterInput = mountEl.querySelector(".ap-data-table__filter-input");
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set;
+    nativeSetter.call(filterInput, "Bob");
+    filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+    filterInput.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    // 4. Toggle expand for Bob (u3)
+    const expandBtnBob = mountEl.querySelector(
+      "tbody tr:not(.ap-data-table__expanded-row) .ap-data-table__expand-btn",
+    );
+    expandBtnBob?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const hasBobExpanded = Boolean(mountEl.querySelector("#expanded-u3"));
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      rowNamesInitial,
+      hasAliceExpanded,
+      hasBobExpanded,
+    };
+  });
+
+  assert.deepEqual(
+    result.rowNamesInitial,
+    ["Alice", "Bob", "Charlie"],
+    "DataTable initially sorts rows ascending by name",
+  );
+  assert.equal(
+    result.hasAliceExpanded,
+    true,
+    "Expanded row is rendered for Alice immediately after its parent tr",
+  );
+  assert.equal(
+    result.hasBobExpanded,
+    true,
+    "Filtered table allows toggling row expansion with stable keys",
+  );
+});
+
+test("M5 Browser: Portal-scoped badge categories and token inheritance", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Badge } = window.M4Primitives;
+
+    const portalTarget = document.createElement("div");
+    portalTarget.setAttribute("data-portal", "ap");
+    document.body.appendChild(portalTarget);
+
+    const root = ReactDOMClient.createRoot(portalTarget);
+
+    root.render(
+      React.createElement(
+        "div",
+        null,
+        React.createElement(Badge, { category: "label" }, "Label Badge"),
+        React.createElement(Badge, { category: "version" }, "v1.0.0"),
+        React.createElement(Badge, { category: "required" }, "Required"),
+        React.createElement(Badge, { category: "deprecated" }, "Deprecated"),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const labelBadge = portalTarget.querySelector(".ap-badge--label");
+    const versionBadge = portalTarget.querySelector(".ap-badge--version");
+    const requiredBadge = portalTarget.querySelector(".ap-badge--required");
+    const deprecatedBadge = portalTarget.querySelector(".ap-badge--deprecated");
+
+    const labelCategory = labelBadge?.getAttribute("data-category");
+    const versionCategory = versionBadge?.getAttribute("data-category");
+    const requiredCategory = requiredBadge?.getAttribute("data-category");
+    const deprecatedCategory = deprecatedBadge?.getAttribute("data-category");
+
+    const versionFont = window.getComputedStyle(versionBadge).fontFamily;
+    const deprecatedDecoration =
+      window.getComputedStyle(deprecatedBadge).textDecorationLine;
+
+    root.unmount();
+    portalTarget.remove();
+
+    return {
+      labelCategory,
+      versionCategory,
+      requiredCategory,
+      deprecatedCategory,
+      hasMonoFont:
+        versionFont.includes("mono") || versionFont.includes("JetBrains"),
+      hasLineThrough: deprecatedDecoration.includes("line-through"),
+    };
+  });
+
+  assert.equal(
+    result.labelCategory,
+    "label",
+    "Label badge has data-category=label",
+  );
+  assert.equal(
+    result.versionCategory,
+    "version",
+    "Version badge has data-category=version",
+  );
+  assert.equal(
+    result.requiredCategory,
+    "required",
+    "Required badge has data-category=required",
+  );
+  assert.equal(
+    result.deprecatedCategory,
+    "deprecated",
+    "Deprecated badge has data-category=deprecated",
+  );
+  assert.equal(
+    result.hasMonoFont,
+    true,
+    "Version badge computes monospace font in data-portal=ap",
+  );
+  assert.equal(
+    result.hasLineThrough,
+    true,
+    "Deprecated badge computes line-through in data-portal=ap",
   );
 });
