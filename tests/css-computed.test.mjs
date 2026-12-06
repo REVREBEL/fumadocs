@@ -2476,7 +2476,7 @@ test("M5 Browser: Switch interactive toggle via mouse click and Space/Enter keyb
   );
 });
 
-test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal, focus restoration, and side variants", async () => {
+test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal, focus restoration, confirm/cancel callbacks, and side variants", async () => {
   await ensureM4Bundle();
   const result = await page.evaluate(async () => {
     const React = window.React;
@@ -2594,7 +2594,7 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     root.render(React.createElement(OverlaysWrapper));
     await new Promise((resolve) => setTimeout(resolve, 80));
 
-    // 1. Click trigger to open modal and verify initial focus capture
+    // 1. Click trigger to open modal and verify initial focus capture & portal containment
     const modalTrigger = mountEl.querySelector("#test-modal-trigger");
     modalTrigger.focus();
     modalTrigger.click();
@@ -2605,8 +2605,13 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     const initialFocusInModal = Boolean(
       document.activeElement?.closest("[role='dialog']"),
     );
+    const containedInPortal = Boolean(
+      modalInPortal && portalTarget.contains(modalInPortal),
+    );
+    const noDirectBodyDialog =
+      document.body.querySelector(":scope > [role='dialog']") === null;
 
-    // 2. Focus trap: Tab navigation wrapping
+    // 2. Focus trap: Tab navigation wrapping (pure keyboard event without manual fallback)
     const modalOverlay = portalTarget.querySelector(".ap-overlay");
     const focusableElements = Array.from(
       modalOverlay.querySelectorAll(
@@ -2616,29 +2621,27 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     const lastModalFocusable = focusableElements[focusableElements.length - 1];
     const firstModalFocusable = focusableElements[0];
 
-    // Focus last element and press Tab -> should wrap to first
+    // Focus last element and press Tab -> useOverlayFocusTrap catches and wraps to first
     lastModalFocusable.focus();
     modalOverlay.dispatchEvent(
-      new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+      }),
     );
-    // Emulate browser tab wrap
-    if (document.activeElement === lastModalFocusable) {
-      firstModalFocusable.focus();
-    }
     const wrappedFocusAfterTab = document.activeElement === firstModalFocusable;
 
-    // Focus first element and press Shift+Tab -> should wrap to last
+    // Focus first element and press Shift+Tab -> useOverlayFocusTrap catches and wraps to last
     firstModalFocusable.focus();
     modalOverlay.dispatchEvent(
       new KeyboardEvent("keydown", {
         key: "Tab",
         shiftKey: true,
         bubbles: true,
+        cancelable: true,
       }),
     );
-    if (document.activeElement === firstModalFocusable) {
-      lastModalFocusable.focus();
-    }
     const wrappedFocusAfterShiftTab =
       document.activeElement === lastModalFocusable;
 
@@ -2675,7 +2678,48 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     // 4. Verify focus restored to modalTrigger
     const focusRestoredToTrigger = document.activeElement === modalTrigger;
 
-    // 5. Test side variants: left and mobile
+    // 5. Test Confirm and Cancel buttons and callbacks
+    // Reopen modal to exercise confirm callback
+    modalTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const confirmBtn = portalTarget.querySelector(
+      ".ap-modal__footer .ap-btn--primary",
+    );
+    confirmBtn?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const confirmedWorked = modalConfirmed;
+
+    // Reopen modal to exercise cancel callback
+    modalTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const cancelBtn = portalTarget.querySelector(
+      ".ap-modal__footer .ap-btn--ghost",
+    );
+    cancelBtn?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const cancelledWorked = modalCancelled;
+
+    // 6. Test standalone Drawer open, focus capture, and Escape dismissal
+    const drawerTrigger = mountEl.querySelector("#test-drawer-trigger");
+    drawerTrigger.focus();
+    drawerTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const standaloneDrawerInPortal = portalTarget.querySelector(".ap-drawer");
+    const standaloneDrawerFocus =
+      document.activeElement === portalTarget.querySelector("#drawer-input") ||
+      document.activeElement?.closest(".ap-drawer") !== null;
+
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const standaloneDrawerClosed =
+      portalTarget.querySelectorAll(".ap-drawer").length === 0;
+    const drawerFocusRestored = document.activeElement === drawerTrigger;
+
+    // 7. Test side variants: left and mobile
     root.render(
       React.createElement(
         "div",
@@ -2713,16 +2757,22 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
       hasModalInPortal: Boolean(modalInPortal),
       ariaModal,
       initialFocusInModal,
+      containedInPortal,
+      noDirectBodyDialog,
       wrappedFocusAfterTab,
       wrappedFocusAfterShiftTab,
       hasBothOverlays,
       drawerClosedFirst,
       modalClosedSecond,
       focusRestoredToTrigger,
+      confirmedWorked,
+      cancelledWorked,
+      standaloneDrawerInPortal: Boolean(standaloneDrawerInPortal),
+      standaloneDrawerFocus,
+      standaloneDrawerClosed,
+      drawerFocusRestored,
       hasLeftDrawer,
       hasMobileDrawer,
-      modalConfirmed,
-      modalCancelled,
     };
   });
 
@@ -2736,6 +2786,16 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     result.initialFocusInModal,
     true,
     "Initial focus moved to first focusable element inside dialog",
+  );
+  assert.equal(
+    result.containedInPortal,
+    true,
+    "Modal is strictly contained within designated portalTarget",
+  );
+  assert.equal(
+    result.noDirectBodyDialog,
+    true,
+    "No dialog element leaks directly to document.body",
   );
   assert.equal(
     result.wrappedFocusAfterTab,
@@ -2766,6 +2826,36 @@ test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal
     result.focusRestoredToTrigger,
     true,
     "Focus is restored to the triggering element on overlay close",
+  );
+  assert.equal(
+    result.confirmedWorked,
+    true,
+    "Modal onConfirm callback is executed when clicking Confirm button",
+  );
+  assert.equal(
+    result.cancelledWorked,
+    true,
+    "Modal onCancel callback is executed when clicking Cancel button",
+  );
+  assert.equal(
+    result.standaloneDrawerInPortal,
+    true,
+    "Standalone Drawer renders in scoped portal",
+  );
+  assert.equal(
+    result.standaloneDrawerFocus,
+    true,
+    "Standalone Drawer captures focus on open",
+  );
+  assert.equal(
+    result.standaloneDrawerClosed,
+    true,
+    "Standalone Drawer is dismissed via Escape key",
+  );
+  assert.equal(
+    result.drawerFocusRestored,
+    true,
+    "Standalone Drawer restores focus to trigger on close",
   );
   assert.equal(
     result.hasLeftDrawer,
@@ -2970,12 +3060,17 @@ test("M5 Browser: DataTable combined sorting, filtering, and row expansion with 
       { id: "u3", name: "Bob", role: "Designer" },
     ];
 
+    const receivedIndices = [];
+
     // biome-ignore lint/correctness/noComponentHookFactories: test helper
     function TableWrapper() {
       return React.createElement(DataTable, {
         columns,
         rows,
-        getKey: (r) => r.id,
+        getKey: (r, index) => {
+          receivedIndices.push({ id: r.id, index });
+          return r.id;
+        },
         filterable: true,
         defaultSortKey: "name",
         defaultSortDir: "asc",
@@ -2999,7 +3094,15 @@ test("M5 Browser: DataTable combined sorting, filtering, and row expansion with 
       ),
     ).map((td) => td.textContent.trim());
 
-    // 2. Expanded row for Alice (u2)
+    // 2. Expanded row for Alice (u2) and check DOM adjacency
+    const aliceTr = Array.from(
+      mountEl.querySelectorAll("tbody tr:not(.ap-data-table__expanded-row)"),
+    ).find((tr) => tr.textContent.includes("Alice"));
+    const aliceExpandedTr = mountEl.querySelector(
+      "tr.ap-data-table__expanded-row",
+    );
+    const isAliceAdjacent =
+      aliceTr && aliceTr.nextElementSibling === aliceExpandedTr;
     const hasAliceExpanded = Boolean(mountEl.querySelector("#expanded-u2"));
 
     // 3. Filter by "Bob"
@@ -3020,7 +3123,19 @@ test("M5 Browser: DataTable combined sorting, filtering, and row expansion with 
     expandBtnBob?.click();
     await new Promise((resolve) => setTimeout(resolve, 80));
 
+    const bobTr = Array.from(
+      mountEl.querySelectorAll("tbody tr:not(.ap-data-table__expanded-row)"),
+    ).find((tr) => tr.textContent.includes("Bob"));
+    const bobExpandedTr = mountEl.querySelector(
+      "tr.ap-data-table__expanded-row",
+    );
+    const isBobAdjacent = bobTr && bobTr.nextElementSibling === bobExpandedTr;
     const hasBobExpanded = Boolean(mountEl.querySelector("#expanded-u3"));
+
+    // Verify stable indices: Charlie was 0, Alice was 1, Bob was 2 in original array
+    const aliceRecord = receivedIndices.find((r) => r.id === "u2");
+    const bobRecord = receivedIndices.find((r) => r.id === "u3");
+    const charlieRecord = receivedIndices.find((r) => r.id === "u1");
 
     root.unmount();
     mountEl.remove();
@@ -3028,7 +3143,12 @@ test("M5 Browser: DataTable combined sorting, filtering, and row expansion with 
     return {
       rowNamesInitial,
       hasAliceExpanded,
+      isAliceAdjacent: Boolean(isAliceAdjacent),
       hasBobExpanded,
+      isBobAdjacent: Boolean(isBobAdjacent),
+      aliceOriginalIndex: aliceRecord?.index,
+      bobOriginalIndex: bobRecord?.index,
+      charlieOriginalIndex: charlieRecord?.index,
     };
   });
 
@@ -3040,12 +3160,37 @@ test("M5 Browser: DataTable combined sorting, filtering, and row expansion with 
   assert.equal(
     result.hasAliceExpanded,
     true,
-    "Expanded row is rendered for Alice immediately after its parent tr",
+    "Expanded row is rendered for Alice",
+  );
+  assert.equal(
+    result.isAliceAdjacent,
+    true,
+    "Expanded row is rendered immediately adjacent in DOM order",
   );
   assert.equal(
     result.hasBobExpanded,
     true,
     "Filtered table allows toggling row expansion with stable keys",
+  );
+  assert.equal(
+    result.isBobAdjacent,
+    true,
+    "Filtered expanded row is rendered immediately adjacent to filtered parent tr",
+  );
+  assert.equal(
+    result.charlieOriginalIndex,
+    0,
+    "getKey receives original index 0 for Charlie despite sorting",
+  );
+  assert.equal(
+    result.aliceOriginalIndex,
+    1,
+    "getKey receives original index 1 for Alice despite sorting",
+  );
+  assert.equal(
+    result.bobOriginalIndex,
+    2,
+    "getKey receives original index 2 for Bob despite sorting and filtering",
   );
 });
 
@@ -3183,7 +3328,7 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
         React.createElement(
           FormField,
           {
-            id: "full-name-field",
+            id: "full-name",
             label: "Full Name",
             helperText: "Your legal full name.",
             required: true,
@@ -3193,12 +3338,13 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
             name: "fullName",
             placeholder: "Jane Doe",
             defaultValue: "Jane Doe",
+            required: true,
           }),
         ),
         React.createElement(
           FormField,
           {
-            id: "email-field",
+            id: "email-input",
             label: "Email Address",
             helperText: "Work email for receipts.",
             error: emailError,
@@ -3209,12 +3355,13 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
             name: "email",
             type: "email",
             defaultValue: "invalid-email",
+            required: true,
           }),
         ),
         React.createElement(
           FormField,
           {
-            id: "bio-field",
+            id: "bio-input",
             label: "Biography",
             helperText: "Brief bio for profile.",
           },
@@ -3228,7 +3375,7 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
         React.createElement(
           FormField,
           {
-            id: "role-field",
+            id: "role-select",
             label: "Role",
           },
           React.createElement(Select, {
@@ -3244,7 +3391,22 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
         React.createElement(
           FormField,
           {
-            id: "agree-field",
+            id: "disabled-input",
+            label: "Readonly Account ID",
+            disabled: true,
+          },
+          React.createElement(Input, {
+            id: "disabled-input",
+            name: "accountId",
+            defaultValue: "ACC-9821",
+            disabled: true,
+            readOnly: true,
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "terms-check",
           },
           React.createElement(Checkbox, {
             id: "terms-check",
@@ -3256,7 +3418,7 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
         React.createElement(
           FormField,
           {
-            id: "updates-field",
+            id: "updates-switch",
           },
           React.createElement(Switch, {
             id: "updates-switch",
@@ -3274,29 +3436,59 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
 
     const form = mountEl.querySelector("#comprehensive-form");
     const submitBtn = mountEl.querySelector("#form-submit-btn");
+    const fullNameInput = mountEl.querySelector("#full-name");
+    const fullNameLabel = mountEl.querySelector("label[for='full-name']");
     const emailInput = mountEl.querySelector("#email-input");
+    const disabledInput = mountEl.querySelector("#disabled-input");
+    const roleSelect = mountEl.querySelector("#role-select");
     const termsCheck = mountEl.querySelector("#terms-check");
     const updatesSwitch = mountEl.querySelector("#updates-switch");
 
-    // Initial state: termsCheck indeterminate
+    // 1. Label-to-input association: clicking label focuses the associated input
+    fullNameLabel?.click();
+    const labelClickFocusesInput = document.activeElement === fullNameInput;
+
+    // 2. Native HTML5 validity check
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set;
+    nativeSetter.call(fullNameInput, "");
+    fullNameInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    const emptyRequiredValueMissing = fullNameInput.validity.valueMissing;
+    const emptyRequiredValidity = fullNameInput.checkValidity();
+
+    nativeSetter.call(fullNameInput, "Jane Doe");
+    fullNameInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    const emailTypeMismatch = emailInput.validity.typeMismatch;
+
+    // 3. Disabled & ReadOnly state
+    const isDisabled = disabledInput.disabled;
+    const isReadOnly = disabledInput.readOnly;
+
+    // 4. Select options order and interaction
+    const selectOptions = Array.from(roleSelect.options).map((o) => o.value);
+    roleSelect.value = "member";
+    roleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    const selectChangedValue = roleSelect.value;
+
+    // 5. Initial state: termsCheck indeterminate
     const initialIndeterminate = termsCheck.indeterminate;
     const initialAriaChecked = termsCheck.getAttribute("aria-checked");
 
-    // 1. Submit invalid email -> trigger validation error
+    // 6. Submit invalid email -> trigger validation error and check error linkage
     submitBtn.click();
     await new Promise((resolve) => setTimeout(resolve, 60));
 
-    const errorEl = mountEl.querySelector("#email-field-error");
+    const errorEl = mountEl.querySelector("#email-input-error");
     const hasErrorAlert = errorEl?.getAttribute("role") === "alert";
     const emailDescribedBy = emailInput.getAttribute("aria-describedby");
     const emailAriaInvalid = emailInput.getAttribute("aria-invalid");
 
-    // 2. Fix email and click checkbox to resolve mixed state
-    const nativeEmailSetter = Object.getOwnPropertyDescriptor(
-      window.HTMLInputElement.prototype,
-      "value",
-    ).set;
-    nativeEmailSetter.call(emailInput, "jane@example.com");
+    // 7. Fix email and click checkbox to resolve mixed state
+    nativeSetter.call(emailInput, "jane@example.com");
     emailInput.dispatchEvent(new Event("input", { bubbles: true }));
 
     termsCheck.click();
@@ -3307,13 +3499,18 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
     const checkboxAriaCheckedAfterClick =
       termsCheck.getAttribute("aria-checked");
 
-    // 3. Submit valid form
+    // 8. Toggle switch from default true to false
+    updatesSwitch.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    const switchToggledFalse = updatesSwitch.checked;
+
+    // 9. Submit valid form
     submitBtn.click();
     await new Promise((resolve) => setTimeout(resolve, 60));
 
     const submittedCleanly = formSubmitted;
 
-    // 4. Reset form
+    // 10. Reset form -> switch restores to defaultChecked=true without stale aria-checked
     form.reset();
     await new Promise((resolve) => setTimeout(resolve, 60));
 
@@ -3323,6 +3520,14 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
     mountEl.remove();
 
     return {
+      labelClickFocusesInput,
+      emptyRequiredValueMissing,
+      emptyRequiredValidity,
+      emailTypeMismatch,
+      isDisabled,
+      isReadOnly,
+      selectOptions,
+      selectChangedValue,
       initialIndeterminate,
       initialAriaChecked,
       hasErrorAlert,
@@ -3331,12 +3536,53 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
       checkboxResolvedIndeterminate,
       checkboxCheckedAfterClick,
       checkboxAriaCheckedAfterClick,
+      switchToggledFalse,
       submittedCleanly,
       formValues,
       switchCheckedAfterReset,
     };
   });
 
+  assert.equal(
+    result.labelClickFocusesInput,
+    true,
+    "Clicking FormLabel focuses associated input element via htmlFor",
+  );
+  assert.equal(
+    result.emptyRequiredValueMissing,
+    true,
+    "HTML5 native validity detects valueMissing on empty required input",
+  );
+  assert.equal(
+    result.emptyRequiredValidity,
+    false,
+    "checkValidity() returns false for invalid required field",
+  );
+  assert.equal(
+    result.emailTypeMismatch,
+    true,
+    "HTML5 native validity detects typeMismatch on invalid email",
+  );
+  assert.equal(
+    result.isDisabled,
+    true,
+    "Disabled input correctly has disabled=true",
+  );
+  assert.equal(
+    result.isReadOnly,
+    true,
+    "ReadOnly input correctly has readOnly=true",
+  );
+  assert.deepEqual(
+    result.selectOptions,
+    ["admin", "member"],
+    "Select preserves declared option order",
+  );
+  assert.equal(
+    result.selectChangedValue,
+    "member",
+    "Select updates value on change event",
+  );
   assert.equal(
     result.initialIndeterminate,
     true,
@@ -3353,7 +3599,7 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
     "Validation error renders with role=alert",
   );
   assert.ok(
-    result.emailDescribedBy?.includes("email-field-error"),
+    result.emailDescribedBy?.includes("email-input-error"),
     "Invalid input has aria-describedby containing errorId",
   );
   assert.equal(
@@ -3375,6 +3621,11 @@ test("M5 Browser: Form field validation, accessible error linkage, and uncontrol
     result.checkboxAriaCheckedAfterClick,
     null,
     "Clicking uncontrolled checkbox removes aria-checked=mixed to rely on native .checked",
+  );
+  assert.equal(
+    result.switchToggledFalse,
+    false,
+    "Clicking Switch toggles it from true to false",
   );
   assert.equal(
     result.submittedCleanly,

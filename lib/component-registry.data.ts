@@ -112,7 +112,12 @@ export const COMPONENT_INVENTORIES = [
   href: string;
 }[];
 
-export type RoomRow = { room: string; type: string; ready: string };
+export type RoomRow = {
+  room: string;
+  type: string;
+  ready: string;
+  details?: string;
+};
 
 const labeled = <T extends string | number>(
   values: readonly T[],
@@ -683,12 +688,28 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
     },
     {
       name: "sortDir",
-      type: '"asc" | "desc"',
+      type: '"asc" | "desc" | null',
       control: {
         kind: "select",
-        options: labeled(["asc", "desc"] as const),
+        options: [
+          { value: "asc", label: "asc" },
+          { value: "desc", label: "desc" },
+          { value: null as unknown as string, label: "null (neutral)" },
+        ],
       },
-      description: "Sort direction.",
+      description: "Sort direction (asc, desc, or null for neutral).",
+    },
+    {
+      name: "renderExpandedRow",
+      type: "(row: T) => ReactNode",
+      description: "Injected row expansion renderer.",
+      control: { kind: "slot", source: "runtime" },
+    },
+    {
+      name: "defaultExpandedRows",
+      type: "readonly string[]",
+      description: "Keys of rows expanded by default.",
+      control: { kind: "slot", source: "runtime" },
     },
     {
       name: "filterable",
@@ -765,6 +786,32 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
           columns: [{ key: "room", label: "Room" }],
           rows: [],
           emptyMessage: "No rooms match this filter.",
+        },
+      },
+      {
+        id: "expandable",
+        label: "Expandable rows",
+        props: {
+          columns: [
+            { key: "room", label: "Room", sortable: true },
+            { key: "type", label: "Type", sortable: true },
+            { key: "ready", label: "Ready", align: "end" },
+          ],
+          rows: [
+            {
+              room: "Cedar",
+              type: "Suite",
+              ready: "Yes",
+              details: "King bed, balcony, mountain view, floor 4",
+            },
+            {
+              room: "Aspen",
+              type: "King",
+              ready: "No",
+              details: "Housekeeping in progress, expected ready at 3:00 PM",
+            },
+          ],
+          defaultExpandedRows: ["Cedar"],
         },
       },
     ],
