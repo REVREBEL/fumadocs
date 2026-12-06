@@ -47,12 +47,13 @@ export function MediaEmbed({
   allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture",
   allowFullScreen = true,
   className = "",
+  style,
   ...props
 }: MediaEmbedProps) {
   return (
     <div
       className={["fd-p-media-embed", className].filter(Boolean).join(" ")}
-      style={{ aspectRatio }}
+      style={{ aspectRatio, ...style }}
       {...props}
     >
       <iframe

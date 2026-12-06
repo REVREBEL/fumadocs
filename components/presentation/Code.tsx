@@ -72,7 +72,14 @@ export function CodeTabs({
                 {item.content ? (
                   item.content
                 ) : item.code ? (
-                  <Pre>{item.code}</Pre>
+                  <Pre
+                    data-language={item.language}
+                    className={
+                      item.language ? `language-${item.language}` : undefined
+                    }
+                  >
+                    {item.code}
+                  </Pre>
                 ) : null}
               </CodeBlockTab>
             );

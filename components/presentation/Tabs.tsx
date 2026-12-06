@@ -8,6 +8,7 @@ import {
   TabsTrigger as BaseTabsTrigger,
 } from "fumadocs-ui/components/tabs";
 import {
+  type ComponentProps,
   type KeyboardEvent,
   type ReactNode,
   useEffect,
@@ -74,8 +75,16 @@ export function Tabs({
 
   // If no items prop provided, render compound BaseTabs
   if (!items && children) {
+    const compoundProps: Record<string, unknown> = {
+      defaultValue,
+      className,
+    };
+    if (value !== undefined) compoundProps.value = value;
+    if (onValueChange) compoundProps.onValueChange = onValueChange;
     return (
-      <BaseTabs defaultValue={defaultValue} className={className}>
+      <BaseTabs
+        {...(compoundProps as unknown as ComponentProps<typeof BaseTabs>)}
+      >
         {children}
       </BaseTabs>
     );

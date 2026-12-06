@@ -2,6 +2,7 @@ import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
 import {
   Accordion,
+  AccordionGroup,
   Accordions,
   AnchorLink,
   AnnouncementBanner,
@@ -10,7 +11,10 @@ import {
   Callout,
   CardGrid,
   CodeBlock,
+  CodeBlockTab,
   CodeBlockTabs,
+  CodeBlockTabsList,
+  CodeBlockTabsTrigger,
   CodeTabs,
   ComparisonTable,
   CopyButton,
@@ -49,6 +53,7 @@ import {
 } from "./presentation";
 import {
   Card,
+  Code,
   Container,
   Divider,
   FeatureCard,
@@ -63,6 +68,7 @@ import {
 
 const presentationComponents = {
   Accordion,
+  AccordionGroup,
   Accordions,
   AnchorLink,
   AnnouncementBanner,
@@ -71,8 +77,12 @@ const presentationComponents = {
   Callout,
   Card,
   CardGrid,
+  Code,
   CodeBlock,
+  CodeBlockTab,
   CodeBlockTabs,
+  CodeBlockTabsList,
+  CodeBlockTabsTrigger,
   CodeTabs,
   ComparisonTable,
   Container,
@@ -118,6 +128,9 @@ const presentationComponents = {
   TerminalBlock,
   Text,
   TypeTable,
+  table: Table,
+  pre: Pre,
+  code: Code,
 };
 
 export function getMDXComponents(components?: MDXComponents) {

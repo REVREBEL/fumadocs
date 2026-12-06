@@ -43,11 +43,22 @@ export function Banner({
       setDismissed(false);
       return;
     }
-    try {
-      setDismissed(localStorage.getItem(storageKey) === "true");
-    } catch {
-      setDismissed(false);
-    }
+    const update = () => {
+      try {
+        setDismissed(localStorage.getItem(storageKey) === "true");
+      } catch {
+        setDismissed(false);
+      }
+    };
+    update();
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === storageKey) {
+        setDismissed(event.newValue === "true");
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
   }, [storageKey]);
 
   const handleDismiss = () => {
