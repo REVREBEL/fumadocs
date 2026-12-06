@@ -16,5 +16,5 @@ html > body[data-scroll-locked] {
 @theme inline {
   --font-sans: var(--font-aeonik), sans-serif;
   --font-display: var(--font-rotonto-cabin), sans-serif;
-  --font-mono: var(--font-mono), monospace;
+  --font-mono: var(--font-jetbrains-mono), monospace;
 }
