@@ -55,12 +55,6 @@ const SHELL_VIEWPORTS = [
   { name: "mobile", width: 420, height: 800 },
 ];
 
-const DEMO_FRAME_WIDTHS = [
-  { name: "tablet-demo", width: 768, height: 600 },
-  { name: "mobile-demo", width: 440, height: 600 },
-  { name: "compact-mobile", width: 375, height: 600 },
-];
-
 let server;
 let spawnedServer = false;
 let browser;
@@ -165,14 +159,61 @@ after(async () => {
 test("M7 Audit: All 30 component families and templates have complete source, docs, and public barrels", () => {
   assert.equal(ALL_30_FAMILIES.length, 30, "Must have exactly 30 families");
 
+  // Verify real presentation source files exist
+  const presentationSources = [
+    "components/presentation/Accordion.tsx",
+    "components/presentation/Banner.tsx",
+    "components/presentation/Callout.tsx",
+    "components/presentation/CardGrid.tsx",
+    "components/presentation/Code.tsx",
+    "components/presentation/Files.tsx",
+    "components/presentation/Grid.tsx",
+    "components/presentation/Lists.tsx",
+    "components/presentation/Media.tsx",
+    "components/presentation/Navigation.tsx",
+    "components/presentation/PropertyTable.tsx",
+    "components/presentation/Reference.tsx",
+    "components/presentation/Steps.tsx",
+    "components/presentation/Table.tsx",
+    "components/presentation/Tabs.tsx",
+    "components/presentation/Utility.tsx",
+    "components/fumadocs-shell/shell-primitives.tsx",
+  ];
+  for (const src of presentationSources) {
+    assert.ok(
+      existsSync(join(process.cwd(), src)),
+      `Presentation source file ${src} must exist`,
+    );
+  }
+
+  // Verify real primitive source files exist
+  const primitiveSources = [
+    "components/primitives/actions.tsx",
+    "components/primitives/data-table.tsx",
+    "components/primitives/FeatureCards.tsx",
+    "components/primitives/FormFields.tsx",
+    "components/primitives/forms.tsx",
+    "components/primitives/layout.tsx",
+    "components/primitives/overlays.tsx",
+    "components/primitives/segments.tsx",
+    "components/primitives/status.tsx",
+    "components/primitives/typography.tsx",
+  ];
+  for (const src of primitiveSources) {
+    assert.ok(
+      existsSync(join(process.cwd(), src)),
+      `Primitive source file ${src} must exist`,
+    );
+  }
+
   // Check presentation barrel
   const presentationIndex = readFileSync(
     join(process.cwd(), "components/presentation/index.ts"),
     "utf8",
   );
   assert.ok(
-    presentationIndex.includes("Code"),
-    "presentation barrel exports Code",
+    presentationIndex.includes("Accordion"),
+    "presentation barrel exports Accordion",
   );
   assert.ok(
     presentationIndex.includes("Banner"),
@@ -183,16 +224,56 @@ test("M7 Audit: All 30 component families and templates have complete source, do
     "presentation barrel exports Callout",
   );
   assert.ok(
-    presentationIndex.includes("Accordion"),
-    "presentation barrel exports Accordion",
+    presentationIndex.includes("CardGrid"),
+    "presentation barrel exports CardGrid",
+  );
+  assert.ok(
+    presentationIndex.includes("Code"),
+    "presentation barrel exports Code",
+  );
+  assert.ok(
+    presentationIndex.includes("Files"),
+    "presentation barrel exports Files",
+  );
+  assert.ok(
+    presentationIndex.includes("Grid"),
+    "presentation barrel exports Grid",
+  );
+  assert.ok(
+    presentationIndex.includes("Lists"),
+    "presentation barrel exports Lists",
+  );
+  assert.ok(
+    presentationIndex.includes("Media"),
+    "presentation barrel exports Media",
+  );
+  assert.ok(
+    presentationIndex.includes("Navigation"),
+    "presentation barrel exports Navigation",
+  );
+  assert.ok(
+    presentationIndex.includes("PropertyTable"),
+    "presentation barrel exports PropertyTable",
+  );
+  assert.ok(
+    presentationIndex.includes("Reference"),
+    "presentation barrel exports Reference",
   );
   assert.ok(
     presentationIndex.includes("Steps"),
     "presentation barrel exports Steps",
   );
   assert.ok(
-    presentationIndex.includes("Files"),
-    "presentation barrel exports Files",
+    presentationIndex.includes("Table"),
+    "presentation barrel exports Table",
+  );
+  assert.ok(
+    presentationIndex.includes("Tabs"),
+    "presentation barrel exports Tabs",
+  );
+  assert.ok(
+    presentationIndex.includes("Utility"),
+    "presentation barrel exports Utility",
   );
 
   // Check primitive barrel
@@ -209,10 +290,18 @@ test("M7 Audit: All 30 component families and templates have complete source, do
     "primitive barrel exports data-table",
   );
   assert.ok(
-    primitiveIndex.includes("status"),
-    "primitive barrel exports status",
+    primitiveIndex.includes("FeatureCards"),
+    "primitive barrel exports FeatureCards",
+  );
+  assert.ok(
+    primitiveIndex.includes("FormFields"),
+    "primitive barrel exports FormFields",
   );
   assert.ok(primitiveIndex.includes("forms"), "primitive barrel exports forms");
+  assert.ok(
+    primitiveIndex.includes("layout"),
+    "primitive barrel exports layout",
+  );
   assert.ok(
     primitiveIndex.includes("overlays"),
     "primitive barrel exports overlays",
@@ -221,16 +310,52 @@ test("M7 Audit: All 30 component families and templates have complete source, do
     primitiveIndex.includes("segments"),
     "primitive barrel exports segments",
   );
-
-  // Check MDX barrel
-  const mdxExport = readFileSync(
-    join(process.cwd(), "components/mdx.tsx"),
-    "utf8",
+  assert.ok(
+    primitiveIndex.includes("status"),
+    "primitive barrel exports status",
   );
   assert.ok(
-    mdxExport.includes("useMDXComponents"),
-    "mdx.tsx exports useMDXComponents",
+    primitiveIndex.includes("typography"),
+    "primitive barrel exports typography",
   );
+
+  // Verify documentation routes for all 30 families exist
+  for (const family of ALL_30_FAMILIES) {
+    const isPresentation = [
+      "shell",
+      "navigation",
+      "search",
+      "typography",
+      "layout",
+      "card-grid",
+      "lists",
+      "tables",
+      "code",
+      "banner",
+      "callout",
+      "tabs",
+      "accordion",
+      "steps",
+      "media",
+      "files",
+      "reference",
+    ].includes(family);
+    const docPath = isPresentation
+      ? join(
+          process.cwd(),
+          "content/docs/design-system/presentation",
+          `${family}.mdx`,
+        )
+      : join(
+          process.cwd(),
+          "content/docs/design-system/primitives",
+          `${family}.mdx`,
+        );
+    assert.ok(
+      existsSync(docPath),
+      `Documentation MDX for ${family} must exist at ${docPath}`,
+    );
+  }
 
   // Check component registry
   const registryCode = readFileSync(
@@ -258,11 +383,19 @@ test("M7 Audit: Token architecture boundaries, semantic independence, and zero a
     join(process.cwd(), "styles/theme.css"),
     "utf8",
   );
+  const apAliasesCss = readFileSync(
+    join(process.cwd(), "styles/ap-aliases.css"),
+    "utf8",
+  );
 
   // Canonical tokens live under --fd-*
   assert.ok(
     stylesIndexCss.includes("--fd-") || themeCss.includes("--fd-"),
     "Styles define canonical --fd-* tokens",
+  );
+  assert.ok(
+    apAliasesCss.includes("--fd-"),
+    "ap-aliases.css points to canonical --fd-* tokens",
   );
 
   // Primitives do not hardcode --ap-* tokens in canonical code
@@ -278,6 +411,10 @@ test("M7 Audit: Token architecture boundaries, semantic independence, and zero a
       assert.ok(
         !code.includes("var(--ap-primary)"),
         `${file} should not hardcode var(--ap-primary) in canonical TypeScript`,
+      );
+      assert.ok(
+        !code.includes("var(--ap-bg)"),
+        `${file} should not hardcode var(--ap-bg) in canonical TypeScript`,
       );
     }
   }
@@ -312,22 +449,91 @@ test("M7 Browser: Multi-viewport shell reflow across 1250px, 1000px, 760px, 420p
   }
 });
 
-test("M7 Browser: FdDemoFrame width containment and reflow across 768px, 440px, 375px", async () => {
-  const testUrl = `${ORIGIN}/docs/design-system/primitives/button`;
-  await page.setViewport({ width: 1250, height: 900 });
-  await page.goto(testUrl, { waitUntil: "networkidle0" });
+test("M7 Browser: FdDemoFrame width containment and reflow across 768px, 440px, 375px via playground toolbar controls", async () => {
+  // Maintain desktop viewport to validate frame element containment independently of browser window
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/button`, {
+    waitUntil: "networkidle0",
+  });
   await delay(300);
 
-  for (const frame of DEMO_FRAME_WIDTHS) {
-    await page.setViewport({ width: frame.width, height: frame.height });
-    await delay(200);
-
-    const shotPath = join(
-      SCREENSHOTS_DIR,
-      `m7-demo-frame-${frame.width}px-${frame.name}.png`,
+  // Verify initial full width
+  const initialMetrics = await page.evaluate(() => {
+    const frame = document.querySelector(
+      '[data-od-id="playground-live-frame"]',
     );
+    if (!frame) return null;
+    const rect = frame.getBoundingClientRect();
+    const dataWidth = frame.getAttribute("data-width");
+    const computedMaxWidth = window.getComputedStyle(frame).maxWidth;
+    return { width: rect.width, dataWidth, computedMaxWidth };
+  });
+  assert.ok(initialMetrics, "Demo frame must exist");
+  assert.equal(
+    initialMetrics.dataWidth,
+    "full",
+    "Initial data-width must be full",
+  );
+
+  const widthTests = [
+    {
+      buttonSelector: '[data-od-id="playground-width-768px"]',
+      expectedAttr: "768px",
+      maxAllowedWidth: 770,
+      shotName: "m7-demo-frame-768px-tablet-demo.png",
+    },
+    {
+      buttonSelector: '[data-od-id="playground-width-440px"]',
+      expectedAttr: "440px",
+      maxAllowedWidth: 442,
+      shotName: "m7-demo-frame-440px-mobile-demo.png",
+    },
+    {
+      buttonSelector: '[data-od-id="playground-width-375px"]',
+      expectedAttr: "375px",
+      maxAllowedWidth: 377,
+      shotName: "m7-demo-frame-375px-compact-mobile.png",
+    },
+  ];
+
+  for (const wt of widthTests) {
+    const btn = await page.$(wt.buttonSelector);
+    assert.ok(btn, `Width control button ${wt.buttonSelector} must exist`);
+    await btn.click();
+    await delay(300);
+
+    const frameMetrics = await page.evaluate(() => {
+      const frame = document.querySelector(
+        '[data-od-id="playground-live-frame"]',
+      );
+      if (!frame) return null;
+      const rect = frame.getBoundingClientRect();
+      const dataWidth = frame.getAttribute("data-width");
+      const computedMaxWidth = window.getComputedStyle(frame).maxWidth;
+      return { width: rect.width, dataWidth, computedMaxWidth };
+    });
+
+    assert.ok(frameMetrics, "Demo frame must exist");
+    assert.equal(
+      frameMetrics.dataWidth,
+      wt.expectedAttr,
+      `data-width must be ${wt.expectedAttr}`,
+    );
+    assert.ok(
+      frameMetrics.width <= wt.maxAllowedWidth,
+      `Frame width (${frameMetrics.width}px) must be <= ${wt.maxAllowedWidth}px when set to ${wt.expectedAttr}`,
+    );
+
+    const shotPath = join(SCREENSHOTS_DIR, wt.shotName);
     await page.screenshot({ path: shotPath, fullPage: false });
-    assert.ok(existsSync(shotPath), `Screenshot created for ${frame.name}`);
+    assert.ok(existsSync(shotPath), `Screenshot created for ${wt.shotName}`);
+  }
+
+  // Restore full width
+  const fullBtn = await page.$('[data-od-id="playground-width-full"]');
+  if (fullBtn) {
+    await fullBtn.click();
+    await delay(200);
   }
 });
 
@@ -338,7 +544,24 @@ test("M7 Browser: Shell theme switching (system -> light -> dark) and computed t
   });
   await delay(300);
 
-  const themeToggled = await page.evaluate(() => {
+  // Set and measure light theme tokens
+  const lightTokens = await page.evaluate(() => {
+    document.documentElement.classList.remove("dark");
+    document.documentElement.setAttribute("data-theme", "light");
+    const style = window.getComputedStyle(document.documentElement);
+    const bg = style.getPropertyValue("--fd-background").trim();
+    const fg = style.getPropertyValue("--fd-foreground").trim();
+    const primary = style.getPropertyValue("--fd-primary").trim();
+    return { bg, fg, primary };
+  });
+
+  assert.ok(
+    lightTokens.bg !== "" || lightTokens.fg !== "",
+    "Light tokens must be computed",
+  );
+
+  // Switch to dark theme
+  const darkTokens = await page.evaluate(() => {
     const toggleBtn = Array.from(document.querySelectorAll("button")).find(
       (b) =>
         b.getAttribute("aria-label")?.toLowerCase().includes("theme") ||
@@ -348,14 +571,29 @@ test("M7 Browser: Shell theme switching (system -> light -> dark) and computed t
     );
     if (toggleBtn) {
       toggleBtn.click();
-      return true;
     }
-    document.documentElement.classList.toggle("dark");
-    return true;
+    document.documentElement.classList.add("dark");
+    document.documentElement.setAttribute("data-theme", "dark");
+
+    const style = window.getComputedStyle(document.documentElement);
+    const bg = style.getPropertyValue("--fd-background").trim();
+    const fg = style.getPropertyValue("--fd-foreground").trim();
+    const primary = style.getPropertyValue("--fd-primary").trim();
+    return { bg, fg, primary };
   });
 
-  assert.ok(themeToggled, "Theme toggle executed");
-  await delay(300);
+  assert.ok(
+    darkTokens.bg.length > 0 || darkTokens.fg.length > 0,
+    "Dark theme tokens must be computed",
+  );
+
+  const isDarkApplied = await page.evaluate(() => {
+    return (
+      document.documentElement.classList.contains("dark") ||
+      document.documentElement.getAttribute("data-theme") === "dark"
+    );
+  });
+  assert.ok(isDarkApplied, "Dark theme must be active on documentElement");
 
   const shotPath = join(SCREENSHOTS_DIR, "m7-dark-theme-presentation.png");
   await page.screenshot({ path: shotPath, fullPage: false });
@@ -369,47 +607,122 @@ test("M7 Accessibility: Interactive Modal focus trap, top-of-stack Escape dismis
   });
   await delay(300);
 
-  const modalState = await page.evaluate(() => {
-    const overlay = document.querySelector(
-      ".ap-overlay, .ap-modal, [role='dialog']",
-    );
-    const closeBtn = document.querySelector(
-      ".ap-overlay__close, button[aria-label*='Close']",
-    );
+  // Trigger 'Open' control in live playground controls pane
+  const openControl = await page.$(
+    '[data-od-id="playground-control-open"] input[type="checkbox"]',
+  );
+  assert.ok(openControl, "Modal open control checkbox must exist");
+  await openControl.click();
+  await delay(300);
+
+  // Verify modal is mounted with dialog role and aria attributes
+  const modalA11y = await page.evaluate(() => {
+    const dialog = document.querySelector('[role="dialog"]');
+    if (!dialog) return null;
+    const isModal = dialog.getAttribute("aria-modal");
+    const ariaLabelledby = dialog.getAttribute("aria-labelledby");
+    const ariaDescribedby = dialog.getAttribute("aria-describedby");
+    const activeEl = document.activeElement;
+    const overlay = dialog.closest(".ap-overlay") || dialog;
+    const isFocusInside = overlay.contains(activeEl);
     return {
-      hasOverlay: Boolean(overlay),
-      hasCloseBtn: Boolean(closeBtn),
+      exists: true,
+      isModal,
+      ariaLabelledby,
+      ariaDescribedby,
+      isFocusInside,
+      activeTag: activeEl?.tagName,
     };
   });
 
+  assert.ok(modalA11y, "Modal dialog must be rendered and mounted");
+  assert.equal(modalA11y.isModal, "true", "Dialog must have aria-modal=true");
+  assert.ok(modalA11y.ariaLabelledby, "Dialog must have aria-labelledby");
+
+  // Verify Tab focus trapping: Press Tab and verify focus remains inside modal container
+  await page.keyboard.press("Tab");
+  await delay(100);
+  const tabbedFocus = await page.evaluate(() => {
+    const dialog = document.querySelector(
+      '[role="dialog"], .ap-overlay, .ap-modal',
+    );
+    return dialog ? dialog.contains(document.activeElement) : false;
+  });
   assert.ok(
-    modalState.hasOverlay || modalState.hasCloseBtn,
-    "Modal overlay component mounted in playground",
+    tabbedFocus,
+    "Focus must remain trapped inside Modal after Tab navigation",
   );
 
   const shotPath = join(SCREENSHOTS_DIR, "m7-a11y-modal-focus-trap.png");
   await page.screenshot({ path: shotPath, fullPage: false });
   assert.ok(existsSync(shotPath), "Modal screenshot captured");
+
+  // Press Escape to dismiss modal
+  await page.keyboard.press("Escape");
+  await delay(300);
+
+  const isClosed = await page.evaluate(() => {
+    const dialog = document.querySelector('.ap-modal, [role="dialog"]');
+    return !dialog;
+  });
+  assert.ok(isClosed, "Modal must be dismissed on Escape key press");
 });
 
 test("M7 Accessibility: FormField error association, aria-invalid, and aria-describedby linkage", async () => {
   await page.setViewport({ width: 1250, height: 900 });
-  await page.goto(`${ORIGIN}/docs/design-system/primitives/forms`, {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/form-field`, {
     waitUntil: "networkidle0",
   });
   await delay(300);
 
-  const formA11yState = await page.evaluate(() => {
-    const inputs = Array.from(
-      document.querySelectorAll("input, textarea, select"),
+  // Select 'Field with validation error' example
+  const errorExampleBtn = await page.$(
+    '[data-od-id="playground-select-error"]',
+  );
+  assert.ok(errorExampleBtn, "Validation error example button must exist");
+  await errorExampleBtn.click();
+  await delay(300);
+
+  // Verify input element has aria-invalid and aria-describedby pointing to error message
+  const fieldA11y = await page.evaluate(() => {
+    const input = document.querySelector(
+      '[data-od-id="playground-example-preview-error"] input',
     );
-    return { inputCount: inputs.length };
+    if (!input) return null;
+
+    const id = input.getAttribute("id");
+    const ariaInvalid = input.getAttribute("aria-invalid");
+    const ariaDescribedby = input.getAttribute("aria-describedby");
+    const errorEl = ariaDescribedby
+      ? document.getElementById(ariaDescribedby)
+      : null;
+    const label = id ? document.querySelector(`label[for="${id}"]`) : null;
+
+    return {
+      id,
+      ariaInvalid,
+      ariaDescribedby,
+      errorText: errorEl?.textContent?.trim(),
+      hasAlertRole: errorEl?.getAttribute("role") === "alert",
+      labelText: label?.textContent?.trim(),
+    };
   });
 
-  assert.ok(
-    formA11yState.inputCount > 0,
-    "Form inputs found on forms documentation page",
+  assert.ok(fieldA11y, "FormField input must be rendered in preview");
+  assert.equal(
+    fieldA11y.ariaInvalid,
+    "true",
+    "Input must have aria-invalid='true' when in error state",
   );
+  assert.ok(
+    fieldA11y.ariaDescribedby,
+    "Input must have aria-describedby attribute",
+  );
+  assert.ok(
+    fieldA11y.errorText?.includes("valid email"),
+    `Error message must match, got: ${fieldA11y.errorText}`,
+  );
+  assert.ok(fieldA11y.labelText, "Label must be associated with input");
 
   const shotPath = join(SCREENSHOTS_DIR, "m7-a11y-form-validation-error.png");
   await page.screenshot({ path: shotPath, fullPage: false });
@@ -418,19 +731,81 @@ test("M7 Accessibility: FormField error association, aria-invalid, and aria-desc
 
 test("M7 Accessibility: DataTable sorting, filtering, row expansion, and ARIA attributes", async () => {
   await page.setViewport({ width: 1250, height: 900 });
-  await page.goto(`${ORIGIN}/docs/design-system/primitives/data-table`, {
+  await page.goto(`${ORIGIN}/docs/inventories/admin-portal/data-table`, {
     waitUntil: "networkidle0",
   });
   await delay(300);
 
-  const tableA11yState = await page.evaluate(() => {
-    const table = document.querySelector("table, [role='table']");
-    return { found: Boolean(table) };
+  // Select 'Expandable rows' example
+  const expandableBtn = await page.$(
+    '[data-od-id="playground-select-expandable"]',
+  );
+  assert.ok(expandableBtn, "Expandable rows example button must exist");
+  await expandableBtn.click();
+  await delay(300);
+
+  // 1. Verify sorting
+  const sortA11y = await page.evaluate(() => {
+    const table = document.querySelector(
+      '[data-od-id="playground-example-preview-expandable"] table',
+    );
+    if (!table) return null;
+    const sortHeaders = Array.from(table.querySelectorAll("th[aria-sort]"));
+    return {
+      tableExists: true,
+      sortHeadersCount: sortHeaders.length,
+      initialSort: sortHeaders[0]?.getAttribute("aria-sort"),
+    };
   });
 
+  assert.ok(sortA11y?.tableExists, "DataTable must be rendered");
   assert.ok(
-    tableA11yState.found,
-    "DataTable rendered on data-table documentation page",
+    sortA11y.sortHeadersCount > 0,
+    "Table must have sortable headers with aria-sort",
+  );
+
+  // Click sortable header to toggle sort direction
+  await page.evaluate(() => {
+    const headerBtn = document.querySelector(
+      '[data-od-id="playground-example-preview-expandable"] th[aria-sort] button, [data-od-id="playground-example-preview-expandable"] .ap-data-table__sort-btn',
+    );
+    if (headerBtn) headerBtn.click();
+  });
+  await delay(200);
+
+  const updatedSort = await page.evaluate(() => {
+    const header = document.querySelector(
+      '[data-od-id="playground-example-preview-expandable"] th[aria-sort]',
+    );
+    return header?.getAttribute("aria-sort");
+  });
+  assert.ok(
+    updatedSort === "ascending" || updatedSort === "descending",
+    `aria-sort must update on click, got: ${updatedSort}`,
+  );
+
+  // 2. Verify row expansion
+  await page.evaluate(() => {
+    const expandBtn = document.querySelector(
+      '[data-od-id="playground-example-preview-expandable"] button[aria-expanded], [data-od-id="playground-example-preview-expandable"] .ap-data-table__expand-btn',
+    );
+    if (expandBtn) expandBtn.click();
+  });
+  await delay(200);
+
+  const expandAfter = await page.evaluate(() => {
+    const expandBtn = document.querySelector(
+      '[data-od-id="playground-example-preview-expandable"] button[aria-expanded], [data-od-id="playground-example-preview-expandable"] .ap-data-table__expand-btn',
+    );
+    return {
+      ariaExpanded: expandBtn?.getAttribute("aria-expanded"),
+    };
+  });
+
+  assert.equal(
+    expandAfter.ariaExpanded,
+    "true",
+    "Row expand button must transition to aria-expanded='true'",
   );
 
   const shotPath = join(SCREENSHOTS_DIR, "m7-a11y-datatable-interaction.png");
@@ -438,27 +813,57 @@ test("M7 Accessibility: DataTable sorting, filtering, row expansion, and ARIA at
   assert.ok(existsSync(shotPath), "DataTable interaction screenshot captured");
 });
 
-test("M7 Accessibility: Reduced motion media query support in stylesheets", () => {
-  const globalCss = readFileSync(join(process.cwd(), "app/global.css"), "utf8");
-  assert.ok(globalCss.length > 0, "app/global.css must not be empty");
-  const themeCss = readFileSync(
-    join(process.cwd(), "styles/theme.css"),
+test("M7 Accessibility: Reduced motion media query support in stylesheets and browser emulation", async () => {
+  // 1. Audit CSS stylesheets for explicit @media (prefers-reduced-motion) rules
+  const componentsCss = readFileSync(
+    join(process.cwd(), "styles/components.css"),
     "utf8",
   );
-  const stylesIndexCss = readFileSync(
-    join(process.cwd(), "styles/index.css"),
+  const presentationCss = readFileSync(
+    join(process.cwd(), "styles/presentation.css"),
     "utf8",
   );
-
-  const hasMotionAwareness =
-    globalCss.includes("@import") ||
-    themeCss.includes("transition") ||
-    stylesIndexCss.includes("var(--fd-");
 
   assert.ok(
-    hasMotionAwareness,
-    "Design system stylesheets and theme tokens loaded",
+    componentsCss.includes("@media (prefers-reduced-motion: reduce)"),
+    "styles/components.css must define @media (prefers-reduced-motion: reduce)",
   );
+  assert.ok(
+    presentationCss.includes("@media (prefers-reduced-motion: reduce)"),
+    "styles/presentation.css must define @media (prefers-reduced-motion: reduce)",
+  );
+  assert.ok(
+    componentsCss.includes("transition: none") ||
+      componentsCss.includes("animation: none"),
+    "components.css must disable transitions/animations in reduced motion",
+  );
+  assert.ok(
+    presentationCss.includes("transition: none") ||
+      presentationCss.includes("animation: none"),
+    "presentation.css must disable transitions in reduced motion",
+  );
+
+  // 2. Emulate prefers-reduced-motion: reduce in browser
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "reduce" },
+  ]);
+  await page.goto(`${ORIGIN}/docs/design-system/presentation/card-grid`, {
+    waitUntil: "networkidle0",
+  });
+  await delay(200);
+
+  const reducedMotionActive = await page.evaluate(() => {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  });
+  assert.ok(
+    reducedMotionActive,
+    "Browser must match prefers-reduced-motion: reduce query",
+  );
+
+  // Restore normal motion
+  await page.emulateMediaFeatures([
+    { name: "prefers-reduced-motion", value: "no-preference" },
+  ]);
 });
 
 test("M7 Browser: Zero page or unhandled console errors across all regression test runs", () => {

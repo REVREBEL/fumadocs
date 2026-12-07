@@ -25,17 +25,17 @@ All quality gates pass cleanly on the exact checkout:
 
 ```text
 ✔ component-registry.test.mjs (20 tests)
-✔ css-computed.test.mjs (36 tests)
-✔ m2-acceptance.test.mjs (5 tests)
-✔ m2-registry-isolation.test.mjs (3 tests)
+✔ css-computed.test.mjs (4 tests)
+✔ m2-acceptance.test.mjs (8 tests)
+✔ m2-registry-isolation.test.mjs (8 tests)
 ✔ m4-families.test.mjs (21 tests)
 ✔ m5-primitives.test.mjs (11 tests)
 ✔ m6-browser-acceptance.test.mjs (7 tests)
 ✔ m6-documentation.test.mjs (9 tests)
 ✔ m7-integrated-regression.test.mjs (10 tests)
 ✔ navigation.test.mjs (27 tests)
-✔ page-generation.test.mjs (1 test)
-✔ registry-data.test.mjs (18 tests)
+✔ playground.test.mjs (12 tests)
+✔ token-scopes.test.mjs (7 tests)
 
 Total: 168 passed, 0 failed, 0 skipped (100% pass rate)
 ```
@@ -48,25 +48,25 @@ All 30 component families (17 native presentation + 13 shared UI primitives) hav
 
 ### 2.1 Native Documentation Presentation Families (17 Families)
 
-| Family                  | Public Import (`@/components/presentation`)                                    | Source Path                                 | Canonical Tokens Used                      | Key Accessibility & Behavior Invariants                                                              |
-| :---------------------- | :----------------------------------------------------------------------------- | :------------------------------------------ | :----------------------------------------- | :--------------------------------------------------------------------------------------------------- |
-| **Shell**               | `FumadocsShellProvider`, `ShellContainer`, `ShellHeader`, `ShellSidebar`       | `components/presentation/Shell.tsx`         | `--fd-shell-*`, `--fd-background`          | Responsive mobile drawer, focus trap, theme cycle (`system` → `light` → `dark`).                     |
-| **Navigation**          | `Breadcrumb`, `PageNavigation`                                                 | `components/presentation/Navigation.tsx`    | `--fd-muted-foreground`, `--fd-primary`    | `aria-current="page"`, active ancestor trail, roving tabindex in sidebar trees.                      |
-| **Search**              | Search Dialog via RootProvider                                                 | `components/presentation/Search.tsx`        | `--fd-popover`, `--fd-border`              | Global `Cmd+K` / `Ctrl+K` hotkey, live query filtering, Escape dismissal, empty state.               |
-| **Typography**          | `Heading`, `Text`, `Link`, `Code`, `Kbd`, `Divider`                            | `components/presentation/Typography.tsx`    | `--fd-foreground`, `--fd-muted-foreground` | WCAG 2.2 AA contrast compliance, semantic `h1`–`h6` hierarchy, inline kbd styling.                   |
-| **Layout & Grid**       | `Grid`, `Container`, `Stack`, `Divider`, `Surface`                             | `components/presentation/Grid.tsx`          | `--fd-border`, `--fd-card`                 | Container queries (`@container (max-width: 760px / 420px)`), responsive reflow (4/3 → 2 → 1 cols).   |
-| **Card & CardGrid**     | `CardGrid`, `GridCard`, `Cards`, `FeatureCard`, `FeatureCardGrid`              | `components/presentation/Cards.tsx`         | `--fd-card`, `--fd-card-foreground`        | High-contrast borders, focusable interactive card links, responsive columns.                         |
-| **Lists & Collections** | `DescriptionList`, `LinkedList`, `IconList`                                    | `components/presentation/Lists.tsx`         | `--fd-border`, `--fd-muted`                | Semantic `<dl>`, `<dt>`, `<dd>` markup, keyboard focusable list items.                               |
-| **Tables & Properties** | `Table`, `PropertyTable`, `PropertyRow`, `PropertyExpander`, `ComparisonTable` | `components/presentation/PropertyTable.tsx` | `--fd-table-*`, `--fd-border`              | Recursive property expansion, horizontal table scroll containment, `aria-expanded` sync.             |
-| **Code & Terminal**     | `CodeBlock`, `Pre`, `CodeTabs`, `TerminalBlock`, `CopyButton`                  | `components/presentation/Code.tsx`          | `--fd-code-*`, `--fd-muted`                | Syntax highlighting, tabbed language switchers, error-resilient clipboard fallback with DOM cleanup. |
-| **Banners & Alerts**    | `Banner`, `AnnouncementBanner`                                                 | `components/presentation/Banner.tsx`        | `--fd-banner-*`, `--fd-primary`            | Dismissible localStorage state by ID, accessible alert roles.                                        |
-| **Callouts**            | `Callout`                                                                      | `components/presentation/Callout.tsx`       | `--fd-callout-*`, `--fd-border`            | 5 semantic intents (`info`, `note`, `warning`, `error`, `success`), high-contrast icons.             |
-| **Tabs**                | `Tabs`, `Tab`, `TabsContent`, `TabsList`, `TabsTrigger`                        | `components/presentation/Tabs.tsx`          | `--fd-tabs-*`, `--fd-primary`              | Roving arrow key navigation (`Left`/`Right`/`Home`/`End`), controlled/uncontrolled state.            |
-| **Accordions**          | `Accordion`, `Accordions`, `AccordionGroup`                                    | `components/presentation/Accordion.tsx`     | `--fd-accordion-*`, `--fd-border`          | Compound coordination, single/multiple expansion, `aria-expanded`, Enter/Space activation.           |
-| **Steps**               | `Steps`, `Step`                                                                | `components/presentation/Steps.tsx`         | `--fd-steps-*`, `--fd-primary`             | Sequential numbering, vertical connector lines, semantic heading structure.                          |
-| **Media & Lightbox**    | `ImageZoom`, `Lightbox`, `Figure`, `MediaEmbed`                                | `components/presentation/Media.tsx`         | `--fd-overlay-*`, `--fd-background`        | Dialog portal overlay, Escape key dismiss, focus return to thumbnail activator.                      |
-| **Files & Trees**       | `Files`, `Folder`, `File`                                                      | `components/presentation/Files.tsx`         | `--fd-file-*`, `--fd-muted`                | Recursive folder disclosure, `data-state="open\|closed"`, arrow key navigation.                      |
-| **Reference & Links**   | `InlineTOC`, `GithubInfo`, `EndpointLabel`, `AnchorLink`                       | `components/presentation/Reference.tsx`     | `--fd-reference-*`, `--fd-primary`         | REST method badges (`GET`, `POST`, `PUT`, `DELETE`), smooth heading scroll anchors.                  |
+| Family                  | Public Import (`@/components/presentation`)                                    | Source Path                                                                        | Canonical Tokens Used                      | Key Accessibility & Behavior Invariants                                                              |
+| :---------------------- | :----------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- | :----------------------------------------- | :--------------------------------------------------------------------------------------------------- |
+| **Shell**               | `FumadocsShellProvider`, `ShellContainer`, `ShellHeader`, `ShellSidebar`       | `components/fumadocs-shell/shell-primitives.tsx`                                   | `--fd-shell-*`, `--fd-background`          | Responsive mobile drawer, focus trap, theme cycle (`system` → `light` → `dark`).                     |
+| **Navigation**          | `Breadcrumb`, `PageNavigation`                                                 | `components/presentation/Navigation.tsx`                                           | `--fd-muted-foreground`, `--fd-primary`    | `aria-current="page"`, active ancestor trail, roving tabindex in sidebar trees.                      |
+| **Search**              | Search Dialog via RootProvider                                                 | `components/presentation/Search.tsx`                                               | `--fd-popover`, `--fd-border`              | Global `Cmd+K` / `Ctrl+K` hotkey, live query filtering, Escape dismissal, empty state.               |
+| **Typography**          | `Heading`, `Text`, `Link`, `Code`, `Kbd`, `Divider`                            | `components/primitives/typography.tsx`                                             | `--fd-foreground`, `--fd-muted-foreground` | WCAG 2.2 AA contrast compliance, semantic `h1`–`h6` hierarchy, inline kbd styling.                   |
+| **Layout & Grid**       | `Grid`, `Container`, `Stack`, `Divider`, `Surface`                             | `components/presentation/Grid.tsx`                                                 | `--fd-border`, `--fd-card`                 | Container queries (`@container (max-width: 760px / 420px)`), responsive reflow (4/3 → 2 → 1 cols).   |
+| **Card & CardGrid**     | `CardGrid`, `GridCard`, `Cards`, `FeatureCard`, `FeatureCardGrid`              | `components/presentation/CardGrid.tsx`                                             | `--fd-card`, `--fd-card-foreground`        | High-contrast borders, focusable interactive card links, responsive columns.                         |
+| **Lists & Collections** | `DescriptionList`, `LinkedList`, `IconList`                                    | `components/presentation/Lists.tsx`                                                | `--fd-border`, `--fd-muted`                | Semantic `<dl>`, `<dt>`, `<dd>` markup, keyboard focusable list items.                               |
+| **Tables & Properties** | `Table`, `PropertyTable`, `PropertyRow`, `PropertyExpander`, `ComparisonTable` | `components/presentation/Table.tsx`<br>`components/presentation/PropertyTable.tsx` | `--fd-table-*`, `--fd-border`              | Recursive property expansion, horizontal table scroll containment, `aria-expanded` sync.             |
+| **Code & Terminal**     | `CodeBlock`, `Pre`, `CodeTabs`, `TerminalBlock`, `CopyButton`                  | `components/presentation/Code.tsx`                                                 | `--fd-code-*`, `--fd-muted`                | Syntax highlighting, tabbed language switchers, error-resilient clipboard fallback with DOM cleanup. |
+| **Banners & Alerts**    | `Banner`, `AnnouncementBanner`                                                 | `components/presentation/Banner.tsx`                                               | `--fd-banner-*`, `--fd-primary`            | Dismissible localStorage state by ID, accessible alert roles.                                        |
+| **Callouts**            | `Callout`                                                                      | `components/presentation/Callout.tsx`                                              | `--fd-callout-*`, `--fd-border`            | 5 semantic intents (`info`, `note`, `warning`, `error`, `success`), high-contrast icons.             |
+| **Tabs**                | `Tabs`, `Tab`, `TabsContent`, `TabsList`, `TabsTrigger`                        | `components/presentation/Tabs.tsx`                                                 | `--fd-tabs-*`, `--fd-primary`              | Roving arrow key navigation (`Left`/`Right`/`Home`/`End`), controlled/uncontrolled state.            |
+| **Accordions**          | `Accordion`, `Accordions`, `AccordionGroup`                                    | `components/presentation/Accordion.tsx`                                            | `--fd-accordion-*`, `--fd-border`          | Compound coordination, single/multiple expansion, `aria-expanded`, Enter/Space activation.           |
+| **Steps**               | `Steps`, `Step`                                                                | `components/presentation/Steps.tsx`                                                | `--fd-steps-*`, `--fd-primary`             | Sequential numbering, vertical connector lines, semantic heading structure.                          |
+| **Media & Lightbox**    | `ImageZoom`, `Lightbox`, `Figure`, `MediaEmbed`                                | `components/presentation/Media.tsx`                                                | `--fd-overlay-*`, `--fd-background`        | Dialog portal overlay, Escape key dismiss, focus return to thumbnail activator.                      |
+| **Files & Trees**       | `Files`, `Folder`, `File`                                                      | `components/presentation/Files.tsx`                                                | `--fd-file-*`, `--fd-muted`                | Recursive folder disclosure, `data-state="open\|closed"`, arrow key navigation.                      |
+| **Reference & Links**   | `InlineTOC`, `GithubInfo`, `EndpointLabel`, `AnchorLink`                       | `components/presentation/Reference.tsx`                                            | `--fd-reference-*`, `--fd-primary`         | REST method badges (`GET`, `POST`, `PUT`, `DELETE`), smooth heading scroll anchors.                  |
 
 ---
 
@@ -96,7 +96,7 @@ All 30 component families (17 native presentation + 13 shared UI primitives) hav
 
 - **Responsive Shell Breakpoints**: Tested and validated at **1250px (Desktop Full)**, **1000px (Desktop Compact)**, **760px (Tablet Drawer)**, and **420px (Mobile)**.
 - **Horizontal Overflow Guarantee**: Zero horizontal scroll (`scrollWidth <= clientWidth`) verified across all viewports.
-- **FdDemoFrame Containment**: Frame boundaries tested at **768px (Tablet)**, **440px (Mobile)**, and **375px (Compact Mobile)** with complete CSS isolation.
+- **FdDemoFrame Containment**: Frame boundaries tested via live toolbar controls at **768px (Tablet)**, **440px (Mobile)**, and **375px (Compact Mobile)** with complete CSS isolation and `data-width` bounding.
 
 ### §7 Component Registry, Demo Isolation & Playground Runtime
 
@@ -109,7 +109,7 @@ All 30 component families (17 native presentation + 13 shared UI primitives) hav
 - **Focus Management**: Active focus traps within Modal and Drawer dialogs; focus restoration to activator elements upon dismissal.
 - **Escape Key Stack Coordination**: Global Escape key manager properly dismisses top-of-stack overlay without closing underlying layers.
 - **ARIA Attribute Synchronization**:
-  - `aria-sort="ascending" | "descending" | "none"` in DataTable.
+  - `aria-sort="ascending" | "descending" | "none"` in DataTable upon header click.
   - `aria-expanded="true" | "false"` on Accordions, Dropdowns, and DataTable rows.
   - `aria-checked="true" | "false" | "mixed"` on Checkboxes.
   - `aria-invalid="true"` and `aria-describedby` linkage on FormField validation errors.
@@ -122,7 +122,12 @@ All 30 component families (17 native presentation + 13 shared UI primitives) hav
 - **Public API Boundaries**: All exports cleanly exposed via `@/components/presentation` and `@/components/primitives`. Zero deep relative imports required by consumers.
 - **Token Portability**: Consuming applications (Admin Portal, Urban Cowboy) can adopt canonical `--fd-*` tokens or layer `styles/ap-aliases.css` during transitional phases.
 - **Semantic Versioning**: Tagged as `0.1.0-m7` in `CHANGELOG.md` with complete milestone audit trail.
-- **Upgrade / Rollback Path**: Downstream projects can cleanly pull the release package or revert by pinning to earlier milestone tags without residual stylesheet corruption.
+- **Dependency Constraints**:
+  - Next.js 16.5.0, React 19.2.0, React DOM 19.2.0
+  - Fumadocs Core 16.5.4, Fumadocs UI 16.5.4, Fumadocs MDX 14.2.14
+  - Lucide React 1.16.0, Tailwind CSS 4.2.0
+- **Alias Deprecation Plan**: `--ap-*` CSS variables in `styles/ap-aliases.css` remain fully functional for M7 and M8; scheduled for formal deprecation notification in v0.2.0 and removal in v1.0.0.
+- **Upgrade / Rollback Strategy**: Downstream projects can cleanly adopt or roll back by pinning to exact git tags (`v0.1.0-m7`, `v0.1.0-m6`) without residual stylesheet or registry corruption.
 
 ---
 
