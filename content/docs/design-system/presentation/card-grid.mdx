@@ -1,14 +1,79 @@
 ---
-title: Card Grid
-description: Responsive grid of linked or static cards for documentation landing pages.
+title: Cards & Card Grids
+description: Visual navigation cards, icon callout cards, feature grids, and link destinations.
 ---
 
 import { ComponentPlayground } from '@/components/playground';
+import { CardGrid, GridCard } from '@/components/presentation';
+import { FeatureCard, FeatureCardGrid } from '@/components/primitives';
 
-# Card Grid
+# Cards & Card Grids
 
-Card Grid groups entry points on an index page. Give every card a short title and a sentence of description; use a link only when there is a real destination.
+## Purpose & Overview
+
+The **Cards** family provides structured, interactive entry points for content navigation. It supports static cards, linked cards with hover elevation, category icons, and responsive 2-column or 3-column layouts.
+
+## Interactive playground
 
 <ComponentPlayground componentKey="card-grid" />
 
-Two and three column layouts collapse to one column on narrow screens. Icons are optional and come from the shared icon registry.
+## Public components & imports
+
+```tsx
+import {
+  CardGrid,
+  GridCard,
+} from "@/components/presentation";
+import {
+  Card,
+  FeatureCard,
+  FeatureCardGrid,
+} from "@/components/primitives";
+```
+
+## Direct MDX examples
+
+### Card grid with icons
+
+<CardGrid>
+  <GridCard
+    title="Design Foundations"
+    description="Explore color palettes, typography scales, and spacing tokens."
+    icon="palette"
+    href="/docs/design-system/foundations"
+  />
+  <GridCard
+    title="UI Primitives"
+    description="Browse reusable action, input, and overlay components."
+    icon="grid"
+    href="/docs/design-system/primitives/button"
+  />
+</CardGrid>
+
+### Feature card grid
+
+<FeatureCardGrid columns={2} className="my-4">
+  <FeatureCard title="One-way distribution" icon={<span>✦</span>}>
+    Canonical components are copied downstream; application-specific widgets stay local.
+  </FeatureCard>
+  <FeatureCard title="Full accessibility" icon={<span>◈</span>}>
+    Built-in ARIA roles, keyboard roving focus, and high-contrast color pairings.
+  </FeatureCard>
+</FeatureCardGrid>
+
+## Props & API reference
+
+### `GridCard` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | **Required** | The bold card header text. |
+| `description` | `string` | **Required** | Supporting descriptive paragraph. |
+| `href` | `string` | `undefined` | Optional navigation URL. Turns the card into an accessible link. |
+| `icon` | `string \| React.ReactNode` | `undefined` | Icon identifier or custom node rendered in the card header. |
+| `tag` | `string` | `undefined` | Optional badge tag (e.g. "New", "v2.0"). |
+
+## Accessibility & keyboard
+
+- **Link cards**: Render an underlying `<a href="...">` with full clickable bounding box and clear focus rings (`:focus-visible`).
+- **Responsive reflow**: Card grids automatically reflow from 2 or 3 columns on desktop to 1 column below 760px.

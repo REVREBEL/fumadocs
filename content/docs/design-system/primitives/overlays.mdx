@@ -1,18 +1,49 @@
 ---
-title: Modal & Drawer
-description: Focused dialog and contextual panel built from the same overlay foundation.
+title: Overlays Overview
+description: Layered interaction primitives including tooltips, popovers, dropdown menus, modals, and sheets.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Modal, Drawer, Button } from '@/components/mdx';
 
-# Modal & Drawer
+## Purpose & Overview
 
-Use a Modal when an action requires focused attention; use a Drawer for contextual editing without leaving the workspace. Both expose `role="dialog"` and `aria-modal`.
+The **Overlays** primitive family provides floating and layered interaction containers across Fumadocs applications. From contextual micro-feedback tooltips to rich full-screen modal workflows, all overlays adhere to strict focus management, portal containment, and stacking context rules.
 
-<ComponentPlayground componentKey="modal" />
+## Overlay Taxonomy
 
-<ComponentPlayground componentKey="drawer" />
+| Component | Use Case | Focus Behavior | Dismiss Behavior |
+| :--- | :--- | :--- | :--- |
+| **Tooltip** | Contextual hover/focus hint for icons and abbreviations. | Non-modal; does not capture focus. | Dismisses on blur, pointer leave, or Escape. |
+| **Popover** | Rich non-modal floating card (filters, color pickers). | Focus moves to popover content optionally. | Dismisses on outside click or Escape. |
+| **DropdownMenu** | List of contextual actions or navigation links. | Arrow key roving focus across menu items. | Dismisses on selection, outside click, or Escape. |
+| **Modal / Dialog** | High-priority blocking confirmation or data entry. | Modal focus trap; body scroll locked. | Dismisses via close button, outside click, or Escape. |
+| **Drawer / Sheet** | Side-sliding panel for property sheets and sub-forms. | Modal focus trap; body scroll locked. | Dismisses via close button, backdrop click, or Escape. |
 
-## Scoping
+## Stacking Context & Portals
 
-When rendered through a React portal, the portal root must carry the `.fd` class or `data-portal="fd"` so canonical tokens resolve. Downstream portals may use their own scope with local overrides.
+All overlay primitives render into top-level document portals (e.g. `document.body` or dedicated portal root) to avoid z-index clipping or parent overflow constraints.
+
+```tsx
+// Stacked modal with nested confirmation dialog
+<Modal title="Main Editor" trigger={<Button>Open Editor</Button>}>
+  <div className="p-4 space-y-4">
+    <p>Editing configuration settings...</p>
+    <Modal title="Confirm Action" trigger={<Button variant="destructive">Delete Branch</Button>}>
+      <p className="p-4">Are you sure you want to delete this branch?</p>
+    </Modal>
+  </div>
+</Modal>
+```
+
+## Accessibility (a11y) Rules
+
+1. **Focus Containment**: Modal overlays must trap keyboard focus within the dialog boundary and cycle seamlessly between first and last tabbable elements.
+2. **Focus Restoration**: When an overlay closes, keyboard focus MUST return cleanly to the original trigger element.
+3. **Escape Ownership**: When multiple stacked overlays are open, pressing `Escape` closes ONLY the topmost active overlay.
+4. **Body Scroll Lock**: Background scrolling is disabled while modals and full-height drawers are open to prevent disorientation.
+
+## Source References
+
+- Implementation: `components/primitives/modal.tsx`, `drawer.tsx`, `overlays.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definitions: `lib/component-registry/definitions/modal.ts`, `drawer.ts`

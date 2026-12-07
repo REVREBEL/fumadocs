@@ -1,6 +1,9 @@
 import { Link } from "fumadocs-core/framework";
+import { Cards } from "fumadocs-ui/components/card";
 import type { ReactNode } from "react";
 import { resolveShellIcon } from "@/components/navbars/icons";
+
+export { Cards };
 
 export type CardGridProps = {
   columns?: 2 | 3;

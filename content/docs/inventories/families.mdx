@@ -1,184 +1,54 @@
 ---
-title: Documentation Families
-description: The 30 approved native documentation and shared UI families.
+title: Documentation Families Inventory
+description: Complete 30-family matrix of native presentation components and shared UI primitives.
 ---
 
-## Global shell
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-FumadocsShellProvider, ShellContainer, ShellHeader, ShellSidebar, TopNavbar, Sidebar, LogoPill
-
-## Navigation
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-NavButton, Menu, MenuHeader, MenuList, MenuItem, MenuSeparator, MenuExpander, GridButtons, Sidebar, TopNavbar, LogoPill
-
-## Search & utility controls
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-SearchBar, SearchDialog, CopyButton, KeyboardShortcut
-
-## Typography & inline content
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Heading, Text, Link, Code, Kbd, Blockquote, Divider
-
-## Content layout & foundations
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Container, Stack, Grid, Divider, FoundationsGallery
-
-## Cards & card grids
-
-[Card](/docs/inventories/admin-portal/card) · [Card Grid](/docs/inventories/fumadocs-global/card-grid)
-
-Card, LinkedCard, IconCard, FeatureCard, GridCard, CardGrid
-
-## Lists
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-OrderedList, UnorderedList, NestedList, LinkedList, IconList, DescriptionList
-
-## Tables & expandable properties
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Table, TypeTable, PropertyTable
-
-## Code blocks
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-CodeBlock, CodeTabs, InlineCode
-
-## Banners
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Banner, AnnouncementBanner
-
-## Callouts
-
-[Callout](/docs/inventories/fumadocs-global/callout)
-
-Callout
-
-## Tabs
-
-[Tabs](/docs/inventories/fumadocs-global/tabs)
-
-Tabs
-
-## Accordions & disclosure
-
-[Accordion](/docs/inventories/fumadocs-global/accordion)
-
-Accordion
-
-## Steps
-
-[Steps](/docs/inventories/fumadocs-global/steps)
-
-Steps
-
-## Media & figures
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-ImageZoom, Lightbox, Figure, MediaEmbed
-
-## File & directory trees
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Files, Folder, File
-
-## Reference utilities
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-GithubInfo, InlineTOC, EndpointLabel, AnchorLink
-
-## Button
-
-[Button](/docs/inventories/admin-portal/button) · [Icon Button](/docs/inventories/admin-portal/icon-button)
-
-Button, IconButton
-
-## Data Table
-
-[Data Table](/docs/inventories/admin-portal/data-table)
-
-DataTable
-
-## Badge
-
-[Badge](/docs/inventories/admin-portal/badge)
-
-Badge
-
-## Input
-
-[Input Controls](/docs/inventories/admin-portal/input)
-
-Input
-
-## Forms
-
-[Form Field](/docs/inventories/admin-portal/form-field)
-
-FormField
-
-## Textarea
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Textarea
-
-## Select
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Select
-
-## Checkbox
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Checkbox
-
-## Radio
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Radio
-
-## Switch
-
-Native, existing unregistered, or planned components; see the family map for source and implementation status.
-
-Switch
-
-## Segmented Control
-
-[Segmented Control](/docs/inventories/admin-portal/segmented-control)
-
-SegmentedControl
-
-## Modal
-
-[Modal](/docs/inventories/admin-portal/modal)
-
-Modal
-
-## Drawer
-
-[Drawer](/docs/inventories/admin-portal/drawer)
-
-Drawer
+import { Cards, Card, Badge } from '@/components/mdx';
+
+# 30-Family Documentation Matrix
+
+This matrix tracks the 17 native presentation documentation families (§4.2) and 13 shared UI primitive families with direct links to their comprehensive specification pages, public import paths, and interactive playgrounds.
+
+---
+
+## 17 Native Presentation Families
+
+| # | Family | Route | Status | Key Exports | Playground |
+| :- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Global Shell** | [`/docs/design-system/presentation/shell`](/docs/design-system/presentation/shell) | Stable | `FumadocsShellProvider`, `ShellContainer`, `ShellHeader`, `ShellSidebar` | Built-in |
+| 2 | **Navigation** | [`/docs/design-system/presentation/navigation`](/docs/design-system/presentation/navigation) | Stable | `NavButton`, `Menu`, `MenuItem`, `Sidebar`, `TopNavbar` | Built-in |
+| 3 | **Search & Utility** | [`/docs/design-system/presentation/search`](/docs/design-system/presentation/search) | Stable | `SearchBar`, `SearchDialog`, `CopyButton`, `KeyboardShortcut` | Built-in |
+| 4 | **Typography** | [`/docs/design-system/presentation/typography`](/docs/design-system/presentation/typography) | Stable | `Heading`, `Text`, `Link`, `Code`, `Kbd`, `Blockquote` | Built-in |
+| 5 | **Content Layout** | [`/docs/design-system/presentation/layout`](/docs/design-system/presentation/layout) | Stable | `Container`, `Stack`, `Grid`, `Divider`, `FoundationsGallery` | Built-in |
+| 6 | **Cards & Grids** | [`/docs/design-system/presentation/card-grid`](/docs/design-system/presentation/card-grid) | Stable | `Card`, `Cards`, `IconCard`, `FeatureCard` | [`card-grid`](/docs/inventories/fumadocs-global/card-grid) |
+| 7 | **Lists** | [`/docs/design-system/presentation/lists`](/docs/design-system/presentation/lists) | Stable | `OrderedList`, `UnorderedList`, `NestedList`, `IconList` | Built-in |
+| 8 | **Tables & Properties** | [`/docs/design-system/presentation/tables`](/docs/design-system/presentation/tables) | Stable | `Table`, `TypeTable`, `PropertyTable`, `PropertyExpander` | Built-in |
+| 9 | **Code Blocks** | [`/docs/design-system/presentation/code`](/docs/design-system/presentation/code) | Stable | `CodeBlock`, `CodeTabs`, `InlineCode`, `Pre` | Built-in |
+| 10 | **Banners** | [`/docs/design-system/presentation/banner`](/docs/design-system/presentation/banner) | Stable | `Banner`, `AnnouncementBanner` | Built-in |
+| 11 | **Callouts** | [`/docs/design-system/presentation/callout`](/docs/design-system/presentation/callout) | Stable | `Callout` | [`callout`](/docs/inventories/fumadocs-global/callout) |
+| 12 | **Tabs** | [`/docs/design-system/presentation/tabs`](/docs/design-system/presentation/tabs) | Stable | `Tabs`, `Tab` | [`tabs`](/docs/inventories/fumadocs-global/tabs) |
+| 13 | **Accordions** | [`/docs/design-system/presentation/accordion`](/docs/design-system/presentation/accordion) | Stable | `Accordions`, `Accordion` | [`accordion`](/docs/inventories/fumadocs-global/accordion) |
+| 14 | **Steps** | [`/docs/design-system/presentation/steps`](/docs/design-system/presentation/steps) | Stable | `Steps`, `Step` | [`steps`](/docs/inventories/fumadocs-global/steps) |
+| 15 | **Media & Figures** | [`/docs/design-system/presentation/media`](/docs/design-system/presentation/media) | Stable | `ImageZoom`, `Lightbox`, `Figure`, `MediaEmbed` | Built-in |
+| 16 | **Files & Trees** | [`/docs/design-system/presentation/files`](/docs/design-system/presentation/files) | Stable | `Files`, `Folder`, `File` | Built-in |
+| 17 | **Reference** | [`/docs/design-system/presentation/reference`](/docs/design-system/presentation/reference) | Stable | `InlineTOC`, `GithubInfo`, `EndpointLabel`, `AnchorLink` | Built-in |
+
+---
+
+## 13 Shared UI Primitive Families
+
+| # | Primitive | Route | Status | Key Exports | Playground |
+| :- | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Button** | [`/docs/design-system/primitives/button`](/docs/design-system/primitives/button) | Stable | `Button`, `IconButton`, `ButtonGroup` | [`button`](/docs/inventories/admin-portal/button) |
+| 2 | **DataTable** | [`/docs/design-system/primitives/data-table`](/docs/design-system/primitives/data-table) | Stable | `DataTable` | [`data-table`](/docs/inventories/admin-portal/data-table) |
+| 3 | **Badge** | [`/docs/design-system/primitives/status`](/docs/design-system/primitives/status) | Stable | `Badge`, `StatusBadge`, `VersionBadge`, `RequiredBadge` | [`badge`](/docs/inventories/admin-portal/badge) |
+| 4 | **Inputs** | [`/docs/design-system/primitives/inputs`](/docs/design-system/primitives/inputs) | Stable | `Input`, `SearchInput`, `PasswordInput`, `NumberInput` | [`input`](/docs/inventories/admin-portal/input) |
+| 5 | **Forms** | [`/docs/design-system/primitives/forms`](/docs/design-system/primitives/forms) | Stable | `FormField`, `FormLabel`, `FormDescription`, `FormMessage` | [`form-field`](/docs/inventories/admin-portal/form-field) |
+| 6 | **Textarea** | [`/docs/design-system/primitives/textarea`](/docs/design-system/primitives/textarea) | Stable | `Textarea`, `AutoResizeTextarea` | [`textarea`](/docs/inventories/admin-portal/textarea) |
+| 7 | **Select** | [`/docs/design-system/primitives/select`](/docs/design-system/primitives/select) | Stable | `Select`, `SelectOption`, `SelectGroup` | [`select`](/docs/inventories/admin-portal/select) |
+| 8 | **Checkbox** | [`/docs/design-system/primitives/checkbox`](/docs/design-system/primitives/checkbox) | Stable | `Checkbox`, `CheckboxGroup` | [`checkbox`](/docs/inventories/admin-portal/checkbox) |
+| 9 | **Radio** | [`/docs/design-system/primitives/radio`](/docs/design-system/primitives/radio) | Stable | `RadioGroup`, `RadioItem` | [`radio-group`](/docs/inventories/admin-portal/radio-group) |
+| 10 | **Switch** | [`/docs/design-system/primitives/switch`](/docs/design-system/primitives/switch) | Stable | `Switch`, `SwitchField` | [`switch`](/docs/inventories/admin-portal/switch) |
+| 11 | **Segmented Control** | [`/docs/design-system/primitives/segmented-control`](/docs/design-system/primitives/segmented-control) | Stable | `SegmentedControl`, `SegmentItem` | [`segmented-control`](/docs/inventories/admin-portal/segmented-control) |
+| 12 | **Modal** | [`/docs/design-system/primitives/modal`](/docs/design-system/primitives/modal) | Stable | `Modal`, `ModalHeader`, `ModalBody`, `ModalFooter` | [`modal`](/docs/inventories/admin-portal/modal) |
+| 13 | **Drawer** | [`/docs/design-system/primitives/drawer`](/docs/design-system/primitives/drawer) | Stable | `Drawer`, `DrawerHeader`, `DrawerBody`, `DrawerFooter` | [`drawer`](/docs/inventories/admin-portal/drawer) |

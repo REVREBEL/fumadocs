@@ -1,21 +1,66 @@
 ---
-title: Callout
-description: Labelled information with a semantic variant and icon.
+title: Callouts
+description: Highlighted informational cards with 5 semantic intents, icons, and custom titles.
 ---
 
 import { ComponentPlayground } from '@/components/playground';
 import { Callout } from '@/components/presentation';
 
-# Callout
+# Callouts
 
-Use a Callout when a note must be distinguished from the surrounding prose. The label and icon carry the meaning; color is reinforcement, never the only signal.
+## Purpose & Overview
+
+The **Callouts** family emphasizes critical notes, tips, warnings, and error alerts within documentation prose.
+
+## Interactive playground
 
 <ComponentPlayground componentKey="callout" />
 
-## Direct MDX usage
+## Public components & imports
 
-<Callout variant="warning" title="Review before publishing">
-  Confirm availability and price before the change goes live.
-</Callout>
+```tsx
+import { Callout } from "@/components/presentation";
+```
 
-Colors come from `--fd-shell-status-*` and `--fd-shell-surface-subtle`, so the component follows each deployment theme.
+## Direct MDX examples
+
+### Five semantic intents
+
+<div className="space-y-3 my-4">
+  <Callout variant="note" title="Note">
+    Standard supplementary information and background context.
+  </Callout>
+  
+  <Callout variant="tip" title="Pro Tip">
+    Performance optimizations and workflow shortcuts.
+  </Callout>
+  
+  <Callout variant="info" title="Information">
+    Relevant configuration details and environment constraints.
+  </Callout>
+  
+  <Callout variant="warning" title="Caution Required">
+    Breaking changes, deprecation notices, or potential data loss risks.
+  </Callout>
+  
+  <Callout variant="error" title="Critical Requirement">
+    Mandatory prerequisites and fatal error conditions.
+  </Callout>
+</div>
+
+## Props & API reference
+
+### `Callout` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"note" \| "tip" \| "info" \| "warning" \| "error"` | `"note"` | Semantic visual intent and icon pairing. |
+| `type` | `"note" \| "tip" \| "info" \| "warning" \| "error"` | `undefined` | Alias for `variant` for upstream Fumadocs compatibility. |
+| `title` | `string` | `undefined` | Optional bold header title. |
+| `icon` | `React.ReactNode` | Derived | Custom icon override. |
+| `children` | `React.ReactNode` | **Required** | Informational text content. |
+
+## Accessibility
+
+- **Non-color signaling**: Every callout pairs semantic color with an explicit title, iconography, and text semantics so meaning does not rely on color perception alone.
+- **Contrast compliance**: Text foregrounds achieve high contrast ratios across both light and dark shell themes.

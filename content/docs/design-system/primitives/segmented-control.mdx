@@ -1,16 +1,63 @@
 ---
 title: Segmented Control
-description: Mutually exclusive option selector with radiogroup semantics.
+description: Linear multi-segment controls for switching between views, densities, or filter scopes.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { SegmentedControl, ComponentPlayground } from '@/components/mdx';
 
-# Segmented Control
+## Purpose & Overview
 
-Use for a small set of mutually exclusive views or modes: grid versus list, desktop versus mobile, compact versus full.
+The **SegmentedControl** primitive presents a cohesive horizontal pill of mutually exclusive segments. It is commonly used for switching viewing modes (e.g. Table vs Grid), display density (Compact vs Spacious), or code environments.
+
+## Live Interactive Playground
+
+Test segment switching, sliding active indicators, and disabled segments:
 
 <ComponentPlayground componentKey="segmented-control" />
 
-## Accessibility
+## Public Contract & Imports
 
-The group exposes `radiogroup`; each option exposes `aria-checked` and is a native button.
+```tsx
+import { SegmentedControl, type SegmentOption } from '@/components/primitives';
+// or inside MDX
+import { SegmentedControl } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<SegmentedControl
+  items={[
+    { value: "preview", label: "Preview" },
+    { value: "code", label: "Code" },
+    { value: "props", label: "API Props" },
+  ]}
+  defaultValue="preview"
+/>
+```
+
+## API & Props
+
+### `SegmentedControl` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | — | Controlled active segment value. |
+| `defaultValue` | `string` | — | Uncontrolled default segment value. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
+| `disabled` | `boolean` | `false` | Disables entire control. |
+| `onValueChange` | `(value: string) => void` | — | Callback fired on segment selection. |
+
+## Accessibility (a11y)
+
+- **WAI-ARIA Pattern**: Uses `role="radiogroup"` or `role="tablist"` with `aria-checked="true|false"` / `aria-selected="true|false"`.
+- **Keyboard Navigation**:
+  - `ArrowRight` / `ArrowDown`: Move to next segment.
+  - `ArrowLeft` / `ArrowUp`: Move to previous segment.
+  - `Home` / `End`: Move to first/last segment.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx` (or `segmented-control.tsx`)
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/segmented-control.ts`

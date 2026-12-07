@@ -1,14 +1,94 @@
 ---
 title: Accordion
-description: Disclosure list with single or multiple expansion.
+description: Interactive collapsible content disclosure panels for organizing secondary or progressive information.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Accordion, Accordions, ComponentPlayground } from '@/components/mdx';
 
-# Accordion
+## Purpose & Overview
 
-Use an Accordion for secondary detail that most readers can skip. Each trigger is a native button with `aria-expanded` and a named panel.
+The **Accordion** family provides vertical collapsible panels that let users progressively disclose detailed content, FAQs, troubleshooting steps, or nested configuration parameters while maintaining a clean, scannable page structure.
 
-<ComponentPlayground componentKey="accordion" />
+## Live Interactive Playground
 
-Single mode keeps one panel open at a time; multiple mode preserves each reader's choices. The chevron rotation is removed under `prefers-reduced-motion`.
+Explore Accordion variants, styles, single/multiple expansion modes, and accessibility states:
+
+<ComponentPlayground componentKey="accordion" defaultProps={{ type: 'multiple' }} />
+
+## Public Contract & Imports
+
+Import Accordions directly from the presentation barrel or MDX components:
+
+```tsx
+import { Accordion, Accordions } from '@/components/presentation';
+// or inside MDX
+import { Accordion, Accordions } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<Accordions type="multiple">
+  <Accordion title="What is Fumadocs?">
+    Fumadocs is a modern documentation framework built on Next.js App Router and React Server Components.
+  </Accordion>
+  <Accordion title="How do I configure themes?">
+    Configure color schemes using canonical CSS custom properties prefixed with <code>--fd-</code>.
+  </Accordion>
+</Accordions>
+```
+
+### Single Expansion Mode
+
+Set `type="single"` to ensure only one item is open at a time:
+
+```tsx
+<Accordions type="single" defaultValue="item-1">
+  <Accordion id="item-1" title="Section 1: Architecture">
+    Detailed architectural principles and module boundaries.
+  </Accordion>
+  <Accordion id="item-2" title="Section 2: Implementation">
+    Component implementations and type definitions.
+  </Accordion>
+</Accordions>
+```
+
+## API & Props
+
+### `Accordions` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `type` | `'single' \| 'multiple'` | `'multiple'` | Expansion mode: single panel open at once or multiple simultaneous panels. |
+| `value` | `string \| string[]` | — | Controlled open value(s). |
+| `defaultValue` | `string \| string[]` | — | Uncontrolled default open value(s). |
+| `onValueChange` | `(value: any) => void` | — | Callback fired when expanded items change. |
+| `className` | `string` | — | Additional CSS class names. |
+| `children` | `ReactNode` | — | `Accordion` children. |
+
+### `Accordion` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | auto | Unique identifier for controlled value binding and ARIA attributes. |
+| `title` | `ReactNode` | — | Header text / element displayed in the clickable trigger. |
+| `defaultOpen` | `boolean` | `false` | Whether this panel is initially open in uncontrolled mode. |
+| `disabled` | `boolean` | `false` | Disables interaction on the trigger button. |
+| `className` | `string` | — | Additional CSS class names. |
+| `children` | `ReactNode` | — | Content revealed when expanded. |
+
+## Accessibility (a11y)
+
+- **WAI-ARIA Pattern**: Conforms to the W3C Accordion Design Pattern.
+- **Roles & Relationships**: Triggers use `<button>` elements with `aria-expanded="true|false"` and `aria-controls` pointing to the corresponding panel ID.
+- **Panel Semantics**: Collapsible content panels have `role="region"` and `aria-labelledby` referencing the trigger button.
+- **Keyboard Navigation**:
+  - `Enter` / `Space`: Toggle expansion of focused trigger.
+  - `Tab` / `Shift+Tab`: Navigate between accordion triggers and interactive child elements.
+
+## Source References
+
+- Implementation: `components/presentation/accordions.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- MDX Integration: `components/mdx.tsx`
+- Registry Definition: `lib/component-registry/definitions/accordion.ts`

@@ -1,0 +1,53 @@
+---
+title: Textarea
+description: Multi-line text area inputs with automatic height adjustment, character counters, and validation styling.
+---
+
+import { Textarea, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Textarea** primitive provides multi-line text input for descriptions, Markdown documentation authoring, JSON payloads, and support inquiries. It includes support for fixed rows, manual resize handles, and smooth auto-resizing (`AutoResizeTextarea`).
+
+## Interactive Preview
+
+Below are live examples of Textarea components:
+
+<div className="p-6 rounded-xl border border-fd-border bg-fd-card/50 flex flex-col gap-4 max-w-lg my-4">
+  <Textarea placeholder="Enter documentation notes here..." rows={3} />
+</div>
+
+## Public Contract & Imports
+
+```tsx
+import { Textarea } from '@/components/primitives';
+// or inside MDX
+import { Textarea } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<div className="flex flex-col gap-4 max-w-lg">
+  <Textarea placeholder="Enter detailed project description..." rows={4} />
+  <Textarea placeholder="Read-only JSON payload..." rows={3} readOnly defaultValue="{ \"env\": \"prod\" }" />
+</div>
+```
+
+## API & Props
+
+### `Textarea` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `rows` | `number` | `3` | Initial visible text lines. |
+| `error` | `boolean \| string` | `false` | Validation error state or message. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+| `readOnly` | `boolean` | `false` | Prevents editing. |
+| `resize` | `'none' \| 'vertical' \| 'horizontal' \| 'both'` | `'vertical'` | CSS resize behavior. |
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx` (or `textarea.tsx`)
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/textarea.ts`

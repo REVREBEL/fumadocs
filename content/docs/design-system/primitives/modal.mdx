@@ -1,0 +1,71 @@
+---
+title: Modal & Dialog
+description: Accessible modal dialogs with focus trapping, backdrop blur, stacked overlay isolation, and escape handling.
+---
+
+import { Modal, Button, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Modal** primitive presents critical confirmation workflows, creation wizards, and focused interactions in an accessible, layered overlay dialog. It manages keyboard focus containment, backdrop dimming, and scroll locking.
+
+## Live Interactive Playground
+
+Test modal triggers, stacked dialogs, and focus containment:
+
+<ComponentPlayground componentKey="modal" />
+
+## Public Contract & Imports
+
+```tsx
+import { Modal } from '@/components/primitives';
+// or inside MDX
+import { Modal } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<Modal
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  title="Project Settings"
+  description="Configure workspace parameters and deployment targets."
+>
+  <div className="space-y-4">
+    <p className="text-sm text-fd-muted-foreground">
+      Update your environment variables and branch protection rules.
+    </p>
+  </div>
+</Modal>
+```
+
+## API & Props
+
+### `Modal` / `Dialog` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | — | Controlled visibility state. |
+| `defaultOpen` | `boolean` | `false` | Uncontrolled default state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Callback fired when modal opens/closes. |
+| `trigger` | `ReactNode` | — | Trigger element that opens the modal. |
+| `title` | `ReactNode` | — | Accessible modal dialog title. |
+| `description` | `ReactNode` | — | Accessible modal description. |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Maximum width constraint. |
+| `children` | `ReactNode` | — | Modal content, body, and footer. |
+
+## Accessibility (a11y)
+
+- **WAI-ARIA Dialog (Modal)**: Complies with W3C Dialog modal pattern (`role="dialog"`, `aria-modal="true"`).
+- **Focus Management**:
+  - Automatically moves focus to the first focusable element or close button upon opening.
+  - Traps `Tab` key navigation within the active modal.
+  - Returns focus to the trigger element when closed.
+- **Escape Key Handling**: Pressing `Escape` closes the topmost active modal.
+
+## Source References
+
+- Implementation: `components/primitives/modal.tsx` (or `overlays.tsx`)
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/modal.ts`

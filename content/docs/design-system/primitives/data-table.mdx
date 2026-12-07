@@ -1,16 +1,103 @@
 ---
 title: Data Table
-description: Readable tabular data with aligned columns, captions and density modes.
+description: High-density interactive tabular data display with sorting, filtering, row expansion, pagination, and keyboard navigation.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { DataTable, ComponentPlayground } from '@/components/mdx';
 
-# Data Table
+## Purpose & Overview
 
-Tables prioritize comparability: consistent header treatment, tabular numerals for aligned figures and intentional overflow only when genuinely needed.
+The **DataTable** primitive delivers high-density, accessible data grids for administrative dashboards, analytics views, and inventory listings. It supports controlled/uncontrolled multi-column sorting, search filtering, collapsible child row expansion, pagination, and stable row identity preservation.
+
+## Live Interactive Playground
+
+Explore sorting, filtering, row expansion, and responsive behavior:
 
 <ComponentPlayground componentKey="data-table" />
 
-## Accessibility
+## Public Contract & Imports
 
-A caption is always present, visually hidden where the heading already names the table. Column headers use `scope="col"`.
+```tsx
+import { DataTable } from '@/components/primitives';
+// or inside MDX
+import { DataTable } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+const columns = [
+  { key: 'id', header: 'ID', sortable: true },
+  { key: 'name', header: 'Component Name', sortable: true },
+  { key: 'category', header: 'Category' },
+  { key: 'status', header: 'Status' },
+];
+
+const data = [
+  { id: '1', name: 'Button', category: 'Actions', status: 'Stable' },
+  { id: '2', name: 'DataTable', category: 'Data Display', status: 'Stable' },
+  { id: '3', name: 'Modal', category: 'Overlays', status: 'In Review' },
+];
+
+<DataTable
+  columns={columns}
+  data={data}
+  getKey={(row) => row.id}
+  searchable
+  sortable
+  pagination={{ pageSize: 10 }}
+/>
+```
+
+## Advanced Features
+
+### Row Expansion & Child Views
+
+Render nested details or sub-tables with stable expansion identity:
+
+```tsx
+<DataTable
+  columns={columns}
+  data={data}
+  getKey={(row) => row.id}
+  renderExpandedRow={(row) => (
+    <div className="p-4 bg-fd-muted/30 rounded border border-fd-border text-sm">
+      <p className="font-semibold mb-1">Details for {row.name}</p>
+      <p>Component identifier: <code>{row.id}</code> — Category: {row.category}</p>
+    </div>
+  )}
+/>
+```
+
+## API & Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `columns` | `ColumnDef<T>[]` | `[]` | Array of column definitions with headers, keys, sorting, and cell renderers. |
+| `data` | `T[]` | `[]` | Array of row data records. |
+| `getKey` | `(row: T, index: number) => string \| number` | Required | Stable unique row key generator. |
+| `sortable` | `boolean` | `false` | Enables click-to-sort on sortable column headers. |
+| `sortBy` | `string` | — | Controlled sort column key. |
+| `sortDir` | `'asc' \| 'desc'` | `'asc'` | Controlled sort direction. |
+| `onSortChange` | `(key: string, dir: 'asc' \| 'desc') => void` | — | Callback fired when sort order changes. |
+| `searchable` | `boolean` | `false` | Enables built-in text search filtering. |
+| `filterValue` | `string` | — | Controlled search filter query string. |
+| `onFilterChange` | `(value: string) => void` | — | Callback fired when filter query changes. |
+| `expandedRows` | `(string \| number)[]` | — | Controlled array of expanded row keys. |
+| `renderExpandedRow` | `(row: T) => ReactNode` | — | Render function for expanded row drawer/accordion. |
+| `pagination` | `{ pageSize: number, currentPage?: number }` | — | Pagination configuration options. |
+
+## Accessibility (a11y)
+
+- **Semantic Grid Markup**: Utilizes `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` elements.
+- **Sort Indicators & ARIA**: Sortable headers render with `aria-sort="ascending|descending|none"` and include descriptive screen-reader announcement labels.
+- **Row Expansion ARIA**: Expansion toggles use `<button aria-expanded="true|false" aria-controls="...">` with unique target panel IDs.
+- **Keyboard Navigation**:
+  - `Tab` / `Shift+Tab`: Navigate between sort headers, filter input, pagination buttons, and expandable row toggles.
+  - `Enter` / `Space`: Toggle column sorting or row expansion.
+
+## Source References
+
+- Implementation: `components/primitives/data-table.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/data-table.ts`

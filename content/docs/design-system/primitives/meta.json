@@ -2,11 +2,18 @@
   "title": "Primitives",
   "pages": [
     "button",
-    "inputs",
-    "segmented-control",
-    "card",
     "data-table",
     "status",
+    "inputs",
+    "forms",
+    "textarea",
+    "select",
+    "checkbox",
+    "radio",
+    "switch",
+    "segmented-control",
+    "modal",
+    "drawer",
     "overlays"
   ]
 }

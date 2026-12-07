@@ -1,0 +1,90 @@
+---
+title: Global Shell
+description: Canonical application frame, branding slots, responsive navigation and deployment configuration.
+---
+
+import { Callout, CardGrid, GridCard } from '@/components/presentation';
+
+# Global Shell
+
+## Purpose & Overview
+
+The **Global Shell** family provides the outer layout container for Fumadocs applications. It establishes neutral, themeable application frames, navigation slots, top-bar branding, and mobile drawer transitions without hardcoding application-specific tokens or downstream dependencies.
+
+## Public components & imports
+
+Import shell primitives from the canonical shell barrel:
+
+```tsx
+import {
+  FumadocsShellProvider,
+  ShellContainer,
+  ShellHeader,
+  ShellSidebar,
+  defineFumadocsShellConfig,
+} from "@/components/fumadocs-shell";
+```
+
+Supporting navigation components from `@/components/navbars`:
+- `TopNavbar`
+- `Sidebar`
+- `LogoPill`
+
+## Variants & layouts
+
+| Variant | Purpose | Sidebar | Mobile Drawer |
+| --- | --- | --- | --- |
+| **Full shell** | Standard documentation experience with header, collapsible sidebar, TOC, and reading pane. | Enabled | Collapsible modal trap |
+| **Compact shell** | Narrower sidebars and streamlined topbar for embedded or administrative views. | Collapsible | Sheet overlay |
+| **Header only** | Single-column reading layout without persistent sidebar navigation. | None | Header navigation menu |
+
+## Composition
+
+```tsx
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <FumadocsShellProvider config={docsShellConfig}>
+      <ShellContainer>
+        <ShellHeader />
+        <ShellSidebar />
+        <main className="fd-shell-content">{children}</main>
+      </ShellContainer>
+    </FumadocsShellProvider>
+  );
+}
+```
+
+## Behavior & accessibility
+
+- **Provider hierarchy**: `FumadocsShellProvider` accepts a validated configuration object created via `defineFumadocsShellConfig`.
+- **Keyboard navigation**: Sidebar collapse triggers and mobile drawer buttons support standard <kbd>Enter</kbd> and <kbd>Space</kbd> activation.
+- **Focus trapping**: Mobile sidebar drawers trap focus inside the open navigation panel and restore focus to the trigger on <kbd>Escape</kbd> or close.
+- **Theme synchronization**: Shell elements inherit the active `--fd-*` tokens and recompute derived semantic values on theme toggle.
+
+## Responsive reflow
+
+- **Desktop (1250px and above)**: 3-column layout with header, multi-level sidebar (308px default width), main reading container, and right-hand Table of Contents.
+- **Tablet (760px - 1000px)**: TOC collapses into an in-page outline; sidebar remains collapsible.
+- **Mobile (420px and below)**: Sidebar converts into an accessible overlay drawer triggered from the topbar menu button.
+
+## Related resources
+
+<CardGrid>
+  <GridCard
+    title="Navigation"
+    description="Menu hierarchy, breadcrumbs, and pagination."
+    href="/docs/design-system/presentation/navigation"
+  />
+  <GridCard
+    title="Fumadocs Shell Specification"
+    description="Deep dive into shell configuration and instance slots."
+    href="/docs/design-system/fumadocs-shell"
+  />
+</CardGrid>
+
+## Source References
+
+- Implementation: `components/fumadocs-shell/shell-primitives.tsx`, `components/fumadocs-shell/navigation.tsx`
+- Barrel Export: `components/fumadocs-shell/index.ts`
+- Shell Config: `components/fumadocs-shell/config.ts`
+

@@ -1,0 +1,68 @@
+---
+title: Search & Utility Controls
+description: Full-text search dialog, keyboard shortcut hints, and clipboard copy controls.
+---
+
+import { CopyButton, KeyboardShortcut } from '@/components/presentation';
+import { SearchBar } from '@/components/navbars';
+
+# Search & Utility Controls
+
+## Purpose & Overview
+
+The **Search & Utility** family encompasses search discovery controls, accessible keyboard shortcut hints, and interactive clipboard copy actions with visual feedback and timer cleanup.
+
+## Public components & imports
+
+```tsx
+import {
+  CopyButton,
+  KeyboardShortcut,
+} from "@/components/presentation";
+import { SearchBar, SearchDialog } from "@/components/navbars";
+```
+
+## Live examples
+
+### Search input bar
+
+<div className="max-w-md p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <SearchBar placeholder="Search documentation..." />
+</div>
+
+### Keyboard shortcuts
+
+<div className="flex flex-wrap items-center gap-3 p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <span>Quick search: <KeyboardShortcut keys={["Ctrl", "K"]} /></span>
+  <span>Dismiss: <KeyboardShortcut keys={["Esc"]} /></span>
+  <span>Command palette: <KeyboardShortcut keys={["⌘", "P"]} /></span>
+</div>
+
+### Copy button
+
+<div className="flex items-center gap-3 p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <code>pnpm add @fumadocs/ui</code>
+  <CopyButton text="pnpm add @fumadocs/ui" />
+</div>
+
+## Props & API reference
+
+### `CopyButton` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | **Required** | The text content copied to the system clipboard on activation. |
+| `className` | `string` | `undefined` | Additional styling classes. |
+| `timeout` | `number` | `2000` | Duration (ms) before the copied indicator resets. |
+
+### `KeyboardShortcut` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `keys` | `string[]` | `[]` | List of key tokens rendered inside `<kbd>` elements. |
+
+## Accessibility & behavior
+
+- **Accessible names**: `CopyButton` renders with an explicit `aria-label="Copy to clipboard"` which updates to `"Copied!"` on success.
+- **Error handling & cleanup**: When `navigator.clipboard.writeText` is unavailable, `CopyButton` falls back safely and guarantees temporary DOM textarea cleanup.
+- **Search dialog**: Invoked globally with <kbd>Cmd</kbd>+<kbd>K</kbd> (macOS) or <kbd>Ctrl</kbd>+<kbd>K</kbd> (Windows/Linux) and dismissed with <kbd>Escape</kbd>.

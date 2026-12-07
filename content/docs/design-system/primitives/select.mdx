@@ -1,0 +1,81 @@
+---
+title: Select & Dropdown Picker
+description: Single and multi-select dropdown picker components with keyboard navigation and option grouping.
+---
+
+import { Select, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Select** primitive enables users to choose one or more values from a list of options. It provides accessible dropdown popovers, option grouping, custom renderers, and native `<select>` fallback capabilities.
+
+## Interactive Preview
+
+Below are live examples of Select dropdown pickers:
+
+<div className="p-6 rounded-xl border border-fd-border bg-fd-card/50 max-w-sm my-4">
+  <Select
+    options={[
+      { value: "development", label: "Development" },
+      { value: "staging", label: "Staging" },
+      { value: "production", label: "Production" },
+    ]}
+    defaultValue="staging"
+  />
+</div>
+
+## Public Contract & Imports
+
+```tsx
+import { Select, type SelectOptionItem } from '@/components/primitives';
+// or inside MDX
+import { Select } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+// Using options array with automatic optgroup clustering
+<Select
+  options={[
+    { group: "React Ecosystem", value: "nextjs", label: "Next.js" },
+    { group: "React Ecosystem", value: "remix", label: "Remix" },
+    { group: "Other Frameworks", value: "svelte", label: "SvelteKit" },
+    { group: "Other Frameworks", value: "astro", label: "Astro" },
+  ]}
+  defaultValue="nextjs"
+/>
+
+// Or using standard children
+<Select defaultValue="staging">
+  <option value="development">Development</option>
+  <option value="staging">Staging</option>
+  <option value="production">Production</option>
+</Select>
+```
+
+## API & Props
+
+### `Select` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Uncontrolled default value. |
+| `placeholder` | `string` | `'Select an option'` | Placeholder text when no value is chosen. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+| `onValueChange` | `(value: string) => void` | — | Callback fired upon selection. |
+
+## Accessibility (a11y)
+
+- **WAI-ARIA Combobox / Listbox**: Complies with standard listbox accessibility.
+- **Keyboard Navigation**:
+  - `ArrowDown` / `ArrowUp`: Navigate through items.
+  - `Enter` / `Space`: Select highlighted item and close menu.
+  - `Escape`: Close dropdown menu.
+
+## Source References
+
+- Implementation: `components/primitives/select.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/select.ts`

@@ -1,0 +1,98 @@
+---
+title: Guide & Tutorial Template
+description: Step-by-step developer tutorial and walkthrough documentation template.
+---
+
+import { Steps, Step, Callout, Tab, Tabs, Accordions, Accordion, CodeBlock } from '@/components/mdx';
+
+# How-to Guide: Creating Custom Design System Components
+
+This guide walks you through authoring, documenting, and integrating a new UI component into the Fumadocs documentation framework.
+
+<Callout type="warn" title="Prerequisites">
+  Ensure you are working on a dedicated feature branch from <code>main</code> and have run <code>npm install</code>.
+</Callout>
+
+---
+
+## Step 1: Component Implementation
+
+Define your component in either `components/presentation` (if content-oriented) or `components/primitives` (if application UI-oriented).
+
+<Tabs items={["TypeScript", "CSS Tokens"]}>
+  <Tab value="TypeScript">
+```tsx
+import * as React from 'react';
+import { cn } from '@/lib/utils';
+
+export interface MetricCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  label: string;
+  value: string | number;
+  trend?: 'up' | 'down' | 'neutral';
+}
+
+export function MetricCard({ label, value, trend, className, ...props }: MetricCardProps) {
+  return (
+    <div className={cn("p-4 rounded-xl border border-fd-border bg-fd-card", className)} {...props}>
+      <p className="text-xs font-medium text-fd-muted-foreground uppercase">{label}</p>
+      <p className="text-2xl font-bold text-fd-foreground mt-1">{value}</p>
+    </div>
+  );
+}
+```
+  </Tab>
+  <Tab value="CSS Tokens">
+```css
+/* Ensure styling uses canonical --fd-* tokens */
+.metric-card {
+  background-color: var(--fd-card);
+  border-color: var(--fd-border);
+  color: var(--fd-foreground);
+}
+```
+  </Tab>
+</Tabs>
+
+---
+
+## Step 2: Export in Public Barrel
+
+Add your component export to the appropriate barrel file:
+
+```ts
+// components/primitives/index.ts
+export * from './metric-card';
+```
+
+And re-export in `components/mdx.tsx` for MDX authoring:
+
+```ts
+// components/mdx.tsx
+export { MetricCard } from '@/components/primitives';
+```
+
+---
+
+## Step 3: Author MDX Documentation
+
+Create `content/docs/design-system/primitives/metric-card.mdx` following the standard family structure:
+
+1. **Purpose & Overview**: Why and when to use this component.
+2. **Public Contract & Imports**: Direct TSX import statements.
+3. **Interactive Playground**: If registered in the component registry.
+4. **API & Props**: Complete property table with types and defaults.
+5. **Accessibility**: WAI-ARIA roles, keyboard shortcuts, and focus behaviors.
+6. **Source References**: Links to implementation files and barrel exports.
+
+---
+
+## Frequently Asked Questions
+
+<Accordions type="single">
+  <Accordion title="Can I use Tailwind utility classes directly?">
+    Yes! All components leverage Tailwind CSS with standard <code>fd-*</code> color and layout tokens.
+  </Accordion>
+  <Accordion title="How do I register a component in the live playground?">
+    Add a component definition in <code>lib/component-registry/definitions/</code> and register it in <code>lib/component-registry/index.ts</code>.
+  </Accordion>
+</Accordions>

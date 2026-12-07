@@ -1,32 +1,79 @@
 ---
-title: Component Distribution
-description: The approved mechanism for sharing canonical Admin Portal components with the production app.
+title: Component Distribution & Upstream Architecture
+description: One-way distribution model, package boundaries, and upstream synchronization workflow.
 ---
 
-# Component Distribution
+import { Callout, Steps, Step, Cards, Card } from '@/components/mdx';
 
-Decision for Stage 3: **controlled source distribution from a single canonical source tree**, exposed through one typed barrel and a versioned component registry. Production integration in Stage 6 will consume a generated package artifact; manual copies are prohibited.
+# Component Distribution & Upstream Architecture
 
-## Why this mechanism
+This document defines the distribution model for sharing canonical UI primitives and presentation components with the production Admin Portal and Urban Cowboy applications, as well as the upstream synchronization strategy for Fumadocs framework upgrades.
 
-The design system lives in the Fumadocs repository while the production Admin Portal lives in a separate repository. A monorepo workspace would require restructuring both repositories before any component could be reviewed. A published registry is premature while the library is still being approved. Controlled source distribution keeps one authoritative implementation, lets this stage finish, and defers packaging to Stage 6 without changing component structure.
+---
 
-## Consequences for component authoring
+## One-Way Distribution Model
 
-| Area | Requirement |
-| ---- | ----------- |
-| Directory structure | All canonical primitives live under `components/primitives/` and are exported from one barrel (`components/primitives/index.ts`). |
-| Package dependencies | Reuse the installed React, Tailwind v4 and Fumadocs dependencies; no second UI library. |
-| TypeScript exports | Public surface is the barrel; props are exported types, not inferred internals. |
-| CSS imports and tokens | Canonical components reference `--fd-*` tokens through the shared stylesheet entry, never a per-component import. `--ap-*` names are temporary compatibility aliases and are removed before distribution. |
-| Client/server boundaries | Stateful primitives declare `"use client"`; presentational primitives stay server-compatible. |
-| Asset references | Components do not embed local asset paths; assets are passed in or resolved by the consumer. |
-| Component registration | Every public component has one registry entry with its source path, route, variants and status. |
+The REVREBEL design system follows a **one-way controlled source distribution** model:
 
-## Prohibited
+```
+┌─────────────────────────────────────────────────────────────┐
+│                 Fumadocs Repository (Canonical)             │
+│   components/presentation/       components/primitives/     │
+└──────────────────────────────┬──────────────────────────────┘
+                               │
+               Automated Export / Package Pipeline
+                               │
+               ┌───────────────┴───────────────┐
+               ▼                               ▼
+  ┌─────────────────────────┐     ┌─────────────────────────┐
+  │   Admin Portal App      │     │   Urban Cowboy App      │
+  │   (Downstream Consumer) │     │   (Downstream Consumer) │
+  └─────────────────────────┘     └─────────────────────────┘
+```
 
-- Copying a component into the production app by hand.
-- Maintaining a documentation-only twin of a component.
-- Regenerating approved source with a script that overwrites it.
+### Key Principles
 
-Stage 6 will generate the distributable artifact from this canonical tree and record the integration steps.
+1. **Single Source of Truth**: All component logic, styles, and accessibility contracts are maintained exclusively in the Fumadocs repository under `components/presentation` and `components/primitives`.
+2. **Barrel Exports**: Downstream consumers import strictly through public barrels (`@/components/presentation`, `@/components/primitives`). Direct internal file paths are prohibited.
+3. **No Twin Implementations**: Maintaining manual copies or out-of-sync documentation clones is forbidden.
+
+---
+
+## Upstream Fumadocs Synchronization Workflow
+
+When upgrading core `fumadocs-ui` or `fumadocs-core` dependencies in future milestones (e.g. M8), follow the standardized upgrade procedure:
+
+<Steps>
+<Step title="Inspect Upstream Release Notes">
+Verify breaking changes, component prop updates, and new features against the local component adaptation layer in `components/presentation/`.
+</Step>
+<Step title="Run Clean Dependency Update">
+Execute targeted package updates:
+
+```bash
+npm install fumadocs-ui@latest fumadocs-core@latest
+```
+
+</Step>
+<Step title="Verify Component Barrel Contracts">
+Execute type checks and automated regression suites to ensure all 30 family routes and public exports remain functional:
+
+```bash
+npm run types:check
+npm test
+```
+
+</Step>
+<Step title="Regenerate Test Artifacts & Build">
+Verify end-to-end static export and build outputs:
+
+```bash
+npm run build
+```
+
+</Step>
+</Steps>
+
+<Callout type="warn" title="Contract Preservation">
+  Upstream adapter files (e.g. `components/presentation/accordions.tsx`, `tabs.tsx`) must preserve backward-compatible props, single/multiple expansion models, and controlled values across all Fumadocs version increments.
+</Callout>

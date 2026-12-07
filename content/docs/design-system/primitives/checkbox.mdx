@@ -1,0 +1,66 @@
+---
+title: Checkbox & Multi-Selection
+description: Binary and indeterminate checkbox controls with accessible label association and group coordination.
+---
+
+import { Checkbox, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Checkbox** primitive allows users to select one or more items from a set, or toggle an independent option between true, false, and indeterminate (mixed) states.
+
+## Interactive Preview
+
+Below are live examples of Checkbox variants and states:
+
+<div className="p-6 rounded-xl border border-fd-border bg-fd-card/50 flex flex-col gap-3 my-4">
+  <Checkbox id="cb-preview-1" label="Standard interactive checkbox" defaultChecked />
+  <Checkbox id="cb-preview-2" label="Secondary option" />
+  <Checkbox id="cb-preview-3" label="Disabled feature" disabled />
+</div>
+
+## Public Contract & Imports
+
+```tsx
+import { Checkbox, CheckboxGroup } from '@/components/primitives';
+// or inside MDX
+import { Checkbox, CheckboxGroup } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<div className="flex flex-col gap-3">
+  <Checkbox id="terms" label="I agree to the terms and conditions" />
+  <Checkbox id="newsletter" label="Subscribe to developer updates" defaultChecked />
+  <Checkbox id="indeterminate" label="Select all sub-tasks" indeterminate />
+  <Checkbox id="disabled" label="Enterprise SSO (Requires Enterprise plan)" disabled />
+</div>
+```
+
+## API & Props
+
+### `Checkbox` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `checked` | `boolean \| 'indeterminate'` | — | Controlled checked or indeterminate state. |
+| `defaultChecked` | `boolean` | `false` | Uncontrolled default state. |
+| `indeterminate` | `boolean` | `false` | Displays visual dash icon and sets `aria-checked="mixed"`. |
+| `label` | `ReactNode` | — | Clickable label text placed next to the checkbox. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Callback fired when state toggles. |
+
+## Accessibility (a11y)
+
+- **Native Semantics**: Renders `<input type="checkbox">` or ARIA `role="checkbox"`.
+- **Indeterminate State**: Sets `aria-checked="mixed"` when `indeterminate={true}`.
+- **Keyboard Navigation**:
+  - `Space`: Toggles checked state.
+  - `Tab`: Focuses checkbox.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx` (or `checkbox.tsx`)
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/checkbox.ts`

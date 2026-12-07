@@ -1,14 +1,68 @@
 ---
 title: Tabs
-description: Keyboard-operable tabs with roving focus and independent panels.
+description: Tabbed content panels with roving keyboard focus and support for structured items or compound children.
 ---
 
 import { ComponentPlayground } from '@/components/playground';
+import { Tabs, Tab } from '@/components/presentation';
 
 # Tabs
 
-Tabs divide related content into mutually exclusive panels. Arrow keys, Home and End move between tabs, and only the selected tab is in the tab order.
+## Purpose & Overview
+
+The **Tabs** family organizes related content into mutually exclusive panels. It supports both a structured `items` array and compound `<Tab title="...">` child elements, with roving arrow key focus navigation.
+
+## Interactive playground
 
 <ComponentPlayground componentKey="tabs" />
 
-Use a short label that describes the panel contents. Panels are hidden from the accessibility tree when closed, so each panel should stand on its own.
+## Public components & imports
+
+```tsx
+import {
+  Tabs,
+  Tab,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/presentation";
+```
+
+## Direct MDX examples
+
+### Structured items syntax
+
+<div className="my-4">
+  <Tabs
+    items={["TypeScript", "JavaScript"]}
+    groupId="language-demo"
+  >
+    <Tab value="TypeScript">
+      ```ts
+      export const config: DocsConfig = { title: "Fumadocs" };
+      ```
+    </Tab>
+    <Tab value="JavaScript">
+      ```js
+      export const config = { title: "Fumadocs" };
+      ```
+    </Tab>
+  </Tabs>
+</div>
+
+## Props & API reference
+
+### `Tabs` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `string[]` | `[]` | Tab label strings. |
+| `groupId` | `string` | `undefined` | Key for synchronizing active tab selection across multiple tab sets. |
+| `persist` | `boolean` | `false` | Whether to persist active selection in `localStorage`. |
+| `defaultValue` | `string` | First item | Initially selected tab value. |
+| `children` | `React.ReactNode` | **Required** | Nested `<Tab>` or `<TabsContent>` panels. |
+
+## Accessibility & roving focus
+
+- **ARIA tablist contract**: Uses `role="tablist"`, `role="tab"`, and `role="tabpanel"` with proper `aria-selected` and `aria-controls` bindings.
+- **Roving arrow keys**: Pressing <kbd>ArrowLeft</kbd> and <kbd>ArrowRight</kbd> moves focus between tabs; <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last tabs.

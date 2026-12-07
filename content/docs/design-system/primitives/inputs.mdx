@@ -1,16 +1,62 @@
 ---
-title: Input Controls
-description: Text input, textarea, select, checkbox, radio and switch on a shared visual foundation.
+title: Inputs & Text Fields
+description: Single-line text input fields supporting search, password visibility toggle, number steppers, and validation states.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Input, ComponentPlayground } from '@/components/mdx';
 
-# Input Controls
+## Purpose & Overview
 
-Inputs align visually with buttons of equivalent size. Labels and validation messages are associated explicitly rather than implied by layout.
+The **Input** primitive family provides styled, accessible single-line text entry fields for data capture, search bars, authentication forms, and numerical configuration.
+
+## Live Interactive Playground
+
+Test text inputs, clearable search inputs, password reveals, and validation error rings:
 
 <ComponentPlayground componentKey="input" />
 
-## Accessibility
+## Public Contract & Imports
 
-Every control needs an associated label. The switch uses the `switch` role and exposes `aria-checked`.
+```tsx
+import { Input } from '@/components/primitives';
+// or inside MDX
+import { Input } from '@/components/mdx';
+```
+
+## Composition & Variants
+
+```tsx
+<div className="flex flex-col gap-4 max-w-md">
+  <Input placeholder="Standard text input" />
+  <Input type="search" placeholder="Search documentation..." />
+  <Input type="password" placeholder="Enter password" />
+  <Input type="number" min={0} max={100} defaultValue={10} />
+  <Input aria-invalid="true" defaultValue="invalid@" />
+</div>
+```
+
+## API & Props
+
+### `Input` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `type` | `string` | `'text'` | HTML input type (`'text'`, `'email'`, `'url'`, `'tel'`, etc.). |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
+| `error` | `boolean \| string` | `false` | Error state or error message text. |
+| `disabled` | `boolean` | `false` | Disables input interactions. |
+| `readOnly` | `boolean` | `false` | Prevents editing while keeping selectable. |
+| `leftAddon` | `ReactNode` | — | Prefix addon or icon inside input. |
+| `rightAddon` | `ReactNode` | — | Suffix addon or icon inside input. |
+
+## Accessibility (a11y)
+
+- **Native Controls**: Renders semantic `<input>` elements.
+- **Error Association**: When inside forms or paired with error messages, automatically attaches `aria-invalid="true"` and `aria-describedby` pointing to error text.
+- **Focus Rings**: Standardized `--fd-ring` focus indicator with 2px offset.
+
+## Source References
+
+- Implementation: `components/primitives/inputs.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/input.ts`

@@ -73,11 +73,15 @@ export function Tabs({
     }
   }, [value, internal, normalizedItems]);
 
-  // If no items prop provided, render compound BaseTabs
-  if (!items && children) {
+  // If children is provided (e.g. compound or MDX <Tab> elements), render BaseTabs to provide Tab context
+  if (children) {
     const compoundProps: Record<string, unknown> = {
       defaultValue,
       className,
+      items:
+        normalizedItems.length > 0
+          ? normalizedItems.map((i) => i.value)
+          : undefined,
     };
     if (value !== undefined) compoundProps.value = value;
     if (onValueChange) compoundProps.onValueChange = onValueChange;

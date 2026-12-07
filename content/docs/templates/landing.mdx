@@ -1,0 +1,72 @@
+---
+title: Landing Page Template
+description: Documentation home and product showcase page template with hero section, feature cards, and quick start CTAs.
+---
+
+import { Cards, Card, Button, Steps, Step, Callout } from '@/components/mdx';
+
+# Product Documentation Portal
+
+Welcome to the documentation hub. Build fast, accessible, and beautifully styled applications using the REVREBEL design system and Fumadocs.
+
+<div className="my-8 flex flex-wrap gap-4 items-center">
+  <a href="/docs/design-system/presentation/shell" className="ap-btn ap-btn--primary">Explore Native Presentation</a>
+  <a href="/docs/design-system/primitives/button" className="ap-btn ap-btn--secondary">Browse UI Primitives</a>
+  <a href="/docs/inventories/families" className="ap-btn ap-btn--outline">View Full Inventory</a>
+</div>
+
+---
+
+## Key Capabilities
+
+<Cards columns={3}>
+  <Card title="17 Native Presentation Families" href="/docs/design-system/presentation/shell">
+    Shells, navigation, typography, code blocks, tables, callouts, tabs, accordions, and media.
+  </Card>
+  <Card title="13 UI Primitive Families" href="/docs/design-system/primitives/button">
+    Buttons, DataTables, forms, inputs, modals, drawers, switches, and accessible overlays.
+  </Card>
+  <Card title="Token Architecture" href="/docs/design-system/foundations">
+    Canonical `--fd-*` token foundation with seamless `--ap-*` Admin Portal aliases.
+  </Card>
+</Cards>
+
+---
+
+## Quick Start in 3 Steps
+
+<Steps>
+<Step title="Install dependencies">
+Install Fumadocs UI and core presentation libraries in your Next.js application:
+
+```bash
+npm install fumadocs-ui fumadocs-core lucide-react
+```
+
+</Step>
+<Step title="Configure Root Provider">
+Wrap your layout with `RootProvider` and the Fumadocs shell:
+
+```tsx
+import { RootProvider } from 'fumadocs-ui/provider';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <RootProvider>{children}</RootProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+</Step>
+<Step title="Author Content with MDX">
+Create `.mdx` documents in your `content/docs` directory and customize your navigation tree in `meta.json`.
+</Step>
+</Steps>
+
+<Callout type="info" title="Next Steps">
+  Review the <a href="/docs/templates/guide">Developer Guide Template</a> or check out the <a href="/docs/templates/api-reference">API Reference Template</a> for deeper documentation conventions.
+</Callout>

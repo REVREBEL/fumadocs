@@ -1,0 +1,90 @@
+---
+title: API Reference Template
+description: Structured API endpoint and component interface reference template.
+---
+
+import { EndpointLabel, Tabs, Tab, Callout, TypeTable } from '@/components/mdx';
+
+# API Reference Template
+
+This template establishes the standard layout for REST/GraphQL endpoints, SDK client methods, and component props tables.
+
+---
+
+## Endpoint: Create Project
+
+<EndpointLabel method="POST" path="/api/v1/projects" />
+
+Creates a new project in the designated organization workspace.
+
+### Request Headers
+
+| Header | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `Authorization` | `string` | **Yes** | Bearer token: `Bearer <token>` |
+| `Content-Type` | `string` | **Yes** | Must be `application/json` |
+| `X-Workspace-ID` | `string` | No | Target workspace identifier |
+
+### Request Body Parameters
+
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | **Yes** | Unique human-readable name of the project. |
+| `description` | `string` | No | Optional description text (max 500 characters). |
+| `tier` | `'starter' \| 'pro' \| 'enterprise'` | No | Project resource tier (default: `'starter'`). |
+| `tags` | `string[]` | No | Array of category or metadata tags. |
+
+### Code Examples
+
+<Tabs items={["cURL", "TypeScript SDK", "Python"]}>
+  <Tab value="cURL">
+```bash
+curl -X POST https://api.revrebel.io/v1/projects \
+  -H "Authorization: Bearer fd_sec_993821" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Design System Hub",
+    "tier": "pro",
+    "tags": ["docs", "design-system"]
+  }'
+```
+  </Tab>
+  <Tab value="TypeScript SDK">
+```ts
+import { RevRebelClient } from '@revrebel/sdk';
+
+const client = new RevRebelClient({ apiKey: process.env.REVREBEL_API_KEY });
+
+const project = await client.projects.create({
+  name: 'Design System Hub',
+  tier: 'pro',
+  tags: ['docs', 'design-system'],
+});
+
+console.log('Project created:', project.id);
+```
+  </Tab>
+  <Tab value="Python">
+```python
+from revrebel import RevRebel
+
+client = RevRebel(api_key="fd_sec_993821")
+
+project = client.projects.create(
+    name="Design System Hub",
+    tier="pro",
+    tags=["docs", "design-system"]
+)
+print(f"Created project: {project.id}")
+```
+  </Tab>
+</Tabs>
+
+### Response Codes
+
+| Status Code | Meaning | Description |
+| :--- | :--- | :--- |
+| `201 Created` | Project successfully initialized. | Returns project object with assigned `id` and timestamps. |
+| `400 Bad Request` | Validation failure. | Missing required fields or invalid name format. |
+| `401 Unauthorized` | Invalid authentication token. | Expired or missing Bearer token. |
+| `409 Conflict` | Name already exists. | A project with this name already exists in this workspace. |

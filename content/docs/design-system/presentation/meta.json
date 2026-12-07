@@ -1,4 +1,22 @@
 {
   "title": "Presentation",
-  "pages": ["callout", "tabs", "steps", "accordion", "card-grid"]
+  "pages": [
+    "shell",
+    "navigation",
+    "search",
+    "typography",
+    "layout",
+    "card-grid",
+    "lists",
+    "tables",
+    "code",
+    "banner",
+    "callout",
+    "tabs",
+    "accordion",
+    "steps",
+    "media",
+    "files",
+    "reference"
+  ]
 }

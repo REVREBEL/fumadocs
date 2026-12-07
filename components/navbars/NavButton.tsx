@@ -1,3 +1,5 @@
+"use client";
+
 import { Link } from "fumadocs-core/framework";
 import type { MouseEvent, ReactNode } from "react";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { Link } from "fumadocs-core/framework";
 import { type HTMLAttributes, type ReactNode, useId, useState } from "react";
 import { ChevronIcon, MinusBoxIcon, PlusBoxIcon } from "./icons";

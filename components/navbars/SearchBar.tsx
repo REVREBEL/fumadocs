@@ -1,3 +1,5 @@
+"use client";
+
 import { type FormEvent, useId, useState } from "react";
 import { CloseIcon, SearchIcon } from "./icons";
 

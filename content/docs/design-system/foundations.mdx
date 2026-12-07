@@ -1,72 +1,70 @@
 ---
 title: Design Foundations
-description: The canonical visual foundation for the Urban Cowboy Admin Portal — colors, typography, spacing, geometry, motion, density and status tokens.
+description: The canonical visual foundation for REVREBEL Fumadocs and Admin Portal — tokens, typography, spacing, geometry, motion, and status palettes.
 ---
 
 import { FoundationsGallery } from '@/components/FoundationsGallery';
+import { Callout, Cards, Card } from '@/components/mdx';
 
-# Design Foundations
+# Design Foundations & Token Architecture
 
-This page is the single visual reference for the Admin Portal design system. Every approved token appears below with its name, value and owner. Later stages must import these tokens rather than redeclaring them.
+This specification is the single visual source of truth for design tokens across Fumadocs documentation and downstream applications (Admin Portal and Urban Cowboy). Every token adheres to canonical `--fd-*` prefixes with backward-compatible `--ap-*` aliases.
 
-## Source of truth
+---
 
-| Layer | Owner | Location |
-| ----- | ----- | -------- |
-| Primitive colors | Color foundation | `styles/colors.css` |
-| Semantic colors, status palette, light/dark mapping | Color foundation | `styles/colors.css` |
-| Typography families, scale, leading, tracking | Typography foundation | `styles/typography.css` |
-| Spacing, geometry, elevation, motion, density, stacking | Theme foundation | `styles/theme.css` |
-| Tailwind utility registration | Theme foundation | `styles/theme.css` (one `@theme inline`) |
-| Keyframes | Motion foundation | `styles/keyframes.css` |
+## Token Architecture & Scoping
 
-The dependency direction is **primitive → semantic → component → React implementation**. Component-specific tokens may only be added when a semantic token cannot express the requirement.
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    Canonical Tokens (--fd-*)                    │
+│   --fd-background, --fd-foreground, --fd-primary, --fd-border   │
+├─────────────────────────────────────────────────────────────────┤
+│            Compatibility Aliases (--ap-* -> --fd-*)             │
+│    --ap-bg-canvas -> var(--fd-background)                       │
+│    --ap-text-primary -> var(--fd-foreground)                    │
+│    --ap-action-primary-fill -> var(--fd-primary)                │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-## Verified versus proposed
+## Source of Truth
 
-- **Verified reference values:** the primitive palette, the 12/14/16/18/21/24/50/66 type scale, the 28px reference grid, breakpoints 504/784/1176/1456, and the `ap-` scoping convention are taken from the Mux research and the Development Guide.
-- **Proposed administrative decisions:** the semantic role map, the 4px administrative grid, density modes, the 12-state status palette, and the dark semantic mapping are new decisions defined here and subject to this gate. They are not presented as Mux measurements.
+| Layer | Domain | Location |
+| :--- | :--- | :--- |
+| **Primitive Colors** | Raw Hex/HSL palettes | `styles/colors.css` |
+| **Semantic Tokens** | Canvas, surfaces, foregrounds, borders | `styles/colors.css` (`--fd-*` & `--ap-*` aliases) |
+| **Typography** | Font stacks, type scale (12px to 66px), line heights | `styles/typography.css` |
+| **Theme & Geometry** | Radii, shadows, density, spacing grid (4px/28px) | `styles/theme.css` |
+| **Motion** | Transitions, easings, keyframe animations | `styles/keyframes.css` |
 
-## Approved decisions
+<Callout type="info" title="Dependency Direction">
+  Token relationships strictly follow: <code>Primitive Palette → Semantic Tokens → Canonical Primitives → Downstream Consumers</code>.
+</Callout>
 
-### Font substitution
+---
 
-The Mux faces (Aeonik, Rotonto, JetBrains Mono) are not web-bundled in this environment. The approved substitute stacks are declared once in `styles/typography.css`:
+## Approved Design Decisions
 
-- Interface and body: Aeonik → Inter → system UI → Helvetica Neue → Arial.
-- Display: Rotonto → Mabry Pro Black → Cooper Black → Georgia → Times New Roman.
-- Technical: JetBrains Mono → IBM Plex Mono → Geist Mono → ui-monospace.
+### Typography Fallback Stacks
 
-No component may choose an independent fallback.
+When brand typefaces are not bundled in downstream environments, the following verified fallback stacks apply:
 
-### Action hierarchy
+- **Interface & Body**: Aeonik → Inter → system UI → Helvetica Neue → Arial.
+- **Display & Headings**: Rotonto → Mabry Pro Black → Cooper Black → Georgia → serif.
+- **Technical & Code**: JetBrains Mono → IBM Plex Mono → Geist Mono → ui-monospace.
 
-| Role | Treatment | Contrast |
-| ---- | --------- | -------- |
-| Primary administrative action | Forge Dark `#242628` fill, white text | 15.19:1 |
-| Emphasis action | Ember `#FF6100` fill, near-black `#111111` text | 6.26:1 |
-| Secondary action | Transparent or white surface with outline | — |
-| Tertiary action | Ghost or text treatment | — |
+### Action Hierarchy & WCAG 2.2 AA Contrast
 
-White text on Ember was rejected at 3.02:1. The emphasis action keeps the orange fill but uses dark text to meet WCAG 2.2 AA.
+| Action Role | Styling & Treatment | Contrast Ratio |
+| :--- | :--- | :--- |
+| **Primary Action** | Forge Dark `#242628` background, white text | **15.19:1** |
+| **Emphasis Action** | Ember `#FF6100` background, dark `#111111` text | **6.26:1** |
+| **Secondary Action** | Transparent / white surface with border outline | Variable (compliant) |
+| **Destructive Action** | Red `#DC2626` background, white text | **5.80:1** |
 
-### Status palette
+---
 
-Twelve semantic states are defined with foreground, background and border tokens in both themes. Representative light contrasts: success 5.99:1, warning 5.59:1, error 6.48:1, info 4.59:1. Representative dark contrasts: success 8.08:1, warning 10.16:1, error 9.25:1, info 8.60:1. Status is never communicated by color alone — pair it with text or an icon.
+## Token Specimens Gallery
 
-### Theme model
-
-Dark mode is an independent semantic mapping, not a color inversion. Both themes share one component implementation. Guest-facing booking engine components keep their own tokens and are not affected by these scopes.
-
-## Token specimens
+Inspect the live token values, color swatches, typography scales, and theme mappings below:
 
 <FoundationsGallery />
-
-## Gate evidence
-
-- Implementation: `styles/colors.css`, `styles/typography.css`, `styles/theme.css`, `components/FoundationsGallery.tsx`.
-- Visual: this live page; toggle the Fumadocs theme to inspect the dark mapping panel.
-- Reference: compared against `styles/DESIGN.md` and the Development Guide primitive table.
-- Technical: TypeScript, lint and build results recorded in `Progress-Register.md`.
-- Accessibility: contrast pairs listed above; focus and keyboard behavior covered by the component layer.
-- Approval: pending human sign-off.

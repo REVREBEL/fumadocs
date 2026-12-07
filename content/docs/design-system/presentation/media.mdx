@@ -1,0 +1,100 @@
+---
+title: Media
+description: Responsive image zoom, modal lightbox, structured figures, and embedded media presentation components.
+---
+
+import { ImageZoom, Lightbox, Figure, MediaEmbed } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Media** family delivers rich, accessible visual media display across technical documentation. It includes zoomable images (`ImageZoom`), full-screen modal overlays (`Lightbox`), semantic caption figures (`Figure`), and sandboxed responsive video/iframe embeds (`MediaEmbed`).
+
+## Public Contract & Imports
+
+```tsx
+import { ImageZoom, Lightbox, Figure, MediaEmbed } from '@/components/presentation';
+// or inside MDX
+import { ImageZoom, Lightbox, Figure, MediaEmbed } from '@/components/mdx';
+```
+
+## Composition & Examples
+
+### Image Zoom & Lightbox
+
+Clicking on an image with `ImageZoom` expands it in a focused, full-screen lightbox overlay:
+
+```tsx
+<ImageZoom
+  src="/og-image.png"
+  alt="Fumadocs Architecture Overview"
+  width={800}
+  height={450}
+  caption="Figure 1: High-level module architecture and token distribution."
+/>
+```
+
+### Semantic Figures
+
+Wrap diagrams and screenshots in semantic `<figure>` elements with styled captions:
+
+```tsx
+<Figure caption="Design token pipeline from canonical definitions to UI primitives.">
+  <img src="/og-image.png" alt="Token pipeline diagram" className="rounded-lg border border-fd-border" />
+</Figure>
+```
+
+### Responsive Media Embed
+
+Embed external videos or interactive demos with strict aspect-ratio enforcement and security sandboxing:
+
+```tsx
+<MediaEmbed
+  src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+  title="Fumadocs Feature Walkthrough"
+  aspectRatio="16/9"
+/>
+```
+
+## API & Props
+
+### `ImageZoom` / `Lightbox` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src` | `string` | — | Image source URL. |
+| `alt` | `string` | — | Required accessible description for screen readers. |
+| `width` | `number` | — | Intrinsic or rendered image width. |
+| `height` | `number` | — | Intrinsic or rendered image height. |
+| `caption` | `ReactNode` | — | Optional descriptive caption rendered beneath the image. |
+| `className` | `string` | — | Additional CSS class names. |
+
+### `Figure` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `caption` | `ReactNode` | — | Caption text rendered in a `<figcaption>`. |
+| `align` | `'left' \| 'center' \| 'right'` | `'center'` | Alignment of image and caption. |
+| `children` | `ReactNode` | — | Child image or visual asset. |
+
+### `MediaEmbed` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `src` | `string` | — | Embed iframe source URL. |
+| `title` | `string` | — | Accessible frame title. |
+| `aspectRatio` | `string` | `'16/9'` | CSS aspect ratio (e.g. `'16/9'`, `'4/3'`, `'1/1'`). |
+
+## Accessibility & Security
+
+- **Accessible Alt Text**: All image components enforce descriptive `alt` text to ensure screen reader users receive equal visual context.
+- **Lightbox Focus & Keyboard Trapping**:
+  - Opening lightbox moves focus inside the overlay.
+  - `Escape` closes the lightbox and returns focus to the trigger image.
+  - Background scrolling is locked while the modal overlay is active.
+- **Iframe Sandboxing**: `MediaEmbed` restricts iframe permissions to `allow-scripts allow-same-origin` while preventing untrusted popup escapes.
+
+## Source References
+
+- Implementation: `components/presentation/media.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- MDX Integration: `components/mdx.tsx`

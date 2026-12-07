@@ -1,0 +1,75 @@
+---
+title: Radio Group & Mutually Exclusive Choices
+description: Radio button groups for selecting a single option from a predefined set of mutually exclusive values.
+---
+
+import { RadioGroup, Radio, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **RadioGroup** primitive allows users to select exactly one option from a list of mutually exclusive choices. It coordinates roving focus, arrow key navigation, and accessible labeling.
+
+## Interactive Preview
+
+Below are live examples of RadioGroup options:
+
+<div className="p-6 rounded-xl border border-fd-border bg-fd-card/50 my-4">
+  <RadioGroup defaultValue="opt-1" name="preview-radio">
+    <Radio value="opt-1" label="Standard Option 1" />
+    <Radio value="opt-2" label="Standard Option 2" />
+  </RadioGroup>
+</div>
+
+## Public Contract & Imports
+
+```tsx
+import { RadioGroup, Radio } from '@/components/primitives';
+// or inside MDX
+import { RadioGroup, Radio } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<RadioGroup defaultValue="starter" name="plan">
+  <Radio value="starter" label="Starter Plan" />
+  <Radio value="pro" label="Pro Plan" />
+  <Radio value="enterprise" label="Enterprise (Custom SLAs)" disabled />
+</RadioGroup>
+```
+
+## API & Props
+
+### `RadioGroup` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | — | Form field name group identifier. |
+| `value` | `string` | — | Controlled selected value. |
+| `defaultValue` | `string` | — | Uncontrolled default value. |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout orientation. |
+| `disabled` | `boolean` | `false` | Disables all radio items in group. |
+| `onChange` | `(value: string) => void` | — | Callback fired when selection changes. |
+
+### `Radio` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `value` | `string` | **Required** | Unique item value. |
+| `label` | `ReactNode` | — | Item label text. |
+| `disabled` | `boolean` | `false` | Disables individual item. |
+
+## Accessibility (a11y)
+
+- **WAI-ARIA Radio Group Pattern**: Employs `role="radiogroup"` on container and `role="radio"` with `aria-checked="true|false"` on items.
+- **Roving Tabindex**: Focuses only the currently selected item or the first enabled item.
+- **Keyboard Navigation**:
+  - `ArrowDown` / `ArrowRight`: Move selection to the next radio item.
+  - `ArrowUp` / `ArrowLeft`: Move selection to the previous radio item.
+  - `Space`: Select the focused radio item.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx` (or `radio.tsx`)
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/radio-group.ts`

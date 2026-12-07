@@ -1,0 +1,66 @@
+---
+title: Drawer & Sheet
+description: Side-panel overlays sliding from viewport edges for secondary forms, navigation sheets, and property inspectors.
+---
+
+import { Drawer, Button, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Drawer** (or Sheet) primitive slides out from any edge of the viewport (right, left, top, bottom) to provide contextual property inspection, filter sidebars, or quick editing forms without navigating away from the current page.
+
+## Live Interactive Playground
+
+Test drawer slide directions, backdrop interactions, and responsive full-height layouts:
+
+<ComponentPlayground componentKey="drawer" />
+
+## Public Contract & Imports
+
+```tsx
+import { Drawer } from '@/components/primitives';
+// or inside MDX
+import { Drawer } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<Drawer
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  title="Component Properties"
+  description="Inspect and adjust component props in real time."
+  placement="right"
+>
+  <div className="space-y-4">
+    <p className="text-sm">Configure live props for the selected element.</p>
+  </div>
+</Drawer>
+```
+
+## API & Props
+
+### `Drawer` / `Sheet` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `open` | `boolean` | — | Controlled visibility state. |
+| `defaultOpen` | `boolean` | `false` | Uncontrolled default state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Callback fired when open state changes. |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | Viewport edge from which the drawer slides in. |
+| `title` | `ReactNode` | — | Accessible drawer title. |
+| `description` | `ReactNode` | — | Accessible drawer description. |
+| `children` | `ReactNode` | — | Drawer contents. |
+
+## Accessibility (a11y)
+
+- **Dialog Role**: Renders with `role="dialog"` and `aria-modal="true"`.
+- **Focus Trapping**: Constrains keyboard focus to drawer content while visible.
+- **Escape Key Handling**: `Escape` closes the drawer and restores focus.
+
+## Source References
+
+- Implementation: `components/primitives/drawer.tsx` (or `overlays.tsx`)
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/drawer.ts`

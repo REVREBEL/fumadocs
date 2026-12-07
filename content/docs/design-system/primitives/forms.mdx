@@ -1,0 +1,61 @@
+---
+title: Form Field & Layout
+description: Accessible form containers, labels, descriptions, validation messages, and structured form sections.
+---
+
+import { FormField, FormLabel, FormDescription, Input, Button, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **FormField** primitive family binds inputs, textareas, selects, and toggles to accessible labels, helper descriptions, and error messages. It automatically generates and synchronizes HTML `id`, `for`, `aria-describedby`, and `aria-invalid` attributes.
+
+## Live Interactive Playground
+
+Test form field layout, helper text, and validation error messages:
+
+<ComponentPlayground componentKey="form-field" />
+
+## Public Contract & Imports
+
+```tsx
+import { FormField, FormLabel, FormDescription, FormError } from '@/components/primitives';
+// or inside MDX
+import { FormField, FormLabel, FormDescription } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<FormField
+  label="Work Email"
+  helperText="We'll send your activation link here."
+  error="Please enter a valid work email."
+  required
+>
+  <Input placeholder="you@company.com" />
+</FormField>
+```
+
+## API & Props
+
+### `FormField` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | — | Field identifier for form registration and ID derivation. |
+| `required` | `boolean` | `false` | Marks field required and appends indicator to label. |
+| `error` | `string \| boolean` | — | Validation error message or boolean state. |
+| `disabled` | `boolean` | `false` | Propagates disabled state to child controls. |
+| `className` | `string` | — | Additional CSS class names. |
+| `children` | `ReactNode` | — | Form field components. |
+
+## Accessibility (a11y)
+
+- **Automatic ARIA Wiring**: `FormField` establishes bidirectional relationships between `<label for="...">`, `<input id="...">`, and description/error nodes via `aria-describedby`.
+- **Validation Feedback**: Errors are announced via `aria-live="polite"` or linked error messages when validation fails.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry/definitions/form-field.ts`

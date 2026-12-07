@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { type GridButtonItem, GridButtons } from "./GridButtons";
 import { LogoPill } from "./LogoPill";

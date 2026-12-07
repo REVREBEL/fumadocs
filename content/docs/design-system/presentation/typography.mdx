@@ -1,0 +1,78 @@
+---
+title: Typography & Inline Content
+description: Semantic headings, reading paragraphs, inline links, code, keyboard hints, and blockquotes.
+---
+
+import { Heading, Text, Link, Code, Kbd, Divider } from '@/components/primitives';
+
+# Typography & Inline Content
+
+## Purpose & Overview
+
+The **Typography** family establishes the semantic type hierarchy for reading, inline code, and technical documentation. It utilizes the canonical font stacks (`--font-sans` for interface and body copy, `--font-mono` for code and tokens).
+
+## Public components & imports
+
+Import typography primitives from `@/components/primitives`:
+
+```tsx
+import {
+  Heading,
+  Text,
+  Link,
+  Code,
+  Kbd,
+  Divider,
+} from "@/components/primitives";
+```
+
+All standard markdown elements (`#`, `##`, `p`, `a`, `code`, `kbd`, `blockquote`, `hr`) map directly to these components in MDX via `getMDXComponents()`.
+
+## Live specimens
+
+### Headings scale
+
+<div className="space-y-3 p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <Heading as="h1" size="3xl">Page Title · H1 (32px / 2rem)</Heading>
+  <Heading as="h2" size="2xl">Section Heading · H2 (24px / 1.5rem)</Heading>
+  <Heading as="h3" size="xl">Subsection Heading · H3 (20px / 1.25rem)</Heading>
+  <Heading as="h4" size="lg">Detail Heading · H4 (18px / 1.125rem)</Heading>
+</div>
+
+### Body text and inline elements
+
+<div className="space-y-3 p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <Text>
+    Documentation should be concise and accurate. Refer to <Link href="/docs/design-system/foundations">Design Foundations</Link> for token definitions.
+  </Text>
+  <Text size="sm">
+    Configuration files use <Code>shell.config.ts</Code> and trigger global search with <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>.
+  </Text>
+  <Divider />
+  <blockquote className="border-l-4 border-neutral-300 pl-4 italic text-neutral-600 dark:text-neutral-400">
+    &ldquo;Good documentation is an essential part of the developer experience.&rdquo;
+  </blockquote>
+</div>
+
+## Props & API reference
+
+### `Heading` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6"` | `"h2"` | The semantic HTML element rendered. |
+| `size` | `"sm" \| "md" \| "lg" \| "xl" \| "2xl" \| "3xl"` | `"xl"` | Font size and line-height scale token. |
+| `children` | `React.ReactNode` | **Required** | Heading content. |
+
+### `Text` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"xs" \| "sm" \| "md" \| "lg"` | `"md"` | Paragraph type scale. |
+| `mono` | `boolean` | `false` | Renders with the technical monospaced font stack. |
+| `muted` | `boolean` | `false` | Applies secondary muted text styling. |
+
+## Accessibility
+
+- **Heading hierarchy**: Use sequential heading levels (H1 $\to$ H2 $\to$ H3) without skipping levels for screen-reader landmark navigation.
+- **Color contrast**: Text tokens meet WCAG 2.2 Level AA contrast requirements against standard surface backgrounds in both light and dark themes.

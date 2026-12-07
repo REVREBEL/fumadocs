@@ -22,15 +22,18 @@ export {
 };
 
 export type CodeTabItem = {
-  title: string;
+  title?: string;
+  label?: string;
   value?: string;
+  id?: string;
   code?: string;
   language?: string;
   content?: ReactNode;
 };
 
 export type CodeTabsProps = {
-  items: readonly (string | CodeTabItem)[];
+  items?: readonly (string | CodeTabItem)[];
+  tabs?: readonly (string | CodeTabItem)[];
   defaultValue?: string;
   children?: ReactNode;
   className?: string;
@@ -38,13 +41,20 @@ export type CodeTabsProps = {
 
 export function CodeTabs({
   items,
+  tabs,
   defaultValue,
   children,
   className = "",
 }: CodeTabsProps) {
-  const normalizedItems = items.map((item) =>
-    typeof item === "string" ? { title: item, value: item } : item,
-  );
+  const rawItems = items ?? tabs ?? [];
+  const normalizedItems = rawItems.map((item) => {
+    if (typeof item === "string") {
+      return { title: item, value: item, content: null };
+    }
+    const val = item.value ?? item.id ?? item.title ?? item.label ?? "";
+    const title = item.title ?? item.label ?? item.value ?? item.id ?? "";
+    return { ...item, value: val, title };
+  });
   const defaultVal =
     defaultValue ?? normalizedItems[0]?.value ?? normalizedItems[0]?.title;
 

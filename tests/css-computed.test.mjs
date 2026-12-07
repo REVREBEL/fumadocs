@@ -6,7 +6,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import puppeteer from "puppeteer-core";
 
 const PORT = Number(process.env.FD_TEST_PORT ?? 3123);
-const ORIGIN = `http://localhost:${PORT}`;
+const ORIGIN = `http://127.0.0.1:${PORT}`;
 const CHROME =
   process.env.CHROME_PATH ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -27,11 +27,16 @@ async function ensureM4Bundle() {
 
 before(async () => {
   assert.ok(existsSync(CHROME), `Chrome not found at ${CHROME}`);
-  server = spawn("npm", ["run", "dev", "--", "-p", String(PORT)], {
-    cwd: process.cwd(),
-    stdio: "ignore",
-    detached: true,
-  });
+  server = spawn(
+    "npm",
+    ["run", "dev", "--", "-p", String(PORT), "-H", "127.0.0.1"],
+    {
+      cwd: process.cwd(),
+      stdio: "inherit",
+      detached: true,
+      env: process.env,
+    },
+  );
   let ready = false;
   for (let attempt = 0; attempt < 120; attempt++) {
     try {
@@ -87,9 +92,9 @@ after(async () => {
   await browser?.close();
   if (server?.pid) {
     try {
-      process.kill(-server.pid, "SIGTERM");
+      process.kill(-server.pid, "SIGKILL");
     } catch {
-      server.kill("SIGTERM");
+      server.kill("SIGKILL");
     }
   }
 });
