@@ -11,6 +11,7 @@
 /out/
 /build
 *.tsbuildinfo
+docs/screenshots/.test-output/
 
 # misc
 .DS_Store
