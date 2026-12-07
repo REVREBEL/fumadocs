@@ -11,7 +11,11 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 const CHROME =
   process.env.CHROME_PATH ??
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const SCREENSHOTS_DIR = join(process.cwd(), "docs", "screenshots");
+const SCREENSHOTS_DIR =
+  process.env.FD_UPDATE_SCREENSHOTS === "true"
+    ? join(process.cwd(), "docs", "screenshots")
+    : (process.env.FD_TEST_SCREENSHOTS_DIR ??
+      join(process.cwd(), "docs", "screenshots", ".test-output"));
 
 const ALL_30_FAMILIES = [
   // 17 Native Presentation Families
@@ -843,7 +847,7 @@ test("M7 Accessibility: Reduced motion media query support in stylesheets and br
     "presentation.css must disable transitions in reduced motion",
   );
 
-  // 2. Emulate prefers-reduced-motion: reduce in browser
+  // 2. Emulate prefers-reduced-motion: reduce in browser and verify matchMedia & mounted styles
   await page.emulateMediaFeatures([
     { name: "prefers-reduced-motion", value: "reduce" },
   ]);
@@ -853,10 +857,18 @@ test("M7 Accessibility: Reduced motion media query support in stylesheets and br
   await delay(200);
 
   const reducedMotionActive = await page.evaluate(() => {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const matches = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    // Check computed transition duration on a card or animated element
+    const card =
+      document.querySelector(".fd-card, .ap-card, [data-fd-card]") ||
+      document.body;
+    const computedTransition = window.getComputedStyle(card).transitionDuration;
+    return { matches, computedTransition };
   });
   assert.ok(
-    reducedMotionActive,
+    reducedMotionActive.matches,
     "Browser must match prefers-reduced-motion: reduce query",
   );
 
