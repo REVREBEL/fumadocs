@@ -1,14 +1,76 @@
 ---
 title: Tabs
-description: Keyboard-operable tabs with roving focus and independent panels.
+description: Tabbed content panels with roving keyboard focus and support for structured items or compound children.
 ---
 
 import { ComponentPlayground } from '@/components/playground';
+import { Tabs, Tab } from '@/components/presentation';
 
 # Tabs
 
-Tabs divide related content into mutually exclusive panels. Arrow keys, Home and End move between tabs, and only the selected tab is in the tab order.
+## Purpose & Overview
+
+The **Tabs** family organizes related content into mutually exclusive panels. It supports both structured `items` arrays and compound `<Tab value="...">` / `<Tab title="...">` child elements, with roving arrow key focus navigation.
+
+## Interactive playground
 
 <ComponentPlayground componentKey="tabs" />
 
-Use a short label that describes the panel contents. Panels are hidden from the accessibility tree when closed, so each panel should stand on its own.
+## Public components & imports
+
+```tsx
+import {
+  Tabs,
+  Tab,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+  type TabsProps,
+  type TabItem,
+} from "@/components/presentation";
+```
+
+## Direct MDX examples
+
+### Structured items syntax
+
+<div className="my-4">
+  <Tabs
+    items={["TypeScript", "JavaScript"]}
+  >
+    <Tab value="TypeScript">
+      ```ts
+      export const config: DocsConfig = { title: "Fumadocs" };
+      ```
+    </Tab>
+    <Tab value="JavaScript">
+      ```js
+      export const config = { title: "Fumadocs" };
+      ```
+    </Tab>
+  </Tabs>
+</div>
+
+## Props & API reference
+
+### `Tabs` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` / `tabs` | `TabItem[] \| string[]` | `[]` | Tab label strings or structured item objects `{ id, label, content?, disabled? }`. |
+| `defaultIndex` | `number` | `0` | Initially selected tab index when uncontrolled. |
+| `selectedIndex` | `number` | — | Controlled active tab index. |
+| `onChange` | `(index: number) => void` | — | Callback invoked when active tab index changes. |
+| `variant` | `'default' \| 'segmented' \| 'pills'` | `'default'` | Visual styling variant of the tab list header. |
+| `children` | `ReactNode` | — | Nested `<Tab>` child panels. |
+
+## Accessibility & roving focus
+
+- **ARIA tablist contract**: Uses `role="tablist"`, `role="tab"`, and `role="tabpanel"` with proper `aria-selected` and `aria-controls` bindings.
+- **Roving arrow keys**: Pressing <kbd>ArrowLeft</kbd> and <kbd>ArrowRight</kbd> moves focus between tabs; <kbd>Home</kbd> and <kbd>End</kbd> jump to the first and last tabs.
+
+## Source References
+
+- Implementation: `components/presentation/Tabs.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`tabsMetadata`)

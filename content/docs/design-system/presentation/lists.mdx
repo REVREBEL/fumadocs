@@ -1,0 +1,78 @@
+---
+title: Lists & Description Lists
+description: Ordered workflows, bulleted feature sets, nested structures, and key-value descriptions.
+---
+
+import { CardGrid, GridCard } from '@/components/presentation';
+
+# Lists
+
+## Purpose & Overview
+
+The **Lists** family provides structured linear content formats for procedural steps, feature inventories, nested items, and definition pairs.
+
+## Public Contract & Native MDX Syntax
+
+Standard markdown lists render cleanly through `getMDXComponents()` with full typography scaling and spacing alignment:
+
+```mdx
+{/* Unordered List */}
+- Standard bulleted item
+- Second related item
+  - Nested sub-item with indented hierarchy
+
+{/* Ordered Procedural List */}
+1. First step in workflow
+2. Second step in workflow
+3. Final verification step
+```
+
+## Composition & Variants
+
+Standard lists compose with bold lead-ins, inline code badges, and description grids:
+
+### Ordered procedure
+
+<div className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <ol className="list-decimal list-inside space-y-2">
+    <li><strong>Clone repository</strong>: Download canonical Fumadocs source.</li>
+    <li><strong>Configure deployment</strong>: Define <code>shell.config.ts</code> with deployment metadata.</li>
+    <li><strong>Author content</strong>: Write documentation pages using native MDX presentation components.</li>
+  </ol>
+</div>
+
+### Description list
+
+<div className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <dt className="font-semibold text-neutral-800 dark:text-neutral-200">Scope</dt>
+    <dd className="sm:col-span-2 text-neutral-600 dark:text-neutral-400">Canonical documentation foundation (application-neutral)</dd>
+    
+    <dt className="font-semibold text-neutral-800 dark:text-neutral-200">Tokens</dt>
+    <dd className="sm:col-span-2 text-neutral-600 dark:text-neutral-400">`--fd-*` canonical semantic design tokens</dd>
+    
+    <dt className="font-semibold text-neutral-800 dark:text-neutral-200">License</dt>
+    <dd className="sm:col-span-2 text-neutral-600 dark:text-neutral-400">MIT / Internal distribution</dd>
+  </dl>
+</div>
+
+## Source References
+
+- Implementation: `components/presentation/Lists.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- MDX Integration: `components/mdx.tsx`
+
+## Related components
+
+<CardGrid>
+  <GridCard
+    title="Steps"
+    description="Numbered workflow cards with highlighted badges."
+    href="/docs/design-system/presentation/steps"
+  />
+  <GridCard
+    title="Tables & Expandable Properties"
+    description="Multi-column tabular data and nested API properties."
+    href="/docs/design-system/presentation/tables"
+  />
+</CardGrid>

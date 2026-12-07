@@ -1,16 +1,82 @@
 ---
-title: Badge & Status
-description: Status and classification labels using the semantic status palette.
+title: Status & Badges
+description: Contextual badges, status indicators, version tags, avatars, skeletons, and deprecation flags.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Badge, ComponentPlayground } from '@/components/mdx';
 
-# Badge & Status
+## Purpose & Overview
 
-Badges communicate meaningful state. Twelve semantic treatments are available from the Stage 1 status palette; status is always paired with text, never conveyed by color alone.
+The **Status & Badge** primitive family provides metadata tags, workflow state indicators, version labels, and required/deprecated field markers. Badges convey meaning through explicit text labels, contrasting backgrounds, and distinct icon markers.
+
+## Live Interactive Playground
+
+Explore badge variants, status categories, and deprecated markers:
 
 <ComponentPlayground componentKey="badge" />
 
-## Tokens
+## Public Contract & Imports
 
-Each treatment reads `--fd-status-{state}-bg`, `-text` and `-border` so light and dark themes share one implementation. `--ap-status-*` names are temporary aliases.
+```tsx
+import {
+  Badge,
+  Avatar,
+  Skeleton,
+  Spinner,
+  type BadgeProps,
+  type BadgeVariant,
+  type BadgeCategory,
+} from '@/components/primitives';
+// or inside MDX
+import { Badge } from '@/components/mdx';
+```
+
+## Categories & Variants
+
+### Standard Status Badges
+
+```tsx
+<div className="flex flex-wrap gap-2">
+  <Badge variant="default">Default</Badge>
+  <Badge variant="success">Success</Badge>
+  <Badge variant="warning">Warning</Badge>
+  <Badge variant="danger">Danger</Badge>
+  <Badge variant="info">Info</Badge>
+  <Badge variant="active">Active</Badge>
+  <Badge variant="pending">Pending</Badge>
+  <Badge variant="draft">Draft</Badge>
+</div>
+```
+
+### Specialized Categories
+
+```tsx
+<div className="flex flex-wrap gap-3 items-center">
+  <Badge category="status" variant="success">Online</Badge>
+  <Badge category="version">v2.4.0</Badge>
+  <Badge category="required">Required</Badge>
+  <Badge category="deprecated">Deprecated</Badge>
+</div>
+```
+
+## API & Props
+
+### `Badge` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `BadgeVariant` | `'default'` | Semantic status or visual variant (`'default'`, `'success'`, `'warn'`, `'warning'`, `'danger'`, `'error'`, `'info'`, `'pending'`, `'active'`, `'inactive'`, `'draft'`, `'published'`, `'archived'`, `'processing'`, `'disabled'`). |
+| `category` | `'status' \| 'label' \| 'version' \| 'required' \| 'deprecated'` | `'status'` | Semantic badge category configuring specific styling rules (e.g. mono font for version, bold for required). |
+| `className` | `string` | `""` | Additional CSS class names. |
+| `children` | `ReactNode` | — | Text or label content. |
+
+## Accessibility (a11y)
+
+- **Color Independence**: Badges never rely solely on color to convey critical meaning. Every status badge includes readable text labels or distinct visual glyphs.
+- **Screen Reader Clarity**: Badges render as inline text elements easily readable by screen readers.
+
+## Source References
+
+- Implementation: `components/primitives/status.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`badgeMetadata`)

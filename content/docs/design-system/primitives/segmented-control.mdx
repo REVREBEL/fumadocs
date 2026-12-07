@@ -1,16 +1,77 @@
 ---
 title: Segmented Control
-description: Mutually exclusive option selector with radiogroup semantics.
+description: Linear multi-segment controls for switching between views, densities, or filter scopes.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { SegmentedControl, ComponentPlayground } from '@/components/mdx';
 
-# Segmented Control
+## Purpose & Overview
 
-Use for a small set of mutually exclusive views or modes: grid versus list, desktop versus mobile, compact versus full.
+The **SegmentedControl** primitive presents a cohesive horizontal pill of mutually exclusive segments. It is commonly used for switching viewing modes (e.g. Table vs Grid), display density (Compact vs Spacious), or code environments.
+
+## Live Interactive Playground
+
+Test segment switching, sliding active indicators, and disabled segments:
 
 <ComponentPlayground componentKey="segmented-control" />
 
-## Accessibility
+## Public Contract & Imports
 
-The group exposes `radiogroup`; each option exposes `aria-checked` and is a native button.
+```tsx
+import { SegmentedControl, type SegmentOption, type SegmentedControlProps } from '@/components/primitives';
+// or inside MDX
+import { SegmentedControl } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<SegmentedControl
+  ariaLabel="View mode"
+  options={[
+    { value: "preview", label: "Preview" },
+    { value: "code", label: "Code" },
+    { value: "props", label: "API Props" },
+  ]}
+  value={viewMode}
+  onChange={setViewMode}
+/>
+```
+
+## API & Props
+
+### `SegmentedControl` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `options` | `readonly SegmentOption<T>[]` | **Required** | Array of segment options `{ value, label, icon?, disabled? }`. |
+| `value` | `T` | **Required** | Controlled active segment value. |
+| `onChange` | `(value: T) => void` | **Required** | Callback fired when active segment changes. |
+| `ariaLabel` | `string` | **Required** | Accessible label identifying the segment group purpose. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
+| `disabled` | `boolean` | `false` | Disables interaction across all segments. |
+| `className` | `string` | `""` | Additional CSS class names. |
+
+### `SegmentOption<T>` Type
+
+```ts
+export type SegmentOption<T extends string> = {
+  value: T;
+  label: ReactNode;
+  icon?: ReactNode;
+  disabled?: boolean;
+};
+```
+
+## Accessibility (a11y)
+
+- **WAI-ARIA Pattern**: Uses fieldset with native `<input type="radio">` segments and `aria-label`.
+- **Keyboard Navigation**:
+  - `ArrowRight` / `ArrowDown`: Move to next enabled segment and select it.
+  - `ArrowLeft` / `ArrowUp`: Move to previous enabled segment and select it.
+
+## Source References
+
+- Implementation: `components/primitives/segments.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`segmentedControlMetadata`)

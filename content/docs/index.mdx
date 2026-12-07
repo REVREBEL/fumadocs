@@ -1,12 +1,74 @@
 ---
-title: Hello World
-description: Your first document
+title: Documentation Overview
+description: Architecture, component families, and design tokens for REVREBEL documentation and applications.
 ---
 
-Welcome to the docs! You can edit this page in `content/docs/index.mdx`.
+import { Cards, Card, Button, Callout, Steps, Step } from '@/components/mdx';
 
-## Heading
+# Welcome to REVREBEL Fumadocs
 
-<Cards>
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+This documentation portal provides the complete design system, UI primitive catalog, native presentation components, and development guides for the REVREBEL platform.
+
+<div className="my-6 flex flex-wrap gap-4 items-center">
+  <a href="/docs/design-system/presentation/shell" className="ap-btn ap-btn--primary">Native Presentation (17 Families)</a>
+  <a href="/docs/design-system/primitives/button" className="ap-btn ap-btn--secondary">UI Primitives (13 Families)</a>
+  <a href="/docs/inventories/families" className="ap-btn ap-btn--outline">Complete 30-Family Matrix</a>
+</div>
+
+---
+
+## Architectural Hierarchy
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                      Next.js App Shell                          │
+├────────────────────────────────┬────────────────────────────────┤
+│ 17 Native Presentation         │ 13 UI Primitives               │
+│ (Shell, Nav, Code, Callout,    │ (Button, DataTable, FormField, │
+│  Tabs, Accordion, Media, etc.) │  Input, Modal, Drawer, etc.)   │
+├────────────────────────────────┴────────────────────────────────┤
+│              Fumadocs Canonical Design Tokens                   │
+│         (--fd-background, --fd-foreground, --fd-primary...)     │
+├─────────────────────────────────────────────────────────────────┤
+│            Admin Portal Aliases (--ap-* -> --fd-*)              │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Core Documentation Sections
+
+<Cards columns={2}>
+  <Card title="Foundations & Design Tokens" href="/docs/design-system/foundations">
+    Discover the canonical `--fd-*` token hierarchy, typography scale, spacing grids, and theme cycle.
+  </Card>
+  <Card title="Distribution & Upgrade Strategy" href="/docs/design-system/distribution">
+    One-way distribution model, package decoupling, and M8 automated upgrade workflows.
+  </Card>
+  <Card title="Interactive Component Catalog" href="/docs/components">
+    Explore live interactive component previews and prop playgrounds across all registered families.
+  </Card>
+  <Card title="Model Page Templates" href="/docs/templates/landing">
+    Reusable page layouts for landing hubs, how-to tutorials, and API endpoint references.
+  </Card>
 </Cards>
+
+---
+
+## Getting Started
+
+<Steps>
+  <Step title="Explore Component Families">
+    Browse through the <a href="/docs/inventories/families">30 component family inventory</a> to find the presentation widgets or UI primitives you need.
+  </Step>
+  <Step title="Test in Interactive Playgrounds">
+    Use the live <a href="/docs/components">Component Playground</a> to experiment with variants, props, and accessibility states in real time.
+  </Step>
+  <Step title="Author MDX Documentation">
+    Follow the <a href="/docs/templates/guide">Guide Template</a> to write rich, accessible documentation pages.
+  </Step>
+</Steps>
+
+<Callout type="info" title="Raw Markdown & AI Tooling">
+  Every documentation page in this portal is accessible in clean Markdown format by appending <code>.md</code> to the URL or accessing the <code>/llms.txt</code> / <code>/llms-full.txt</code> endpoints.
+</Callout>

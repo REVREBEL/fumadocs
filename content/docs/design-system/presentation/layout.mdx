@@ -1,0 +1,92 @@
+---
+title: Content Layout & Foundations
+description: Structural grid containers, vertical stacks, divider rules, and responsive column reflow.
+---
+
+import { Grid } from '@/components/presentation';
+import { Container, Stack, Divider, Card, Surface } from '@/components/primitives';
+
+# Content Layout & Foundations
+
+## Purpose & Overview
+
+The **Layout** family provides structural layout primitives for composing multi-column grids, vertical stacks, reading containers, and surface panels.
+
+## Public components & imports
+
+```tsx
+import { Grid } from "@/components/presentation";
+import {
+  Container,
+  Stack,
+  Divider,
+  Card,
+  Surface,
+} from "@/components/primitives";
+```
+
+## Live examples
+
+### Responsive column grid
+
+<Grid columns={3} gap={16} className="my-4">
+  <Surface className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] text-center">
+    <strong>Column A</strong>
+    <p className="text-sm text-neutral-500">Responsive grid item</p>
+  </Surface>
+  <Surface className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] text-center">
+    <strong>Column B</strong>
+    <p className="text-sm text-neutral-500">Responsive grid item</p>
+  </Surface>
+  <Surface className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] text-center">
+    <strong>Column C</strong>
+    <p className="text-sm text-neutral-500">Responsive grid item</p>
+  </Surface>
+</Grid>
+
+### Vertical stack and surface card
+
+<Container className="my-4">
+  <Card className="p-5">
+    <Stack gap="4">
+      <h3 className="font-semibold text-lg">Surface Container Card</h3>
+      <div className="text-sm text-neutral-600 dark:text-neutral-400">
+        Cards and surfaces provide bounded visual groupings for related documentation elements.
+      </div>
+      <Divider />
+      <span className="text-xs text-neutral-500">Footer detail inside vertical stack.</span>
+    </Stack>
+  </Card>
+</Container>
+
+## Props & API reference
+
+### `Grid` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `1 \| 2 \| 3 \| 4` | `2` | Number of columns on desktop viewports. |
+| `gap` | `number \| string` | `16` | Canonical gap token or pixel spacing between items. |
+| `children` | `React.ReactNode` | **Required** | Content elements rendered in the grid. |
+
+### `Stack` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `gap` | `"1" \| "2" \| "3" \| "4" \| "6" \| "8"` | `"4"` | Vertical space between stacked children. |
+| `align` | `"start" \| "center" \| "end" \| "stretch"` | `"stretch"` | Cross-axis alignment. |
+
+## Responsive behavior
+
+- **Desktop (1000px and above)**: Displays the configured number of columns (1 to 4).
+- **Tablet (760px - 1000px)**: 3-column and 4-column grids reflow cleanly to 2 columns.
+- **Mobile (420px and below)**: Reflows to a single column with preserved spacing gaps.
+
+## Accessibility & Source References
+
+- **Landmarks & Roles**: Layout containers preserve native landmark and document flow semantics.
+- **Implementation**: `components/presentation/Grid.tsx`, `components/primitives/layout.tsx`
+- **Barrel Export**: `components/presentation/index.ts`, `components/primitives/index.ts`
+
+- **Tablet (760px)**: 3-column and 4-column grids collapse to 2 columns.
+- **Mobile (420px and below)**: All multi-column grids reflow to a single vertical column with standard content padding.

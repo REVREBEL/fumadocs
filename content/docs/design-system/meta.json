@@ -4,7 +4,7 @@
     "foundations",
     "distribution",
     "fumadocs-shell",
-    "primitives",
-    "presentation"
+    "presentation",
+    "primitives"
   ]
 }

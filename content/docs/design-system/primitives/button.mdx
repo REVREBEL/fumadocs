@@ -1,16 +1,104 @@
 ---
-title: Button
-description: Primary, secondary, emphasis and text actions from one canonical React implementation.
+title: Button & Action Primitives
+description: Interactive button components supporting canonical model variants, sizes, icon buttons, and loading states.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Button, IconButton, ComponentPlayground } from '@/components/mdx';
 
-# Button
+## Purpose & Overview
 
-The Button establishes the shared action architecture. Primary uses the Forge Dark token; emphasis uses Ember with dark text for AA contrast. Loading and disabled states are part of the component, not separate variants.
+The **Button** primitive family provides the core action triggers across Fumadocs, Admin Portal, and Urban Cowboy applications. It supports canonical visual variants, standard size scales, accessible icon-only buttons, and robust loading/disabled states.
+
+## Live Interactive Playground
+
+Test button variants, sizes, loading spinners, and disabled states in real time:
 
 <ComponentPlayground componentKey="button" />
 
-## Accessibility
+## Public Contract & Imports
 
-Use a visible text label or an accessible name on icon-only actions. Focus, disabled and loading states are native to the button element.
+```tsx
+import { Button, IconButton, type ButtonProps, type IconButtonProps, type ButtonVariant, type ButtonSize } from '@/components/primitives';
+// or inside MDX
+import { Button, IconButton } from '@/components/mdx';
+```
+
+## Variants & Composition
+
+### Canonical Model Variants
+
+- `primary`: High-emphasis solid action button for primary page actions.
+- `secondary`: Neutral medium-emphasis button for secondary actions.
+- `outline`: Bordered button for low-to-medium emphasis actions.
+- `ghost`: Transparent button with hover background for contextual toolbars.
+- `danger` / `destructive`: Red action button for irreversible operations.
+- `link`: Styled as an inline text hyperlink with action button semantics.
+- `subtle`: Low-contrast background button for compact toolbars.
+- `emphasis` / `ember` / `amber`: Warm accent actions.
+
+```tsx
+<div className="flex flex-wrap gap-3">
+  <Button variant="primary">Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="danger">Danger</Button>
+  <Button variant="link">Link Style</Button>
+  <Button variant="subtle">Subtle</Button>
+</div>
+```
+
+### Sizes & Icon Buttons
+
+```tsx
+<div className="flex items-center gap-3">
+  <Button size="sm">Small (sm)</Button>
+  <Button size="md">Medium (md)</Button>
+  <Button size="lg">Large (lg)</Button>
+  <IconButton aria-label="Settings" icon={<span>⚙️</span>} />
+</div>
+```
+
+### Loading & Disabled States
+
+```tsx
+<div className="flex gap-3">
+  <Button loading>Saving...</Button>
+  <Button disabled>Disabled Action</Button>
+</div>
+```
+
+## API & Props
+
+### `Button` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger' \| 'subtle' \| 'link' \| 'emphasis' \| 'destructive' \| 'ember' \| 'amber'` | `'primary'` | Visual styling model variant. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
+| `loading` | `boolean` | `false` | Displays a loading spinner and sets `aria-busy="true"`. |
+| `disabled` | `boolean` | `false` | Disables button interactions. |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native HTML button type. |
+| `className` | `string` | `""` | Additional CSS class names. |
+| `children` | `ReactNode` | — | Button label and content. |
+
+### `IconButton` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `icon` | `ReactNode` | **Required** | Icon component or SVG element to render. |
+| `aria-label` | `string` | **Required** | Accessible name for screen readers. |
+| `variant` | `ButtonVariant` | `'ghost'` | Visual styling variant. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
+
+## Accessibility (a11y)
+
+- **Semantic HTML**: Renders native `<button type="button">` by default to ensure full keyboard and form accessibility without unintended form submissions.
+- **Accessible Name Enforcement**: `IconButton` requires an `aria-label` prop.
+- **Loading State Semantics**: When `loading={true}`, applies `aria-busy="true"` and `disabled` attribute.
+
+## Source References
+
+- Implementation: `components/primitives/actions.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definitions: `lib/component-registry.data.ts` (`buttonMetadata`, `iconButtonMetadata`)

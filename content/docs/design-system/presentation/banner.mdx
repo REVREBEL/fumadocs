@@ -1,0 +1,76 @@
+---
+title: Banners & Announcements
+description: Shell and page-level notification banners with dismiss actions and persistent localStorage storage.
+---
+
+import { Banner, AnnouncementBanner } from '@/components/presentation';
+
+# Banners & Announcements
+
+## Purpose & Overview
+
+The **Banners** family provides persistent and dismissible notification strips for breaking news, version releases, deprecation warnings, and system notices.
+
+## Public components & imports
+
+```tsx
+import {
+  Banner,
+  AnnouncementBanner,
+} from "@/components/presentation";
+```
+
+## Live specimens
+
+### Announcement banner
+
+<div className="my-4">
+  <AnnouncementBanner
+    id="m6-preview-banner"
+    title="Milestone 6 Documentation Complete"
+    description="All 30 native and primitive documentation families are now live with full navigation."
+    href="/docs/components"
+    actionLabel="Explore components →"
+  />
+</div>
+
+### Dismissible banner
+
+<div className="my-4">
+  <Banner id="banner-notice-example" changeId="v1.0">
+    <div className="flex items-center justify-between w-full">
+      <span><strong>Update available:</strong> Fumadocs M6 templates and interactive playgrounds are ready for review.</span>
+    </div>
+  </Banner>
+</div>
+
+## Props & API reference
+
+### `Banner` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | **Required** | Unique persistence identifier in `localStorage`. |
+| `changeId` | `string` | `undefined` | Secondary version key; changing this re-displays previously dismissed banners. |
+| `variant` | `"info" \| "warning" \| "success" \| "error"` | `"info"` | Visual semantic intent. |
+| `children` | `React.ReactNode` | **Required** | Content displayed inside the banner. |
+
+### `AnnouncementBanner` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | **Required** | Unique storage identifier. |
+| `title` | `string` | **Required** | Primary announcement headline. |
+| `description` | `string` | `undefined` | Secondary descriptive text. |
+| `href` | `string` | `undefined` | Navigation link URL. |
+| `actionLabel` | `string` | `undefined` | Custom label for the call-to-action button. |
+
+## Accessibility & Source References
+
+- **Cross-tab synchronization**: Banners listen to `window.addEventListener("storage", ...)` so dismissing a banner in one tab immediately updates other open tabs.
+- **Accessible Dismissal**: Close buttons provide explicit `aria-label="Dismiss banner"`.
+- **Implementation**: `components/presentation/Banner.tsx`
+- **Barrel Export**: `components/presentation/index.ts`
+- **MDX Integration**: `components/mdx.tsx`
+- **Dismiss button**: Includes an explicit `aria-label="Dismiss banner"` for assistive technologies.
+- **State reset**: When `id` or `changeId` changes, the banner clears stale dismissal state and renders visibly.

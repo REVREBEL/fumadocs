@@ -1,0 +1,96 @@
+---
+title: API Reference Template
+description: Structured API endpoint and component interface reference template.
+---
+
+import { EndpointLabel, Tabs, Tab, Callout, TypeTable } from '@/components/mdx';
+
+# API Reference Template
+
+This template establishes the standard layout for REST/GraphQL endpoints, SDK client methods, and component props tables.
+
+<Callout type="info" title="Illustrative Specification">
+  The endpoint parameters and code snippets below demonstrate the recommended documentation layout for REST and SDK references.
+</Callout>
+
+---
+
+## Endpoint: Create Project
+
+<EndpointLabel method="POST" path="/api/v1/projects" />
+
+Creates a new project in the designated organization workspace.
+
+### Request Headers
+
+| Header | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `Authorization` | `string` | **Yes** | Bearer token: `Bearer <token>` |
+| `Content-Type` | `string` | **Yes** | Must be `application/json` |
+| `X-Workspace-ID` | `string` | No | Target workspace identifier |
+
+### Request Body Parameters
+
+| Parameter | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | **Yes** | Unique human-readable name of the project. |
+| `description` | `string` | No | Optional description text (max 500 characters). |
+| `tier` | `'starter' \| 'pro' \| 'enterprise'` | No | Project resource tier (default: `'starter'`). |
+| `tags` | `string[]` | No | Array of category or metadata tags. |
+
+### Code Examples (Conceptual)
+
+<Tabs items={["cURL", "TypeScript SDK", "Python"]}>
+  <Tab value="cURL">
+```bash
+curl -X POST https://api.example.com/v1/projects \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Design System Hub",
+    "tier": "pro",
+    "tags": ["docs", "design-system"]
+  }'
+```
+  </Tab>
+  <Tab value="TypeScript SDK">
+```ts
+// Illustrative TypeScript SDK example
+import { ExampleApiClient } from '@example/api-sdk';
+
+const client = new ExampleApiClient({ apiKey: process.env.API_KEY || 'YOUR_API_KEY' });
+
+const project = await client.projects.create({
+  name: 'Design System Hub',
+  tier: 'pro',
+  tags: ['docs', 'design-system'],
+});
+
+console.log('Project created:', project.id);
+```
+  </Tab>
+  <Tab value="Python">
+```python
+# Illustrative Python SDK example
+from example_sdk import ApiClient
+
+client = ApiClient(api_key="YOUR_API_KEY")
+
+project = client.projects.create(
+    name="Design System Hub",
+    tier="pro",
+    tags=["docs", "design-system"]
+)
+print(f"Created project: {project.id}")
+```
+  </Tab>
+</Tabs>
+
+### Response Codes
+
+| Status Code | Meaning | Description |
+| :--- | :--- | :--- |
+| `201 Created` | Project successfully initialized. | Returns project object with assigned `id` and timestamps. |
+| `400 Bad Request` | Validation failure. | Missing required fields or invalid name format. |
+| `401 Unauthorized` | Invalid authentication token. | Expired or missing Bearer token. |
+| `409 Conflict` | Name already exists. | A project with this name already exists in this workspace. |

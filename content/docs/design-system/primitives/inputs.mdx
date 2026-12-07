@@ -1,16 +1,66 @@
 ---
-title: Input Controls
-description: Text input, textarea, select, checkbox, radio and switch on a shared visual foundation.
+title: Inputs & Text Fields
+description: Single-line text input fields supporting search, password entry, number entry, prefixes, suffixes, and validation states.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Input, ComponentPlayground } from '@/components/mdx';
 
-# Input Controls
+## Purpose & Overview
 
-Inputs align visually with buttons of equivalent size. Labels and validation messages are associated explicitly rather than implied by layout.
+The **Input** primitive provides styled, accessible single-line text entry fields for data capture, search bars, authentication forms, and numerical configuration. Specific input modes (search, password, number, email, tel) are native `type` attributes on the unified `Input` component.
+
+## Live Interactive Playground
+
+Test text inputs, prefixes, suffixes, disabled, and validation states:
 
 <ComponentPlayground componentKey="input" />
 
-## Accessibility
+## Public Contract & Imports
 
-Every control needs an associated label. The switch uses the `switch` role and exposes `aria-checked`.
+```tsx
+import { Input, type InputProps } from '@/components/primitives';
+// or inside MDX
+import { Input } from '@/components/mdx';
+```
+
+## Composition & Variants
+
+```tsx
+<div className="flex flex-col gap-4 max-w-md">
+  <Input placeholder="Standard text input" />
+  <Input type="search" placeholder="Search documentation..." />
+  <Input type="password" placeholder="Enter password" />
+  <Input type="number" min={0} max={100} defaultValue={10} />
+  <Input prefix={<span className="text-xs">https://</span>} placeholder="revrebel.io" />
+  <Input aria-invalid="true" defaultValue="invalid@" />
+</div>
+```
+
+## API & Props
+
+### `Input` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `type` | `string` | `'text'` | Native HTML input type (`'text'`, `'search'`, `'password'`, `'number'`, `'email'`, `'tel'`, `'url'`). |
+| `value` | `string \| number` | — | Controlled input value. |
+| `defaultValue` | `string \| number` | — | Default uncontrolled value. |
+| `placeholder` | `string` | — | Instructional placeholder text. |
+| `disabled` | `boolean` | `false` | Disables input interactions. |
+| `readOnly` | `boolean` | `false` | Prevents value mutation while preserving focusability and selection. |
+| `required` | `boolean` | `false` | Marks the input as required for form submission. |
+| `prefix` | `ReactNode` | — | Optional visual icon or text prefix inside the input container. |
+| `suffix` | `ReactNode` | — | Optional visual icon or text suffix inside the input container. |
+| `className` | `string` | `""` | Additional CSS class names. |
+
+## Accessibility (a11y)
+
+- **Native Controls**: Renders semantic `<input>` elements supporting all native keyboard navigation and autocomplete behaviors.
+- **Form Context Integration**: Automatically inherits `id`, `required`, `aria-describedby`, and `aria-invalid` from enclosing `FormField`.
+- **Focus Indicators**: Highlights input with high-contrast `--fd-accent-focus` outline on focus.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`inputMetadata`)

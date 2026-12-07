@@ -1,3 +1,5 @@
+"use client";
+
 import { type ReactNode, useEffect, useState } from "react";
 import { isNavItemActive } from "@/components/fumadocs-shell";
 import {

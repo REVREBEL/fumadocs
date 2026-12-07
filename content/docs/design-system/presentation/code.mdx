@@ -1,0 +1,99 @@
+---
+title: Code Blocks & Terminal
+description: Syntax-highlighted code snippets, tabbed language switchers, and terminal command execution blocks.
+---
+
+import { CodeTabs, TerminalBlock, CodeBlock, Pre } from '@/components/presentation';
+
+# Code Blocks & Terminal
+
+## Purpose & Overview
+
+The **Code** family provides highlighted source blocks, tabbed language switchers (e.g. `pnpm` / `npm` / `yarn`), line numbering, filename headers, and interactive terminal display cards with copy actions.
+
+## Public components & imports
+
+```tsx
+import {
+  CodeBlock,
+  Pre,
+  CodeBlockTab,
+  CodeBlockTabs,
+  CodeBlockTabsList,
+  CodeBlockTabsTrigger,
+  DynamicCodeBlock,
+  CodeTabs,
+  TerminalBlock,
+} from "@/components/presentation";
+```
+
+## Live examples
+
+### Tabbed package manager commands
+
+<div className="my-4">
+  <CodeTabs
+    tabs={[
+      {
+        id: "pnpm",
+        label: "pnpm",
+        content: "pnpm add @fumadocs/ui @fumadocs/core",
+      },
+      {
+        id: "npm",
+        label: "npm",
+        content: "npm install @fumadocs/ui @fumadocs/core",
+      },
+      {
+        id: "yarn",
+        label: "yarn",
+        content: "yarn add @fumadocs/ui @fumadocs/core",
+      },
+    ]}
+  />
+</div>
+
+### Interactive terminal block
+
+<div className="my-4">
+  <TerminalBlock
+    command="npm run build"
+    output={`> fumadocs@0.0.69 build
+> next build
+
+✓ Compiled successfully
+✓ Generating static pages (124/124)
+✓ Finalizing page optimization`}
+  />
+</div>
+
+### Standard code block with syntax highlighting
+
+```tsx title="shell.config.ts" {3}
+export const docsShellConfig = {
+  title: "Documentation",
+  library: "native",
+  theme: "system",
+};
+```
+
+## Props & API reference
+
+### `CodeTabs` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tabs` | `Array<{ id: string; label: string; content: string; language?: string }>` | **Required** | Tab definitions with labels and code content. |
+| `defaultTab` | `string` | First tab ID | Active tab on initial render. |
+
+### `TerminalBlock` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `command` | `string` | **Required** | The shell command string. |
+| `output` | `string` | `undefined` | Optional multi-line terminal output text. |
+
+## Accessibility & copy feedback
+
+- **Keyboard activation**: Tab headers support arrow key navigation and <kbd>Enter</kbd> / <kbd>Space</kbd> selection.
+- **Copy button**: Built-in copy actions announce status to screen readers and reset visual checkmark indicators after 2 seconds.

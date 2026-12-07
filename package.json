@@ -10,7 +10,7 @@
     "studio": "fumadocs-studio",
     "types:check": "next typegen && tsc --noEmit",
     "lint": "biome check",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
     "lint:summary": "npx biome check --reporter=summary",
     "lint:fix": "npx biome check --write --max-diagnostics 500",
     "format": "biome format --write",

@@ -1,5 +1,6 @@
 import defaultMdxComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
+import { ComponentPlayground } from "./ComponentPlayground";
 import {
   Accordion,
   AccordionGroup,
@@ -10,6 +11,7 @@ import {
   Breadcrumb,
   Callout,
   CardGrid,
+  Cards,
   CodeBlock,
   CodeBlockTab,
   CodeBlockTabs,
@@ -66,6 +68,10 @@ import {
   Text,
 } from "./primitives";
 
+export * from "./presentation";
+export * from "./primitives";
+export { ComponentPlayground };
+
 const presentationComponents = {
   Accordion,
   AccordionGroup,
@@ -77,6 +83,7 @@ const presentationComponents = {
   Callout,
   Card,
   CardGrid,
+  Cards,
   Code,
   CodeBlock,
   CodeBlockTab,

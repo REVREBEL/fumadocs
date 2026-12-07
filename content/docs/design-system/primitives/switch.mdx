@@ -1,0 +1,71 @@
+---
+title: Switch & Toggle
+description: Binary toggle switch controls for immediate state activation, preference toggling, and settings menus.
+---
+
+import { Switch, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Switch** primitive provides a high-affordance binary toggle switch used for settings, dark mode toggles, and feature activations. It responds immediately without requiring an explicit form submission.
+
+## Interactive Preview
+
+Below are live examples of Switch toggles:
+
+<div className="p-6 rounded-xl border border-fd-border bg-fd-card/50 flex flex-col gap-4 max-w-md my-4">
+  <Switch label="Automatic Sync" defaultChecked />
+  <Switch label="Debug Mode" />
+</div>
+
+## Public Contract & Imports
+
+```tsx
+import { Switch, type SwitchProps } from '@/components/primitives';
+// or inside MDX
+import { Switch } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<div className="flex flex-col gap-4 max-w-md">
+  <Switch
+    label="Enable Analytics"
+    defaultChecked
+    onCheckedChange={(checked) => console.log('Analytics toggled:', checked)}
+  />
+  <Switch
+    label="Beta Features"
+    disabled
+  />
+</div>
+```
+
+## API & Props
+
+### `Switch` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `checked` | `boolean` | — | Controlled boolean state. |
+| `defaultChecked` | `boolean` | `false` | Uncontrolled default state. |
+| `label` | `ReactNode` | — | Accessible label text rendered adjacent to the toggle switch. |
+| `disabled` | `boolean` | `false` | Disables interaction. |
+| `required` | `boolean` | `false` | Marks switch as required for form validation. |
+| `onChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Standard native change handler. |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Convenience callback receiving the next boolean value. |
+| `className` | `string` | `""` | Additional CSS class names. |
+
+## Accessibility (a11y)
+
+- **Role & State**: Uses `role="switch"` and `aria-checked="true|false"` on native `<input type="checkbox">` base.
+- **Keyboard Navigation**:
+  - `Space`: Toggles switch state.
+  - `Tab`: Moves focus to/from the switch with high-contrast `--fd-accent-focus` outline.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Form Composition: `components/primitives/FormFields.tsx`

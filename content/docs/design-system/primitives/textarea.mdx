@@ -1,0 +1,64 @@
+---
+title: Textarea
+description: Multi-line text area inputs with configurable resize behaviors and accessible form validation styling.
+---
+
+import { Textarea, ComponentPlayground } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Textarea** primitive provides multi-line text input for descriptions, Markdown documentation authoring, JSON payloads, and support inquiries. It includes support for fixed rows, configurable resize directions, and automatic ARIA form integration.
+
+## Interactive Preview
+
+Below are live examples of Textarea components:
+
+<div className="p-6 rounded-xl border border-fd-border bg-fd-card/50 flex flex-col gap-4 max-w-lg my-4">
+  <Textarea placeholder="Enter documentation notes here..." rows={3} />
+</div>
+
+## Public Contract & Imports
+
+```tsx
+import { Textarea, type TextareaProps } from '@/components/primitives';
+// or inside MDX
+import { Textarea } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<div className="flex flex-col gap-4 max-w-lg">
+  <Textarea placeholder="Enter detailed project description..." rows={4} resize="vertical" />
+  <Textarea placeholder="Read-only JSON payload..." rows={3} readOnly defaultValue="{ \"env\": \"prod\" }" />
+</div>
+```
+
+## API & Props
+
+### `Textarea` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `rows` | `number` | `2` | Initial visible text lines. |
+| `resize` | `'none' \| 'vertical' \| 'horizontal' \| 'both'` | `'vertical'` | Configures CSS `resize` behavior. |
+| `value` | `string` | — | Controlled textarea string value. |
+| `defaultValue` | `string` | — | Uncontrolled default value. |
+| `placeholder` | `string` | — | Instructional placeholder text. |
+| `disabled` | `boolean` | `false` | Disables interaction and dims control. |
+| `readOnly` | `boolean` | `false` | Prevents editing while preserving text selection and focusability. |
+| `required` | `boolean` | `false` | Marks textarea as required. |
+| `onChange` | `(event: ChangeEvent<HTMLTextAreaElement>) => void` | — | Standard native change handler. |
+| `className` | `string` | `""` | Additional CSS class names. |
+
+## Accessibility (a11y)
+
+- **Semantic HTML**: Renders native `<textarea>` elements with complete keyboard and assistive technology support.
+- **Form Context Integration**: Automatically links to `id`, `htmlFor`, `aria-describedby`, and `aria-invalid` from parent `FormField`.
+- **Focus Indicators**: Standardized high-contrast `--fd-accent-focus` outline.
+
+## Source References
+
+- Implementation: `components/primitives/forms.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Form Composition: `components/primitives/FormFields.tsx`

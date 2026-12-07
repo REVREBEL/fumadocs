@@ -1,0 +1,118 @@
+---
+title: Tables & Expandable Properties
+description: Multi-column data display, API property documentation, and recursive property disclosure tables.
+---
+
+import { Table, PropertyTable, PropertyRow, PropertyExpander } from '@/components/presentation';
+
+# Tables & Expandable Properties
+
+## Purpose & Overview
+
+The **Tables & Expandable Properties** family provides structured tabular presentation for comparison matrices, prop schemas, and deeply nested API response objects with recursive disclosure, type tags, and expand/collapse all controls.
+
+## Public components & imports
+
+```tsx
+import {
+  Table,
+  PropertyTable,
+  PropertyRow,
+  PropertyExpander,
+  TypeTable,
+} from "@/components/presentation";
+```
+
+## Live examples
+
+### Expandable property table
+
+<div className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <PropertyTable
+    title="Resource response properties"
+    rows={[
+      {
+        name: "id",
+        type: "string",
+        required: true,
+        description: "Unique resource identifier.",
+      },
+      {
+        name: "options",
+        type: "object",
+        description: "Configurable resource options.",
+        children: [
+          {
+            name: "enabled",
+            type: "boolean",
+            default: "true",
+            description: "Whether the feature is actively enabled.",
+          },
+          {
+            name: "mode",
+            type: '"standard" | "compact"',
+            default: '"standard"',
+            description: "Rendering display mode.",
+          },
+        ],
+      },
+      {
+        name: "tags",
+        type: "string[]",
+        description: "Search keywords associated with the item.",
+      },
+    ]}
+  />
+</div>
+
+### Standard data table
+
+<div className="my-4">
+  <Table>
+    <thead>
+      <tr>
+        <th>Method</th>
+        <th>Endpoint</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/resources</code></td>
+        <td>List all available resources.</td>
+      </tr>
+      <tr>
+        <td><code>POST</code></td>
+        <td><code>/api/resources</code></td>
+        <td>Create a new resource instance.</td>
+      </tr>
+    </tbody>
+  </Table>
+</div>
+
+## Props & API reference
+
+### `PropertyTable` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `undefined` | Optional table header title. |
+| `rows` | `PropertyRowData[]` | **Required** | Array of property row configurations. |
+| `defaultOpen` | `boolean` | `false` | Whether nested property objects start expanded. |
+
+### Property row shape (`PropertyRowData`)
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | Property name identifier. |
+| `type` | `string` | TypeScript type string (e.g. `string`, `number`, `object`). |
+| `required` | `boolean` | Marks the property as required vs optional. |
+| `default` | `string` | Default value string. |
+| `description` | `string` | Explanation of property purpose. |
+| `children` | `PropertyRowData[]` | Recursive nested properties when `type` is an object. |
+
+## Accessibility & behavior
+
+- **Interactive disclosure**: Property disclosure rows utilize semantic `<details>` and `<summary>` elements with accessible `<button>` triggers.
+- **Bulk expansion**: "Expand all" and "Collapse all" buttons recursively toggle all nested disclosure targets in the hierarchy.

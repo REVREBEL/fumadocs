@@ -1,0 +1,103 @@
+---
+title: Navigation
+description: Menu composition, nested groups, page links, breadcrumbs, and pagination controls.
+---
+
+import { Breadcrumb, PageNavigation } from '@/components/presentation';
+import { Menu, MenuHeader, MenuList, MenuItem, NavButton } from '@/components/navbars';
+
+# Navigation
+
+## Purpose & Overview
+
+The **Navigation** family coordinates discovery across documentation hierarchies. It encompasses in-page breadcrumbs, multi-level sidebar trees with roving focus, collapsible menu expanders, and previous/next page pagination links.
+
+## Public components & imports
+
+Import presentation navigation helpers from `@/components/presentation`:
+
+```tsx
+import {
+  Breadcrumb,
+  PageNavigation,
+} from "@/components/presentation";
+```
+
+Import menu and sidebar components from `@/components/navbars`:
+
+```tsx
+import {
+  Menu,
+  MenuHeader,
+  MenuList,
+  MenuItem,
+  MenuSeparator,
+  MenuExpander,
+  NavButton,
+  GridButtons,
+  Sidebar,
+  TopNavbar,
+  LogoPill,
+} from "@/components/navbars";
+```
+
+## Live examples
+
+### Breadcrumb trail
+
+<div className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <Breadcrumb
+    items={[
+      { label: "Docs", href: "/docs" },
+      { label: "Design System", href: "/docs/design-system/foundations" },
+      { label: "Navigation" },
+    ]}
+  />
+</div>
+
+### Sidebar menu composition
+
+<div className="max-w-xs p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <Menu>
+    <MenuHeader>DOCUMENTATION</MenuHeader>
+    <MenuList>
+      <MenuItem>
+        <NavButton label="Overview" href="/docs" active />
+      </MenuItem>
+      <MenuItem>
+        <NavButton label="Components" href="/docs/components" />
+      </MenuItem>
+    </MenuList>
+  </Menu>
+</div>
+
+### Pagination links
+
+<div className="p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
+  <PageNavigation
+    previous={{ title: "Global Shell", href: "/docs/design-system/presentation/shell" }}
+    next={{ title: "Search & Utility", href: "/docs/design-system/presentation/search" }}
+  />
+</div>
+
+## Props & API reference
+
+### `Breadcrumb` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `Array<{ label: string; href?: string }>` | `[]` | Ordered breadcrumb hierarchy items. |
+| `className` | `string` | `undefined` | Additional CSS class names. |
+
+### `PageNavigation` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `previous` | `{ title: string; href: string }` | `undefined` | Previous documentation page link. |
+| `next` | `{ title: string; href: string }` | `undefined` | Next documentation page link. |
+
+## Accessibility contracts
+
+- **ARIA landmarks**: Navigation lists use `<nav aria-label="...">` and unordered lists `<ul>` with `<li role="listitem">`.
+- **Active state**: Current page items declare `aria-current="page"`.
+- **Keyboard interaction**: Expanders toggle open/closed state on <kbd>Enter</kbd> or <kbd>Space</kbd>.

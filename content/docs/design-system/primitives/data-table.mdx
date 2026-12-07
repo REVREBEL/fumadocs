@@ -1,16 +1,107 @@
 ---
 title: Data Table
-description: Readable tabular data with aligned columns, captions and density modes.
+description: High-density interactive tabular data display with sorting, filtering, row expansion, density control, and keyboard navigation.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { DataTable, ComponentPlayground } from '@/components/mdx';
 
-# Data Table
+## Purpose & Overview
 
-Tables prioritize comparability: consistent header treatment, tabular numerals for aligned figures and intentional overflow only when genuinely needed.
+The **DataTable** primitive delivers high-density, accessible data grids for administrative dashboards, analytics views, and inventory listings. It supports controlled/uncontrolled sorting, search filtering, collapsible child row expansion, and stable row identity preservation across sort and filter operations.
+
+## Live Interactive Playground
+
+Explore sorting, filtering, row expansion, and responsive behavior:
 
 <ComponentPlayground componentKey="data-table" />
 
-## Accessibility
+## Public Contract & Imports
 
-A caption is always present, visually hidden where the heading already names the table. Column headers use `scope="col"`.
+```tsx
+import { DataTable, type DataTableProps, type DataTableColumn } from '@/components/primitives';
+// or inside MDX
+import { DataTable } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+const columns: DataTableColumn<{ id: string; name: string; category: string; status: string }>[] = [
+  { key: 'id', label: 'ID', sortable: true },
+  { key: 'name', label: 'Component Name', sortable: true },
+  { key: 'category', label: 'Category' },
+  { key: 'status', label: 'Status' },
+];
+
+const rows = [
+  { id: '1', name: 'Button', category: 'Actions', status: 'Stable' },
+  { id: '2', name: 'DataTable', category: 'Data Display', status: 'Stable' },
+  { id: '3', name: 'Modal', category: 'Overlays', status: 'In Review' },
+];
+
+<DataTable
+  columns={columns}
+  rows={rows}
+  getKey={(row) => row.id}
+  filterable
+  density="standard"
+/>
+```
+
+## Advanced Features
+
+### Row Expansion & Child Views
+
+Render nested details or sub-tables with stable expansion identity:
+
+```tsx
+<DataTable
+  columns={columns}
+  rows={rows}
+  getKey={(row) => row.id}
+  renderExpandedRow={(row) => (
+    <div className="p-4 bg-fd-bg-surface-subtle rounded border border-fd-border-subtle text-sm">
+      <p className="font-semibold mb-1">Details for {row.name}</p>
+      <p>Component identifier: <code>{row.id}</code> — Category: {row.category}</p>
+    </div>
+  )}
+/>
+```
+
+## API & Props
+
+### `DataTable` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `columns` | `readonly DataTableColumn<T>[]` | **Required** | Column definitions with keys, labels, sortable flags, alignment, and custom cell renderers. |
+| `rows` | `readonly T[]` | **Required** | Array of row data records. |
+| `getKey` | `(row: T, index: number) => string` | — | Stable unique row key generator. |
+| `caption` | `string` | `'Data table'` | Accessible table caption for screen readers. |
+| `emptyMessage` | `string` | `'No records to display.'` | Text rendered when rows array is empty. |
+| `density` | `'compact' \| 'standard' \| 'spacious'` | `'standard'` | Row vertical padding and font size scale. |
+| `sortKey` | `string` | — | Controlled active sort column key. |
+| `sortDir` | `'asc' \| 'desc' \| null` | — | Controlled sort direction. |
+| `defaultSortKey` | `string` | — | Uncontrolled default sort column. |
+| `defaultSortDir` | `'asc' \| 'desc'` | — | Uncontrolled default sort direction. |
+| `onSortChange` | `(sortKey: string, sortDir: 'asc' \| 'desc' \| null) => void` | — | Callback fired when column sorting changes. |
+| `filterable` | `boolean` | `false` | Enables built-in client-side text filtering. |
+| `filterValue` | `string` | — | Controlled filter query string. |
+| `filterPlaceholder` | `string` | `'Filter records...'` | Placeholder text for the search filter input. |
+| `onFilterChange` | `(value: string) => void` | — | Callback fired when filter query changes. |
+| `expandedRows` | `readonly string[] \| Set<string>` | — | Controlled collection of expanded row keys. |
+| `defaultExpandedRows` | `readonly string[]` | `[]` | Uncontrolled default expanded row keys. |
+| `onToggleRow` | `(rowKey: string) => void` | — | Callback fired when a row's expansion is toggled. |
+| `renderExpandedRow` | `(row: T) => ReactNode` | — | Render function for expandable row detail content. |
+
+## Accessibility (a11y)
+
+- **Semantic HTML Table Markup**: Renders semantic `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` elements with appropriate `scope="col"`.
+- **Sort Indicators & ARIA**: Sortable headers render with `aria-sort="ascending|descending|none"`.
+- **Row Expansion ARIA**: Expansion toggles use `<button aria-expanded="true|false">` with clear accessible labels.
+
+## Source References
+
+- Implementation: `components/primitives/data-table.tsx`
+- Barrel Export: `components/primitives/index.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`dataTableMetadata`)

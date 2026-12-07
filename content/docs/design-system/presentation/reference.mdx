@@ -1,0 +1,89 @@
+---
+title: Reference
+description: In-page navigation, API badges, GitHub repository metadata, and cross-reference components.
+---
+
+import { InlineTOC, GithubInfo, EndpointLabel, AnchorLink } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Reference** family provides inline metadata badges, in-page Table of Contents (`InlineTOC`), repository source linking (`GithubInfo`), HTTP/gRPC endpoint labels (`EndpointLabel`), and deep-linking anchors (`AnchorLink`) for comprehensive API documentation and developer guides.
+
+## Public Contract & Imports
+
+```tsx
+import { InlineTOC, GithubInfo, EndpointLabel, AnchorLink } from '@/components/presentation';
+// or inside MDX
+import { InlineTOC, GithubInfo, EndpointLabel, AnchorLink } from '@/components/mdx';
+```
+
+## Composition & Examples
+
+### HTTP Endpoint Labels
+
+```tsx
+<div className="flex flex-col gap-2">
+  <EndpointLabel method="GET" path="/api/v1/projects" />
+  <EndpointLabel method="POST" path="/api/v1/projects" />
+  <EndpointLabel method="DELETE" path="/api/v1/projects/:id" />
+</div>
+```
+
+### GitHub Repository Info
+
+Display repository stars, fork count, or direct links to source files:
+
+```tsx
+<GithubInfo
+  owner="REVREBEL"
+  repo="fumadocs"
+  path="components/presentation/index.ts"
+  branch="main"
+/>
+```
+
+### Inline Table of Contents
+
+Render an in-page mini-TOC for long sections or multi-part articles:
+
+```tsx
+<InlineTOC />
+```
+
+## API & Props
+
+### `EndpointLabel` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `method` | `'GET' \| 'POST' \| 'PUT' \| 'PATCH' \| 'DELETE' \| 'HEAD' \| 'OPTIONS'` | `'GET'` | HTTP method verb with color-coded badges. |
+| `path` | `string` | — | API endpoint route path or pattern. |
+| `className` | `string` | — | Additional CSS class names. |
+
+### `GithubInfo` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `owner` | `string` | — | GitHub repository owner/organization. |
+| `repo` | `string` | — | GitHub repository name. |
+| `path` | `string` | — | Optional path to specific file or directory. |
+| `branch` | `string` | `'main'` | Target git branch or tag. |
+
+### `AnchorLink` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | — | Target heading or section anchor identifier. |
+| `children` | `ReactNode` | — | Link text or icon. |
+
+## Accessibility (a11y)
+
+- **Semantic Color & Contrast**: `EndpointLabel` uses both high-contrast text and distinctive badge colors to ensure method badges are identifiable by colorblind users.
+- **Deep Linking Semantics**: `AnchorLink` outputs `<a href="#...">` with accessible screen-reader titles and focusable targets.
+- **TOC Landmarks**: `InlineTOC` is enclosed in a `<nav aria-label="Page sub-navigation">` landmark with semantic nested lists.
+
+## Source References
+
+- Implementation: `components/presentation/reference.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- MDX Integration: `components/mdx.tsx`

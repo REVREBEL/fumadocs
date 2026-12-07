@@ -1,0 +1,90 @@
+---
+title: Files & Trees
+description: File tree and directory hierarchy visualization components for repository structure documentation.
+---
+
+import { Files, Folder, File } from '@/components/mdx';
+
+## Purpose & Overview
+
+The **Files & Trees** family renders interactive and static folder structures, file hierarchies, and package layouts. It helps developers understand project organization, config locations, and code repository structure at a glance.
+
+## Public Contract & Imports
+
+```tsx
+import { Files, Folder, File } from '@/components/presentation';
+// or inside MDX
+import { Files, Folder, File } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<Files>
+  <Folder name="app" defaultOpen>
+    <Folder name="(home)">
+      <File name="page.tsx" />
+      <File name="layout.tsx" />
+    </Folder>
+    <Folder name="docs">
+      <File name="[[...slug]]/page.tsx" />
+    </Folder>
+  </Folder>
+  <Folder name="components" defaultOpen>
+    <Folder name="presentation">
+      <File name="shell.tsx" />
+      <File name="tabs.tsx" />
+      <File name="index.ts" />
+    </Folder>
+    <Folder name="primitives">
+      <File name="actions.tsx" />
+      <File name="data-table.tsx" />
+      <File name="index.ts" />
+    </Folder>
+  </Folder>
+  <File name="package.json" />
+  <File name="tsconfig.json" />
+</Files>
+```
+
+## API & Props
+
+### `Files` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `className` | `string` | — | Additional CSS class names for the file tree container. |
+| `children` | `ReactNode` | — | Nested `Folder` and `File` elements. |
+
+### `Folder` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | — | Directory name displayed in the folder row. |
+| `defaultOpen` | `boolean` | `false` | Whether the folder starts expanded. |
+| `disabled` | `boolean` | `false` | Prevents expanding/collapsing the folder. |
+| `children` | `ReactNode` | — | Nested files and subfolders. |
+
+### `File` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `name` | `string` | — | File name with extension. Icons auto-resolve based on extension. |
+| `icon` | `ReactNode` | auto | Custom icon override for the file. |
+| `className` | `string` | — | Additional CSS class names. |
+
+## Accessibility (a11y)
+
+- **Tree Pattern**: Follows ARIA `role="tree"`, `role="treeitem"`, and `role="group"` semantics for hierarchical navigation.
+- **State Indicators**: Folders indicate expansion state using `aria-expanded="true|false"`.
+- **Keyboard Navigation**:
+  - `ArrowRight`: Expands a closed folder or moves to the first child.
+  - `ArrowLeft`: Collapses an open folder or moves to parent folder.
+  - `ArrowDown` / `ArrowUp`: Moves focus between visible files and folders.
+  - `Enter` / `Space`: Toggles expansion of focused folder item.
+
+## Source References
+
+- Implementation: `components/presentation/files.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- MDX Integration: `components/mdx.tsx`

@@ -1,14 +1,70 @@
 ---
 title: Steps
-description: Ordered procedures with numbered markers and a connecting rule.
+description: Sequential procedure and numbered step list components for guided walkthroughs and tutorials.
 ---
 
-import { ComponentPlayground } from '@/components/playground';
+import { Steps, Step, ComponentPlayground } from '@/components/mdx';
 
-# Steps
+## Purpose & Overview
 
-Steps make a sequence visible. Keep each step to one action and put the detail inside it rather than adding another step.
+The **Steps** family structures multi-stage tutorials, setup guides, and operational procedures into clearly numbered, visually connected milestones. It provides progressive navigation with automatic step numbering, optional custom status indicators, and collapsible secondary details.
+
+## Live Interactive Playground
+
+Test step configurations, custom step numbers, and nested code blocks:
 
 <ComponentPlayground componentKey="steps" />
 
-The markers are generated in CSS, so authors only provide the ordered items. A connecting rule links consecutive steps and collapses on narrow screens.
+## Public Contract & Imports
+
+```tsx
+import { Steps, Step } from '@/components/presentation';
+// or inside MDX
+import { Steps, Step } from '@/components/mdx';
+```
+
+## Composition & Basic Usage
+
+```tsx
+<Steps>
+  <Step title="Install Prerequisites">
+    Ensure you have Node.js 18+ and npm installed on your system.
+  </Step>
+  <Step title="Initialize the Repository">
+    Clone the Fumadocs starter template and install dependencies.
+  </Step>
+  <Step title="Start Development Server">
+    Launch the Next.js local development server with `npm run dev`.
+  </Step>
+</Steps>
+```
+
+## API & Props
+
+### `Steps` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `className` | `string` | — | Additional CSS class names for the outer container. |
+| `children` | `ReactNode` | — | One or more `Step` components. |
+
+### `Step` Props
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `title` | `ReactNode` | — | Heading title rendered alongside the step index badge. |
+| `className` | `string` | — | Additional CSS class names for the step item. |
+| `children` | `ReactNode` | — | Step body content, explanations, or code blocks. |
+
+## Accessibility (a11y)
+
+- **Semantic List Markup**: Outer container renders as an ordered list (`<ol>`) or custom list role, with each milestone item wrapped in an `<li>`.
+- **Step Counters**: Automatically numbered visually while exposing clear numeric semantics to screen readers without relying solely on CSS counters.
+- **Heading Hierarchy**: Step titles render with appropriate heading levels (`<h3>` or configurable) to maintain a logical document outline.
+
+## Source References
+
+- Implementation: `components/presentation/steps.tsx`
+- Barrel Export: `components/presentation/index.ts`
+- MDX Integration: `components/mdx.tsx`
+- Registry Definition: `lib/component-registry/definitions/steps.ts`
