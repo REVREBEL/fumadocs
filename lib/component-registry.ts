@@ -46,6 +46,7 @@ import {
 import { Badge, type BadgeProps } from "@/components/primitives/status";
 import {
   accordionMetadata,
+  BADGE_CATEGORIES,
   BADGE_VARIANTS,
   BUTTON_SIZES,
   BUTTON_VARIANTS,
@@ -163,6 +164,8 @@ function tableColumns(
       key: asString(column.key),
       label: asString(column.label),
       align: column.align === "end" ? ("end" as const) : undefined,
+      sortable:
+        column.sortable !== undefined ? asBoolean(column.sortable) : undefined,
     };
   });
 }
@@ -174,6 +177,7 @@ function tableRows(value: SerializableValue | undefined): readonly RoomRow[] {
       room: asString(row.room),
       type: asString(row.type),
       ready: asString(row.ready),
+      details: asString(row.details) || undefined,
     };
   });
 }
@@ -239,19 +243,48 @@ const prepareCard = (
 
 const prepareDataTable = (
   values: Record<string, SerializableValue>,
-): DataTableProps<RoomRow> => ({
-  density: oneOf(values.density, DENSITY_OPTIONS, "standard"),
-  caption: asString(values.caption, "Room readiness"),
-  emptyMessage: asString(values.emptyMessage, "No records to display."),
-  columns: tableColumns(values.columns),
-  rows: tableRows(values.rows),
-  getKey: (row: RoomRow) => row.room,
-});
+): DataTableProps<RoomRow> => {
+  const rows = tableRows(values.rows);
+  const hasDetails = rows.some((r) => Boolean(r.details));
+  return {
+    density: oneOf(values.density, DENSITY_OPTIONS, "standard"),
+    caption: asString(values.caption, "Room readiness"),
+    emptyMessage: asString(values.emptyMessage, "No records to display."),
+    sortKey: asString(values.sortKey) || undefined,
+    sortDir:
+      values.sortDir === "asc" ||
+      values.sortDir === "desc" ||
+      values.sortDir === null
+        ? (values.sortDir as "asc" | "desc" | null)
+        : undefined,
+    filterable: asBoolean(values.filterable),
+    filterPlaceholder: asString(values.filterPlaceholder, "Filter records..."),
+    columns: tableColumns(values.columns),
+    rows,
+    getKey: (row: RoomRow) => row.room,
+    defaultExpandedRows: asArray(values.defaultExpandedRows).map((x) =>
+      asString(x),
+    ),
+    renderExpandedRow: hasDetails
+      ? (row: RoomRow) =>
+          row.details
+            ? createElement(
+                "div",
+                { className: "ap-text-sm ap-text-muted" },
+                row.details,
+              )
+            : undefined
+      : undefined,
+  };
+};
 
 const prepareBadge = (
   values: Record<string, SerializableValue>,
 ): BadgeProps => ({
   variant: oneOf(values.variant, BADGE_VARIANTS, "default"),
+  category: values.category
+    ? oneOf(values.category, BADGE_CATEGORIES, "status")
+    : undefined,
   children: asString(values.children, "Status"),
 });
 

@@ -2026,3 +2026,1615 @@ test("M4 Browser: Real RootProvider SearchDialog Cmd+K trigger, query filtering,
   });
   assert.equal(isSearchClosed, true, "search dialog closed on Escape");
 });
+
+test("M5 Browser: DataTable interactive sorting, column search filtering, and row expansion", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { DataTable } = window.M4Primitives;
+
+    const columns = [
+      { key: "id", label: "ID", sortable: true },
+      { key: "name", label: "Product", sortable: true },
+      { key: "category", label: "Category" },
+      { key: "price", label: "Price", align: "end" },
+    ];
+    const initialRows = [
+      { id: "1", name: "Zeta Widget", category: "Hardware", price: "$99" },
+      { id: "2", name: "Alpha Gadget", category: "Hardware", price: "$49" },
+      { id: "3", name: "Beta Software", category: "Digital", price: "$199" },
+    ];
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-data-table";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function TestTableWrapper() {
+      const [filterVal, setFilterVal] = React.useState("");
+      const [expanded, setExpanded] = React.useState([]);
+
+      return React.createElement(DataTable, {
+        columns,
+        rows: initialRows,
+        getKey: (r) => r.id,
+        filterable: true,
+        filterValue: filterVal,
+        onFilterChange: setFilterVal,
+        expandedRows: expanded,
+        onToggleRow: (id) => {
+          setExpanded((prev) =>
+            prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+          );
+        },
+        renderExpandedRow: (row) =>
+          React.createElement(
+            "div",
+            { className: "custom-detail" },
+            `Details for ${row.name}: In stock and verified.`,
+          ),
+        emptyMessage: "No matching products found.",
+      });
+    }
+
+    root.render(React.createElement(TestTableWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    // 1. Initial render checks
+    const initialFirstRow = mountEl.querySelector(
+      "tbody tr td:nth-child(3)",
+    )?.textContent;
+
+    // 2. Interactive sorting: Click "Product" sort button
+    const productSortBtn = mountEl.querySelectorAll(
+      ".ap-data-table__sort-btn",
+    )[1];
+    productSortBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const sortedAscFirst = mountEl.querySelector(
+      "tbody tr td:nth-child(3)",
+    )?.textContent;
+    const sortThAsc = mountEl
+      .querySelectorAll("th[aria-sort]")[1]
+      ?.getAttribute("aria-sort");
+
+    // Click again for descending
+    productSortBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const sortedDescFirst = mountEl.querySelector(
+      "tbody tr td:nth-child(3)",
+    )?.textContent;
+    const sortThDesc = mountEl
+      .querySelectorAll("th[aria-sort]")[1]
+      ?.getAttribute("aria-sort");
+
+    // 3. Interactive search filtering
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    )?.set;
+    const filterInput = mountEl.querySelector("input[type='search']");
+    nativeSetter?.call(filterInput, "Digital");
+    filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+    filterInput.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const filteredRows = mountEl.querySelectorAll("tbody tr");
+    const filteredCount = filteredRows.length;
+    const filteredFirstText = filteredRows[0]?.textContent;
+
+    // Unmatched filter -> empty state
+    nativeSetter?.call(filterInput, "NonExistentItem999");
+    filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+    filterInput.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const emptyText = mountEl.querySelector(
+      ".ap-data-table__empty",
+    )?.textContent;
+
+    // Clear filter
+    nativeSetter?.call(filterInput, "");
+    filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+    filterInput.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    // 4. Interactive row expansion
+    const expandBtn = mountEl.querySelector(".ap-data-table__expand-btn");
+    const initialAriaExpanded = expandBtn?.getAttribute("aria-expanded");
+    expandBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const activeAriaExpanded = expandBtn?.getAttribute("aria-expanded");
+    const detailRow = mountEl.querySelector(".ap-data-table__expanded-row");
+    const detailText = detailRow?.textContent;
+
+    // Cleanup
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialFirstRow,
+      sortedAscFirst,
+      sortThAsc,
+      sortedDescFirst,
+      sortThDesc,
+      filteredCount,
+      filteredFirstText,
+      emptyText,
+      initialAriaExpanded,
+      activeAriaExpanded,
+      hasDetailRow: Boolean(detailRow),
+      detailText,
+    };
+  });
+
+  assert.equal(
+    result.sortedAscFirst,
+    "Alpha Gadget",
+    "Sorts ascending by name",
+  );
+  assert.equal(result.sortThAsc, "ascending", "aria-sort is ascending");
+  assert.equal(
+    result.sortedDescFirst,
+    "Zeta Widget",
+    "Sorts descending by name",
+  );
+  assert.equal(result.sortThDesc, "descending", "aria-sort is descending");
+  assert.equal(result.filteredCount, 1, "Filters table to 1 row");
+  assert.ok(
+    result.filteredFirstText.includes("Beta Software"),
+    "Filtered row matches search",
+  );
+  assert.equal(
+    result.emptyText,
+    "No matching products found.",
+    "Shows emptyMessage on unmatched filter",
+  );
+  assert.equal(
+    result.initialAriaExpanded,
+    "false",
+    "Row initially not expanded",
+  );
+  assert.equal(result.activeAriaExpanded, "true", "Row expanded after toggle");
+  assert.equal(result.hasDetailRow, true, "Detail row rendered");
+  assert.ok(
+    result.detailText.includes("In stock and verified"),
+    "Detail row displays custom content",
+  );
+});
+
+test("M5 Browser: Checkbox indeterminate transition and mixed-to-definite resolution", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Checkbox } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-checkbox";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function CheckboxWrapper() {
+      const [checked, setChecked] = React.useState(false);
+      const [indeterminate, setIndeterminate] = React.useState(true);
+
+      return React.createElement(Checkbox, {
+        label: "Select all items",
+        checked,
+        indeterminate,
+        onChange: (e) => {
+          setChecked(e.target.checked);
+          setIndeterminate(false);
+        },
+      });
+    }
+
+    root.render(React.createElement(CheckboxWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const input = mountEl.querySelector("input[type='checkbox']");
+    const initialIndeterminate = input.indeterminate;
+    const initialAriaChecked = input.getAttribute("aria-checked");
+
+    // User clicks checkbox
+    input.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const nextChecked = input.checked;
+    const nextIndeterminate = input.indeterminate;
+    const nextAriaChecked = input.getAttribute("aria-checked");
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialIndeterminate,
+      initialAriaChecked,
+      nextChecked,
+      nextIndeterminate,
+      nextAriaChecked,
+    };
+  });
+
+  assert.equal(
+    result.initialIndeterminate,
+    true,
+    "Ref effect marks input.indeterminate as true",
+  );
+  assert.equal(result.initialAriaChecked, "mixed", "aria-checked is mixed");
+  assert.equal(result.nextChecked, true, "User click sets checked to true");
+  assert.equal(
+    result.nextIndeterminate,
+    false,
+    "Indeterminate state resolved to definite",
+  );
+  assert.equal(result.nextAriaChecked, "true", "aria-checked is true");
+});
+
+test("M5 Browser: RadioGroup and SegmentedControl roving arrow key navigation", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { RadioGroup, Radio, SegmentedControl } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-roving-focus";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function RovingWrapper() {
+      const [radioVal, setRadioVal] = React.useState("email");
+      const [segVal, setSegVal] = React.useState("day");
+
+      return React.createElement(
+        "div",
+        null,
+        React.createElement(
+          RadioGroup,
+          {
+            name: "notification",
+            label: "Notifications",
+            value: radioVal,
+            onChange: (val) => setRadioVal(val),
+          },
+          React.createElement(Radio, { value: "email", label: "Email" }),
+          React.createElement(Radio, { value: "sms", label: "SMS" }),
+          React.createElement(Radio, { value: "push", label: "Push" }),
+        ),
+        React.createElement(SegmentedControl, {
+          ariaLabel: "View Timeframe",
+          options: [
+            { value: "day", label: "Day" },
+            { value: "week", label: "Week" },
+            { value: "month", label: "Month" },
+          ],
+          value: segVal,
+          onChange: setSegVal,
+        }),
+      );
+    }
+
+    root.render(React.createElement(RovingWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    // Test Radio roving
+    const radioInputs = mountEl.querySelectorAll(
+      "input[type='radio'][name='notification']",
+    );
+    radioInputs[0].focus();
+
+    // Key down ArrowDown
+    radioInputs[0].dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const activeRadioAfterDown = document.activeElement?.value;
+    const radioChecked1 = radioInputs[1].checked;
+
+    // Key down ArrowRight
+    radioInputs[1].dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const activeRadioAfterRight = document.activeElement?.value;
+
+    // Test SegmentedControl roving
+    const segInputs = mountEl.querySelectorAll(
+      ".ap-segmented input[type='radio']",
+    );
+    if (segInputs.length > 0) {
+      segInputs[0].focus();
+      segInputs[0].dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+
+    const activeSegAfterRight = document.activeElement?.value;
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      activeRadioAfterDown,
+      radioChecked1,
+      activeRadioAfterRight,
+      activeSegAfterRight,
+    };
+  });
+
+  assert.equal(
+    result.activeRadioAfterDown,
+    "sms",
+    "ArrowDown moves focus to second radio",
+  );
+  assert.equal(
+    result.radioChecked1,
+    true,
+    "Second radio is selected and checked",
+  );
+  assert.equal(
+    result.activeRadioAfterRight,
+    "push",
+    "ArrowRight moves focus to third radio",
+  );
+  assert.equal(
+    result.activeSegAfterRight,
+    "week",
+    "ArrowRight roves SegmentedControl focus and selection",
+  );
+});
+
+test("M5 Browser: Switch interactive toggle via mouse click and Space/Enter keyboard activation", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Switch } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-switch";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function SwitchWrapper() {
+      const [checked, setChecked] = React.useState(false);
+      return React.createElement(Switch, {
+        label: "Dark Mode",
+        checked,
+        onCheckedChange: setChecked,
+      });
+    }
+
+    root.render(React.createElement(SwitchWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const switchBtn = mountEl.querySelector("[role='switch']");
+    const initialAria = switchBtn.getAttribute("aria-checked");
+
+    // 1. Mouse click toggle
+    switchBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const ariaAfterClick = switchBtn.getAttribute("aria-checked");
+
+    // 2. Keyboard Space toggle
+    switchBtn.dispatchEvent(
+      new KeyboardEvent("keydown", { key: " ", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const ariaAfterSpace = switchBtn.getAttribute("aria-checked");
+
+    // 3. Keyboard Enter toggle
+    switchBtn.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const ariaAfterEnter = switchBtn.getAttribute("aria-checked");
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialAria,
+      ariaAfterClick,
+      ariaAfterSpace,
+      ariaAfterEnter,
+    };
+  });
+
+  assert.equal(
+    result.initialAria,
+    "false",
+    "Switch initial aria-checked is false",
+  );
+  assert.equal(
+    result.ariaAfterClick,
+    "true",
+    "Mouse click sets aria-checked to true",
+  );
+  assert.equal(
+    result.ariaAfterSpace,
+    "false",
+    "Space key toggles aria-checked back to false",
+  );
+  assert.equal(
+    result.ariaAfterEnter,
+    "true",
+    "Enter key toggles aria-checked to true",
+  );
+});
+
+test("M5 Browser: Modal and Drawer focus trapping, Escape top-of-stack dismissal, focus restoration, confirm/cancel callbacks, and side variants", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Modal, Drawer, Button } = window.M4Primitives;
+
+    const portalTarget = document.createElement("div");
+    portalTarget.id = "m5-test-portal-target";
+    portalTarget.setAttribute("data-portal", "ap");
+    document.body.appendChild(portalTarget);
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-overlays";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    let modalClosed = false;
+    let modalConfirmed = false;
+    let modalCancelled = false;
+    let drawerClosed = false;
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function OverlaysWrapper() {
+      const [showModal, setShowModal] = React.useState(false);
+      const [showDrawer, setShowDrawer] = React.useState(false);
+      const [drawerSide, setDrawerSide] = React.useState("right");
+
+      return React.createElement(
+        "div",
+        null,
+        React.createElement(
+          Button,
+          { id: "test-modal-trigger", onClick: () => setShowModal(true) },
+          "Open Modal",
+        ),
+        React.createElement(
+          Button,
+          {
+            id: "test-drawer-trigger",
+            onClick: () => {
+              setDrawerSide("left");
+              setShowDrawer(true);
+            },
+          },
+          "Open Left Drawer",
+        ),
+        React.createElement(
+          Modal,
+          {
+            open: showModal,
+            title: "Confirm Action",
+            description: "Are you sure you want to proceed?",
+            portalTarget,
+            onClose: () => {
+              modalClosed = true;
+              setShowModal(false);
+            },
+            onConfirm: () => {
+              modalConfirmed = true;
+              setShowModal(false);
+            },
+            onCancel: () => {
+              modalCancelled = true;
+              setShowModal(false);
+            },
+          },
+          React.createElement(
+            "div",
+            null,
+            React.createElement("input", {
+              id: "modal-input-first",
+              placeholder: "First input",
+            }),
+            React.createElement("input", {
+              id: "modal-input-second",
+              placeholder: "Second input",
+            }),
+            React.createElement(
+              Button,
+              {
+                id: "nested-drawer-trigger",
+                onClick: () => {
+                  setDrawerSide("right");
+                  setShowDrawer(true);
+                },
+              },
+              "Open Stacked Drawer",
+            ),
+          ),
+        ),
+        React.createElement(
+          Drawer,
+          {
+            open: showDrawer,
+            side: drawerSide,
+            title: `Navigation Drawer ${drawerSide}`,
+            portalTarget,
+            onClose: () => {
+              drawerClosed = true;
+              setShowDrawer(false);
+            },
+          },
+          React.createElement(
+            "div",
+            null,
+            React.createElement("input", {
+              id: "drawer-input",
+              placeholder: "Drawer input",
+            }),
+          ),
+        ),
+      );
+    }
+
+    root.render(React.createElement(OverlaysWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    // 1. Click trigger to open modal and verify initial focus capture & portal containment
+    const modalTrigger = mountEl.querySelector("#test-modal-trigger");
+    modalTrigger.focus();
+    modalTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const modalInPortal = portalTarget.querySelector("[role='dialog']");
+    const ariaModal = modalInPortal?.getAttribute("aria-modal");
+    const initialFocusInModal = Boolean(
+      document.activeElement?.closest("[role='dialog']"),
+    );
+    const containedInPortal = Boolean(
+      modalInPortal && portalTarget.contains(modalInPortal),
+    );
+    const noDirectBodyDialog =
+      document.body.querySelector(":scope > [role='dialog']") === null;
+
+    // 2. Focus trap: Tab navigation wrapping (pure keyboard event without manual fallback)
+    const modalOverlay = portalTarget.querySelector(".ap-overlay");
+    const focusableElements = Array.from(
+      modalOverlay.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])',
+      ),
+    );
+    const lastModalFocusable = focusableElements[focusableElements.length - 1];
+    const firstModalFocusable = focusableElements[0];
+
+    // Focus last element and press Tab -> useOverlayFocusTrap catches and wraps to first
+    lastModalFocusable.focus();
+    modalOverlay.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    const wrappedFocusAfterTab = document.activeElement === firstModalFocusable;
+
+    // Focus first element and press Shift+Tab -> useOverlayFocusTrap catches and wraps to last
+    firstModalFocusable.focus();
+    modalOverlay.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Tab",
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    const wrappedFocusAfterShiftTab =
+      document.activeElement === lastModalFocusable;
+
+    // 3. Stacked overlays: Open Drawer while Modal is open
+    const stackedDrawerTrigger = portalTarget.querySelector(
+      "#nested-drawer-trigger",
+    );
+    stackedDrawerTrigger?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const hasBothOverlays =
+      portalTarget.querySelectorAll("[role='dialog']").length === 2;
+
+    // Press Escape -> should dismiss the stacked Drawer FIRST, leaving Modal open
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const drawerClosedFirst =
+      drawerClosed &&
+      portalTarget.querySelectorAll("[role='dialog']").length === 1;
+
+    // Press Escape second time -> should dismiss Modal
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const modalClosedSecond =
+      modalClosed &&
+      portalTarget.querySelectorAll("[role='dialog']").length === 0;
+
+    // 4. Verify focus restored to modalTrigger
+    const focusRestoredToTrigger = document.activeElement === modalTrigger;
+
+    // 5. Test Confirm and Cancel buttons and callbacks
+    // Reopen modal to exercise confirm callback
+    modalTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const confirmBtn = portalTarget.querySelector(
+      ".ap-modal__footer .ap-btn--primary",
+    );
+    confirmBtn?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const confirmedWorked = modalConfirmed;
+
+    // Reopen modal to exercise cancel callback
+    modalTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const cancelBtn = portalTarget.querySelector(
+      ".ap-modal__footer .ap-btn--ghost",
+    );
+    cancelBtn?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    const cancelledWorked = modalCancelled;
+
+    // 6. Test standalone Drawer open, focus capture, and Escape dismissal
+    const drawerTrigger = mountEl.querySelector("#test-drawer-trigger");
+    drawerTrigger.focus();
+    drawerTrigger.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const standaloneDrawerInPortal = portalTarget.querySelector(".ap-drawer");
+    const standaloneDrawerFocus =
+      document.activeElement === portalTarget.querySelector("#drawer-input") ||
+      document.activeElement?.closest(".ap-drawer") !== null;
+
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const standaloneDrawerClosed =
+      portalTarget.querySelectorAll(".ap-drawer").length === 0;
+    const drawerFocusRestored = document.activeElement === drawerTrigger;
+
+    // 7. Test side variants: left and mobile
+    root.render(
+      React.createElement(
+        "div",
+        null,
+        React.createElement(Drawer, {
+          open: true,
+          side: "left",
+          title: "Left Drawer",
+          portalTarget,
+          onClose: () => {},
+        }),
+        React.createElement(Drawer, {
+          open: true,
+          side: "mobile",
+          title: "Mobile Drawer",
+          portalTarget,
+          onClose: () => {},
+        }),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const hasLeftDrawer = Boolean(
+      portalTarget.querySelector(".ap-drawer--left"),
+    );
+    const hasMobileDrawer = Boolean(
+      portalTarget.querySelector(".ap-drawer--mobile"),
+    );
+
+    root.unmount();
+    mountEl.remove();
+    portalTarget.remove();
+
+    return {
+      hasModalInPortal: Boolean(modalInPortal),
+      ariaModal,
+      initialFocusInModal,
+      containedInPortal,
+      noDirectBodyDialog,
+      wrappedFocusAfterTab,
+      wrappedFocusAfterShiftTab,
+      hasBothOverlays,
+      drawerClosedFirst,
+      modalClosedSecond,
+      focusRestoredToTrigger,
+      confirmedWorked,
+      cancelledWorked,
+      standaloneDrawerInPortal: Boolean(standaloneDrawerInPortal),
+      standaloneDrawerFocus,
+      standaloneDrawerClosed,
+      drawerFocusRestored,
+      hasLeftDrawer,
+      hasMobileDrawer,
+    };
+  });
+
+  assert.equal(
+    result.hasModalInPortal,
+    true,
+    "Modal rendered inside scoped portalTarget",
+  );
+  assert.equal(result.ariaModal, "true", "Modal has aria-modal=true");
+  assert.equal(
+    result.initialFocusInModal,
+    true,
+    "Initial focus moved to first focusable element inside dialog",
+  );
+  assert.equal(
+    result.containedInPortal,
+    true,
+    "Modal is strictly contained within designated portalTarget",
+  );
+  assert.equal(
+    result.noDirectBodyDialog,
+    true,
+    "No dialog element leaks directly to document.body",
+  );
+  assert.equal(
+    result.wrappedFocusAfterTab,
+    true,
+    "Focus traps: Tab wraps from last to first element",
+  );
+  assert.equal(
+    result.wrappedFocusAfterShiftTab,
+    true,
+    "Focus traps: Shift+Tab wraps from first to last element",
+  );
+  assert.equal(
+    result.hasBothOverlays,
+    true,
+    "Stacked overlays can be opened concurrently",
+  );
+  assert.equal(
+    result.drawerClosedFirst,
+    true,
+    "Escape key dismisses topmost overlay (stacked drawer) first",
+  );
+  assert.equal(
+    result.modalClosedSecond,
+    true,
+    "Subsequent Escape key dismisses underlying modal",
+  );
+  assert.equal(
+    result.focusRestoredToTrigger,
+    true,
+    "Focus is restored to the triggering element on overlay close",
+  );
+  assert.equal(
+    result.confirmedWorked,
+    true,
+    "Modal onConfirm callback is executed when clicking Confirm button",
+  );
+  assert.equal(
+    result.cancelledWorked,
+    true,
+    "Modal onCancel callback is executed when clicking Cancel button",
+  );
+  assert.equal(
+    result.standaloneDrawerInPortal,
+    true,
+    "Standalone Drawer renders in scoped portal",
+  );
+  assert.equal(
+    result.standaloneDrawerFocus,
+    true,
+    "Standalone Drawer captures focus on open",
+  );
+  assert.equal(
+    result.standaloneDrawerClosed,
+    true,
+    "Standalone Drawer is dismissed via Escape key",
+  );
+  assert.equal(
+    result.drawerFocusRestored,
+    true,
+    "Standalone Drawer restores focus to trigger on close",
+  );
+  assert.equal(
+    result.hasLeftDrawer,
+    true,
+    "Drawer renders with side='left' class and overlay",
+  );
+  assert.equal(
+    result.hasMobileDrawer,
+    true,
+    "Drawer renders with side='mobile' class and overlay",
+  );
+});
+
+test("M5 Browser: Button loading mode with aria-busy=true and disabled state", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Button } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-btn-loading";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    let clickCount = 0;
+    root.render(
+      React.createElement(
+        Button,
+        {
+          loading: true,
+          variant: "primary",
+          onClick: () => {
+            clickCount++;
+          },
+        },
+        "Submit Form",
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const btn = mountEl.querySelector("button");
+    const ariaBusy = btn.getAttribute("aria-busy");
+    const isDisabled = btn.disabled;
+    const hasSpinner = Boolean(btn.querySelector("[role='status'], svg, span"));
+
+    btn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      ariaBusy,
+      isDisabled,
+      hasSpinner,
+      clickCount,
+    };
+  });
+
+  assert.equal(result.ariaBusy, "true", "Loading button has aria-busy=true");
+  assert.equal(
+    result.isDisabled,
+    true,
+    "Loading button has disabled attribute",
+  );
+  assert.equal(
+    result.hasSpinner,
+    true,
+    "Loading button renders spinner indicator",
+  );
+  assert.equal(
+    result.clickCount,
+    0,
+    "Disabled loading button does not trigger onClick",
+  );
+});
+
+test("M5 Browser: Button native form submit and form reset with Switch", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Button, Switch } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-form-submit";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    let submitted = false;
+    let switchChangeEventFired = false;
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function TestForm() {
+      return React.createElement(
+        "form",
+        {
+          id: "native-test-form",
+          onSubmit: (e) => {
+            e.preventDefault();
+            submitted = true;
+          },
+        },
+        React.createElement(Switch, {
+          id: "test-switch",
+          name: "notifications",
+          defaultChecked: true,
+          onChange: (e) => {
+            if (e?.target) {
+              switchChangeEventFired = true;
+            }
+          },
+        }),
+        React.createElement(Button, { id: "submit-btn" }, "Submit"),
+      );
+    }
+
+    root.render(React.createElement(TestForm));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const form = mountEl.querySelector("#native-test-form");
+    const submitBtn = mountEl.querySelector("#submit-btn");
+    const switchInput = mountEl.querySelector("#test-switch");
+
+    const initialSwitchChecked = switchInput.checked;
+
+    // Toggle switch via click to false
+    switchInput.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const switchCheckedAfterClick = switchInput.checked;
+
+    // Native form submit via Button click
+    submitBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    // Native form reset
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    const switchCheckedAfterReset = switchInput.checked;
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      initialSwitchChecked,
+      switchCheckedAfterClick,
+      switchChangeEventFired,
+      submitted,
+      switchCheckedAfterReset,
+    };
+  });
+
+  assert.equal(
+    result.initialSwitchChecked,
+    true,
+    "Switch starts with defaultChecked=true",
+  );
+  assert.equal(
+    result.switchCheckedAfterClick,
+    false,
+    "Switch toggles to false on click",
+  );
+  assert.equal(
+    result.switchChangeEventFired,
+    true,
+    "Switch onChange receives standard ChangeEvent",
+  );
+  assert.equal(
+    result.submitted,
+    true,
+    "Button without explicit type submits enclosing form",
+  );
+  assert.equal(
+    result.switchCheckedAfterReset,
+    true,
+    "Form reset restores Switch to defaultChecked=true",
+  );
+});
+
+test("M5 Browser: DataTable combined sorting, filtering, and row expansion with stable keys", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { DataTable } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-data-table";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    const columns = [
+      { key: "id", label: "ID", sortable: true },
+      { key: "name", label: "Name", sortable: true },
+      { key: "role", label: "Role" },
+    ];
+
+    const rows = [
+      { id: "u1", name: "Charlie", role: "Admin" },
+      { id: "u2", name: "Alice", role: "Developer" },
+      { id: "u3", name: "Bob", role: "Designer" },
+    ];
+
+    const receivedIndices = [];
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function TableWrapper() {
+      return React.createElement(DataTable, {
+        columns,
+        rows,
+        getKey: (r, index) => {
+          receivedIndices.push({ id: r.id, index });
+          return r.id;
+        },
+        filterable: true,
+        defaultSortKey: "name",
+        defaultSortDir: "asc",
+        defaultExpandedRows: ["u2"],
+        renderExpandedRow: (r) =>
+          React.createElement(
+            "div",
+            { id: `expanded-${r.id}` },
+            `Expanded for ${r.name}`,
+          ),
+      });
+    }
+
+    root.render(React.createElement(TableWrapper));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    // 1. Initial sorted state (Alice, Bob, Charlie)
+    const rowNamesInitial = Array.from(
+      mountEl.querySelectorAll(
+        "tbody tr:not(.ap-data-table__expanded-row) td:nth-child(3)",
+      ),
+    ).map((td) => td.textContent.trim());
+
+    // 2. Expanded row for Alice (u2) and check DOM adjacency
+    const aliceTr = Array.from(
+      mountEl.querySelectorAll("tbody tr:not(.ap-data-table__expanded-row)"),
+    ).find((tr) => tr.textContent.includes("Alice"));
+    const aliceExpandedTr = mountEl.querySelector(
+      "tr.ap-data-table__expanded-row",
+    );
+    const isAliceAdjacent =
+      aliceTr && aliceTr.nextElementSibling === aliceExpandedTr;
+    const hasAliceExpanded = Boolean(mountEl.querySelector("#expanded-u2"));
+
+    // 3. Filter by "Bob"
+    const filterInput = mountEl.querySelector(".ap-data-table__filter-input");
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set;
+    nativeSetter.call(filterInput, "Bob");
+    filterInput.dispatchEvent(new Event("input", { bubbles: true }));
+    filterInput.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    // 4. Toggle expand for Bob (u3)
+    const expandBtnBob = mountEl.querySelector(
+      "tbody tr:not(.ap-data-table__expanded-row) .ap-data-table__expand-btn",
+    );
+    expandBtnBob?.click();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+
+    const bobTr = Array.from(
+      mountEl.querySelectorAll("tbody tr:not(.ap-data-table__expanded-row)"),
+    ).find((tr) => tr.textContent.includes("Bob"));
+    const bobExpandedTr = mountEl.querySelector(
+      "tr.ap-data-table__expanded-row",
+    );
+    const isBobAdjacent = bobTr && bobTr.nextElementSibling === bobExpandedTr;
+    const hasBobExpanded = Boolean(mountEl.querySelector("#expanded-u3"));
+
+    // Verify stable indices: Charlie was 0, Alice was 1, Bob was 2 in original array
+    const aliceRecord = receivedIndices.find((r) => r.id === "u2");
+    const bobRecord = receivedIndices.find((r) => r.id === "u3");
+    const charlieRecord = receivedIndices.find((r) => r.id === "u1");
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      rowNamesInitial,
+      hasAliceExpanded,
+      isAliceAdjacent: Boolean(isAliceAdjacent),
+      hasBobExpanded,
+      isBobAdjacent: Boolean(isBobAdjacent),
+      aliceOriginalIndex: aliceRecord?.index,
+      bobOriginalIndex: bobRecord?.index,
+      charlieOriginalIndex: charlieRecord?.index,
+    };
+  });
+
+  assert.deepEqual(
+    result.rowNamesInitial,
+    ["Alice", "Bob", "Charlie"],
+    "DataTable initially sorts rows ascending by name",
+  );
+  assert.equal(
+    result.hasAliceExpanded,
+    true,
+    "Expanded row is rendered for Alice",
+  );
+  assert.equal(
+    result.isAliceAdjacent,
+    true,
+    "Expanded row is rendered immediately adjacent in DOM order",
+  );
+  assert.equal(
+    result.hasBobExpanded,
+    true,
+    "Filtered table allows toggling row expansion with stable keys",
+  );
+  assert.equal(
+    result.isBobAdjacent,
+    true,
+    "Filtered expanded row is rendered immediately adjacent to filtered parent tr",
+  );
+  assert.equal(
+    result.charlieOriginalIndex,
+    0,
+    "getKey receives original index 0 for Charlie despite sorting",
+  );
+  assert.equal(
+    result.aliceOriginalIndex,
+    1,
+    "getKey receives original index 1 for Alice despite sorting",
+  );
+  assert.equal(
+    result.bobOriginalIndex,
+    2,
+    "getKey receives original index 2 for Bob despite sorting and filtering",
+  );
+});
+
+test("M5 Browser: Portal-scoped badge categories and token inheritance", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const { Badge } = window.M4Primitives;
+
+    const portalTarget = document.createElement("div");
+    portalTarget.setAttribute("data-portal", "ap");
+    document.body.appendChild(portalTarget);
+
+    const root = ReactDOMClient.createRoot(portalTarget);
+
+    root.render(
+      React.createElement(
+        "div",
+        null,
+        React.createElement(Badge, { category: "label" }, "Label Badge"),
+        React.createElement(Badge, { category: "version" }, "v1.0.0"),
+        React.createElement(Badge, { category: "required" }, "Required"),
+        React.createElement(Badge, { category: "deprecated" }, "Deprecated"),
+      ),
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    const labelBadge = portalTarget.querySelector(".ap-badge--label");
+    const versionBadge = portalTarget.querySelector(".ap-badge--version");
+    const requiredBadge = portalTarget.querySelector(".ap-badge--required");
+    const deprecatedBadge = portalTarget.querySelector(".ap-badge--deprecated");
+
+    const labelCategory = labelBadge?.getAttribute("data-category");
+    const versionCategory = versionBadge?.getAttribute("data-category");
+    const requiredCategory = requiredBadge?.getAttribute("data-category");
+    const deprecatedCategory = deprecatedBadge?.getAttribute("data-category");
+
+    const versionFont = window.getComputedStyle(versionBadge).fontFamily;
+    const deprecatedDecoration =
+      window.getComputedStyle(deprecatedBadge).textDecorationLine;
+
+    root.unmount();
+    portalTarget.remove();
+
+    return {
+      labelCategory,
+      versionCategory,
+      requiredCategory,
+      deprecatedCategory,
+      hasMonoFont:
+        versionFont.includes("mono") || versionFont.includes("JetBrains"),
+      hasLineThrough: deprecatedDecoration.includes("line-through"),
+    };
+  });
+
+  assert.equal(
+    result.labelCategory,
+    "label",
+    "Label badge has data-category=label",
+  );
+  assert.equal(
+    result.versionCategory,
+    "version",
+    "Version badge has data-category=version",
+  );
+  assert.equal(
+    result.requiredCategory,
+    "required",
+    "Required badge has data-category=required",
+  );
+  assert.equal(
+    result.deprecatedCategory,
+    "deprecated",
+    "Deprecated badge has data-category=deprecated",
+  );
+  assert.equal(
+    result.hasMonoFont,
+    true,
+    "Version badge computes monospace font in data-portal=ap",
+  );
+  assert.equal(
+    result.hasLineThrough,
+    true,
+    "Deprecated badge computes line-through in data-portal=ap",
+  );
+});
+
+test("M5 Browser: Form field validation, accessible error linkage, and uncontrolled form controls", async () => {
+  await ensureM4Bundle();
+  const result = await page.evaluate(async () => {
+    const React = window.React;
+    const ReactDOMClient = window.ReactDOMClient;
+    const {
+      Form,
+      FormField,
+      Input,
+      Textarea,
+      Select,
+      Checkbox,
+      Switch,
+      Button,
+    } = window.M4Primitives;
+
+    const mountEl = document.createElement("div");
+    mountEl.id = "m5-test-form-full";
+    document.body.appendChild(mountEl);
+    const root = ReactDOMClient.createRoot(mountEl);
+
+    let formSubmitted = false;
+    let formValues = null;
+
+    // biome-ignore lint/correctness/noComponentHookFactories: test helper
+    function FullForm() {
+      const [emailError, setEmailError] = React.useState("");
+
+      return React.createElement(
+        Form,
+        {
+          id: "comprehensive-form",
+          noValidate: true,
+          onSubmit: (e) => {
+            e.preventDefault();
+            const data = new FormData(e.currentTarget);
+            const email = String(data.get("email") || "");
+            if (!email.includes("@")) {
+              setEmailError("Please enter a valid email address.");
+              return;
+            }
+            setEmailError("");
+            formSubmitted = true;
+            formValues = Object.fromEntries(data.entries());
+          },
+        },
+        React.createElement(
+          FormField,
+          {
+            id: "full-name",
+            label: "Full Name",
+            helperText: "Your legal full name.",
+            required: true,
+          },
+          React.createElement(Input, {
+            id: "full-name",
+            name: "fullName",
+            placeholder: "Jane Doe",
+            defaultValue: "Jane Doe",
+            required: true,
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "email-input",
+            label: "Email Address",
+            helperText: "Work email for receipts.",
+            error: emailError,
+            required: true,
+          },
+          React.createElement(Input, {
+            id: "email-input",
+            name: "email",
+            type: "email",
+            defaultValue: "invalid-email",
+            required: true,
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "bio-input",
+            label: "Biography",
+            helperText: "Brief bio for profile.",
+          },
+          React.createElement(Textarea, {
+            id: "bio-input",
+            name: "bio",
+            rows: 3,
+            defaultValue: "Engineer & designer",
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "role-select",
+            label: "Role",
+          },
+          React.createElement(Select, {
+            id: "role-select",
+            name: "role",
+            options: [
+              { value: "admin", label: "Admin" },
+              { value: "member", label: "Member" },
+            ],
+            defaultValue: "admin",
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "disabled-input",
+            label: "Readonly Account ID",
+            disabled: true,
+          },
+          React.createElement(Input, {
+            id: "disabled-input",
+            name: "accountId",
+            defaultValue: "ACC-9821",
+            disabled: true,
+            readOnly: true,
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "terms-check",
+          },
+          React.createElement(Checkbox, {
+            id: "terms-check",
+            name: "terms",
+            label: "I agree to terms",
+            indeterminate: true,
+          }),
+        ),
+        React.createElement(
+          FormField,
+          {
+            id: "updates-switch",
+          },
+          React.createElement(Switch, {
+            id: "updates-switch",
+            name: "updates",
+            label: "Receive newsletter",
+            defaultChecked: true,
+          }),
+        ),
+        React.createElement(Button, { id: "form-submit-btn" }, "Save Profile"),
+      );
+    }
+
+    root.render(React.createElement(FullForm));
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const form = mountEl.querySelector("#comprehensive-form");
+    const submitBtn = mountEl.querySelector("#form-submit-btn");
+    const fullNameInput = mountEl.querySelector("#full-name");
+    const fullNameLabel = mountEl.querySelector("label[for='full-name']");
+    const emailInput = mountEl.querySelector("#email-input");
+    const disabledInput = mountEl.querySelector("#disabled-input");
+    const roleSelect = mountEl.querySelector("#role-select");
+    const termsCheck = mountEl.querySelector("#terms-check");
+    const updatesSwitch = mountEl.querySelector("#updates-switch");
+
+    // 1. Label-to-input association: clicking label focuses the associated input
+    fullNameLabel?.click();
+    const labelClickFocusesInput = document.activeElement === fullNameInput;
+
+    // 2. Native HTML5 validity check
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      "value",
+    ).set;
+    nativeSetter.call(fullNameInput, "");
+    fullNameInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    const emptyRequiredValueMissing = fullNameInput.validity.valueMissing;
+    const emptyRequiredValidity = fullNameInput.checkValidity();
+
+    nativeSetter.call(fullNameInput, "Jane Doe");
+    fullNameInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    const emailTypeMismatch = emailInput.validity.typeMismatch;
+
+    // 3. Disabled & ReadOnly state
+    const isDisabled = disabledInput.disabled;
+    const isReadOnly = disabledInput.readOnly;
+
+    // 4. Select options order and interaction
+    const selectOptions = Array.from(roleSelect.options).map((o) => o.value);
+    roleSelect.value = "member";
+    roleSelect.dispatchEvent(new Event("change", { bubbles: true }));
+    const selectChangedValue = roleSelect.value;
+
+    // 5. Initial state: termsCheck indeterminate
+    const initialIndeterminate = termsCheck.indeterminate;
+    const initialAriaChecked = termsCheck.getAttribute("aria-checked");
+
+    // 6. Submit invalid email -> trigger validation error and check error linkage
+    submitBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const errorEl = mountEl.querySelector("#email-input-error");
+    const hasErrorAlert = errorEl?.getAttribute("role") === "alert";
+    const emailDescribedBy = emailInput.getAttribute("aria-describedby");
+    const emailAriaInvalid = emailInput.getAttribute("aria-invalid");
+
+    // 7. Fix email and click checkbox to resolve mixed state
+    nativeSetter.call(emailInput, "jane@example.com");
+    emailInput.dispatchEvent(new Event("input", { bubbles: true }));
+
+    termsCheck.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const checkboxResolvedIndeterminate = termsCheck.indeterminate;
+    const checkboxCheckedAfterClick = termsCheck.checked;
+    const checkboxAriaCheckedAfterClick =
+      termsCheck.getAttribute("aria-checked");
+
+    // 8. Toggle switch from default true to false
+    updatesSwitch.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    const switchToggledFalse = updatesSwitch.checked;
+
+    // 9. Submit valid form
+    submitBtn.click();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const submittedCleanly = formSubmitted;
+
+    // 10. Reset form -> switch restores to defaultChecked=true without stale aria-checked
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+
+    const switchCheckedAfterReset = updatesSwitch.checked;
+
+    root.unmount();
+    mountEl.remove();
+
+    return {
+      labelClickFocusesInput,
+      emptyRequiredValueMissing,
+      emptyRequiredValidity,
+      emailTypeMismatch,
+      isDisabled,
+      isReadOnly,
+      selectOptions,
+      selectChangedValue,
+      initialIndeterminate,
+      initialAriaChecked,
+      hasErrorAlert,
+      emailDescribedBy,
+      emailAriaInvalid,
+      checkboxResolvedIndeterminate,
+      checkboxCheckedAfterClick,
+      checkboxAriaCheckedAfterClick,
+      switchToggledFalse,
+      submittedCleanly,
+      formValues,
+      switchCheckedAfterReset,
+    };
+  });
+
+  assert.equal(
+    result.labelClickFocusesInput,
+    true,
+    "Clicking FormLabel focuses associated input element via htmlFor",
+  );
+  assert.equal(
+    result.emptyRequiredValueMissing,
+    true,
+    "HTML5 native validity detects valueMissing on empty required input",
+  );
+  assert.equal(
+    result.emptyRequiredValidity,
+    false,
+    "checkValidity() returns false for invalid required field",
+  );
+  assert.equal(
+    result.emailTypeMismatch,
+    true,
+    "HTML5 native validity detects typeMismatch on invalid email",
+  );
+  assert.equal(
+    result.isDisabled,
+    true,
+    "Disabled input correctly has disabled=true",
+  );
+  assert.equal(
+    result.isReadOnly,
+    true,
+    "ReadOnly input correctly has readOnly=true",
+  );
+  assert.deepEqual(
+    result.selectOptions,
+    ["admin", "member"],
+    "Select preserves declared option order",
+  );
+  assert.equal(
+    result.selectChangedValue,
+    "member",
+    "Select updates value on change event",
+  );
+  assert.equal(
+    result.initialIndeterminate,
+    true,
+    "Uncontrolled indeterminate checkbox initializes .indeterminate=true",
+  );
+  assert.equal(
+    result.initialAriaChecked,
+    "mixed",
+    "Uncontrolled indeterminate checkbox sets aria-checked=mixed",
+  );
+  assert.equal(
+    result.hasErrorAlert,
+    true,
+    "Validation error renders with role=alert",
+  );
+  assert.ok(
+    result.emailDescribedBy?.includes("email-input-error"),
+    "Invalid input has aria-describedby containing errorId",
+  );
+  assert.equal(
+    result.emailAriaInvalid,
+    "true",
+    "Invalid input has aria-invalid=true",
+  );
+  assert.equal(
+    result.checkboxResolvedIndeterminate,
+    false,
+    "Clicking indeterminate checkbox resolves indeterminate to false",
+  );
+  assert.equal(
+    result.checkboxCheckedAfterClick,
+    true,
+    "Clicking checkbox sets checked to true",
+  );
+  assert.equal(
+    result.checkboxAriaCheckedAfterClick,
+    null,
+    "Clicking uncontrolled checkbox removes aria-checked=mixed to rely on native .checked",
+  );
+  assert.equal(
+    result.switchToggledFalse,
+    false,
+    "Clicking Switch toggles it from true to false",
+  );
+  assert.equal(
+    result.submittedCleanly,
+    true,
+    "Valid form submits with collected inputs",
+  );
+  assert.equal(
+    result.switchCheckedAfterReset,
+    true,
+    "Form reset preserves defaultChecked=true on Switch without stale state",
+  );
+});

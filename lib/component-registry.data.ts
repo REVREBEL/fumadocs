@@ -26,6 +26,8 @@ export const BUTTON_VARIANTS = [
   "secondary",
   "outline",
   "ghost",
+  "danger",
+  "subtle",
   "emphasis",
   "destructive",
   "link",
@@ -37,6 +39,13 @@ export const BUTTON_SIZES = [
   "md",
   "lg",
 ] as const satisfies readonly NonNullable<ButtonProps["size"]>[];
+export const BADGE_CATEGORIES = [
+  "status",
+  "label",
+  "version",
+  "required",
+  "deprecated",
+] as const satisfies readonly NonNullable<BadgeProps["category"]>[];
 export const BADGE_VARIANTS = [
   "default",
   "success",
@@ -103,7 +112,12 @@ export const COMPONENT_INVENTORIES = [
   href: string;
 }[];
 
-export type RoomRow = { room: string; type: string; ready: string };
+export type RoomRow = {
+  room: string;
+  type: string;
+  ready: string;
+  details?: string;
+};
 
 const labeled = <T extends string | number>(
   values: readonly T[],
@@ -127,7 +141,7 @@ export const buttonMetadata: ComponentMetadata<ButtonProps> = {
   propSchema: [
     {
       name: "variant",
-      type: '"primary" | "secondary" | "outline" | "ghost" | "emphasis" | "destructive" | "link" | "ember" | "amber"',
+      type: '"primary" | "secondary" | "outline" | "ghost" | "danger" | "subtle" | "emphasis" | "destructive" | "link" | "ember" | "amber"',
       control: { kind: "select", options: labeled(BUTTON_VARIANTS) },
       default: "primary",
       description: "Visual treatment of the action.",
@@ -667,6 +681,49 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
       default: "No records to display.",
     },
     {
+      name: "sortKey",
+      type: "string",
+      control: { kind: "text" },
+      description: "Controlled column key to sort by.",
+    },
+    {
+      name: "sortDir",
+      type: '"asc" | "desc" | null',
+      control: {
+        kind: "select",
+        options: [
+          { value: "asc", label: "asc" },
+          { value: "desc", label: "desc" },
+          { value: null as unknown as string, label: "null (neutral)" },
+        ],
+      },
+      description: "Sort direction (asc, desc, or null for neutral).",
+    },
+    {
+      name: "renderExpandedRow",
+      type: "(row: T) => ReactNode",
+      description: "Injected row expansion renderer.",
+      control: { kind: "slot", source: "runtime" },
+    },
+    {
+      name: "defaultExpandedRows",
+      type: "readonly string[]",
+      description: "Keys of rows expanded by default.",
+      control: { kind: "slot", source: "runtime" },
+    },
+    {
+      name: "filterable",
+      type: "boolean",
+      control: { kind: "toggle" },
+      default: false,
+    },
+    {
+      name: "filterPlaceholder",
+      type: "string",
+      control: { kind: "text" },
+      default: "Filter records...",
+    },
+    {
       name: "columns",
       type: "readonly DataTableColumn[]",
       control: { kind: "slot", source: "runtime" },
@@ -687,7 +744,7 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
   facets: {
     variants: ["default"],
     sizes: DENSITY_OPTIONS,
-    modes: [],
+    modes: ["sortable", "filterable", "expandable"],
     states: ["empty"],
   },
   defaults: { density: "standard", caption: "Room readiness" },
@@ -731,6 +788,32 @@ export const dataTableMetadata: ComponentMetadata<DataTableProps<RoomRow>> = {
           emptyMessage: "No rooms match this filter.",
         },
       },
+      {
+        id: "expandable",
+        label: "Expandable rows",
+        props: {
+          columns: [
+            { key: "room", label: "Room", sortable: true },
+            { key: "type", label: "Type", sortable: true },
+            { key: "ready", label: "Ready", align: "end" },
+          ],
+          rows: [
+            {
+              room: "Cedar",
+              type: "Suite",
+              ready: "Yes",
+              details: "King bed, balcony, mountain view, floor 4",
+            },
+            {
+              room: "Aspen",
+              type: "King",
+              ready: "No",
+              details: "Housekeeping in progress, expected ready at 3:00 PM",
+            },
+          ],
+          defaultExpandedRows: ["Cedar"],
+        },
+      },
     ],
     preview: { scope: "ap", layout: "single" },
   },
@@ -763,12 +846,27 @@ export const badgeMetadata: ComponentMetadata<BadgeProps> = {
       default: "default",
       description: "warn and danger are aliases of warning and error.",
     },
+    {
+      name: "category",
+      type: "BadgeCategory",
+      control: { kind: "select", options: labeled(BADGE_CATEGORIES) },
+      default: "status",
+      description:
+        "Visual category: status, label, version, required, or deprecated.",
+    },
     { name: "children", type: "ReactNode", control: { kind: "text" } },
   ],
   facets: {
     variants: BADGE_VARIANTS,
     sizes: ["md"],
-    modes: ["status", "classification"],
+    modes: [
+      "status",
+      "label",
+      "version",
+      "required",
+      "deprecated",
+      "classification",
+    ],
     states: ["aliased"],
   },
   defaults: { variant: "success", children: "Published" },

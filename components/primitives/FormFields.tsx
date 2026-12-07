@@ -1,28 +1,7 @@
 import React from "react";
+import { FormLabel, type FormLabelProps } from "./forms";
 
-export type FormLabelProps = Omit<
-  React.LabelHTMLAttributes<HTMLLabelElement>,
-  "htmlFor"
-> & {
-  htmlFor: string;
-  required?: boolean;
-};
-
-export const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
-  ({ required, className = "", htmlFor, children, ...props }, ref) => (
-    <label
-      ref={ref}
-      htmlFor={htmlFor}
-      className={`ap-form-label ${className}`.trim()}
-      {...props}
-    >
-      {children}
-      {required ? <span aria-hidden="true"> *</span> : null}
-      {required ? <span className="sr-only"> (required)</span> : null}
-    </label>
-  ),
-);
-FormLabel.displayName = "FormLabel";
+export { FormLabel, type FormLabelProps };
 
 export type NormalFormFieldProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
