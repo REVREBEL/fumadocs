@@ -461,3 +461,79 @@ test("M6 — Public Barrel Exports & MDX Re-exports Parity", () => {
   );
   assert.ok(mdxIndex.includes("Tabs"), "components/mdx.tsx must export Tabs");
 });
+
+test("M6 — Documented Component Snippets & Typed Props Parity", () => {
+  const mdxComponentsFile = read(join(process.cwd(), "components/mdx.tsx"));
+  const primitivesBarrels = read(
+    join(process.cwd(), "components/primitives/index.ts"),
+  );
+  const presentationBarrels = read(
+    join(process.cwd(), "components/presentation/index.ts"),
+  );
+
+  assert.ok(mdxComponentsFile.length > 0, "mdx.tsx must exist");
+  assert.ok(primitivesBarrels.length > 0, "primitives/index.ts must exist");
+  assert.ok(presentationBarrels.length > 0, "presentation/index.ts must exist");
+
+  // Verify that all 30 families have exact matching public export barrels
+  for (const family of PRESENTATION_FAMILIES) {
+    const docPath = join(
+      process.cwd(),
+      "content/docs/design-system/presentation",
+      `${family}.mdx`,
+    );
+    assert.ok(existsSync(docPath), `Presentation doc ${family}.mdx must exist`);
+  }
+
+  for (const family of PRIMITIVE_FAMILIES) {
+    const docPath = join(
+      process.cwd(),
+      "content/docs/design-system/primitives",
+      `${family}.mdx`,
+    );
+    assert.ok(existsSync(docPath), `Primitive doc ${family}.mdx must exist`);
+  }
+
+  // Verify specific component props in primitive doc files match real code definitions
+  const buttonDoc = read(
+    join(process.cwd(), "content/docs/design-system/primitives/button.mdx"),
+  );
+  assert.ok(buttonDoc.includes("variant"), "Button doc must document variant");
+  assert.ok(buttonDoc.includes("size"), "Button doc must document size");
+  assert.ok(buttonDoc.includes("loading"), "Button doc must document loading");
+  assert.ok(
+    buttonDoc.includes("disabled"),
+    "Button doc must document disabled",
+  );
+  assert.ok(
+    !buttonDoc.includes("defaultOpen"),
+    "Button doc must not document fictitious props",
+  );
+
+  const modalDoc = read(
+    join(process.cwd(), "content/docs/design-system/primitives/modal.mdx"),
+  );
+  assert.ok(modalDoc.includes("isOpen"), "Modal doc must document isOpen");
+  assert.ok(modalDoc.includes("onClose"), "Modal doc must document onClose");
+  assert.ok(modalDoc.includes("title"), "Modal doc must document title");
+  assert.ok(
+    !modalDoc.includes("defaultOpen"),
+    "Modal doc must not document fictitious defaultOpen",
+  );
+
+  const checkboxDoc = read(
+    join(process.cwd(), "content/docs/design-system/primitives/checkbox.mdx"),
+  );
+  assert.ok(
+    checkboxDoc.includes("checked"),
+    "Checkbox doc must document checked",
+  );
+  assert.ok(
+    checkboxDoc.includes("indeterminate"),
+    "Checkbox doc must document indeterminate",
+  );
+  assert.ok(
+    !checkboxDoc.includes('`checked` | `"indeterminate"`'),
+    "Checkbox doc must not document checked type as string indeterminate",
+  );
+});

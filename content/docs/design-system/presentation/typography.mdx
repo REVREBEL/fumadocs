@@ -42,10 +42,10 @@ All standard markdown elements (`#`, `##`, `p`, `a`, `code`, `kbd`, `blockquote`
 ### Body text and inline elements
 
 <div className="space-y-3 p-4 border rounded-lg bg-[var(--fd-shell-surface-subtle)] my-4">
-  <Text>
+  <Text as="div">
     Documentation should be concise and accurate. Refer to <Link href="/docs/design-system/foundations">Design Foundations</Link> for token definitions.
   </Text>
-  <Text size="sm">
+  <Text as="div" size="sm">
     Configuration files use <Code>shell.config.ts</Code> and trigger global search with <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>.
   </Text>
   <Divider />
@@ -74,5 +74,5 @@ All standard markdown elements (`#`, `##`, `p`, `a`, `code`, `kbd`, `blockquote`
 
 ## Accessibility
 
-- **Heading hierarchy**: Use sequential heading levels (H1 $\to$ H2 $\to$ H3) without skipping levels for screen-reader landmark navigation.
+- **Heading hierarchy**: Use sequential heading levels (H1 → H2 → H3) without skipping levels for screen-reader landmark navigation.
 - **Color contrast**: Text tokens meet WCAG 2.2 Level AA contrast requirements against standard surface backgrounds in both light and dark themes.

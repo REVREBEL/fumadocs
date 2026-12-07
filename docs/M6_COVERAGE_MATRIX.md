@@ -69,14 +69,15 @@ Fumadocs M6 delivers the complete documentation experience specified by the mast
 
 ## 3. Core Architecture, Foundations & Inventory Pages
 
-| Page / Route               | Path                                          | Description & Highlights                                                                                                                |
-| :------------------------- | :-------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| **Home Portal**            | `app/(home)/page.tsx`                         | M6 release landing page with fast navigation links to documentation, 30-family matrix, and component catalogs.                          |
-| **Documentation Hub**      | `content/docs/index.mdx`                      | Central documentation entry point with quick links to Presentation, Primitives, Templates, Foundations, and Upstream Distribution.      |
-| **30-Family Matrix**       | `content/docs/inventories/families.mdx`       | Complete 30-family matrix detailing status, route, exports, playground support, and accessibility patterns.                             |
-| **Foundations**            | `content/docs/design-system/foundations.mdx`  | Canonical `--fd-*` design tokens, color palette, typography scales, contrast guarantees (WCAG 2.2 AA/AAA), and `--ap-*` alias mappings. |
-| **Distribution**           | `content/docs/design-system/distribution.mdx` | One-way distribution architecture, Admin Portal / Urban Cowboy integration guidelines, and M8 migration workflows.                      |
-| **Interactive Playground** | `content/docs/design-system/playground.mdx`   | Full-screen interactive component playground for live testing, props editing, and code generation.                                      |
+| Page / Route                       | Path                                                                                | Description & Highlights                                                                                                                |
+| :--------------------------------- | :---------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| **Home Portal**                    | `app/(home)/page.tsx`                                                               | M6 release landing page with fast navigation links to documentation, 30-family matrix, and component catalogs.                          |
+| **Documentation Hub**              | `content/docs/index.mdx`                                                            | Central documentation entry point with quick links to Presentation, Primitives, Templates, Foundations, and Upstream Distribution.      |
+| **30-Family Matrix**               | `content/docs/inventories/families.mdx`                                             | Complete 30-family matrix detailing status, route, exports, playground support, and accessibility patterns.                             |
+| **Foundations**                    | `content/docs/design-system/foundations.mdx`                                        | Canonical `--fd-*` design tokens, color palette, typography scales, contrast guarantees (WCAG 2.2 AA/AAA), and `--ap-*` alias mappings. |
+| **Distribution**                   | `content/docs/design-system/distribution.mdx`                                       | One-way distribution architecture, Admin Portal / Urban Cowboy integration guidelines, and M8 migration workflows.                      |
+| **Component Gallery & Playground** | `content/docs/components/index.mdx` (`/docs/components`)                            | Component gallery with interactive playground integration, live controls, and code generator.                                           |
+| **Admin Portal Playgrounds**       | `content/docs/inventories/admin-portal/*` (`/docs/inventories/admin-portal/button`) | Isolated component playgrounds with FdDemoFrame token containment and live controls.                                                    |
 
 ---
 
@@ -84,7 +85,22 @@ Fumadocs M6 delivers the complete documentation experience specified by the mast
 
 ### 4.1 Automated Test Execution Results
 
-All automated test suites pass completely (154/154 tests across 8 test suites):
+All automated test suites pass completely (**158/158 tests across 11 test suites**):
+
+| Test Suite File                  | Passed Tests | Status           |
+| :------------------------------- | :----------- | :--------------- |
+| `component-registry.test.mjs`    | 20           | ✅ PASS          |
+| `css-computed.test.mjs`          | 36           | ✅ PASS          |
+| `m2-acceptance.test.mjs`         | 5            | ✅ PASS          |
+| `m2-registry-isolation.test.mjs` | 3            | ✅ PASS          |
+| `m4-families.test.mjs`           | 21           | ✅ PASS          |
+| `m5-primitives.test.mjs`         | 11           | ✅ PASS          |
+| `m6-browser-acceptance.test.mjs` | 7            | ✅ PASS          |
+| `m6-documentation.test.mjs`      | 9            | ✅ PASS          |
+| `navigation.test.mjs`            | 27           | ✅ PASS          |
+| `playground.test.mjs`            | 12           | ✅ PASS          |
+| `token-scopes.test.mjs`          | 7            | ✅ PASS          |
+| **Total**                        | **158**      | **100% Passing** |
 
 ```text
 ✔ all 15 original entries remain registered in the canonical registry
@@ -215,16 +231,16 @@ All automated test suites pass completely (154/154 tests across 8 test suites):
 
 All representative screenshots captured during the live browser acceptance walkthrough are cataloged below:
 
-| Screenshot                                                                                                                                       | Target Route / Component                 | Description                                                                                                |
-| :----------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| [`landing-template-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/landing-template-desktop.png)             | `/docs/templates/landing`                | Product documentation landing template with hero section, CTAs, and 3-column feature card grid.            |
-| [`guide-template-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/guide-template-desktop.png)                 | `/docs/templates/guide`                  | Step-by-step tutorial template with prerequisites callout, `<Steps>`, and multi-language code tabs.        |
-| [`api-reference-template-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/api-reference-template-desktop.png) | `/docs/templates/api-reference`          | API Reference documentation template with `<EndpointLabel>`, parameter tables, and curl/TypeScript tabs.   |
-| [`families-inventory-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/families-inventory-desktop.png)         | `/docs/inventories/families`             | Complete 30-family component matrix table with status, public barrel exports, and playground links.        |
-| [`component-playground-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/component-playground-desktop.png)     | `/playground?component=button`           | Live interactive playground with props control panel, real-time code generator, and demo frame.            |
-| [`button-primitive-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/button-primitive-desktop.png)             | `/docs/design-system/primitives/button`  | Reconciled Button & IconButton documentation with live interactive playground integration and prop tables. |
-| [`tabs-presentation-desktop.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/tabs-presentation-desktop.png)           | `/docs/design-system/presentation/tabs`  | Tabs family documentation with controlled/uncontrolled state examples and live tab switcher.               |
-| [`mobile-navigation-375px.png`](file:///Users/garystringham/github-revrebel/fumadocs/docs/screenshots/mobile-navigation-375px.png)               | `/docs/design-system/presentation/shell` | Mobile viewport (375px) responsive collapse, mobile drawer navigation, and accessible touch targets.       |
+| Screenshot                                                                             | Target Route / Component                 | Description                                                                                                |
+| :------------------------------------------------------------------------------------- | :--------------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| [`landing-template-desktop.png`](screenshots/landing-template-desktop.png)             | `/docs/templates/landing`                | Product documentation landing template with hero section, CTAs, and 3-column feature card grid.            |
+| [`guide-template-desktop.png`](screenshots/guide-template-desktop.png)                 | `/docs/templates/guide`                  | Step-by-step tutorial template with prerequisites callout, `<Steps>`, and multi-language code tabs.        |
+| [`api-reference-template-desktop.png`](screenshots/api-reference-template-desktop.png) | `/docs/templates/api-reference`          | API Reference documentation template with `<EndpointLabel>`, parameter tables, and curl/TypeScript tabs.   |
+| [`families-inventory-desktop.png`](screenshots/families-inventory-desktop.png)         | `/docs/inventories/families`             | Complete 30-family component matrix table with status, public barrel exports, and playground links.        |
+| [`component-playground-desktop.png`](screenshots/component-playground-desktop.png)     | `/docs/inventories/admin-portal/button`  | Live interactive playground with props control panel, real-time code generator, and demo frame.            |
+| [`button-primitive-desktop.png`](screenshots/button-primitive-desktop.png)             | `/docs/design-system/primitives/button`  | Reconciled Button & IconButton documentation with live interactive playground integration and prop tables. |
+| [`tabs-presentation-desktop.png`](screenshots/tabs-presentation-desktop.png)           | `/docs/design-system/presentation/tabs`  | Tabs family documentation with controlled/uncontrolled state examples and live tab switcher.               |
+| [`mobile-navigation-375px.png`](screenshots/mobile-navigation-375px.png)               | `/docs/design-system/presentation/shell` | Mobile viewport (375px) responsive collapse, mobile drawer navigation, and accessible touch targets.       |
 
 ---
 
@@ -232,4 +248,4 @@ All representative screenshots captured during the live browser acceptance walkt
 
 - **TypeScript Typecheck (`npm run types:check`)**: Clean pass with 0 errors.
 - **Biome Lint (`npm run lint:summary`)**: Clean pass with 0 errors.
-- **Next.js Production Build (`npm run build`)**: Successfully prerendered **193/193 static pages**.
+- **Next.js Production Build (`npm run build`)**: Successfully prerendered **187/187 static pages**.
