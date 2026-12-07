@@ -1,6 +1,6 @@
 ---
 title: Search & Utility Controls
-description: Full-text search dialog, keyboard shortcut hints, and clipboard copy controls.
+description: Full-text search discovery bar, keyboard shortcut hints, and clipboard copy controls.
 ---
 
 import { CopyButton, KeyboardShortcut } from '@/components/presentation';
@@ -10,7 +10,7 @@ import { SearchBar } from '@/components/navbars';
 
 ## Purpose & Overview
 
-The **Search & Utility** family encompasses search discovery controls, accessible keyboard shortcut hints, and interactive clipboard copy actions with visual feedback and timer cleanup.
+The **Search & Utility** family encompasses search discovery controls, accessible keyboard shortcut hints, and interactive clipboard copy actions with visual feedback and timer cleanup. The global full-text search dialog is supplied via Fumadocs `RootProvider` and triggered by `<SearchBar>` or <kbd>Cmd</kbd>+<kbd>K</kbd>.
 
 ## Public components & imports
 
@@ -19,7 +19,7 @@ import {
   CopyButton,
   KeyboardShortcut,
 } from "@/components/presentation";
-import { SearchBar, SearchDialog } from "@/components/navbars";
+import { SearchBar } from "@/components/navbars";
 ```
 
 ## Live examples
@@ -47,6 +47,14 @@ import { SearchBar, SearchDialog } from "@/components/navbars";
 
 ## Props & API reference
 
+### `SearchBar` props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `'Search...'` | Search input placeholder label. |
+| `className` | `string` | `""` | Additional styling classes. |
+| `onClick` | `() => void` | — | Callback invoked when clicking the search trigger to open the search modal. |
+
 ### `CopyButton` props
 
 | Prop | Type | Default | Description |
@@ -65,4 +73,4 @@ import { SearchBar, SearchDialog } from "@/components/navbars";
 
 - **Accessible names**: `CopyButton` renders with an explicit `aria-label="Copy to clipboard"` which updates to `"Copied!"` on success.
 - **Error handling & cleanup**: When `navigator.clipboard.writeText` is unavailable, `CopyButton` falls back safely and guarantees temporary DOM textarea cleanup.
-- **Search dialog**: Invoked globally with <kbd>Cmd</kbd>+<kbd>K</kbd> (macOS) or <kbd>Ctrl</kbd>+<kbd>K</kbd> (Windows/Linux) and dismissed with <kbd>Escape</kbd>.
+- **Search dialog**: Invoked globally with <kbd>Cmd</kbd>+<kbd>K</kbd> (macOS) or <kbd>Ctrl</kbd>+<kbd>K</kbd> (Windows/Linux) via Fumadocs `RootProvider` and dismissed with <kbd>Escape</kbd>.

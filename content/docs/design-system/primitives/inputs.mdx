@@ -1,24 +1,24 @@
 ---
 title: Inputs & Text Fields
-description: Single-line text input fields supporting search, password visibility toggle, number steppers, and validation states.
+description: Single-line text input fields supporting search, password entry, number entry, prefixes, suffixes, and validation states.
 ---
 
 import { Input, ComponentPlayground } from '@/components/mdx';
 
 ## Purpose & Overview
 
-The **Input** primitive family provides styled, accessible single-line text entry fields for data capture, search bars, authentication forms, and numerical configuration.
+The **Input** primitive provides styled, accessible single-line text entry fields for data capture, search bars, authentication forms, and numerical configuration. Specific input modes (search, password, number, email, tel) are native `type` attributes on the unified `Input` component.
 
 ## Live Interactive Playground
 
-Test text inputs, clearable search inputs, password reveals, and validation error rings:
+Test text inputs, prefixes, suffixes, disabled, and validation states:
 
 <ComponentPlayground componentKey="input" />
 
 ## Public Contract & Imports
 
 ```tsx
-import { Input } from '@/components/primitives';
+import { Input, type InputProps } from '@/components/primitives';
 // or inside MDX
 import { Input } from '@/components/mdx';
 ```
@@ -31,6 +31,7 @@ import { Input } from '@/components/mdx';
   <Input type="search" placeholder="Search documentation..." />
   <Input type="password" placeholder="Enter password" />
   <Input type="number" min={0} max={100} defaultValue={10} />
+  <Input prefix={<span className="text-xs">https://</span>} placeholder="revrebel.io" />
   <Input aria-invalid="true" defaultValue="invalid@" />
 </div>
 ```
@@ -41,22 +42,25 @@ import { Input } from '@/components/mdx';
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `type` | `string` | `'text'` | HTML input type (`'text'`, `'email'`, `'url'`, `'tel'`, etc.). |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
-| `error` | `boolean \| string` | `false` | Error state or error message text. |
+| `type` | `string` | `'text'` | Native HTML input type (`'text'`, `'search'`, `'password'`, `'number'`, `'email'`, `'tel'`, `'url'`). |
+| `value` | `string \| number` | — | Controlled input value. |
+| `defaultValue` | `string \| number` | — | Default uncontrolled value. |
+| `placeholder` | `string` | — | Instructional placeholder text. |
 | `disabled` | `boolean` | `false` | Disables input interactions. |
-| `readOnly` | `boolean` | `false` | Prevents editing while keeping selectable. |
-| `leftAddon` | `ReactNode` | — | Prefix addon or icon inside input. |
-| `rightAddon` | `ReactNode` | — | Suffix addon or icon inside input. |
+| `readOnly` | `boolean` | `false` | Prevents value mutation while preserving focusability and selection. |
+| `required` | `boolean` | `false` | Marks the input as required for form submission. |
+| `prefix` | `ReactNode` | — | Optional visual icon or text prefix inside the input container. |
+| `suffix` | `ReactNode` | — | Optional visual icon or text suffix inside the input container. |
+| `className` | `string` | `""` | Additional CSS class names. |
 
 ## Accessibility (a11y)
 
-- **Native Controls**: Renders semantic `<input>` elements.
-- **Error Association**: When inside forms or paired with error messages, automatically attaches `aria-invalid="true"` and `aria-describedby` pointing to error text.
-- **Focus Rings**: Standardized `--fd-ring` focus indicator with 2px offset.
+- **Native Controls**: Renders semantic `<input>` elements supporting all native keyboard navigation and autocomplete behaviors.
+- **Form Context Integration**: Automatically inherits `id`, `required`, `aria-describedby`, and `aria-invalid` from enclosing `FormField`.
+- **Focus Indicators**: Highlights input with high-contrast `--fd-accent-focus` outline on focus.
 
 ## Source References
 
-- Implementation: `components/primitives/inputs.tsx`
+- Implementation: `components/primitives/forms.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/input.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`inputMetadata`)

@@ -23,7 +23,7 @@ Below are live examples of RadioGroup options:
 ## Public Contract & Imports
 
 ```tsx
-import { RadioGroup, Radio } from '@/components/primitives';
+import { RadioGroup, Radio, type RadioGroupProps, type RadioProps } from '@/components/primitives';
 // or inside MDX
 import { RadioGroup, Radio } from '@/components/mdx';
 ```
@@ -44,32 +44,39 @@ import { RadioGroup, Radio } from '@/components/mdx';
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `name` | `string` | — | Form field name group identifier. |
+| `name` | `string` | *(generated)* | Group name attribute for native HTML radio button coordination. |
 | `value` | `string` | — | Controlled selected value. |
 | `defaultValue` | `string` | — | Uncontrolled default value. |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout orientation. |
+| `label` | `ReactNode` | — | Legend / title label rendered for the radio group. |
+| `ariaLabel` | `string` | — | Accessible label for the `radiogroup` element. |
+| `ariaLabelledBy` | `string` | — | Explicit element ID providing the accessible label. |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction of the radio items. |
 | `disabled` | `boolean` | `false` | Disables all radio items in group. |
 | `onChange` | `(value: string) => void` | — | Callback fired when selection changes. |
+| `className` | `string` | `""` | Additional CSS class names. |
+| `children` | `ReactNode` | — | `Radio` item elements. |
 
 ### `Radio` Props
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `value` | `string` | **Required** | Unique item value. |
-| `label` | `ReactNode` | — | Item label text. |
+| `value` | `string` | — | Unique radio option value. |
+| `label` | `ReactNode` | — | Clickable label text rendered adjacent to the radio input. |
+| `checked` | `boolean` | — | Controlled checked state (overrides group context if provided). |
 | `disabled` | `boolean` | `false` | Disables individual item. |
+| `onChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Native change handler. |
+| `className` | `string` | `""` | Additional CSS class names. |
 
 ## Accessibility (a11y)
 
-- **WAI-ARIA Radio Group Pattern**: Employs `role="radiogroup"` on container and `role="radio"` with `aria-checked="true|false"` on items.
-- **Roving Tabindex**: Focuses only the currently selected item or the first enabled item.
-- **Keyboard Navigation**:
-  - `ArrowDown` / `ArrowRight`: Move selection to the next radio item.
-  - `ArrowUp` / `ArrowLeft`: Move selection to the previous radio item.
+- **WAI-ARIA Radio Group Pattern**: Employs `role="radiogroup"` on container and native `<input type="radio">` on items.
+- **Roving Focus & Selection**:
+  - `ArrowDown` / `ArrowRight`: Move selection and focus to the next enabled radio item.
+  - `ArrowUp` / `ArrowLeft`: Move selection and focus to the previous enabled radio item.
   - `Space`: Select the focused radio item.
 
 ## Source References
 
-- Implementation: `components/primitives/forms.tsx` (or `radio.tsx`)
+- Implementation: `components/primitives/forms.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/radio-group.ts`
+- Context Provider: `RadioGroupContext` in `components/primitives/forms.tsx`

@@ -39,12 +39,19 @@ const PRIMITIVE_FAMILIES = [
   "segmented-control",
   "modal",
   "drawer",
-  "overlays",
 ];
+
+const SUPPLEMENTAL_ARCHITECTURE_PAGES = ["overlays"];
 
 const MODEL_TEMPLATES = ["landing", "guide", "api-reference"];
 
 test("M6 — 17 Native Presentation Family Documentation Pages", () => {
+  assert.equal(
+    PRESENTATION_FAMILIES.length,
+    17,
+    "Must have exactly 17 presentation families",
+  );
+
   for (const family of PRESENTATION_FAMILIES) {
     const filePath = join(
       process.cwd(),
@@ -97,6 +104,12 @@ test("M6 — 17 Native Presentation Family Documentation Pages", () => {
 });
 
 test("M6 — 13 Shared UI Primitive Family Documentation Pages", () => {
+  assert.equal(
+    PRIMITIVE_FAMILIES.length,
+    13,
+    "Must have exactly 13 shared UI primitive families",
+  );
+
   for (const primitive of PRIMITIVE_FAMILIES) {
     const filePath = join(
       process.cwd(),
@@ -124,14 +137,12 @@ test("M6 — 13 Shared UI Primitive Family Documentation Pages", () => {
     );
     assert.ok(
       content.includes("## Public Contract") ||
-        content.includes("## Composition") ||
-        content.includes("## Overlay Taxonomy"),
-      `${primitive}.mdx must include Public Contract / Composition / Taxonomy section`,
+        content.includes("## Composition"),
+      `${primitive}.mdx must include Public Contract / Composition section`,
     );
     assert.ok(
       content.includes("## API") ||
         content.includes("## API & Props") ||
-        content.includes("## Overlay Taxonomy") ||
         content.includes("## Categories & Variants"),
       `${primitive}.mdx must include API, Taxonomy, or Variants details`,
     );
@@ -139,6 +150,26 @@ test("M6 — 13 Shared UI Primitive Family Documentation Pages", () => {
       content.includes("## Accessibility") ||
         content.includes("## Source References"),
       `${primitive}.mdx must include Accessibility or Source References section`,
+    );
+  }
+});
+
+test("M6 — Supplemental Architecture Documentation Pages", () => {
+  for (const supp of SUPPLEMENTAL_ARCHITECTURE_PAGES) {
+    const filePath = join(
+      process.cwd(),
+      "content/docs/design-system/primitives",
+      `${supp}.mdx`,
+    );
+    assert.ok(
+      existsSync(filePath),
+      `Supplemental architecture page must exist: ${filePath}`,
+    );
+    const content = read(filePath);
+    assert.match(
+      content,
+      /^---\ntitle:\s*.+\ndescription:\s*.+\n---/m,
+      `${supp}.mdx must have frontmatter`,
     );
   }
 });
@@ -179,35 +210,52 @@ test("M6 — Core Overview & Inventory Pages", () => {
   const familiesMatrix = read(
     join(process.cwd(), "content/docs/inventories/families.mdx"),
   );
+
+  // Check 17 Presentation Families listed in matrix
   for (const fam of PRESENTATION_FAMILIES) {
     assert.ok(
-      familiesMatrix.includes(fam),
-      `families.mdx must list presentation family ${fam}`,
+      familiesMatrix.includes(`/docs/design-system/presentation/${fam}`),
+      `families.mdx must link to presentation family /docs/design-system/presentation/${fam}`,
     );
   }
-  for (const prim of [
-    "button",
-    "data-table",
-    "status",
-    "inputs",
-    "forms",
-    "textarea",
-    "select",
-    "checkbox",
-    "radio",
-    "switch",
-    "segmented-control",
-    "modal",
-    "drawer",
-  ]) {
+
+  // Check 13 Primitive Families listed in matrix
+  for (const prim of PRIMITIVE_FAMILIES) {
     assert.ok(
-      familiesMatrix.includes(prim),
-      `families.mdx must list primitive family ${prim}`,
+      familiesMatrix.includes(`/docs/design-system/primitives/${prim}`),
+      `families.mdx must link to primitive family /docs/design-system/primitives/${prim}`,
+    );
+  }
+
+  // Check that NO nonexistent legacy exports are listed as stable
+  const invalidExports = [
+    "SearchInput",
+    "PasswordInput",
+    "NumberInput",
+    "StatusBadge",
+    "VersionBadge",
+    "RequiredBadge",
+    "RadioItem",
+    "SwitchField",
+    "ButtonGroup",
+    "ModalHeader",
+    "ModalBody",
+    "ModalFooter",
+    "DrawerHeader",
+    "DrawerBody",
+    "DrawerFooter",
+    "AutoResizeTextarea",
+    "SegmentItem",
+  ];
+  for (const invalid of invalidExports) {
+    assert.ok(
+      !familiesMatrix.includes(`\`${invalid}\``),
+      `families.mdx must not list nonexistent export \`${invalid}\``,
     );
   }
 });
 
-test("M6 — Navigation Hierarchy & meta.json Consistency", () => {
+test("M6 — Navigation Hierarchy, meta.json Consistency & Orphan Rejection", () => {
   const metaFiles = [
     "content/docs/meta.json",
     "content/docs/design-system/meta.json",
@@ -239,6 +287,20 @@ test("M6 — Navigation Hierarchy & meta.json Consistency", () => {
           `Page or directory "${pageName}" referenced in ${relMeta} must exist on disk (checked ${pageMdx} and ${subDir})`,
         );
       }
+    }
+
+    // Verify no orphaned MDX files in this directory (every .mdx must be listed in meta.json or be index.mdx)
+    const diskFiles = readdirSync(dir)
+      .filter((f) => f.endsWith(".mdx"))
+      .map((f) => f.replace(/\.mdx$/, ""));
+
+    for (const file of diskFiles) {
+      if (file === "index") continue; // index is root of section
+      const isListed = meta.pages.includes(file);
+      assert.ok(
+        isListed,
+        `Orphan detected: ${file}.mdx in ${dir} is not listed in ${relMeta}`,
+      );
     }
   }
 });

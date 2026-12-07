@@ -9,6 +9,10 @@ import { EndpointLabel, Tabs, Tab, Callout, TypeTable } from '@/components/mdx';
 
 This template establishes the standard layout for REST/GraphQL endpoints, SDK client methods, and component props tables.
 
+<Callout type="info" title="Illustrative Specification">
+  The endpoint parameters and code snippets below demonstrate the recommended documentation layout for REST and SDK references.
+</Callout>
+
 ---
 
 ## Endpoint: Create Project
@@ -34,13 +38,13 @@ Creates a new project in the designated organization workspace.
 | `tier` | `'starter' \| 'pro' \| 'enterprise'` | No | Project resource tier (default: `'starter'`). |
 | `tags` | `string[]` | No | Array of category or metadata tags. |
 
-### Code Examples
+### Code Examples (Conceptual)
 
 <Tabs items={["cURL", "TypeScript SDK", "Python"]}>
   <Tab value="cURL">
 ```bash
-curl -X POST https://api.revrebel.io/v1/projects \
-  -H "Authorization: Bearer fd_sec_993821" \
+curl -X POST https://api.example.com/v1/projects \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Design System Hub",
@@ -51,9 +55,10 @@ curl -X POST https://api.revrebel.io/v1/projects \
   </Tab>
   <Tab value="TypeScript SDK">
 ```ts
-import { RevRebelClient } from '@revrebel/sdk';
+// Illustrative TypeScript SDK example
+import { ExampleApiClient } from '@example/api-sdk';
 
-const client = new RevRebelClient({ apiKey: process.env.REVREBEL_API_KEY });
+const client = new ExampleApiClient({ apiKey: process.env.API_KEY || 'YOUR_API_KEY' });
 
 const project = await client.projects.create({
   name: 'Design System Hub',
@@ -66,9 +71,10 @@ console.log('Project created:', project.id);
   </Tab>
   <Tab value="Python">
 ```python
-from revrebel import RevRebel
+# Illustrative Python SDK example
+from example_sdk import ApiClient
 
-client = RevRebel(api_key="fd_sec_993821")
+client = ApiClient(api_key="YOUR_API_KEY")
 
 project = client.projects.create(
     name="Design System Hub",

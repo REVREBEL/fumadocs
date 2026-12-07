@@ -7,7 +7,7 @@ import { Drawer, Button, ComponentPlayground } from '@/components/mdx';
 
 ## Purpose & Overview
 
-The **Drawer** (or Sheet) primitive slides out from any edge of the viewport (right, left, top, bottom) to provide contextual property inspection, filter sidebars, or quick editing forms without navigating away from the current page.
+The **Drawer** (or Sheet) primitive slides out from any edge of the viewport (right, left, top, bottom, or mobile) to provide contextual property inspection, filter sidebars, or quick editing forms without navigating away from the current page.
 
 ## Live Interactive Playground
 
@@ -18,7 +18,7 @@ Test drawer slide directions, backdrop interactions, and responsive full-height 
 ## Public Contract & Imports
 
 ```tsx
-import { Drawer } from '@/components/primitives';
+import { Drawer, type DrawerProps } from '@/components/primitives';
 // or inside MDX
 import { Drawer } from '@/components/mdx';
 ```
@@ -27,40 +27,54 @@ import { Drawer } from '@/components/mdx';
 
 ```tsx
 <Drawer
-  isOpen={isOpen}
+  open={isOpen}
   onClose={() => setIsOpen(false)}
   title="Component Properties"
   description="Inspect and adjust component props in real time."
-  placement="right"
+  side="right"
+  footer={
+    <div className="flex justify-end gap-2">
+      <Button variant="ghost" onClick={() => setIsOpen(false)}>
+        Cancel
+      </Button>
+      <Button variant="primary" onClick={handleSave}>
+        Apply
+      </Button>
+    </div>
+  }
 >
   <div className="space-y-4">
-    <p className="text-sm">Configure live props for the selected element.</p>
+    <p className="text-sm text-fd-text-muted">Configure live props for the selected element.</p>
   </div>
 </Drawer>
 ```
 
 ## API & Props
 
-### `Drawer` / `Sheet` Props
+### `Drawer` Props (`DrawerProps`)
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `open` | `boolean` | — | Controlled visibility state. |
-| `defaultOpen` | `boolean` | `false` | Uncontrolled default state. |
-| `onOpenChange` | `(open: boolean) => void` | — | Callback fired when open state changes. |
-| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'right'` | Viewport edge from which the drawer slides in. |
-| `title` | `ReactNode` | — | Accessible drawer title. |
-| `description` | `ReactNode` | — | Accessible drawer description. |
-| `children` | `ReactNode` | — | Drawer contents. |
+| `open` / `isOpen` | `boolean` | `false` | Controlled visibility state of the drawer. |
+| `title` | `string` | — | Required accessible title rendered in the panel header (`aria-labelledby`). |
+| `description` | `string` | — | Optional descriptive text (`aria-describedby`). |
+| `side` | `'left' \| 'right' \| 'top' \| 'bottom' \| 'mobile'` | `'right'` | Edge of the viewport from which the drawer enters. |
+| `children` | `ReactNode` | — | Drawer panel body content. |
+| `footer` | `ReactNode` | — | Optional footer content for action buttons. |
+| `onClose` | `() => void` | — | Callback invoked when the close button or backdrop is clicked, or Escape is pressed. |
+| `onCancel` | `() => void` | — | Optional secondary action callback (renders default Cancel button when `footer` is omitted). |
+| `onConfirm` | `() => void` | — | Optional primary action callback (renders default Confirm button when `footer` is omitted). |
+| `portalTarget` | `HTMLElement \| null` | `null` | Optional DOM element container for React Portal rendering. |
+| `className` | `string` | `""` | Additional CSS class names applied to the drawer container. |
 
 ## Accessibility (a11y)
 
 - **Dialog Role**: Renders with `role="dialog"` and `aria-modal="true"`.
 - **Focus Trapping**: Constrains keyboard focus to drawer content while visible.
-- **Escape Key Handling**: `Escape` closes the drawer and restores focus.
+- **Escape Key Handling**: `Escape` closes the drawer and restores focus to the triggering element.
 
 ## Source References
 
-- Implementation: `components/primitives/drawer.tsx` (or `overlays.tsx`)
+- Implementation: `components/primitives/overlays.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/drawer.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`drawerMetadata`)

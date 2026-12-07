@@ -1,13 +1,13 @@
 ---
 title: Select & Dropdown Picker
-description: Single and multi-select dropdown picker components with keyboard navigation and option grouping.
+description: Single-select dropdown picker component with keyboard navigation, option grouping, and accessible form integration.
 ---
 
 import { Select, ComponentPlayground } from '@/components/mdx';
 
 ## Purpose & Overview
 
-The **Select** primitive enables users to choose one or more values from a list of options. It provides accessible dropdown popovers, option grouping, custom renderers, and native `<select>` fallback capabilities.
+The **Select** primitive enables users to choose a value from a structured list of options. It supports structured `options` arrays with contiguous `group` optgroup clustering, raw `<option>` / `<optgroup>` children, and bidirectional ARIA form synchronization.
 
 ## Interactive Preview
 
@@ -27,7 +27,7 @@ Below are live examples of Select dropdown pickers:
 ## Public Contract & Imports
 
 ```tsx
-import { Select, type SelectOptionItem } from '@/components/primitives';
+import { Select, type SelectProps, type SelectOptionItem } from '@/components/primitives';
 // or inside MDX
 import { Select } from '@/components/mdx';
 ```
@@ -46,7 +46,7 @@ import { Select } from '@/components/mdx';
   defaultValue="nextjs"
 />
 
-// Or using standard children
+// Or using standard option elements
 <Select defaultValue="staging">
   <option value="development">Development</option>
   <option value="staging">Staging</option>
@@ -60,22 +60,34 @@ import { Select } from '@/components/mdx';
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
+| `options` | `readonly SelectOptionItem[]` | — | Structured option items `{ value, label, disabled?, group? }`. |
 | `value` | `string` | — | Controlled selected value. |
-| `defaultValue` | `string` | — | Uncontrolled default value. |
-| `placeholder` | `string` | `'Select an option'` | Placeholder text when no value is chosen. |
+| `defaultValue` | `string` | — | Default uncontrolled value. |
 | `disabled` | `boolean` | `false` | Disables interaction. |
-| `onValueChange` | `(value: string) => void` | — | Callback fired upon selection. |
+| `required` | `boolean` | `false` | Marks selection as required for form validation. |
+| `onChange` | `(event: ChangeEvent<HTMLSelectElement>) => void` | — | Standard native change handler. |
+| `children` | `ReactNode` | — | Native `<option>` or `<optgroup>` child elements when `options` prop is not used. |
+| `className` | `string` | `""` | Additional CSS class names. |
+
+### `SelectOptionItem` Type
+
+```ts
+export type SelectOptionItem = {
+  value: string;
+  label: string;
+  disabled?: boolean;
+  group?: string;
+};
+```
 
 ## Accessibility (a11y)
 
-- **WAI-ARIA Combobox / Listbox**: Complies with standard listbox accessibility.
-- **Keyboard Navigation**:
-  - `ArrowDown` / `ArrowUp`: Navigate through items.
-  - `Enter` / `Space`: Select highlighted item and close menu.
-  - `Escape`: Close dropdown menu.
+- **Semantic HTML**: Renders native `<select>` controls for flawless browser, mobile picker, and screen reader compatibility.
+- **Option Grouping**: Automatically renders `<optgroup label="...">` for items sharing a `group` key while preserving caller-defined order.
+- **Keyboard Navigation**: Standard browser keyboard shortcuts (`Up`/`Down` arrows, type-to-select, `Enter`/`Space`).
 
 ## Source References
 
-- Implementation: `components/primitives/select.tsx`
+- Implementation: `components/primitives/forms.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/select.ts`
+- Form Integration: `components/primitives/FormFields.tsx` (`DropdownFormField`)

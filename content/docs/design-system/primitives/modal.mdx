@@ -18,7 +18,7 @@ Test modal triggers, stacked dialogs, and focus containment:
 ## Public Contract & Imports
 
 ```tsx
-import { Modal } from '@/components/primitives';
+import { Modal, type OverlayProps } from '@/components/primitives';
 // or inside MDX
 import { Modal } from '@/components/mdx';
 ```
@@ -27,13 +27,23 @@ import { Modal } from '@/components/mdx';
 
 ```tsx
 <Modal
-  isOpen={isOpen}
+  open={isOpen}
   onClose={() => setIsOpen(false)}
   title="Project Settings"
   description="Configure workspace parameters and deployment targets."
+  footer={
+    <div className="flex justify-end gap-2">
+      <Button variant="ghost" onClick={() => setIsOpen(false)}>
+        Cancel
+      </Button>
+      <Button variant="primary" onClick={handleSave}>
+        Save Changes
+      </Button>
+    </div>
+  }
 >
   <div className="space-y-4">
-    <p className="text-sm text-fd-muted-foreground">
+    <p className="text-sm text-fd-text-muted">
       Update your environment variables and branch protection rules.
     </p>
   </div>
@@ -42,30 +52,32 @@ import { Modal } from '@/components/mdx';
 
 ## API & Props
 
-### `Modal` / `Dialog` Props
+### `Modal` Props (`OverlayProps`)
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `open` | `boolean` | — | Controlled visibility state. |
-| `defaultOpen` | `boolean` | `false` | Uncontrolled default state. |
-| `onOpenChange` | `(open: boolean) => void` | — | Callback fired when modal opens/closes. |
-| `trigger` | `ReactNode` | — | Trigger element that opens the modal. |
-| `title` | `ReactNode` | — | Accessible modal dialog title. |
-| `description` | `ReactNode` | — | Accessible modal description. |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Maximum width constraint. |
-| `children` | `ReactNode` | — | Modal content, body, and footer. |
+| `open` / `isOpen` | `boolean` | `false` | Controlled visibility state of the modal dialog. |
+| `title` | `string` | — | Required accessible title rendered in the dialog header (`aria-labelledby`). |
+| `description` | `string` | — | Optional descriptive text (`aria-describedby`). |
+| `children` | `ReactNode` | — | Main dialog body content. |
+| `footer` | `ReactNode` | — | Optional footer content for action buttons. |
+| `onClose` | `() => void` | — | Callback invoked when the close button or backdrop is clicked, or Escape is pressed. |
+| `onCancel` | `() => void` | — | Optional secondary action callback (renders default Cancel button when `footer` is omitted). |
+| `onConfirm` | `() => void` | — | Optional primary action callback (renders default Confirm button when `footer` is omitted). |
+| `portalTarget` | `HTMLElement \| null` | `null` | Optional DOM element container for React Portal rendering. |
+| `className` | `string` | `""` | Additional CSS class names applied to the overlay container. |
 
 ## Accessibility (a11y)
 
-- **WAI-ARIA Dialog (Modal)**: Complies with W3C Dialog modal pattern (`role="dialog"`, `aria-modal="true"`).
+- **WAI-ARIA Dialog (Modal)**: Complies with W3C Dialog modal pattern (`role="dialog"`, `aria-modal="true"`, `aria-labelledby`, `aria-describedby`).
 - **Focus Management**:
-  - Automatically moves focus to the first focusable element or close button upon opening.
-  - Traps `Tab` key navigation within the active modal.
+  - Automatically moves focus to the first focusable element inside the modal upon opening.
+  - Traps `Tab` and `Shift+Tab` keyboard navigation within the active modal boundary.
   - Returns focus to the trigger element when closed.
-- **Escape Key Handling**: Pressing `Escape` closes the topmost active modal.
+- **Escape Key Handling**: Pressing `Escape` closes the topmost active overlay in the stack.
 
 ## Source References
 
-- Implementation: `components/primitives/modal.tsx` (or `overlays.tsx`)
+- Implementation: `components/primitives/overlays.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/modal.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`modalMetadata`)

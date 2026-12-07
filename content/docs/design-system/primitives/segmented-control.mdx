@@ -18,7 +18,7 @@ Test segment switching, sliding active indicators, and disabled segments:
 ## Public Contract & Imports
 
 ```tsx
-import { SegmentedControl, type SegmentOption } from '@/components/primitives';
+import { SegmentedControl, type SegmentOption, type SegmentedControlProps } from '@/components/primitives';
 // or inside MDX
 import { SegmentedControl } from '@/components/mdx';
 ```
@@ -27,12 +27,14 @@ import { SegmentedControl } from '@/components/mdx';
 
 ```tsx
 <SegmentedControl
-  items={[
+  ariaLabel="View mode"
+  options={[
     { value: "preview", label: "Preview" },
     { value: "code", label: "Code" },
     { value: "props", label: "API Props" },
   ]}
-  defaultValue="preview"
+  value={viewMode}
+  onChange={setViewMode}
 />
 ```
 
@@ -42,22 +44,34 @@ import { SegmentedControl } from '@/components/mdx';
 
 | Prop | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `value` | `string` | — | Controlled active segment value. |
-| `defaultValue` | `string` | — | Uncontrolled default segment value. |
+| `options` | `readonly SegmentOption<T>[]` | **Required** | Array of segment options `{ value, label, icon?, disabled? }`. |
+| `value` | `T` | **Required** | Controlled active segment value. |
+| `onChange` | `(value: T) => void` | **Required** | Callback fired when active segment changes. |
+| `ariaLabel` | `string` | **Required** | Accessible label identifying the segment group purpose. |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size scale. |
-| `disabled` | `boolean` | `false` | Disables entire control. |
-| `onValueChange` | `(value: string) => void` | — | Callback fired on segment selection. |
+| `disabled` | `boolean` | `false` | Disables interaction across all segments. |
+| `className` | `string` | `""` | Additional CSS class names. |
+
+### `SegmentOption<T>` Type
+
+```ts
+export type SegmentOption<T extends string> = {
+  value: T;
+  label: ReactNode;
+  icon?: ReactNode;
+  disabled?: boolean;
+};
+```
 
 ## Accessibility (a11y)
 
-- **WAI-ARIA Pattern**: Uses `role="radiogroup"` or `role="tablist"` with `aria-checked="true|false"` / `aria-selected="true|false"`.
+- **WAI-ARIA Pattern**: Uses fieldset with native `<input type="radio">` segments and `aria-label`.
 - **Keyboard Navigation**:
-  - `ArrowRight` / `ArrowDown`: Move to next segment.
-  - `ArrowLeft` / `ArrowUp`: Move to previous segment.
-  - `Home` / `End`: Move to first/last segment.
+  - `ArrowRight` / `ArrowDown`: Move to next enabled segment and select it.
+  - `ArrowLeft` / `ArrowUp`: Move to previous enabled segment and select it.
 
 ## Source References
 
-- Implementation: `components/primitives/forms.tsx` (or `segmented-control.tsx`)
+- Implementation: `components/primitives/segments.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/segmented-control.ts`
+- Registry Definition: `lib/component-registry.data.ts` (`segmentedControlMetadata`)

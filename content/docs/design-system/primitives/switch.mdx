@@ -21,7 +21,7 @@ Below are live examples of Switch toggles:
 ## Public Contract & Imports
 
 ```tsx
-import { Switch } from '@/components/primitives';
+import { Switch, type SwitchProps } from '@/components/primitives';
 // or inside MDX
 import { Switch } from '@/components/mdx';
 ```
@@ -33,6 +33,7 @@ import { Switch } from '@/components/mdx';
   <Switch
     label="Enable Analytics"
     defaultChecked
+    onCheckedChange={(checked) => console.log('Analytics toggled:', checked)}
   />
   <Switch
     label="Beta Features"
@@ -49,19 +50,22 @@ import { Switch } from '@/components/mdx';
 | :--- | :--- | :--- | :--- |
 | `checked` | `boolean` | — | Controlled boolean state. |
 | `defaultChecked` | `boolean` | `false` | Uncontrolled default state. |
+| `label` | `ReactNode` | — | Accessible label text rendered adjacent to the toggle switch. |
 | `disabled` | `boolean` | `false` | Disables interaction. |
-| `onCheckedChange` | `(checked: boolean) => void` | — | Callback fired when state toggles. |
-| `name` | `string` | — | Form field name for native form integration. |
+| `required` | `boolean` | `false` | Marks switch as required for form validation. |
+| `onChange` | `(event: ChangeEvent<HTMLInputElement>) => void` | — | Standard native change handler. |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Convenience callback receiving the next boolean value. |
+| `className` | `string` | `""` | Additional CSS class names. |
 
 ## Accessibility (a11y)
 
-- **Role & State**: Uses `role="switch"` and `aria-checked="true|false"`.
+- **Role & State**: Uses `role="switch"` and `aria-checked="true|false"` on native `<input type="checkbox">` base.
 - **Keyboard Navigation**:
-  - `Space` / `Enter`: Toggles switch state.
-  - `Tab`: Moves focus to/from the switch.
+  - `Space`: Toggles switch state.
+  - `Tab`: Moves focus to/from the switch with high-contrast `--fd-accent-focus` outline.
 
 ## Source References
 
-- Implementation: `components/primitives/forms.tsx` (or `switch.tsx`)
+- Implementation: `components/primitives/forms.tsx`
 - Barrel Export: `components/primitives/index.ts`
-- Registry Definition: `lib/component-registry/definitions/switch.ts`
+- Form Composition: `components/primitives/FormFields.tsx`

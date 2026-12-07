@@ -1985,17 +1985,15 @@ test("M4 Browser: Real RootProvider SearchDialog Cmd+K trigger, query filtering,
   );
 
   // 5. Test empty results with a non-existent query
-  await page.evaluate(() => {
-    const input = document.querySelector(
-      "input[type='search'], input[placeholder*='Search']",
-    );
-    if (input) {
-      input.value = "xyz_nonexistent_query_999";
-      input.dispatchEvent(new Event("input", { bubbles: true }));
-      input.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  });
-  await delay(300);
+  const searchInput = await page.$(
+    "input[type='search'], input[placeholder*='Search']",
+  );
+  if (searchInput) {
+    await searchInput.click({ clickCount: 3 });
+    await page.keyboard.press("Backspace");
+    await page.keyboard.type("xyz_nonexistent_query_999");
+  }
+  await delay(400);
 
   const hasEmptyState = await page.evaluate(() => {
     const dialog = document.querySelector(
