@@ -453,6 +453,212 @@ test("M7 Browser: Multi-viewport shell reflow across 1250px, 1000px, 760px, 420p
   }
 });
 
+test("Docs shell: aligned content edges and responsive page gutters", async () => {
+  for (const width of [2074, 1250, 1000, 760, 420, 375]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(`${ORIGIN}/docs/design-system/presentation/typography`, {
+      waitUntil: "networkidle0",
+    });
+    const metrics = await page.evaluate(() => {
+      const bounds = (selector) => {
+        const { left, right, width, top, bottom } = document
+          .querySelector(selector)
+          .getBoundingClientRect();
+        return { left, right, width, top, bottom };
+      };
+      return {
+        main: bounds("main[data-layout-main]"),
+        article: bounds("#nd-page"),
+        body: bounds(".fd-shell-page-body"),
+        title: bounds("#nd-page h1"),
+        breadcrumb: bounds("#nd-page > :first-child"),
+        footer: bounds(".fd-shell-page-footer"),
+        header: bounds(".fd-shell-header"),
+        popover: bounds("[data-toc-popover]"),
+        overflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      };
+    });
+    const near = (actual, expected, message) =>
+      assert.ok(
+        Math.abs(actual - expected) <= 2,
+        `${width}px: ${message}: ${actual} vs ${expected}`,
+      );
+    const gutter = Math.max(16, Math.min(width * 0.04, 64));
+    near(metrics.article.left - metrics.main.left, gutter, "left gutter");
+    near(metrics.main.right - metrics.article.right, gutter, "right gutter");
+    for (const part of [
+      metrics.body,
+      metrics.title,
+      metrics.breadcrumb,
+      metrics.footer,
+    ]) {
+      near(part.left, metrics.article.left, "aligned left edge");
+      near(part.right, metrics.article.right, "aligned right edge");
+    }
+    near(metrics.header.width, width, "header spans viewport");
+    if (width <= 900)
+      near(metrics.main.width, width, "mobile main spans viewport");
+    if (width < 1280) {
+      near(metrics.popover.left, metrics.main.left, "TOC popover left edge");
+      near(
+        metrics.popover.width,
+        metrics.main.width,
+        "TOC popover spans main column",
+      );
+      near(metrics.popover.top, metrics.header.bottom, "TOC below header");
+      near(metrics.popover.bottom, metrics.main.top, "TOC above main");
+    }
+    assert.ok(metrics.overflow <= 2, `${width}px: page overflow`);
+  }
+  await page.setViewport({ width: 2074, height: 900 });
+  await page.goto(`${ORIGIN}/docs/components`, { waitUntil: "networkidle0" });
+  assert.ok(
+    await page.evaluate(() => {
+      const main = document
+        .querySelector("main[data-layout-main]")
+        .getBoundingClientRect();
+      const gallery = document
+        .querySelector(".fd-shell-gallery-page")
+        .getBoundingClientRect();
+      return Math.abs(main.width - gallery.width) <= 2;
+    }),
+    "Gallery retains the full main column",
+  );
+});
+
+test("Docs shell: independent scrolling keeps the shell grounded", async () => {
+  for (const width of [1038, 2074, 375]) {
+    await page.setViewport({ width, height: 1064 });
+    await page.goto(`${ORIGIN}/docs/design-system/presentation/typography`, {
+      waitUntil: "networkidle0",
+    });
+    const metrics = () =>
+      page.evaluate(() => {
+        const shell = document.querySelector(".fd-shell-layout");
+        const body = document.querySelector(".fd-shell-page-body");
+        const footer = document.querySelector(".fd-shell-page-footer");
+        return {
+          y: window.scrollY,
+          viewport: window.innerHeight,
+          documentHeight: document.documentElement.scrollHeight,
+          shellBottom: shell.getBoundingClientRect().bottom,
+          bodyBottom: body.getBoundingClientRect().bottom,
+          contentBottom: body
+            .querySelector(".fd-shell-content-full")
+            .getBoundingClientRect().bottom,
+          footerTop: footer.getBoundingClientRect().top,
+          footerBottom: footer.getBoundingClientRect().bottom,
+          footerLinks: footer.querySelectorAll("a").length,
+          bodyScroll: body.scrollTop,
+          bodyMax: body.scrollHeight - body.clientHeight,
+        };
+      });
+    const initial = await metrics();
+    assert.ok(initial.bodyMax > 0, `${width}px: content must scroll`);
+    assert.ok(
+      initial.footerTop >= initial.bodyBottom,
+      `${width}px: long-page footer starts below the viewport`,
+    );
+    assert.ok(initial.footerLinks > 0);
+    assert.ok(
+      initial.documentHeight <= initial.viewport + 1,
+      `${width}px: no outer overflow`,
+    );
+    await page.evaluate(() => {
+      document.querySelector(".fd-shell-page-body").scrollTop = 1e6;
+      document.querySelector(".ap-sidebar__scroll").scrollTop = 1e6;
+      window.scrollTo(0, 1e6);
+    });
+    const bottom = await metrics();
+    assert.equal(bottom.y, 0, `${width}px: outer document remains fixed`);
+    assert.ok(Math.abs(bottom.bodyScroll - bottom.bodyMax) <= 1);
+    assert.ok(Math.abs(bottom.shellBottom - initial.viewport) <= 1);
+    assert.ok(Math.abs(bottom.footerBottom - bottom.bodyBottom) <= 1);
+    assert.ok(Math.abs(bottom.footerTop - bottom.contentBottom - 72) <= 1);
+    await page.evaluate(() => {
+      document.querySelector(".fd-shell-page-body").scrollTop = 0;
+      document.querySelector(".ap-sidebar__scroll").scrollTop = 0;
+    });
+    const top = await metrics();
+    assert.equal(top.y, 0);
+    assert.equal(top.bodyScroll, 0);
+    assert.ok(Math.abs(top.shellBottom - initial.viewport) <= 1);
+    assert.ok(Math.abs(top.footerBottom - initial.footerBottom) <= 1);
+    await page.goto(`${ORIGIN}/docs/inventories/admin-portal`, {
+      waitUntil: "networkidle0",
+    });
+    const short = await metrics();
+    assert.ok(short.footerLinks > 0);
+    assert.ok(short.bodyMax <= 1, `${width}px: short page fits viewport`);
+    assert.ok(
+      short.footerTop > short.contentBottom,
+      `${width}px: free space before footer`,
+    );
+    assert.ok(Math.abs(short.footerBottom - short.bodyBottom) <= 1);
+    assert.ok(Math.abs(short.shellBottom - short.viewport) <= 1);
+    assert.equal(short.y, 0);
+  }
+});
+
+test("Presentation tables: structural wrapper and visual table remain separate", async () => {
+  for (const width of [1037, 375]) {
+    await page.setViewport({ width, height: 1064 });
+    await page.goto(`${ORIGIN}/docs/design-system/presentation/typography`, {
+      waitUntil: "networkidle0",
+    });
+    const metrics = await page.evaluate(() => {
+      const tables = [...document.querySelectorAll(".fd-p-table-wrapper")].map(
+        (wrapper) => {
+          const table = wrapper.querySelector("table.fd-p-table");
+          const outer = getComputedStyle(wrapper);
+          const inner = getComputedStyle(table);
+          const a = wrapper.getBoundingClientRect();
+          const b = table.getBoundingClientRect();
+          wrapper.scrollLeft = wrapper.scrollWidth;
+          return {
+            wrapperBorder: outer.borderWidth,
+            wrapperRadius: outer.borderRadius,
+            wrapperBackground: outer.backgroundColor,
+            wrapperPadding: outer.padding,
+            overflow: outer.overflowX,
+            tableMargin: inner.margin,
+            tableBorder: inner.borderWidth,
+            tableRadius: parseFloat(inner.borderRadius),
+            topGap: b.top - a.top,
+            bottomGap: a.bottom - b.bottom,
+            scrollable: wrapper.scrollWidth > wrapper.clientWidth,
+            scrolled: wrapper.scrollLeft > 0,
+          };
+        },
+      );
+      return {
+        tables,
+        overflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      };
+    });
+    assert.ok(metrics.tables.length >= 2);
+    for (const table of metrics.tables) {
+      assert.equal(table.wrapperBorder, "0px");
+      assert.equal(table.wrapperRadius, "0px");
+      assert.equal(table.wrapperBackground, "rgba(0, 0, 0, 0)");
+      assert.equal(table.wrapperPadding, "0px");
+      assert.equal(table.overflow, "auto");
+      assert.equal(table.tableMargin, "0px");
+      assert.equal(table.tableBorder, "1px");
+      assert.ok(table.tableRadius > 0);
+      assert.ok(Math.abs(table.topGap) <= 1 && Math.abs(table.bottomGap) <= 1);
+      if (table.scrollable) assert.ok(table.scrolled);
+    }
+    if (width === 375)
+      assert.ok(metrics.tables.some((table) => table.scrollable));
+    assert.ok(metrics.overflow <= 1);
+  }
+});
+
 test("M7 Browser: FdDemoFrame width containment and reflow across 768px, 440px, 375px via playground toolbar controls", async () => {
   // Maintain desktop viewport to validate frame element containment independently of browser window
   await page.setViewport({ width: 1280, height: 900 });

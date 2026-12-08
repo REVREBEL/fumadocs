@@ -4,6 +4,7 @@ import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
+  PageFooter,
   ViewOptionsPopover,
 } from "fumadocs-ui/layouts/notebook/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
@@ -46,12 +47,12 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
       toc={page.data.toc}
       full={page.data.full}
       className="fd-shell-page"
-      footer={{ className: "fd-shell-page-footer" }}
+      footer={{ enabled: false }}
     >
       <div className="fd-shell-page-body">
-        <div className="fd-shell-content-reading">
+        <div className="fd-shell-content-full">
           <DocsTitle>{page.data.title}</DocsTitle>
-          <DocsDescription className="mb-0">
+          <DocsDescription className="mb-0 py-3">
             {page.data.description}
           </DocsDescription>
           <div className="flex flex-row gap-2 items-center border-b pb-6">
@@ -61,7 +62,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
               githubUrl={`https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/content/docs/${encodeURI(page.path)}`}
             />
           </div>
-          <DocsBody>
+          <DocsBody className="pt-6">
             <MDX
               components={getMDXComponents({
                 // this allows you to link to other pages with relative file paths
@@ -70,6 +71,7 @@ export default async function Page(props: PageProps<"/docs/[[...slug]]">) {
             />
           </DocsBody>
         </div>
+        <PageFooter className="fd-shell-page-footer" />
       </div>
     </DocsPage>
   );

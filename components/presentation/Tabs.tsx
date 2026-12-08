@@ -77,7 +77,7 @@ export function Tabs({
   if (children) {
     const compoundProps: Record<string, unknown> = {
       defaultValue,
-      className,
+      className: ["fd-p-tabs--compound", className].filter(Boolean).join(" "),
       items:
         normalizedItems.length > 0
           ? normalizedItems.map((i) => i.value)

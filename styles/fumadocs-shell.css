@@ -24,6 +24,8 @@
     --fd-shell-action-cell: 109px;
     --fd-shell-action-cell-primary: 176px;
     --fd-shell-footer-height: 83px;
+    --fd-shell-page-gutter: clamp(1rem, 4vw, 4rem);
+    --fd-shell-page-toc-height: 0px;
     --fd-shell-status-info: var(--fd-shell-focus);
     --fd-shell-status-success: var(--fd-shell-accent-strong);
     --fd-shell-status-warning: var(--fd-shell-accent);
@@ -148,6 +150,7 @@
     gap: 16px;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
   }
 
   .fd-shell-layout {
@@ -495,7 +498,11 @@
     grid-area: main;
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - var(--fd-shell-header-height));
+    height: calc(
+      100dvh -
+      var(--fd-shell-header-height) -
+      var(--fd-shell-page-toc-height)
+    );
     min-width: 0;
     min-height: 0;
     overflow: hidden;
@@ -504,17 +511,25 @@
     padding: 0;
   }
   .fd-shell-layout .fd-shell-page > .fd-shell-page-body {
+    /* Keep absolute descendants (including screen-reader labels) inside the scroller. */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    row-gap: 4.5rem;
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior-y: contain;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
   .fd-shell-layout .fd-shell-page > .fd-shell-page-body::-webkit-scrollbar {
     display: none;
   }
-  .fd-shell-layout .fd-shell-page > .fd-shell-page-footer {
+  .fd-shell-layout .fd-shell-page-body > .fd-shell-page-footer {
     flex: 0 0 auto;
+    min-width: 0;
+    margin-top: auto;
     padding: 12px 0;
     border-top: 1px solid var(--fd-shell-border);
     background: var(--fd-shell-canvas);
@@ -537,6 +552,10 @@
   .fd-shell-content-full {
     width: 100%;
     max-width: none;
+  }
+  .fd-shell-layout .fd-shell-page-body > .fd-shell-content-full {
+    flex: 0 0 auto;
+    min-width: 0;
   }
   .ap-content-reading,
   .ap-content-workspace,
@@ -653,9 +672,6 @@
     grid-template-columns: auto auto minmax(0, 1fr) auto;
     gap: 12px;
   }
-  .fd-shell-layout .fd-shell-page {
-    height: calc(100dvh - var(--fd-shell-header-height));
-  }
   .fd-shell-brand {
     padding-inline: 16px;
     border-right: 0;
@@ -769,6 +785,67 @@
   }
   .fd-shell-brand-label {
     display: none;
+  }
+}
+
+/* The native notebook page is nested inside main, not a shell grid item. */
+@layer utilities {
+  .fd-shell-layout > main[data-layout-main] {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fd-shell-layout
+    > main[data-layout-main]:has(> .fd-shell-page:not(.fd-shell-gallery-page)) {
+    padding-inline: var(--fd-shell-page-gutter);
+  }
+  .fd-shell-layout > main[data-layout-main] > .fd-shell-page {
+    grid-area: auto;
+  }
+  .fd-shell-layout
+    > main[data-layout-main]
+    > .fd-shell-page:not(.fd-shell-gallery-page) {
+    padding-inline: 0;
+  }
+  .fd-shell-layout > main[data-layout-main] > .fd-shell-page > * {
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* Reserve a row for the native TOC popover instead of an implicit column. */
+@media (901px <= width < 1280px) {
+  .fd-shell-layout:has(> [data-toc-popover]) {
+    --fd-shell-page-toc-height: 2.5rem;
+    grid-template-columns: var(--fd-shell-current-sidebar-width) minmax(0, 1fr);
+    grid-template-rows: var(--fd-shell-header-height) var(
+        --fd-shell-page-toc-height
+      ) minmax(0, 1fr);
+    grid-template-areas:
+      "header header"
+      "sidebar toc-popover"
+      "sidebar main";
+  }
+}
+@media (width <= 900px) {
+  .fd-shell-layout:has(> [data-toc-popover]) {
+    --fd-shell-page-toc-height: 2.5rem;
+    grid-template-rows: var(--fd-shell-header-height) var(
+        --fd-shell-page-toc-height
+      ) minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "toc-popover"
+      "main";
+  }
+}
+@media (width < 1280px) {
+  .fd-shell-layout > [data-toc-popover] {
+    top: var(--fd-shell-header-height);
+    height: var(--fd-shell-page-toc-height);
+    min-width: 0;
+    max-height: none;
+    overflow: visible;
+    padding-inline: 0;
   }
 }
 

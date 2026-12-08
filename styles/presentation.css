@@ -161,7 +161,7 @@
     gap: 12px;
     width: 100%;
     min-height: 48px;
-    padding: 8px 0;
+    padding: 1.25rem;
     border: 0;
     background: transparent;
     color: var(--fd-shell-text);
@@ -187,7 +187,7 @@
     transform: rotate(-90deg);
   }
   .fd-shell .fd-p-accordion__panel {
-    padding: 0 0 16px;
+    padding: 0 1.25rem 16px;
     color: var(--fd-shell-muted);
     line-height: 1.6;
   }
@@ -516,7 +516,16 @@
     flex: 1;
   }
 
-  .fd-shell .fd-p-table-wrapper,
+  .fd-shell .fd-p-table-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    margin: 16px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
   .fd-shell .fd-p-prop-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -970,5 +979,182 @@
     .fd-shell .fd-p-card {
       transition: none;
     }
+  }
+}
+
+/* Refine native prose spacing without changing component specimens. */
+@layer utilities {
+  .fd-shell .prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+    margin-bottom: 0.5em;
+  }
+
+  /* Linked cards use the card border and focus ring, not prose underlines. */
+  .fd-shell .prose a.fd-p-card {
+    text-decoration: none;
+  }
+
+  /* Callout headings align with the 24px icon, independent of prose margins. */
+  .fd-shell .fd-p-callout__title {
+    margin: 0;
+    line-height: 24px;
+  }
+
+  .fd-shell .fd-p-callout__content > :first-child {
+    margin-top: 0;
+  }
+
+  .fd-shell .fd-p-callout__content > :last-child {
+    margin-bottom: 0;
+  }
+
+  .fd-shell .fd-p-callout__content:first-child {
+    margin-top: 0;
+  }
+
+  /* Steps own their numbered markers, connector gutter, and row spacing. */
+  .fd-shell .fd-p-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fd-shell .fd-p-steps > .fd-p-step {
+    min-width: 0;
+    margin: 0;
+    padding-inline-start: 40px;
+    list-style: none;
+  }
+
+  .fd-shell .fd-p-step__title {
+    margin: 0;
+    line-height: 28px;
+  }
+
+  .fd-shell .fd-p-step__content > :first-child {
+    margin-top: 0;
+  }
+
+  .fd-shell .fd-p-step__content > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Accordion triggers own row spacing, not the prose heading margins. */
+  .fd-shell .prose .fd-p-accordion__heading {
+    margin: 0;
+  }
+
+  /* Keep code and terminal frames flush; pad their content, not the frame. */
+  .fd-shell .fd-p-terminal-block > .fd-scroll-container {
+    padding: 0;
+  }
+
+  .fd-shell .fd-p-terminal-block > .fd-scroll-container > pre,
+  .fd-shell .fd-p-code-tabs > [role="tabpanel"] > pre {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 2.5rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Plain-text command tabs have no inner pre element. */
+  .fd-shell .fd-p-code-tabs > [role="tabpanel"]:not(:has(> *)) {
+    padding: 2.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Balance standalone highlighted code blocks without affecting inline code. */
+  .fd-shell .prose > pre.shiki,
+  .fd-shell .fd-p-tabs--compound > [role="tabpanel"] > pre.shiki:only-child {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .fd-shell .prose > pre.shiki {
+    border-radius: var(--radius-xl, 0.75rem);
+  }
+  .fd-shell .prose > pre.shiki > code,
+  .fd-shell
+    .fd-p-tabs--compound
+    > [role="tabpanel"]
+    > pre.shiki:only-child
+    > code {
+    --padding-left: 2.5rem;
+    --padding-right: 2.5rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 2.5rem 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .fd-shell .prose > pre.shiki > code {
+    border-radius: inherit;
+  }
+
+  /* Code-only tab panels share the outer tab frame instead of nesting a card. */
+  .fd-shell
+    .fd-p-tabs--compound
+    > [role="tabpanel"]:has(> pre.shiki:only-child) {
+    min-width: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+  .fd-shell
+    .fd-p-tabs--compound
+    > [role="tabpanel"]
+    > pre.shiki:only-child
+    > code {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* Form-field messages use component spacing rather than prose margins. */
+  .fd-shell .prose .ap-form-field > :is(.ap-form-helper, .ap-form-error) {
+    margin: 0;
+    font-size: var(--fd-text-xs);
+    line-height: var(--fd-leading-normal);
+  }
+
+  /* DataTable shares the single-frame treatment of documentation tables. */
+  .fd-shell .ap-data-table {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .fd-shell .ap-data-table > .overflow-x-auto {
+    min-width: 0;
+    padding: 0;
+  }
+
+  .fd-shell .ap-data-table .ap-data-table__table {
+    margin: 0;
+    border: 1px solid var(--fd-shell-border);
+    border-radius: var(--fd-shell-radius-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--fd-shell-surface);
+    overflow: hidden;
+  }
+
+  /* The table wrapper owns spacing and scrolling. */
+  .fd-shell .fd-p-table-wrapper > .fd-p-table {
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--fd-shell-border);
+    border-radius: var(--fd-shell-radius-sm);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--fd-shell-surface);
+    overflow: hidden;
   }
 }

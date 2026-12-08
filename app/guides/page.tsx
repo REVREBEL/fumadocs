@@ -16,7 +16,7 @@ export default function Page() {
   return (
     <DocsPage className="fd-shell-page" footer={{ enabled: false }}>
       <div className="fd-shell-page-body">
-        <div className="fd-shell-content-reading">
+        <div className="fd-shell-content-full">
           <DocsTitle>Guides</DocsTitle>
           <DocsDescription>
             A second deployment using the same shared shell with an independent

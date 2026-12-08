@@ -45,6 +45,25 @@ const SUPPLEMENTAL_ARCHITECTURE_PAGES = ["overlays"];
 
 const MODEL_TEMPLATES = ["landing", "guide", "api-reference"];
 
+test("Documentation frontmatter titles are not repeated as leading MDX headings", () => {
+  const root = join(process.cwd(), "content/docs");
+  for (const file of readdirSync(root, { recursive: true })) {
+    if (!file.endsWith(".mdx")) continue;
+    const content = read(join(root, file));
+    const frontmatter = content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+    if (!frontmatter) continue;
+    const title = frontmatter[1]
+      .match(/^title:[ \t]*(.+)$/m)?.[1]
+      .trim()
+      .replace(/^["']|["']$/g, "");
+    const heading = frontmatter[2]
+      .match(/^(?:\s*import [^\n]+\n)*\s*# ([^\n]+)\n/)?.[1]
+      .trim();
+    if (title && heading)
+      assert.notEqual(heading, title, `${file}: duplicate page title`);
+  }
+});
+
 test("M6 — 17 Native Presentation Family Documentation Pages", () => {
   assert.equal(
     PRESENTATION_FAMILIES.length,
