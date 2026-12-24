@@ -14,6 +14,9 @@
     "ignoreUnknown": true,
     "includes": [
       "**",
+      "!.github/skills/**",
+      "!public/**",
+      "!SPGo.json",
       "!node_modules",
       "!.next",
       "!dist",
@@ -21,10 +24,7 @@
       "!.source",
       "!.agents",
       "!downstream",
-      "!research",
-      "!styles/docsearch.css",
-      "!plans/fumadocs-master-blueprint-expanded.html",
-      "!plans/fumadocs-master-blueprint-implementation-plan.md"
+      "!research"
     ]
   },
   "formatter": {
